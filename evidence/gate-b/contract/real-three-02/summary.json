@@ -1,0 +1,464 @@
+{
+  "source": "real Gazebo on frozen spring-4800 diagnostic; no optimizer or formal evaluation",
+  "profile": "spring-4800",
+  "physics_parameters": {
+    "WING_TIRE_KP": "45000",
+    "WING_TIRE_KD": "450",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "4800",
+    "WING_SUSPENSION_D": "110",
+    "WING_SUSPENSION_REF": "-0.0052"
+  },
+  "profile_index_sha256": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+  "passed": false,
+  "duration_per_worker_s": 3.0,
+  "initial_resets": [
+    {
+      "generation": 3,
+      "ready": {
+        "generation": 3,
+        "source_generation": 3,
+        "after_t": 1.921,
+        "finite_xyz": 10313,
+        "cloud_t": 2.113,
+        "imu_t": 2.117,
+        "joint_t": [
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101
+        ]
+      },
+      "time": 2.121,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": 5,
+      "ready": {
+        "generation": 5,
+        "source_generation": 5,
+        "after_t": 3.941,
+        "finite_xyz": 10314,
+        "cloud_t": 4.111,
+        "imu_t": 4.115,
+        "joint_t": [
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101
+        ]
+      },
+      "time": 4.121,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": 3,
+      "ready": {
+        "generation": 3,
+        "source_generation": 3,
+        "after_t": 1.921,
+        "finite_xyz": 10311,
+        "cloud_t": 2.121,
+        "imu_t": 2.12,
+        "joint_t": [
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101
+        ]
+      },
+      "time": 2.121,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    }
+  ],
+  "warmup_hard_limit": {
+    "finals": [
+      [
+        {
+          "slot": 0,
+          "phase": "hard_limit",
+          "tick": 1,
+          "action": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 1.5000000000000004,
+          "elapsed_s": 3.0000000000000004,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0000000000000004,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.960087654013488,
+            "raw_comparable_intervals": 148,
+            "max_raw_request_jump_deg": 0.14728537875588954,
+            "mode_switches": 1,
+            "extra_stops": 4,
+            "min_clearance_m": 2.4624614827443017,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10447,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 34.762406694699756
+        }
+      ],
+      [
+        {
+          "slot": 1,
+          "phase": "hard_limit",
+          "tick": 1,
+          "action": 1,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 1.5,
+          "elapsed_s": 3.0,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.986118095623907,
+            "raw_comparable_intervals": 148,
+            "max_raw_request_jump_deg": 0.606475769984861,
+            "mode_switches": 1,
+            "extra_stops": 2,
+            "min_clearance_m": 2.405142198700927,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10393,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 34.56336240849424
+        }
+      ],
+      [
+        {
+          "slot": 2,
+          "phase": "hard_limit",
+          "tick": 1,
+          "action": 5,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 1.5000000000000004,
+          "elapsed_s": 3.0000000000000004,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0000000000000004,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 0.0,
+            "max_reference_jump_deg": 0.0,
+            "max_actual_jump_deg": 0.011896204458996203,
+            "raw_comparable_intervals": 0,
+            "max_raw_request_jump_deg": null,
+            "mode_switches": 0,
+            "extra_stops": 6,
+            "min_clearance_m": 2.6431417147460423,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10265,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 34.66181119066934
+        }
+      ]
+    ],
+    "worker_sim_seconds": [
+      3.0000000000000004,
+      3.0,
+      3.0000000000000004
+    ],
+    "counted_sim_s": 9.0,
+    "failures": [],
+    "completed_target": true,
+    "end_to_end_wall_s": 9.288274144999832,
+    "aggregate_rtf": 0.9689636480901009,
+    "release_monotonic": 1542.57124143,
+    "end_monotonic": 1551.859515575
+  },
+  "auto_reset_epochs": [
+    5,
+    9,
+    5
+  ],
+  "throughput_resets": [
+    {
+      "generation": 9,
+      "ready": {
+        "generation": 9,
+        "source_generation": 9,
+        "after_t": 10.861,
+        "finite_xyz": 10278,
+        "cloud_t": 10.921,
+        "imu_t": 11.021,
+        "joint_t": [
+          11.001,
+          11.001,
+          11.001,
+          11.001,
+          11.001,
+          11.001,
+          11.001,
+          11.001
+        ]
+      },
+      "time": 11.021,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": 13,
+      "ready": {
+        "generation": 13,
+        "source_generation": 13,
+        "after_t": 15.981,
+        "finite_xyz": 10244,
+        "cloud_t": 16.126,
+        "imu_t": 16.129,
+        "joint_t": [
+          16.121,
+          16.121,
+          16.121,
+          16.121,
+          16.121,
+          16.121,
+          16.121,
+          16.121
+        ]
+      },
+      "time": 16.141,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": 7,
+      "ready": {
+        "generation": 7,
+        "source_generation": 7,
+        "after_t": 10.101,
+        "finite_xyz": 10300,
+        "cloud_t": 10.256,
+        "imu_t": 10.257,
+        "joint_t": [
+          10.241,
+          10.241,
+          10.241,
+          10.241,
+          10.241,
+          10.241,
+          10.241,
+          10.241
+        ]
+      },
+      "time": 10.261,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    }
+  ],
+  "failure": "EOFError()",
+  "close_error": "EOFError()",
+  "remaining_owned_processes": [],
+  "wall_including_startup_shutdown_s": 171.65799315100003,
+  "min_available_gib": 5.262584686279297,
+  "peak_tree_rss_gib": 7.499645233154297,
+  "max_simultaneous_gzservers": 3
+}

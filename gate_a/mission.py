@@ -11,53 +11,116 @@ from gate_scene.camera import TagCamera
 from gate_scene.geometry import TAG, TAG_YAW, route, entry
 from .policy import wrap
 from .design import shifted
+from .ros_sensors import wait_after_reset
 
 TRACE = ("t,x,y,z,roll,pitch,yaw,est_x,est_y,est_yaw,stage,waypoint,edge_m,obstacle_m,mask,"
          "fl_rad,fr_rad,rl_rad,rr_rad,rpm_max,policy_done,truth_ok,h16_phase,mode,tag_valid,"
          "gyro_present,dx_goal,dy_goal,yaw_err").split(",")
 
 
-def reset_and_claim(sim,surface,start,angles,mode,rolling=False):
+def claim_after_reset(sim,row,sensors,mode,log_path):
+    # The plugin sets stopped only after all four measured motor rates stayed
+    # within 0.5 RPM for 200 ms. Discovery may have advanced the world since then.
+    frames=[]
+    previous_switch=None
+    deadline=row.t+8.
+    attempts=0
+    try:
+        while row.t<deadline:
+            if sim.control.phase=="drive":
+                return row
+            phase=sim.control.phase
+            proof=sensors.ready(row.generation,row.t)
+            if phase=="idle":
+                if attempts>=5:
+                    break
+                eligible=(proof is not None and row.stopped and not row.owner and not sim.bus.owner
+                          and not row.fault and max(map(abs,row.rpm))<=.5)
+                switch="control" if eligible and previous_switch=="stop" else "stop"
+                attempts+=int(switch=="control")
+            else:
+                switch="control"
+            frames.append(dict(t=row.t,generation=row.generation,phase=phase,owner=row.owner,
+                               bus_owner=sim.bus.owner,stopped=row.stopped,rpm=row.rpm,
+                               sensors_ready=proof is not None,switch=switch,status=sim.control.status))
+            sim.tick(switch=switch,mode=mode)
+            previous_switch=switch
+            row=sim.read()
+        raise RuntimeError(f"post-reset H16 claim refused: {attempts} edges, "
+                           f"phase={sim.control.phase}, stopped={row.stopped}, rpm={row.rpm}, "
+                           f"status={sim.control.status}")
+    finally:
+        if log_path is not None:
+            log_path.parent.mkdir(exist_ok=True,parents=True)
+            log_path.write_text(json.dumps(dict(edges=attempts,last_phase=sim.control.phase,
+                                               last_rpm=row.rpm,frames=frames),allow_nan=False)+"\n")
+
+
+class PreviousReleaseTimeout(RuntimeError):
+    """The previous simulated plant failed its real stop/release interlock."""
+
+    def __init__(self,sim,row,started,wall_start,frames):
+        self.previous=dict(generation=row.generation,started_sim_s=started,ended_sim_s=row.t,
+                           elapsed_sim_s=row.t-started,elapsed_wall_s=time.monotonic()-wall_start,
+                           phase=sim.control.phase,status=sim.control.status,fault=row.fault,
+                           plant_owner=row.owner,bus_owner=sim.bus.owner,stopped=row.stopped,
+                           wheel_rpm=row.rpm,actual_steer_rad=row.angles,intervals=len(frames))
+        self.frames=frames
+        super().__init__(f"previous H16 session did not return ownership: {self.previous}")
+
+
+def reset_and_claim(sim,surface,start,angles,mode,sensors,rolling=False,claim_log=None,
+                    seat_above_skin_m=.074):
     row=sim.read()
     # Release just our session before placing the next experimental snapshot.
-    for _ in range(650):
-        if row.stopped and not row.owner and not sim.bus.owner and sim.control.phase=="idle":
-            break
+    release_start,release_wall=row.t,time.monotonic()
+    release_frames=[]
+    while not (row.stopped and not row.owner and not sim.bus.owner and sim.control.phase=="idle"):
+        if len(release_frames)>=650:
+            raise PreviousReleaseTimeout(sim,row,release_start,release_wall,release_frames)
+        release_frames.append([row.t,sim.control.phase,row.stopped,row.owner,sim.bus.owner,*row.rpm])
         sim.tick(switch="stop")
         row=sim.read()
-    else:
-        raise RuntimeError(f"previous session did not return ownership: {sim.control.phase}, {row}")
     x,y,yaw=start
     if rolling:
         x,y=shifted((x,y),yaw,-.12,0)
     # Correct the pre-release drop offset using measured pose only while no session owns the plant.
     # This aligns the physical decision plane across treatments, including pitches on a swept wing.
     fixture_x,fixture_y,fixture_yaw=x,y,yaw
+    placement=[]
     for _attempt in range(4):
-        z=surface.height(fixture_x,fixture_y)+.074
+        z=surface.height(fixture_x,fixture_y)+seat_above_skin_m
         sim.reset_pose(fixture_x,fixture_y,z,fixture_yaw,angles)
         row=sim.read()
         settle_start=row.t
-        for _ in range(350):
-            if row.t-settle_start>=.8 and row.stopped: break
+        low_since=None
+        longest=0.
+        deadline=settle_start+20.
+        while True:
+            peak=max(map(abs,row.rpm))
+            low_since=(row.t if low_since is None else low_since) if peak<=.5 else None
+            if low_since is not None:
+                longest=max(longest,row.t-low_since)
+            # stopped is produced by the physics bridge from its 200 ms dwell.
+            if row.t-settle_start>=.8 and row.stopped:
+                break
+            if row.t>=deadline:
+                raise RuntimeError(f"fixture did not physically settle after {row.t-settle_start:.3f}s; "
+                                   f"longest observed low-RPM window {longest:.3f}s; last {row}")
             sim.tick(switch="stop",mode=mode)
             row=sim.read()
-        else:
-            raise RuntimeError(f"new fixture never settled: {row}")
+        placement.append(dict(t0=settle_start,t=row.t,stopped=row.stopped,generation=row.generation,
+                              rpm=row.rpm,pose=row.pose,put_xyz=[fixture_x,fixture_y,z],
+                              longest_observed_low_rpm_window_s=longest,seat_above_skin_m=seat_above_skin_m))
         dx,dy=x-row.pose[0],y-row.pose[1]
         dyaw=wrap(yaw-row.pose[5])
         if math.hypot(dx,dy)<.0005 and abs(dyaw)<math.radians(.05): break
         fixture_x+=dx
         fixture_y+=dy
         fixture_yaw+=dyaw
-    sim.tick(switch="stop",mode=mode)
-    row=sim.read()
-    for _ in range(160):
-        if sim.control.phase=="drive": break
-        sim.tick(mode=mode)
-        row=sim.read()
-    else:
-        raise RuntimeError(f"claim did not reach drive: {sim.control.phase} {sim.control.status}")
+    sim.placement_evidence=placement
+    row=wait_after_reset(sim,row,sensors,mode)
+    row=claim_after_reset(sim,row,sensors,mode,claim_log)
     if rolling:
         for _ in range(240):
             if ((row.pose[0]-start[0])*math.cos(yaw)+(row.pose[1]-start[1])*math.sin(yaw))>=-.0005:
@@ -99,7 +162,9 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
     prior_rng=random.Random(97131+seed)
     spec["prior"]=[start[0]+prior_rng.uniform(-.012,.012),start[1]+prior_rng.uniform(-.012,.012),
                    wrap(start[2]+prior_rng.uniform(-math.radians(1),math.radians(1)))]
-    row=reset_and_claim(sim,surface,start,angles,5,condition=="rolling")
+    uid=f"{kind}-{abs(deg)}-{method}-{condition}-{seed}"
+    row=reset_and_claim(sim,surface,start,angles,5,sensors,condition=="rolling",
+                        claim_log=root/"reset-claims"/(uid+".json"))
     t0=row.t
     initial_h16=dict(phase=sim.control.phase, selection=sim.control.selection, stopped=row.stopped,
                      stream_active=sim.control.stream is not None, owner_present=bool(row.owner),generation=row.generation)
@@ -111,7 +176,6 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
     stationary=max(map(abs,row.rpm))<=.5
     valid=(initial_err<=.002 and abs(wrap(row.pose[5]-start[2]))<=math.radians(.25)
            and same_angles and stationary==(condition!="rolling") and row.fault==False)
-    uid=f"{kind}-{abs(deg)}-{method}-{condition}-{seed}"
     trace=Path("traces")/(uid+".csv.gz")
     (root/trace).parent.mkdir(exist_ok=True,parents=True)
     policy.request({"init":spec})
@@ -190,14 +254,15 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
                 success=endpoint and (kind!="route" or good_dock)
                 reason="success" if success else "estimator_termination_failed_truth_gate"
                 break
-            if row.t-t0>=limit_s or time.monotonic()>deadline: break
+            if time.monotonic()>deadline: raise TimeoutError("wall watchdog during trajectory")
+            if row.t-t0>=limit_s: break
             tick_option(sim,action)
             row=sim.read()
     if previous_stage is not None and phase_start<row.t:
         windows.append(dict(label=previous_stage,start_t=phase_start,end_t=row.t))
     sim.tick(switch="stop")
     return dict(id=uid,kind=kind,method=method,seed=seed,condition=condition,route_angle=deg,
-                initial_map_prior=spec["prior"],initial_h16=initial_h16,valid_start=valid,start_error_m=initial_err,start_pose=initial_pose,start_angles=initial_angles,
+                sensor_ready=sensors.reset_proof,initial_map_prior=spec["prior"],initial_h16=initial_h16,valid_start=valid,start_error_m=initial_err,start_pose=initial_pose,start_angles=initial_angles,
                 start_rpm=initial_rpm,start_t=t0,end_t=row.t,elapsed_s=row.t-t0,
                 active_wall_s=time.monotonic()-wall_active,episode_wall_s=time.monotonic()-wall_begin,
                 geometry_choice=design["cases"].get(kind,{}).get("geometry_choice","route"),

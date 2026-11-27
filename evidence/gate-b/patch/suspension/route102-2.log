@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wingrl/wing_gate_b/gate_a/run.py", line 184, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/wingrl/wing_gate_b/gate_a/run.py", line 163, in main
+    row=drive(sim,policy,sensors,surface,run_dir,design,kind,method,cond,seed,args.angle)
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 104, in drive
+    row=reset_and_claim(sim,surface,start,angles,5,sensors,condition=="rolling")
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 62, in reset_and_claim
+    raise RuntimeError(f"claim did not reach drive: {sim.control.phase} {sim.control.status}")
+RuntimeError: claim did not reach drive: idle invalid session, sequence or TTL；请回中并重新拨 SW1 接管

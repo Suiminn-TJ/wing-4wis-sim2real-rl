@@ -1,0 +1,31 @@
+{
+  "model": "suspension",
+  "parameters": {
+    "WING_TIRE_KP": "45000",
+    "WING_TIRE_KD": "450",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "4800",
+    "WING_SUSPENSION_D": "110",
+    "WING_SUSPENSION_REF": "-0.0052"
+  },
+  "cases": [
+    [
+      "route101",
+      "route",
+      0,
+      1
+    ],
+    [
+      "route102",
+      "route",
+      1,
+      1
+    ],
+    [
+      "p4_202",
+      "pairs",
+      12,
+      4
+    ]
+  ]
+}

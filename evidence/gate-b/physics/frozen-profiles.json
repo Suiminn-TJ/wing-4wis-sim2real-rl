@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-11-27T16:38:58.576191+00:00",
+  "formal_gate": "Both original minus30 seeds must each attain >=0.95 native four-wheel contact; report each leg, body-to-wing contact, penetration, and predeclared P4/202 pairs separately.",
+  "selection_rule": "Use the rubber-only model first, then the independently calibrated spring model if rubber fails; no candidate uses held-out route or P4 results for calibration.",
+  "auxiliary_scope": "route_motion is a six-second calibration drive along the last route segment from its worst nominal section. cross_slope is a separate off-route stress probe.",
+  "profiles": {
+    "rubber-4050": {
+      "env": {
+        "WING_TIRE_KP": "4050",
+        "WING_TIRE_KD": "550",
+        "WING_TIRE_SUSPENSION": "0",
+        "WING_SUSPENSION_K": "5600",
+        "WING_SUSPENSION_D": "90",
+        "WING_SUSPENSION_REF": "-0.0044"
+      },
+      "calibration_sha256": "c017eb6d7a45de4659ac548d4c311a80658f9d9236c138d3467a51887fe0c407",
+      "contact_fraction": {
+        "level": 1.0,
+        "p2": 1.0,
+        "worst": 1.0,
+        "route_motion": 1.0,
+        "cross_slope": 0.37533333333333335
+      },
+      "static_nominal_sag_mm": [
+        4.93468,
+        4.93452,
+        4.9347,
+        4.93454
+      ],
+      "max_observed_travel_mm": 0.0
+    },
+    "spring-4800": {
+      "env": {
+        "WING_TIRE_KP": "45000",
+        "WING_TIRE_KD": "450",
+        "WING_TIRE_SUSPENSION": "1",
+        "WING_SUSPENSION_K": "4800",
+        "WING_SUSPENSION_D": "110",
+        "WING_SUSPENSION_REF": "-0.0052"
+      },
+      "calibration_sha256": "a68332020f508fd6c69877d889d30149f97a137c7a802f97f1fcf6ccc56fb111",
+      "contact_fraction": {
+        "level": 1.0,
+        "p2": 1.0,
+        "worst": 1.0,
+        "route_motion": 1.0,
+        "cross_slope": 0.8851666666666667
+      },
+      "static_nominal_sag_mm": [
+        5.6922049999999995,
+        5.692855,
+        5.69625,
+        5.69701
+      ],
+      "max_observed_travel_mm": 8.08069
+    }
+  }
+}

@@ -7,6 +7,7 @@
 #include <unistd.h>
 #include <cerrno>
 #include <cstring>
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
 
@@ -16,6 +17,10 @@ namespace wing_nav_chassis_sim {
 class GateSocket {
 public:
   explicit GateSocket(const std::string &path) : path_(path) {
+    // A synchronous VecEnv can pause this world while another slot cold-restarts.
+    // This bounds only the wall wait for a private packet; simulation time is stopped.
+    const char *cohort = std::getenv("WING_GATE_SYNC_COHORT");
+    if (cohort && std::strcmp(cohort, "1") == 0) peer_wait_ms_ = 120000;
     sockaddr_un address{};
     address.sun_family = AF_UNIX;
     if (path.empty() || path.front() != '/' || path.size() >= sizeof(address.sun_path))
@@ -43,7 +48,7 @@ public:
   bool exchange(const std::string &feedback, std::string &command) {
     if (send(peer_, feedback.data(), feedback.size(), MSG_NOSIGNAL | MSG_DONTWAIT) < 0) return false;
     pollfd fd{peer_, POLLIN, 0};
-    if (poll(&fd, 1, 5000) <= 0) return false;
+    if (poll(&fd, 1, peer_wait_ms_) <= 0) return false;
     char buffer[1024];
     const ssize_t n = recv(peer_, buffer, sizeof(buffer), MSG_TRUNC);
     if (n <= 0 || n >= static_cast<ssize_t>(sizeof(buffer))) return false;
@@ -56,6 +61,7 @@ public:
   }
 private:
   std::string path_;
+  int peer_wait_ms_ = 5000;
   int listener_ = -1, peer_ = -1;
 };
 }  // namespace wing_nav_chassis_sim

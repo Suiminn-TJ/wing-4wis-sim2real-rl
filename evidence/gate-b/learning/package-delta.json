@@ -1,0 +1,18 @@
+{
+  "imitation": {
+    "before": "1.0.1",
+    "after": null
+  },
+  "onnx": {
+    "before": null,
+    "after": "1.17.0"
+  },
+  "sb3-contrib": {
+    "before": "2.2.1",
+    "after": "2.8.0"
+  },
+  "stable-baselines3": {
+    "before": "2.2.1",
+    "after": "2.8.0"
+  }
+}

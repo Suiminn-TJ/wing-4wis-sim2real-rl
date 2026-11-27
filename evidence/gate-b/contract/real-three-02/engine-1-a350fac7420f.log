@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 337, in <module>
+    serve(parser.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 326, in serve
+    if msg["op"]=="reset":result=plant.reset(msg["seed"],msg["options"])
+                                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 91, in reset
+    self.row=reset_and_claim(self.sim,self.surface,start,initial,5,self.sensors,seat_above_skin_m=seat)
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 69, in reset_and_claim
+    raise RuntimeError(f"previous session did not return ownership: {sim.control.phase}, {row}")
+RuntimeError: previous session did not return ownership: release, {'generation': 25, 'seq': 859, 't': 62.041, 'fault': False, 'stopped': False, 'owner': 0, 'operation': 107374182485, 'contact_masks': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 'contacts': [1, 1, 1, 1], 'angles': [0.024942063246094, 0.024992454005845, 0.025149842212802, 0.024853124794316], 'rpm': [-0.021774364204904, -0.0082750204818847, -0.42147175185898, -0.64614876348594], 'pose': [-42.81446389149, -94.357002074726, 4.232069534934, -0.015186776326911, -0.049523378675772, -0.57385512770458], 'steer_rates': [-0.0012609530732588, -0.0025382319652061, 0.00064989346253488, -0.0020615504435556], 'z_active': False, 'drive_targets': [0.0, 0.0, 0.0, 0.0], 'angle_targets': [0.024989976869822, 0.024989976869822, 0.024989976869822, 0.024989976869822]}

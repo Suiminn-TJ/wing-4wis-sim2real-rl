@@ -1,0 +1,15 @@
+{
+  "input": {
+    "implicitSpringDamper": true,
+    "carrier_mass_kg": 0.05,
+    "K": 5600,
+    "D": 90,
+    "rest": 0,
+    "tire_kp": 1000000,
+    "tire_kd": 100
+  },
+  "status": "rejected: cannot disarm after drop, outside suspension travel",
+  "steps": 12284,
+  "largest_travel_m": 0.28559081,
+  "raw_sha256": "b5e981c9924f8f31d81520550bd8301a9317cb43455a7d16140afb4749f5c95f"
+}

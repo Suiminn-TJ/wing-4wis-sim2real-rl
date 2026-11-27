@@ -1,0 +1,971 @@
+{
+  "source": "real Gazebo on frozen spring-4800 diagnostic; no optimizer or formal evaluation",
+  "profile": "spring-4800",
+  "physics_parameters": {
+    "WING_TIRE_KP": "45000",
+    "WING_TIRE_KD": "450",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "4800",
+    "WING_SUSPENSION_D": "110",
+    "WING_SUSPENSION_REF": "-0.0052"
+  },
+  "profile_index_sha256": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+  "passed": true,
+  "duration_per_worker_s": 3.0,
+  "initial_resets": [
+    {
+      "generation": [
+        "e26866e5a67a41a2981c650e1a883dfd",
+        3
+      ],
+      "ready": {
+        "generation": [
+          "e26866e5a67a41a2981c650e1a883dfd",
+          3
+        ],
+        "source_generation": [
+          "e26866e5a67a41a2981c650e1a883dfd",
+          3
+        ],
+        "after_t": 1.921,
+        "finite_xyz": 10219,
+        "cloud_t": 2.036,
+        "imu_t": 2.041,
+        "joint_t": [
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021
+        ]
+      },
+      "time": 2.041,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "70271a51a9ad42108c2a1566a6650805",
+        5
+      ],
+      "ready": {
+        "generation": [
+          "70271a51a9ad42108c2a1566a6650805",
+          5
+        ],
+        "source_generation": [
+          "70271a51a9ad42108c2a1566a6650805",
+          5
+        ],
+        "after_t": 3.941,
+        "finite_xyz": 10312,
+        "cloud_t": 4.111,
+        "imu_t": 4.116,
+        "joint_t": [
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101,
+          4.101
+        ]
+      },
+      "time": 4.121,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "798ce802537e499fb06548d003851de2",
+        3
+      ],
+      "ready": {
+        "generation": [
+          "798ce802537e499fb06548d003851de2",
+          3
+        ],
+        "source_generation": [
+          "798ce802537e499fb06548d003851de2",
+          3
+        ],
+        "after_t": 1.921,
+        "finite_xyz": 10237,
+        "cloud_t": 2.027,
+        "imu_t": 2.04,
+        "joint_t": [
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021,
+          2.021
+        ]
+      },
+      "time": 2.041,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    }
+  ],
+  "warmup_hard_limit": {
+    "resources": {
+      "available_min_gib": 5.2131500244140625,
+      "peak_tree_rss_gib": 7.5216522216796875,
+      "per_slot_tree_rss_at_group_peak_gib": [
+        2.361888885498047,
+        2.3621253967285156,
+        2.3624420166015625
+      ],
+      "peak_gzserver_sum_gib": 5.063594818115234,
+      "tree_cpu_s": 30.010000000000005,
+      "mean_tree_vcpu": 2.049627814061346,
+      "resource_samples": 60
+    },
+    "finals": [
+      [
+        {
+          "slot": 0,
+          "phase": "hard_limit",
+          "tick": 1,
+          "action": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 1.4800000000000004,
+          "elapsed_s": 3.0000000000000004,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0000000000000004,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.9795706983194,
+            "raw_comparable_intervals": 148,
+            "max_raw_request_jump_deg": 2.860719483526108,
+            "mode_switches": 1,
+            "extra_stops": 1,
+            "min_clearance_m": 2.3264317131734025,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10474,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 34.118767887184674
+        }
+      ],
+      [
+        {
+          "slot": 1,
+          "phase": "hard_limit",
+          "tick": 1,
+          "action": 1,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 1.4800000000000004,
+          "elapsed_s": 3.0,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.985713521743544,
+            "raw_comparable_intervals": 148,
+            "max_raw_request_jump_deg": 0.631870035841554,
+            "mode_switches": 1,
+            "extra_stops": 2,
+            "min_clearance_m": 2.405276400912854,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10396,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 34.567825700770385
+        }
+      ],
+      [
+        {
+          "slot": 2,
+          "phase": "hard_limit",
+          "tick": 0,
+          "action": 5,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false
+          ],
+          "tau_s": 3.0000000000000004,
+          "elapsed_s": 3.0000000000000004,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 150,
+            "measured_s": 3.0000000000000004,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 0.0,
+            "max_reference_jump_deg": 0.0,
+            "max_actual_jump_deg": 0.011896204458996203,
+            "raw_comparable_intervals": 0,
+            "max_raw_request_jump_deg": null,
+            "mode_switches": 0,
+            "extra_stops": 6,
+            "min_clearance_m": 2.6431417147460423,
+            "native_scored_steps": 2999,
+            "native_four_wheel_steps": 2999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 3000,
+            "four_wheel_steps": 3000,
+            "cloud_frames": 30,
+            "finite_xyz": 10266,
+            "fresh_imu_ticks": 151,
+            "control_ticks": 151,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 33.16262069876107
+        }
+      ]
+    ],
+    "worker_sim_seconds": [
+      3.0000000000000004,
+      3.0,
+      3.0000000000000004
+    ],
+    "counted_sim_s": 9.0,
+    "failures": [],
+    "completed_target": true,
+    "end_to_end_wall_s": 14.641682647999914,
+    "aggregate_rtf": 0.6146834497351586,
+    "release_monotonic": 2247.965435721,
+    "end_monotonic": 2262.607118369
+  },
+  "auto_reset_epochs": [
+    [
+      "e26866e5a67a41a2981c650e1a883dfd",
+      5
+    ],
+    [
+      "70271a51a9ad42108c2a1566a6650805",
+      7
+    ],
+    [
+      "798ce802537e499fb06548d003851de2",
+      9
+    ]
+  ],
+  "throughput_resets": [
+    {
+      "generation": [
+        "e26866e5a67a41a2981c650e1a883dfd",
+        7
+      ],
+      "ready": {
+        "generation": [
+          "e26866e5a67a41a2981c650e1a883dfd",
+          7
+        ],
+        "source_generation": [
+          "e26866e5a67a41a2981c650e1a883dfd",
+          7
+        ],
+        "after_t": 9.781,
+        "finite_xyz": 10274,
+        "cloud_t": 9.863,
+        "imu_t": 9.957,
+        "joint_t": [
+          9.941,
+          9.941,
+          9.941,
+          9.941,
+          9.941,
+          9.941,
+          9.941,
+          9.941
+        ]
+      },
+      "time": 9.961,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "70271a51a9ad42108c2a1566a6650805",
+        11
+      ],
+      "ready": {
+        "generation": [
+          "70271a51a9ad42108c2a1566a6650805",
+          11
+        ],
+        "source_generation": [
+          "70271a51a9ad42108c2a1566a6650805",
+          11
+        ],
+        "after_t": 14.021,
+        "finite_xyz": 10267,
+        "cloud_t": 14.109,
+        "imu_t": 14.198,
+        "joint_t": [
+          14.181,
+          14.181,
+          14.181,
+          14.181,
+          14.181,
+          14.181,
+          14.181,
+          14.181
+        ]
+      },
+      "time": 14.201,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "798ce802537e499fb06548d003851de2",
+        11
+      ],
+      "ready": {
+        "generation": [
+          "798ce802537e499fb06548d003851de2",
+          11
+        ],
+        "source_generation": [
+          "798ce802537e499fb06548d003851de2",
+          11
+        ],
+        "after_t": 17.881,
+        "finite_xyz": 10292,
+        "cloud_t": 18.027,
+        "imu_t": 18.041,
+        "joint_t": [
+          18.021,
+          18.021,
+          18.021,
+          18.021,
+          18.021,
+          18.021,
+          18.021,
+          18.021
+        ]
+      },
+      "time": 18.041,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    }
+  ],
+  "throughput": {
+    "resources": {
+      "available_min_gib": 5.238590240478516,
+      "peak_tree_rss_gib": 7.550910949707031,
+      "per_slot_tree_rss_at_group_peak_gib": [
+        2.362133026123047,
+        2.3622474670410156,
+        2.3913345336914062
+      ],
+      "peak_gzserver_sum_gib": 5.06475830078125,
+      "tree_cpu_s": 145.28,
+      "mean_tree_vcpu": 1.666805751537114,
+      "resource_samples": 346
+    },
+    "finals": [
+      [
+        {
+          "slot": 0,
+          "phase": "throughput",
+          "tick": 21,
+          "action": 0,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 0.3999999999999986,
+          "elapsed_s": 30.0,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 1500,
+            "measured_s": 30.0,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.986028111378922,
+            "raw_comparable_intervals": 1498,
+            "max_raw_request_jump_deg": 125.54965603250699,
+            "mode_switches": 1,
+            "extra_stops": 15,
+            "min_clearance_m": 1.4975404005477297,
+            "native_scored_steps": 29999,
+            "native_four_wheel_steps": 29999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 30000,
+            "four_wheel_steps": 30000,
+            "cloud_frames": 300,
+            "finite_xyz": 10303,
+            "fresh_imu_ticks": 1501,
+            "control_ticks": 1501,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 22.633901723905566
+        }
+      ],
+      [
+        {
+          "slot": 1,
+          "phase": "throughput",
+          "tick": 21,
+          "action": 1,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "tau_s": 0.5600000000000023,
+          "elapsed_s": 30.0,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 1500,
+            "measured_s": 30.0,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 6.000000000002311,
+            "max_reference_jump_deg": 6.000000000002311,
+            "max_actual_jump_deg": 5.985914947818651,
+            "raw_comparable_intervals": 1498,
+            "max_raw_request_jump_deg": 75.59198936865047,
+            "mode_switches": 1,
+            "extra_stops": 4,
+            "min_clearance_m": 1.225547492544569,
+            "native_scored_steps": 29999,
+            "native_four_wheel_steps": 29901,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 30000,
+            "four_wheel_steps": 29902,
+            "cloud_frames": 300,
+            "finite_xyz": 9927,
+            "fresh_imu_ticks": 1501,
+            "control_ticks": 1501,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 19.811107789715436
+        }
+      ],
+      [
+        {
+          "slot": 2,
+          "phase": "throughput",
+          "tick": 0,
+          "action": 5,
+          "mask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false
+          ],
+          "tau_s": 29.999999999999996,
+          "elapsed_s": 29.999999999999996,
+          "reason": "timeout",
+          "physics": {
+            "control_intervals": 1500,
+            "measured_s": 29.999999999999996,
+            "tracking_excess_s": 0.0,
+            "tracking_excess_s_wheel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_command_jump_deg": 0.0,
+            "max_reference_jump_deg": 0.0,
+            "max_actual_jump_deg": 0.01498559434565125,
+            "raw_comparable_intervals": 0,
+            "max_raw_request_jump_deg": null,
+            "mode_switches": 0,
+            "extra_stops": 9,
+            "min_clearance_m": 2.6421938702335406,
+            "native_scored_steps": 29999,
+            "native_four_wheel_steps": 29999,
+            "native_feedback_lag_ms": 1,
+            "physics_steps": 30000,
+            "four_wheel_steps": 30000,
+            "cloud_frames": 299,
+            "finite_xyz": 10196,
+            "fresh_imu_ticks": 1501,
+            "control_ticks": 1501,
+            "p5_exit_in_progress": false,
+            "h16_centered": null,
+            "h16_phase": "drive",
+            "owner_present": true
+          },
+          "reward": 6.160720590248058
+        }
+      ]
+    ],
+    "worker_sim_seconds": [
+      30.0,
+      30.0,
+      29.999999999999996
+    ],
+    "counted_sim_s": 90.0,
+    "failures": [],
+    "completed_target": true,
+    "end_to_end_wall_s": 87.16072635699993,
+    "aggregate_rtf": 1.03257514894232,
+    "release_monotonic": 2266.690116833,
+    "end_monotonic": 2353.85084319
+  },
+  "counted_sim_s": 90.0,
+  "end_to_end_wall_s": 87.16072635699993,
+  "aggregate_rtf": 1.03257514894232,
+  "timing": "post-warmup common release to last terminal with SB3 autoreset; additional stepped episodes in finished slots excluded",
+  "p4_sensor_diagnostic": [
+    {
+      "slot": 0,
+      "requested": 2,
+      "applied": 2,
+      "pivot_legal": true,
+      "public_sectors_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "scorer_only_clearance_m": 0.05100040695266789,
+      "reset": {
+        "generation": [
+          "e26866e5a67a41a2981c650e1a883dfd",
+          12
+        ],
+        "ready": {
+          "generation": [
+            "e26866e5a67a41a2981c650e1a883dfd",
+            12
+          ],
+          "source_generation": [
+            "e26866e5a67a41a2981c650e1a883dfd",
+            12
+          ],
+          "after_t": 45.241,
+          "finite_xyz": 9654,
+          "cloud_t": 45.301,
+          "imu_t": 45.397,
+          "joint_t": [
+            45.381,
+            45.381,
+            45.381,
+            45.381,
+            45.381,
+            45.381,
+            45.381,
+            45.381
+          ]
+        },
+        "time": 45.401,
+        "public_keys": [
+          "angles",
+          "attitude",
+          "corner_m",
+          "corner_rad",
+          "heading_rad",
+          "lookahead",
+          "mode",
+          "p1",
+          "phase",
+          "pivot",
+          "rpm",
+          "sectors",
+          "settled",
+          "since_switch_s",
+          "stream_active",
+          "t",
+          "twist"
+        ],
+        "min_sector_m": 0.0,
+        "max_sector_m": 0.0
+      },
+      "measured_option_s": 0.01999999999999602,
+      "outcome": null
+    },
+    {
+      "slot": 1,
+      "requested": 3,
+      "applied": 2,
+      "pivot_legal": false,
+      "public_sectors_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "scorer_only_clearance_m": 0.05100091656640124,
+      "reset": {
+        "generation": [
+          "70271a51a9ad42108c2a1566a6650805",
+          16
+        ],
+        "ready": {
+          "generation": [
+            "70271a51a9ad42108c2a1566a6650805",
+            16
+          ],
+          "source_generation": [
+            "70271a51a9ad42108c2a1566a6650805",
+            16
+          ],
+          "after_t": 49.481,
+          "finite_xyz": 9658,
+          "cloud_t": 49.625,
+          "imu_t": 49.637,
+          "joint_t": [
+            49.621,
+            49.621,
+            49.621,
+            49.621,
+            49.621,
+            49.621,
+            49.621,
+            49.621
+          ]
+        },
+        "time": 49.641,
+        "public_keys": [
+          "angles",
+          "attitude",
+          "corner_m",
+          "corner_rad",
+          "heading_rad",
+          "lookahead",
+          "mode",
+          "p1",
+          "phase",
+          "pivot",
+          "rpm",
+          "sectors",
+          "settled",
+          "since_switch_s",
+          "stream_active",
+          "t",
+          "twist"
+        ],
+        "min_sector_m": 0.0,
+        "max_sector_m": 0.0
+      },
+      "measured_option_s": 0.020000000000003126,
+      "outcome": null
+    },
+    {
+      "slot": 2,
+      "requested": 4,
+      "applied": 2,
+      "pivot_legal": false,
+      "public_sectors_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "scorer_only_clearance_m": 0.05074818309776308,
+      "reset": {
+        "generation": [
+          "01501ff021f44b73841e910304387606",
+          6
+        ],
+        "ready": {
+          "generation": [
+            "01501ff021f44b73841e910304387606",
+            6
+          ],
+          "source_generation": [
+            "01501ff021f44b73841e910304387606",
+            6
+          ],
+          "after_t": 5.461,
+          "finite_xyz": 9679,
+          "cloud_t": 5.618,
+          "imu_t": 5.617,
+          "joint_t": [
+            5.601,
+            5.601,
+            5.601,
+            5.601,
+            5.601,
+            5.601,
+            5.601,
+            5.601
+          ]
+        },
+        "time": 5.621,
+        "public_keys": [
+          "angles",
+          "attitude",
+          "corner_m",
+          "corner_rad",
+          "heading_rad",
+          "lookahead",
+          "mode",
+          "p1",
+          "phase",
+          "pivot",
+          "rpm",
+          "sectors",
+          "settled",
+          "since_switch_s",
+          "stream_active",
+          "t",
+          "twist"
+        ],
+        "min_sector_m": 0.0,
+        "max_sector_m": 0.0
+      },
+      "measured_option_s": 0.019999999999999574,
+      "outcome": null
+    }
+  ],
+  "wall_including_startup_shutdown_s": 124.94174495100015,
+  "min_available_gib": 5.2131500244140625,
+  "peak_tree_rss_gib": 7.550910949707031,
+  "max_simultaneous_gzservers": 3
+}

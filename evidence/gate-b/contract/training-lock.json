@@ -1,0 +1,9 @@
+{
+  "physical_pass": false,
+  "p0_pass": true,
+  "requested_method": "m2",
+  "seed": 7321,
+  "exit_code": 1,
+  "error": "RuntimeError: physical support and all five P0 checks must be released before long training",
+  "created_training_output": false
+}

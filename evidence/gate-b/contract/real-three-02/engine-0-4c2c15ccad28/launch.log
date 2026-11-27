@@ -1,0 +1,40 @@
+[INFO] [launch]: All log files can be found below /home/wingrl/wing_gate_b/evidence/gate-b/contract/real-three-02/engine-0-4c2c15ccad28/roslog/2026-11-28-00-54-20-814010-LAPTOP-OK3SVJ07-577
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [613]
+[INFO] [robot_state_publisher-2]: process started with pid [615]
+[INFO] [static_transform_publisher-3]: process started with pid [617]
+[INFO] [spawn_entity.py-4]: process started with pid [619]
+[static_transform_publisher-3] [INFO] [1795798461.015542311] [world_to_robot1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'world' to 'robot1/odom'
+[robot_state_publisher-2] [WARN] [1795798461.020706590] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795798461.020769392] [robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795798461.020795018] [robot1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795798461.020799848] [robot1.robot_state_publisher]: got segment fl_carrier_link
+[robot_state_publisher-2] [INFO] [1795798461.020804353] [robot1.robot_state_publisher]: got segment fl_steer_link
+[robot_state_publisher-2] [INFO] [1795798461.020808043] [robot1.robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1795798461.020811473] [robot1.robot_state_publisher]: got segment fr_carrier_link
+[robot_state_publisher-2] [INFO] [1795798461.020814968] [robot1.robot_state_publisher]: got segment fr_steer_link
+[robot_state_publisher-2] [INFO] [1795798461.020818452] [robot1.robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1795798461.020821860] [robot1.robot_state_publisher]: got segment imu_link1
+[robot_state_publisher-2] [INFO] [1795798461.020825247] [robot1.robot_state_publisher]: got segment rl_carrier_link
+[robot_state_publisher-2] [INFO] [1795798461.020828807] [robot1.robot_state_publisher]: got segment rl_steer_link
+[robot_state_publisher-2] [INFO] [1795798461.020832117] [robot1.robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1795798461.020835743] [robot1.robot_state_publisher]: got segment rr_carrier_link
+[robot_state_publisher-2] [INFO] [1795798461.020839107] [robot1.robot_state_publisher]: got segment rr_steer_link
+[robot_state_publisher-2] [INFO] [1795798461.020842537] [robot1.robot_state_publisher]: got segment rr_wheel_link
+[robot_state_publisher-2] [INFO] [1795798461.020845891] [robot1.robot_state_publisher]: got segment velodyne_base_link
+[spawn_entity.py-4] [INFO] [1795798461.227753403] [spawn_robot1]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795798461.228227822] [spawn_robot1]: Loading entity published on topic /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795798461.230450173] [spawn_robot1]: Waiting for entity xml on /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795798461.243463258] [spawn_robot1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795798461.243762960] [spawn_robot1]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795798461.998670185] [spawn_robot1]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795798462.222336935] [gate_private.gate_private_state]: Publishing states of gazebo models at [/gate_private/model_states]
+[gzserver-1] [INFO] [1795798462.222872724] [gate_private.gate_private_state]: Publishing states of gazebo links at [/gate_private/link_states]
+[spawn_entity.py-4] [INFO] [1795798466.603778075] [spawn_robot1]: Spawn status: SpawnEntity: Successfully spawned entity [robot1]
+[gzserver-1] [INFO] [1795798466.612895565] [robot1.chassis_lidar_ros]: Velodyne laser plugin missing <min_intensity>, defaults to no clipping
+[gzserver-1] [INFO] [1795798466.614611959] [robot1.chassis_lidar_ros]: Velodyne laser plugin ready
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 619]
+[gzserver-1] [INFO] [1795798466.806982441] [robot1.wing_nav_chassis]: Four-steer simulation: gate/private -> /robot1/odom; truth odometry, no hardware SDK

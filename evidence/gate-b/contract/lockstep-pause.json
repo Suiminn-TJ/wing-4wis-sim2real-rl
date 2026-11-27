@@ -1,0 +1,12 @@
+{
+  "source": "native SOCK_SEQPACKET delayed client against compiled GateSocket header",
+  "client_delay_s": 6.3,
+  "baseline": {
+    "reply_received": false,
+    "wait_wall_s": 5.007022
+  },
+  "synchronous_cohort": {
+    "reply_received": true,
+    "wait_wall_s": 6.308728
+  }
+}

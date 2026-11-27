@@ -1,0 +1,7 @@
+{
+  "label": "route102-2",
+  "predecessor": "route102-1",
+  "reason": "pre-episode H16 claim refusal; restart clean instance at same domain with identical seed, frozen physical profile and sensor gates",
+  "exit": 1,
+  "wall_s": 11.661208837000004
+}

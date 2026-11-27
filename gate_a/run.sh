@@ -8,4 +8,4 @@ source "$CONDA_PREFIX/share/gazebo-11/setup.sh"
 source build/gate-h16/install/local_setup.bash
 export GAZEBO_PLUGIN_PATH="$PWD/build/gate-scene:$PWD/build/gate-h16/install/wing_nav_chassis_sim/lib:$CONDA_PREFIX/lib:$CONDA_PREFIX/lib/gazebo-11/plugins:${GAZEBO_PLUGIN_PATH:-}"
 export PYTHONPATH="$PWD:$PWD/bench:${PYTHONPATH:-}" PYTHONDONTWRITEBYTECODE=1
-exec xvfb-run -a -s "-screen 0 800x600x24" python -u -B -m gate_a.run "$@"
+exec xvfb-run -a -s "-screen 0 800x600x24" python -u -B -m "${WING_SIM_ENTRY:-gate_a.run}" "$@"

@@ -1,0 +1,60 @@
+{
+  "comparison": "Unmodified rigid physics; same source and scorer as the frozen profile trials; diagnostic only. No route or new fit.",
+  "p4_seed": 202,
+  "angle_deg": -30,
+  "pairs": {
+    "parallel": {
+      "matching": {
+        "start_xy_diff_m": 1.777766910200224e-05,
+        "start_yaw_diff_deg": 0.00012331072188800435,
+        "max_steer_diff_deg": 3.8949098073639677e-07,
+        "candidate_start_max_rpm": 0.024715385624324,
+        "reference_start_max_rpm": 0.024640463299499,
+        "candidate_cloud_frames": 180,
+        "candidate_last_valid_cloud_xyz": 9760,
+        "candidate_gyro_fraction": 1.0,
+        "candidate_sensor_qualified": true,
+        "reference_cloud_frames": 194,
+        "reference_last_valid_cloud_xyz": 9754,
+        "reference_gyro_fraction": 1.0,
+        "reference_sensor_qualified": true
+      },
+      "gain_s": 1.3600000000000065,
+      "center_s": 19.46,
+      "pivot_s": 18.099999999999994,
+      "pivot_min_clearance_m": 0.051197622284533256,
+      "center_min_clearance_m": 0.05108230603244218,
+      "pivot_contact_steps": 452,
+      "center_contact_steps": 821
+    },
+    "diagonal": {
+      "matching": {
+        "start_xy_diff_m": 4.155621878088598e-06,
+        "start_yaw_diff_deg": 4.281443797151905e-05,
+        "max_steer_diff_deg": 6.107570814199899e-05,
+        "candidate_start_max_rpm": 0.0067643428030998,
+        "reference_start_max_rpm": 0.010562394805659,
+        "candidate_cloud_frames": 160,
+        "candidate_last_valid_cloud_xyz": 9769,
+        "candidate_gyro_fraction": 1.0,
+        "candidate_sensor_qualified": true,
+        "reference_cloud_frames": 158,
+        "reference_last_valid_cloud_xyz": 9755,
+        "reference_gyro_fraction": 1.0,
+        "reference_sensor_qualified": true
+      },
+      "gain_s": -0.2799999999999958,
+      "center_s": 15.76,
+      "pivot_s": 16.039999999999996,
+      "pivot_min_clearance_m": 0.04881556979148066,
+      "center_min_clearance_m": 0.04973730881447841,
+      "pivot_contact_steps": 451,
+      "center_contact_steps": 807
+    }
+  },
+  "max_four_way_xy_m": 9.114584574512947e-05,
+  "max_four_way_yaw_deg": 0.004577092700345085,
+  "coverage_valid": true,
+  "tie_s": 0.02,
+  "reversal_reproduced": true
+}

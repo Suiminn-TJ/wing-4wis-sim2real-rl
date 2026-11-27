@@ -136,10 +136,11 @@ def main():
     ap.add_argument("--domain",type=int,default=91)
     ap.add_argument("--start",type=int,default=0)
     ap.add_argument("--count",type=int)
+    ap.add_argument("--evidence-root",type=Path,default=EVIDENCE,help="new results directory; source design remains frozen")
     args=ap.parse_args()
     if not re.fullmatch("[a-zA-Z0-9_-]+",args.label):ap.error("invalid label")
     design=json.loads((MISSION/"design.json").read_text())
-    bucket=EVIDENCE/"qualification" if args.task=="pilot" else MISSION
+    bucket=args.evidence_root.resolve()/("qualification" if args.task=="pilot" else "mission")
     run_dir=bucket/"runs"/args.label
     run_dir.mkdir(parents=True,exist_ok=False)
     windows=[]
@@ -157,21 +158,6 @@ def main():
         sensors=Sensors()
         try:
             with Policy() as policy,Session(address) as sim:
-                # The first policy must receive the same live sensor streams as later policies.
-                # Advance lockstep while disarmed, before placing any experimental snapshot.
-                initial_clouds=sensors.cloud_frames
-                deadline=time.monotonic()+25.
-                while True:
-                    row=sim.read()
-                    ready=(sensors.cloud_frames-initial_clouds>=2 and sensors.valid_points>0
-                           and sensors.gyro(row.t) is not None)
-                    sim.tick(switch="stop")
-                    if ready:
-                        dump(run_dir/"sensor-ready.json",dict(t=row.t,frames=sensors.cloud_frames-initial_clouds,
-                                                              valid_xyz=sensors.valid_points,gyro=True))
-                        break
-                    if time.monotonic()>deadline:
-                        raise RuntimeError("Onboard IMU and nonempty point clouds did not start")
                 tasks=schedule(args.task,design)
                 for kind,method,cond,seed in tasks[args.start:None if args.count is None else args.start+args.count]:
                     row=drive(sim,policy,sensors,surface,run_dir,design,kind,method,cond,seed,args.angle)

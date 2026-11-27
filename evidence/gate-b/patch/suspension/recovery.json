@@ -1,0 +1,8 @@
+{
+  "label": "route102-3",
+  "predecessor": "route102-1",
+  "intermediate": "route102-2",
+  "reason": "Both previous launches ended before the decision plane. Re-arm from neutral after fresh sensors using measured 200 ms stopped dwell, with per-tick RPM and H16 claim evidence; same seed and frozen physical model.",
+  "exit": 0,
+  "wall_s": 77.96326602900001
+}

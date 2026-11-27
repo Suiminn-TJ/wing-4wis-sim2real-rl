@@ -1,0 +1,168 @@
+{
+  "ineligible_predecessor": {
+    "source": "evidence/gate-b/contract/real-three-01/engine-0-73ff976ea1f6/contacts.csv.gz",
+    "measured_steps": 6001,
+    "interval_sim_s": [
+      2.135,
+      8.135
+    ],
+    "mask_15_fraction": 1.0,
+    "roll_deg": {
+      "min": -3.5775731099820507,
+      "max": 1.2068456410692436,
+      "mean": -1.208644733510761,
+      "variance": 2.592006402685563
+    },
+    "pitch_deg": {
+      "min": -1.7997062711295264,
+      "max": -1.0642691044555042,
+      "mean": -1.4460111569327256,
+      "variance": 0.01732376056718527
+    },
+    "z_mm": {
+      "min": 4227.71851,
+      "max": 4227.8813,
+      "mean": 4227.785980559906,
+      "variance": 0.0011543510618767495
+    },
+    "failure": "No true stopped flag after 7 s of post-placement physics. Last FL/FR/RL/RR RPM were within the band but did not establish the continuous 200ms dwell."
+  },
+  "single_20ms_probe": {
+    "epoch_samples": 1000,
+    "samples_after_0_8s": 960,
+    "physical_stopped_ticks": 119,
+    "first_stopped_after_0_8_s": 0.8,
+    "hold_s": 20.0,
+    "pose_height_offset_m": 0.052,
+    "raw_sha256": "87af1a434539d2d3cad87e33e690c79917a9263f1bdad9b8d61985703a5e9962",
+    "wheel_rpm": [
+      {
+        "min": -1.2346304630235,
+        "max": 1.892904585697,
+        "mean": 0.03609773289702405,
+        "variance": 0.06955437187875614
+      },
+      {
+        "min": -2.7690009724371,
+        "max": 0.67520384567419,
+        "mean": 0.009942144889641477,
+        "variance": 0.15133262881152532
+      },
+      {
+        "min": -1.8295610419522,
+        "max": 3.0402557756105,
+        "mean": 0.04499376030347348,
+        "variance": 0.23127423842871045
+      },
+      {
+        "min": -1.9656702819235,
+        "max": 1.7984160980233,
+        "mean": 0.013965179394426349,
+        "variance": 0.12448310211093357
+      }
+    ],
+    "roll_deg": {
+      "min": -3.745896482476672,
+      "max": 1.3513518509589861,
+      "mean": -1.1993280661704175,
+      "variance": 2.678186698291338
+    },
+    "pitch_deg": {
+      "min": -1.8101859387493753,
+      "max": -1.0422709584691072,
+      "mean": -1.446957739316076,
+      "variance": 0.015129120238858242
+    }
+  },
+  "qualified_resets": [
+    {
+      "seed": 1,
+      "layout": "parallel",
+      "generation": 3,
+      "initial_actual_pose": [
+        -43.01044543841,
+        -94.241444274922,
+        4.2278007282234,
+        -0.013111074224777,
+        -0.021742495277399,
+        -0.5240288993333
+      ],
+      "initial_position_error_mm": 1.6658798516325628,
+      "initial_yaw_error_deg": -0.0246442746839708,
+      "initial_rpm": [
+        -0.035654990556212,
+        -0.046656546994723,
+        -0.168526945562,
+        0.12855019054411
+      ],
+      "max_abs_rpm": 0.168526945562,
+      "settled": true,
+      "cloud_finite_xyz": 10330,
+      "cloud_age_s": 0.0,
+      "imu_age_s": 0.0,
+      "eight_joint_max_age_s": 0.020000000000000018,
+      "final_placement_confirmed_dwell_after_s": 0.8,
+      "pose_corrections": 1
+    },
+    {
+      "seed": 2,
+      "layout": "diagonal",
+      "generation": 5,
+      "initial_actual_pose": [
+        -43.01071701245,
+        -94.242207955939,
+        4.2278021072099,
+        0.0053654240420789,
+        -0.018207805285407,
+        -0.52333445314036
+      ],
+      "initial_position_error_mm": 2.467583221814608,
+      "initial_yaw_error_deg": 0.015144561270419582,
+      "initial_rpm": [
+        0.085342301561254,
+        -0.027707690923101,
+        0.05359617667478,
+        0.058908477444707
+      ],
+      "max_abs_rpm": 0.085342301561254,
+      "settled": true,
+      "cloud_finite_xyz": 10292,
+      "cloud_age_s": 0.016000000000000014,
+      "imu_age_s": 0.0,
+      "eight_joint_max_age_s": 0.020000000000000462,
+      "final_placement_confirmed_dwell_after_s": 1.02,
+      "pose_corrections": 1
+    },
+    {
+      "seed": 3,
+      "layout": "parallel",
+      "generation": 7,
+      "initial_actual_pose": [
+        -43.010805797042,
+        -94.242132613431,
+        4.2278330267701,
+        0.0071076434303926,
+        -0.01956822097111,
+        -0.52351239181139
+      ],
+      "initial_position_error_mm": 2.4424292639891902,
+      "initial_yaw_error_deg": 0.004949426408233931,
+      "initial_rpm": [
+        -0.081730812348795,
+        0.0042064930323022,
+        0.14417511923822,
+        -0.061149833166645
+      ],
+      "max_abs_rpm": 0.14417511923822,
+      "settled": true,
+      "cloud_finite_xyz": 10307,
+      "cloud_age_s": 0.016000000000000014,
+      "imu_age_s": 0.0039999999999995595,
+      "eight_joint_max_age_s": 0.019999999999999574,
+      "final_placement_confirmed_dwell_after_s": 1.0200000000000005,
+      "pose_corrections": 1
+    }
+  ],
+  "maximum_between_layouts_xy_difference_mm": 0.810531402793492,
+  "interpretation": "Only unclaimed entrance placement was lowered from CAD+74mm to CAD+52mm near measured loaded ride height. Frozen spring geometry, friction, zero-command dynamics, RPM threshold and 200ms dwell unchanged. Same-world 3 resets are technical demonstrations; they do not imply the unclaimed body remains quiet at every subsequent time."
+}

@@ -1,0 +1,111 @@
+"""Seven event-aligned H16 options. Body x forward, y left; sector 0 faces forward."""
+from functools import lru_cache
+import math
+import numpy as np
+
+from .observations import vector
+
+MODE = (1,2,3,4,4,5,None)
+ROTATION = (2,3,4)
+ROTATION_LIMIT_S = 3.
+MOVE_LIMIT_S = 1.5
+OMEGA_MAX = .30
+PIVOT_EDGE_MARGIN_M = .0092
+_HALF = (.25,.20)
+_CORNERS = ((.25,.20),(.25,-.20),(-.25,.20),(-.25,-.20))
+
+
+def turn_error(public):
+    if public["phase"]==0:
+        return float(public["p1"][2])
+    return float(public["heading_rad"])
+
+
+def _sector_gain(x,y,i):
+    """Maximum support increase over every direction in a 45-degree lidar sector."""
+    lo=(i-.5)*math.pi/4
+    hi=(i+.5)*math.pi/4
+    mid=i*math.pi/4
+    intervals=((lo,mid),(mid,hi))
+    gain=0.
+    for a,b in intervals:
+        c=(a+b)/2
+        dx=x-math.copysign(_HALF[0],math.cos(c))
+        dy=y-math.copysign(_HALF[1],math.sin(c))
+        best=math.atan2(dy,dx)
+        best+=round((c-best)/(2*math.pi))*2*math.pi
+        candidates=(a,b,best) if a<=best<=b else (a,b)
+        gain=max(gain,*(dx*math.cos(q)+dy*math.sin(q) for q in candidates))
+    return gain
+
+
+@lru_cache(maxsize=1024)
+def _sweep(pivot,angle_deg):
+    px,py=pivot[0]*.185,pivot[1]*.130
+    delta=math.radians(angle_deg)
+    n=max(1,math.ceil(abs(angle_deg)/2))
+    gains=np.zeros(8,dtype=float)
+    for j in range(n+1):
+        a=delta*j/n
+        c,s=math.cos(a),math.sin(a)
+        for cx,cy in _CORNERS:
+            x=px+c*(cx-px)-s*(cy-py)
+            y=py+s*(cx-px)+c*(cy-py)
+            gains=np.maximum(gains,[_sector_gain(x,y,i) for i in range(8)])
+    turn_radius=max(math.hypot(x-px,y-py) for x,y in _CORNERS)
+    return gains+turn_radius*abs(delta)/(2*n)
+
+
+def pivot_candidates(action,theta):
+    if action not in (3,4):
+        return ((0,0),)
+    primary=((1,1) if theta>=0 else (-1,-1)) if action==3 else ((1,-1) if theta>=0 else (-1,1))
+    return primary,(primary[0],0)
+
+
+def pivot_and_margin(public,action):
+    requested=turn_error(public)
+    sweep=math.copysign(min(abs(requested),ROTATION_LIMIT_S*OMEGA_MAX),requested)
+    deg=int(math.copysign(math.ceil(abs(math.degrees(sweep))),sweep))
+    available=vector(public["sectors"],8)
+    choices=pivot_candidates(action,requested)
+    margins=[float(np.min(available-_sweep(p,deg))) for p in choices]
+    # Keep the specified corner by default; a mid-axle is a deterministic fallback.
+    for p,m in zip(choices,margins):
+        if m>=PIVOT_EDGE_MARGIN_M:
+            return p,m
+    best=int(np.argmax(margins))
+    return choices[best],margins[best]
+
+
+def action_mask(public):
+    mask=np.ones(7,dtype=bool)
+    for act in (3,4):
+        _,margin=pivot_and_margin(public,act)
+        mask[act]=margin>=PIVOT_EDGE_MARGIN_M
+    mask[6]=not bool(public["settled"])
+    return mask
+
+
+def stop_event(action,active_s,*,error_rad,waypoint=False,corner=False,alert=False,
+               p1_qualified=False,settled_duration_s=0.,executing=True):
+    """active_s covers only execution in the selected mode. Total SMDP tau includes H16."""
+    if action not in range(7) or not math.isfinite(active_s) or active_s<0:
+        raise ValueError("events require a valid option and a nonnegative active duration")
+    if action==6:
+        return "settled" if settled_duration_s>=.2-1e-8 else None
+    if alert:
+        return "clearance_alert"
+    if not executing:
+        return None
+    if action in ROTATION:
+        if abs(error_rad)<math.radians(3):
+            return "heading"
+        return "rotation_limit" if active_s>=ROTATION_LIMIT_S-1e-8 else None
+    if executing and p1_qualified:
+        return "p1_dwell"
+    if executing and waypoint:
+        return "waypoint"
+    if executing and corner:
+        return "corner_window"
+    return "translation_limit" if active_s>=MOVE_LIMIT_S-1e-8 else None

@@ -1,0 +1,18 @@
+{
+  "source": "real Gazebo on frozen spring-4800 diagnostic; no optimizer or formal evaluation",
+  "profile": "spring-4800",
+  "physics_parameters": {
+    "WING_TIRE_KP": "45000",
+    "WING_TIRE_KD": "450",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "4800",
+    "WING_SUSPENSION_D": "110",
+    "WING_SUSPENSION_REF": "-0.0052"
+  },
+  "profile_index_sha256": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+  "passed": false,
+  "duration_per_worker_s": 3.0,
+  "failure": "EOFError()",
+  "close_error": "BrokenPipeError(32, 'Broken pipe')",
+  "wall_including_startup_shutdown_s": 18.07135885599996
+}

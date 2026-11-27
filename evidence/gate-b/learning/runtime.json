@@ -1,0 +1,16 @@
+{
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda": "11.8",
+  "test_dot": 4.0,
+  "sb3": "2.8.0",
+  "contrib": "2.8.0",
+  "onnx": "1.17.0",
+  "onnxruntime": "1.23.2",
+  "gym": "0.29.1",
+  "imitation_installed": false,
+  "onnxruntime_diagnostics": [
+    "2026-11-28 00:31:42.791165613 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: \"/sys/class/drm/card0/device/vendor\""
+  ],
+  "onnxruntime_parity_provider": "CPUExecutionProvider"
+}

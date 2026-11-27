@@ -1,0 +1,34 @@
+[
+  {
+    "id": "turn-30-center-diagonal-202",
+    "start_t": 1.341,
+    "end_t": 14.161,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-202",
+    "start_t": 16.041,
+    "end_t": 27.341,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-202",
+    "start_t": 29.241,
+    "end_t": 43.181,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-202",
+    "start_t": 45.041,
+    "end_t": 58.921,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  }
+]

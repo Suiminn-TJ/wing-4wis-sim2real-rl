@@ -47,6 +47,7 @@ class WingContacts final : public gazebo::WorldPlugin {
       gzerr<<"Gate A scorer cannot create new output "<<path<<": "<<std::strerror(errno)<<"\n";
       return;
     }
+    if (std::getenv("GATE_LIVE_NATIVE")) std::setvbuf(out_,nullptr,_IOLBF,0);
     world_=std::move(world);
     contacts_=world_->Physics()->GetContactManager();
     contacts_->SetNeverDropContacts(true);

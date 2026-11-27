@@ -1,0 +1,189 @@
+{
+  "archived-rigid": {
+    "env": {},
+    "wheels": [
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      }
+    ],
+    "suspension": [],
+    "model_mass_kg": 16.11,
+    "compiled_sdf_sha256": "147c3f9c45ad4e8a26c5b041efe2e97e382ca49620276b6841d345bfa735e6c2",
+    "pre_restore_compiled_sdf_sha256": "147c3f9c45ad4e8a26c5b041efe2e97e382ca49620276b6841d345bfa735e6c2"
+  },
+  "default": {
+    "env": {},
+    "wheels": [
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 1000000.0,
+        "kd": 100.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      }
+    ],
+    "suspension": [],
+    "model_mass_kg": 16.11,
+    "compiled_sdf_sha256": "147c3f9c45ad4e8a26c5b041efe2e97e382ca49620276b6841d345bfa735e6c2",
+    "pre_restore_compiled_sdf_sha256": "f8f0883e74f7da91095915736608dbf4204159a268ba81c95c21e504c24081a5"
+  },
+  "rubber-4050": {
+    "env": {
+      "WING_TIRE_KP": "4050",
+      "WING_TIRE_KD": "550",
+      "WING_TIRE_SUSPENSION": "0",
+      "WING_SUSPENSION_K": "5600",
+      "WING_SUSPENSION_D": "90",
+      "WING_SUSPENSION_REF": "-0.0044"
+    },
+    "wheels": [
+      {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      }
+    ],
+    "suspension": [],
+    "model_mass_kg": 16.11,
+    "compiled_sdf_sha256": "74c77f82e11a13b96e45cafa49e9efba1a89524591fca70a7a9558791f4cb9dc",
+    "pre_restore_compiled_sdf_sha256": "74c77f82e11a13b96e45cafa49e9efba1a89524591fca70a7a9558791f4cb9dc"
+  },
+  "spring-4800": {
+    "env": {
+      "WING_TIRE_KP": "45000",
+      "WING_TIRE_KD": "450",
+      "WING_TIRE_SUSPENSION": "1",
+      "WING_SUSPENSION_K": "4800",
+      "WING_SUSPENSION_D": "110",
+      "WING_SUSPENSION_REF": "-0.0052"
+    },
+    "wheels": [
+      {
+        "kp": 45000.0,
+        "kd": 450.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 45000.0,
+        "kd": 450.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 45000.0,
+        "kd": 450.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      {
+        "kp": 45000.0,
+        "kd": 450.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      }
+    ],
+    "suspension": [
+      {
+        "name": "fl_suspension_joint",
+        "limit": [
+          -0.008,
+          0.008
+        ],
+        "spring": 4800.0,
+        "damping": 110.0,
+        "spring_reference": -0.0052
+      },
+      {
+        "name": "fr_suspension_joint",
+        "limit": [
+          -0.008,
+          0.008
+        ],
+        "spring": 4800.0,
+        "damping": 110.0,
+        "spring_reference": -0.0052
+      },
+      {
+        "name": "rl_suspension_joint",
+        "limit": [
+          -0.008,
+          0.008
+        ],
+        "spring": 4800.0,
+        "damping": 110.0,
+        "spring_reference": -0.0052
+      },
+      {
+        "name": "rr_suspension_joint",
+        "limit": [
+          -0.008,
+          0.008
+        ],
+        "spring": 4800.0,
+        "damping": 110.0,
+        "spring_reference": -0.0052
+      }
+    ],
+    "model_mass_kg": 16.11,
+    "compiled_sdf_sha256": "9a225ae729712c7676a812698b3c44b373451236d7e89bef4404e31bca0e654a",
+    "pre_restore_compiled_sdf_sha256": "9a225ae729712c7676a812698b3c44b373451236d7e89bef4404e31bca0e654a"
+  }
+}

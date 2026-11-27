@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 362, in <module>
+    serve(parser.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 352, in serve
+    elif msg["op"]=="step":result=plant.advance(msg["a"],msg["pivot"],msg["deadline"])
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 241, in advance
+    else:tick_option(self.sim,cmd)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 152, in tick_option
+    sim.tick(mode=mode,pivot=pivot,forward=action["forward"] if moving else 0.,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             left=action["left"] if moving else 0.,turn=action["turn"] if moving else 0.)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_h16/session.py", line 107, in tick
+    self._send(self.bus.kind,self.bus.args)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_h16/session.py", line 86, in _send
+    self.socket.sendall(" ".join(str(v) for v in packet).encode("ascii"))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

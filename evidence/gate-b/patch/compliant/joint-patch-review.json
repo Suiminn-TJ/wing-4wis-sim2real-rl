@@ -1,0 +1,1421 @@
+{
+  "routes_supported_and_completed": true,
+  "p4_flip_reproduced": false,
+  "no_body_penetration_or_axle_under_surface": true,
+  "qualified": false,
+  "profile": {
+    "model": "tire",
+    "parameters": {
+      "WING_TIRE_SUSPENSION": "0",
+      "WING_TIRE_KP": "4050",
+      "WING_TIRE_KD": "550"
+    },
+    "cases": [
+      [
+        "route101",
+        "route",
+        0,
+        1
+      ],
+      [
+        "route102",
+        "route",
+        1,
+        1
+      ],
+      [
+        "p4_202",
+        "pairs",
+        12,
+        4
+      ]
+    ]
+  },
+  "pairs": {
+    "parallel": {
+      "exclusion": "",
+      "matching": {
+        "start_xy_diff_m": 6.1549788841473435e-06,
+        "start_yaw_diff_deg": 0.00020618730683482633,
+        "max_steer_diff_deg": 1.0803594787026426e-05,
+        "candidate_start_max_rpm": 0.021367297838375,
+        "reference_start_max_rpm": 0.021242556235598,
+        "candidate_cloud_frames": 124,
+        "candidate_last_valid_cloud_xyz": 9776,
+        "candidate_gyro_fraction": 1.0,
+        "candidate_sensor_qualified": true,
+        "reference_cloud_frames": 147,
+        "reference_last_valid_cloud_xyz": 9733,
+        "reference_gyro_fraction": 1.0,
+        "reference_sensor_qualified": true
+      },
+      "gain_s": 2.3399999999999963,
+      "pivot_min_clearance_m": 0.049569795602712324,
+      "center_min_clearance_m": 0.05103131285126386,
+      "pivot_s": 12.420000000000002,
+      "center_s": 14.759999999999998
+    },
+    "diagonal": {
+      "exclusion": "",
+      "matching": {
+        "start_xy_diff_m": 4.263451189028563e-07,
+        "start_yaw_diff_deg": 8.737611532391074e-06,
+        "max_steer_diff_deg": 5.468308580512136e-08,
+        "candidate_start_max_rpm": 0.022015404116707,
+        "reference_start_max_rpm": 0.02201571157746,
+        "candidate_cloud_frames": 118,
+        "candidate_last_valid_cloud_xyz": 9754,
+        "candidate_gyro_fraction": 1.0,
+        "candidate_sensor_qualified": true,
+        "reference_cloud_frames": 143,
+        "reference_last_valid_cloud_xyz": 9742,
+        "reference_gyro_fraction": 1.0,
+        "reference_sensor_qualified": true
+      },
+      "gain_s": 2.519999999999998,
+      "pivot_min_clearance_m": 0.04951496004112427,
+      "center_min_clearance_m": 0.05061506797546855,
+      "pivot_s": 11.8,
+      "center_s": 14.319999999999999
+    }
+  },
+  "four_way_initial_matching": {
+    "max_xy_diff_m": 6.1549788841473435e-06,
+    "max_yaw_diff_deg": 0.00038980638422624417
+  },
+  "runs": [
+    {
+      "id": "route-30-route-stopped-101",
+      "kind": "route",
+      "method": "route",
+      "seed": 101,
+      "condition": "stopped",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 3,
+        "reset_stamp": 3.241,
+        "ready_stamp": 3.341,
+        "cloud_stamp": 3.321,
+        "finite_xyz": 10304,
+        "imu_stamp": 3.336,
+        "joint_stamp": 3.321,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -43.01344539562457,
+        -94.23375158294256,
+        -0.5404454869618076
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 3
+      },
+      "valid_start": true,
+      "start_error_m": 6.307544031977735e-05,
+      "start_pose": [
+        -43.00963514264,
+        -94.240059853876,
+        4.2257016951617,
+        -0.021008546580092,
+        -0.021655779411164,
+        -0.52350447546513
+      ],
+      "start_angles": [
+        0.00015612503447571,
+        0.00014531946469987,
+        0.00021108643591194,
+        0.00022277771236734
+      ],
+      "start_rpm": [
+        -0.0029650357050127,
+        -0.0052212721439358,
+        0.00342888326797,
+        -0.021049059312468
+      ],
+      "start_t": 3.421,
+      "end_t": 73.201,
+      "elapsed_s": 69.77999999999999,
+      "active_wall_s": 71.71969871800002,
+      "episode_wall_s": 73.12793187500006,
+      "geometry_choice": "route",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 0.7338563854286597,
+      "min_obstacle_m": 0.07087677529759887,
+      "min_clearance_m": 0.07087677529759887,
+      "trace": "runs/route101-1/traces/route-30-route-stopped-101.csv.gz",
+      "samples": 3490,
+      "tag_received": 58,
+      "gyro_samples": 3490,
+      "clouds": 697,
+      "last_cloud_xyz": 10802,
+      "scored_h16_masks": [
+        69417,
+        69800
+      ],
+      "fault_or_breach": false,
+      "dock_t": 9.821,
+      "dock_error": [
+        0.013203656217914727,
+        0.24745243532738387,
+        0.6600000000000001
+      ],
+      "final_pose": [
+        -41.362871508349,
+        -95.530254665406,
+        4.1975676451098,
+        0.054992881886934,
+        0.055684551030773,
+        -0.53050035339751
+      ],
+      "est_final": [
+        -41.34415162208927,
+        -95.52431586394403,
+        -0.523601770656451
+      ],
+      "final_rpm": [
+        -0.0019765871174218,
+        -0.0019733580762679,
+        -0.0019338627063368,
+        -0.0019781897276197
+      ],
+      "phase_times": [
+        [
+          3.421,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "leg-0",
+          "start_t": 3.421,
+          "end_t": 9.821
+        },
+        {
+          "label": "leg-1",
+          "start_t": 9.821,
+          "end_t": 14.721
+        },
+        {
+          "label": "leg-2",
+          "start_t": 14.721,
+          "end_t": 38.941
+        },
+        {
+          "label": "leg-3",
+          "start_t": 38.941,
+          "end_t": 45.821
+        },
+        {
+          "label": "leg-4",
+          "start_t": 45.821,
+          "end_t": 73.201
+        }
+      ],
+      "events": [
+        {
+          "t": 73.201,
+          "command": "release",
+          "op": 12884903779,
+          "session": 12884901889
+        }
+      ],
+      "run": "route101-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 0.9945113212955001,
+      "mechanics": {
+        "physics_steps": 69780,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 69397,
+        "four_wheel_fraction": 0.9945113212955001,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          7.27111,
+          5.6734,
+          5.34937,
+          7.3753400000000005
+        ],
+        "depth_p99_mm_per_wheel": [
+          6.683857600000003,
+          5.3728074000000055,
+          5.254444000000002,
+          6.960160500000001
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          1.7895249999999998,
+          0.724692,
+          0.8759755,
+          1.511113
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.4418744625967326,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04728391999534676,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.04657843912213977,
+          0.04793363535655182,
+          0.048222903536180084,
+          0.04623809174877369
+        ],
+        "vertical_residual_41ms_p99_mm": 0.04267247073245884,
+        "vertical_residual_41ms_peak_mm": 0.10861414634266708
+      },
+      "checkpoint_contact": {
+        "P1": {
+          "steps": 4498,
+          "four": 4498
+        },
+        "P2": {
+          "steps": 2267,
+          "four": 2267
+        },
+        "P3": {
+          "steps": 1981,
+          "four": 1981
+        },
+        "P4": {
+          "steps": 3099,
+          "four": 3099
+        },
+        "P5": {
+          "steps": 3225,
+          "four": 3225
+        },
+        "worst_fixed": {
+          "steps": 910,
+          "four": 910
+        }
+      }
+    },
+    {
+      "id": "route-30-route-stopped-102",
+      "kind": "route",
+      "method": "route",
+      "seed": 102,
+      "condition": "stopped",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 3,
+        "reset_stamp": 1.961,
+        "ready_stamp": 3.981,
+        "cloud_stamp": 3.958,
+        "finite_xyz": 10302,
+        "imu_stamp": 3.98,
+        "joint_stamp": 3.9610000000000003,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -43.0090700056058,
+        -94.24136475914152,
+        -0.5391923756761344
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 3
+      },
+      "valid_start": true,
+      "start_error_m": 7.332100787015327e-05,
+      "start_pose": [
+        -43.009623211995,
+        -94.240072886581,
+        4.225695900012,
+        -0.0209573277223,
+        -0.021659537348906,
+        -0.52350109688319
+      ],
+      "start_angles": [
+        -0.00014796634668457,
+        -0.0001448688206942,
+        -0.0001978639813407,
+        0.00020674866031012
+      ],
+      "start_rpm": [
+        0.0050143574418035,
+        0.00094759540100126,
+        -0.0030659546546052,
+        -0.016955415972276
+      ],
+      "start_t": 4.061,
+      "end_t": 73.521,
+      "elapsed_s": 69.46000000000001,
+      "active_wall_s": 71.47920246400008,
+      "episode_wall_s": 72.746107058,
+      "geometry_choice": "route",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 0.7151621454946623,
+      "min_obstacle_m": 0.059630275211438655,
+      "min_clearance_m": 0.059630275211438655,
+      "trace": "runs/route102-1/traces/route-30-route-stopped-102.csv.gz",
+      "samples": 3474,
+      "tag_received": 53,
+      "gyro_samples": 3474,
+      "clouds": 693,
+      "last_cloud_xyz": 10773,
+      "scored_h16_masks": [
+        69230,
+        69480
+      ],
+      "fault_or_breach": false,
+      "dock_t": 10.761,
+      "dock_error": [
+        0.00913577077644917,
+        0.005104273804898102,
+        0.5
+      ],
+      "final_pose": [
+        -41.367850430598,
+        -95.553418735268,
+        4.1956490197485,
+        0.049510583901042,
+        0.054979983141213,
+        -0.53809774077242
+      ],
+      "est_final": [
+        -41.34415898050637,
+        -95.52432258339807,
+        -0.5235836169830249
+      ],
+      "final_rpm": [
+        -0.0040276445490624,
+        -0.0040071040322688,
+        -0.004067132045007,
+        -0.0040449754357861
+      ],
+      "phase_times": [
+        [
+          4.061,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "leg-0",
+          "start_t": 4.061,
+          "end_t": 10.761
+        },
+        {
+          "label": "leg-1",
+          "start_t": 10.761,
+          "end_t": 14.781
+        },
+        {
+          "label": "leg-2",
+          "start_t": 14.781,
+          "end_t": 39.021
+        },
+        {
+          "label": "leg-3",
+          "start_t": 39.021,
+          "end_t": 45.901
+        },
+        {
+          "label": "leg-4",
+          "start_t": 45.901,
+          "end_t": 73.521
+        }
+      ],
+      "events": [
+        {
+          "t": 73.521,
+          "command": "release",
+          "op": 12884903762,
+          "session": 12884901889
+        }
+      ],
+      "run": "route102-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 0.9964008062194069,
+      "mechanics": {
+        "physics_steps": 69460,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 69210,
+        "four_wheel_fraction": 0.9964008062194069,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          7.18366,
+          5.64613,
+          5.38784,
+          7.3390699999999995
+        ],
+        "depth_p99_mm_per_wheel": [
+          6.51969,
+          5.368054000000002,
+          5.269147900000001,
+          6.8971043000000005
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          3.579266,
+          2.254381,
+          2.0728665,
+          4.1155355
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.4534264324791247,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04715657175281773,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.04666501745158502,
+          0.047957743561020116,
+          0.04818167127581585,
+          0.046439709567834164
+        ],
+        "vertical_residual_41ms_p99_mm": 0.042042280488461065,
+        "vertical_residual_41ms_peak_mm": 0.0915621951218526
+      },
+      "checkpoint_contact": {
+        "P1": {
+          "steps": 3969,
+          "four": 3969
+        },
+        "P2": {
+          "steps": 2291,
+          "four": 2291
+        },
+        "P3": {
+          "steps": 604,
+          "four": 604
+        },
+        "P4": {
+          "steps": 3329,
+          "four": 3329
+        },
+        "P5": {
+          "steps": 3390,
+          "four": 3390
+        },
+        "worst_fixed": {
+          "steps": 896,
+          "four": 896
+        }
+      }
+    },
+    {
+      "id": "turn-30-center-diagonal-202",
+      "kind": "turn",
+      "method": "center",
+      "seed": 202,
+      "condition": "diagonal",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 3,
+        "reset_stamp": 1.961,
+        "ready_stamp": 2.061,
+        "cloud_stamp": 2.035,
+        "finite_xyz": 9646,
+        "imu_stamp": 2.06,
+        "joint_stamp": 2.041,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -37.22943025597861,
+        -92.45793544569027,
+        -0.5820992979257129
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 3
+      },
+      "valid_start": true,
+      "start_error_m": 1.9639579231183802e-05,
+      "start_pose": [
+        -37.217946686089,
+        -92.468518324756,
+        4.2646365836407,
+        0.0087588647853762,
+        -0.0094351476015379,
+        -0.58542817016712
+      ],
+      "start_angles": [
+        -1.5707855361045,
+        1.5707888950186,
+        1.5708224529209,
+        -1.5707997592006
+      ],
+      "start_rpm": [
+        0.015173687464812,
+        -0.015266565225023,
+        -0.02201571157746,
+        0.015330471617757
+      ],
+      "start_t": 2.141,
+      "end_t": 16.461,
+      "elapsed_s": 14.319999999999999,
+      "active_wall_s": 15.101972083000078,
+      "episode_wall_s": 16.134219326999983,
+      "geometry_choice": "pivot",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 1.5322592211522845,
+      "min_obstacle_m": 0.05061506797546855,
+      "min_clearance_m": 0.05061506797546855,
+      "trace": "runs/p4_202-1/traces/turn-30-center-diagonal-202.csv.gz",
+      "samples": 717,
+      "tag_received": 0,
+      "gyro_samples": 717,
+      "clouds": 143,
+      "last_cloud_xyz": 9742,
+      "scored_h16_masks": [
+        14340,
+        14340
+      ],
+      "fault_or_breach": false,
+      "dock_t": null,
+      "dock_error": null,
+      "final_pose": [
+        -37.462305717266,
+        -92.665013112498,
+        4.2608823820932,
+        0.0034810150564041,
+        0.019068488069819,
+        -2.5080732428233
+      ],
+      "est_final": [
+        -37.46603515237725,
+        -92.65157355232563,
+        -2.5041617402249035
+      ],
+      "final_rpm": [
+        0.0052920731295713,
+        0.0069398880550231,
+        0.0053270326072264,
+        -0.013740862529876
+      ],
+      "phase_times": [
+        [
+          2.141,
+          "drive"
+        ],
+        [
+          10.721,
+          "halt"
+        ],
+        [
+          10.981,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "corner",
+          "start_t": 2.141,
+          "end_t": 10.681
+        },
+        {
+          "label": "move",
+          "start_t": 10.681,
+          "end_t": 15.921
+        },
+        {
+          "label": "finish",
+          "start_t": 15.921,
+          "end_t": 16.461
+        }
+      ],
+      "events": [
+        {
+          "t": 10.701,
+          "command": "halt",
+          "op": 12884901992,
+          "session": 12884901889
+        },
+        {
+          "t": 10.921,
+          "completed": "H",
+          "op": 12884901992,
+          "session": 12884901889
+        },
+        {
+          "t": 16.461,
+          "command": "release",
+          "op": 12884902127,
+          "session": 12884901889
+        }
+      ],
+      "run": "p4_202-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 1.0,
+      "mechanics": {
+        "physics_steps": 14320,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 14320,
+        "four_wheel_fraction": 1.0,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          4.75073,
+          5.58769,
+          4.1004700000000005,
+          3.62691
+        ],
+        "depth_p99_mm_per_wheel": [
+          4.7434162,
+          5.461790000000001,
+          3.8190384999999982,
+          3.386035499999999
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          10.680481,
+          -2.869133,
+          13.215791,
+          0.562878
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.26829608938547483,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04951452000739209,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.04894314098806429,
+          0.047988022048807366,
+          0.049415989302639574,
+          0.04991660113349461
+        ],
+        "vertical_residual_41ms_p99_mm": 0.012955721951186655,
+        "vertical_residual_41ms_peak_mm": 0.04970609756149713
+      },
+      "checkpoint_contact": {}
+    },
+    {
+      "id": "turn-30-pivot-diagonal-202",
+      "kind": "turn",
+      "method": "pivot",
+      "seed": 202,
+      "condition": "diagonal",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 5,
+        "reset_stamp": 18.181,
+        "ready_stamp": 18.281,
+        "cloud_stamp": 18.261,
+        "finite_xyz": 9646,
+        "imu_stamp": 18.276,
+        "joint_stamp": 18.261,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -37.22943025597861,
+        -92.45793544569027,
+        -0.5820992979257129
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 5
+      },
+      "valid_start": true,
+      "start_error_m": 1.9339581154583938e-05,
+      "start_pose": [
+        -37.21794626794,
+        -92.468518407952,
+        4.2646365840667,
+        0.0087588341526278,
+        -0.0094351229252936,
+        -0.58542801766703
+      ],
+      "start_angles": [
+        -1.5707855351501,
+        1.5707888948848,
+        1.5708224537905,
+        -1.5707997592134
+      ],
+      "start_rpm": [
+        0.015173811979274,
+        -0.015266692316353,
+        -0.022015404116707,
+        0.01533060161717
+      ],
+      "start_t": 18.361,
+      "end_t": 30.161,
+      "elapsed_s": 11.8,
+      "active_wall_s": 12.41698863199997,
+      "episode_wall_s": 14.130538598000044,
+      "geometry_choice": "pivot",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 1.395627499620715,
+      "min_obstacle_m": 0.04951496004112427,
+      "min_clearance_m": 0.04951496004112427,
+      "trace": "runs/p4_202-1/traces/turn-30-pivot-diagonal-202.csv.gz",
+      "samples": 591,
+      "tag_received": 0,
+      "gyro_samples": 591,
+      "clouds": 118,
+      "last_cloud_xyz": 9754,
+      "scored_h16_masks": [
+        11820,
+        11820
+      ],
+      "fault_or_breach": false,
+      "dock_t": null,
+      "dock_error": null,
+      "final_pose": [
+        -37.470695839897,
+        -92.669149898837,
+        4.2608394090823,
+        0.0026707689179303,
+        0.019475491894372,
+        -2.5104275640588
+      ],
+      "est_final": [
+        -37.48508376946158,
+        -92.66442456524904,
+        -2.503946448866798
+      ],
+      "final_rpm": [
+        -0.00062016067877408,
+        -0.00063266603157887,
+        -0.00075663956032167,
+        -0.0023070081171091
+      ],
+      "phase_times": [
+        [
+          18.361,
+          "drive"
+        ],
+        [
+          26.901,
+          "halt"
+        ],
+        [
+          27.161,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "corner",
+          "start_t": 18.361,
+          "end_t": 26.861
+        },
+        {
+          "label": "move",
+          "start_t": 26.861,
+          "end_t": 29.601
+        },
+        {
+          "label": "finish",
+          "start_t": 29.601,
+          "end_t": 30.161
+        }
+      ],
+      "events": [
+        {
+          "t": 26.881,
+          "command": "halt",
+          "op": 21474836585,
+          "session": 21474836481
+        },
+        {
+          "t": 27.101,
+          "completed": "H",
+          "op": 21474836585,
+          "session": 21474836481
+        },
+        {
+          "t": 30.161,
+          "command": "release",
+          "op": 21474836655,
+          "session": 21474836481
+        }
+      ],
+      "run": "p4_202-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 1.0,
+      "mechanics": {
+        "physics_steps": 11800,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 11800,
+        "four_wheel_fraction": 1.0,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          4.86768,
+          5.55283,
+          4.44515,
+          3.6148399999999996
+        ],
+        "depth_p99_mm_per_wheel": [
+          4.8631401,
+          5.5420101,
+          3.9697342,
+          3.5500305
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          -24.523115,
+          15.0852395,
+          -27.166272,
+          32.7804955
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.09728813559322035,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04908698136802414,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.04879987016068199,
+          0.04811539236112772,
+          0.0491078247045067,
+          0.04992054548498892
+        ],
+        "vertical_residual_41ms_p99_mm": 0.013969968292650846,
+        "vertical_residual_41ms_peak_mm": 0.02681609756027825
+      },
+      "checkpoint_contact": {}
+    },
+    {
+      "id": "turn-30-center-parallel-202",
+      "kind": "turn",
+      "method": "center",
+      "seed": 202,
+      "condition": "parallel",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 7,
+        "reset_stamp": 31.881,
+        "ready_stamp": 32.021,
+        "cloud_stamp": 31.989,
+        "finite_xyz": 9646,
+        "imu_stamp": 32.02,
+        "joint_stamp": 32.001,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -37.22943025597861,
+        -92.45793544569027,
+        -0.5820992979257129
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 7
+      },
+      "valid_start": true,
+      "start_error_m": 2.0129946916655e-05,
+      "start_pose": [
+        -37.217945504553,
+        -92.468520681864,
+        4.2646357336104,
+        0.0087540909297222,
+        -0.009430848556422,
+        -0.5854312224245
+      ],
+      "start_angles": [
+        1.5707997131072,
+        1.5707889529076,
+        1.570822691717,
+        1.5707908080108
+      ],
+      "start_rpm": [
+        -0.015072267505798,
+        -0.015191143974511,
+        -0.021242556235598,
+        -0.015215764222281
+      ],
+      "start_t": 32.101,
+      "end_t": 46.861,
+      "elapsed_s": 14.759999999999998,
+      "active_wall_s": 16.202713064000022,
+      "episode_wall_s": 18.098048369000026,
+      "geometry_choice": "pivot",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 1.535299462085688,
+      "min_obstacle_m": 0.05103131285126386,
+      "min_clearance_m": 0.05103131285126386,
+      "trace": "runs/p4_202-1/traces/turn-30-center-parallel-202.csv.gz",
+      "samples": 739,
+      "tag_received": 0,
+      "gyro_samples": 739,
+      "clouds": 147,
+      "last_cloud_xyz": 9733,
+      "scored_h16_masks": [
+        14780,
+        14780
+      ],
+      "fault_or_breach": false,
+      "dock_t": null,
+      "dock_error": null,
+      "final_pose": [
+        -37.468405272183,
+        -92.663023382572,
+        4.2606711579546,
+        0.0051663214753154,
+        0.018259249045098,
+        -2.5132033706349
+      ],
+      "est_final": [
+        -37.466194997414824,
+        -92.65168687540573,
+        -2.5041659901366575
+      ],
+      "final_rpm": [
+        0.0028613137945462,
+        0.002933125983793,
+        0.0027762503210748,
+        0.0033194621433
+      ],
+      "phase_times": [
+        [
+          32.101,
+          "drive"
+        ],
+        [
+          41.101,
+          "halt"
+        ],
+        [
+          41.361,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "corner",
+          "start_t": 32.101,
+          "end_t": 41.061
+        },
+        {
+          "label": "move",
+          "start_t": 41.061,
+          "end_t": 46.301
+        },
+        {
+          "label": "finish",
+          "start_t": 46.301,
+          "end_t": 46.861
+        }
+      ],
+      "events": [
+        {
+          "t": 41.081,
+          "command": "halt",
+          "op": 30064771186,
+          "session": 30064771073
+        },
+        {
+          "t": 41.301,
+          "completed": "H",
+          "op": 30064771186,
+          "session": 30064771073
+        },
+        {
+          "t": 46.861,
+          "command": "release",
+          "op": 30064771332,
+          "session": 30064771073
+        }
+      ],
+      "run": "p4_202-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 1.0,
+      "mechanics": {
+        "physics_steps": 14760,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 14760,
+        "four_wheel_fraction": 1.0,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          4.67956,
+          5.6209,
+          4.4187899999999996,
+          3.68618
+        ],
+        "depth_p99_mm_per_wheel": [
+          4.671279999999999,
+          5.6128064,
+          4.081525299999999,
+          3.4180583999999996
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          7.8224990000000005,
+          -2.0988040000000003,
+          11.8079775,
+          0.2964425
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.29749322493224933,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04937463966400024,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.049036978360629924,
+          0.047954726567583705,
+          0.04911646129143321,
+          0.04985978905171695
+        ],
+        "vertical_residual_41ms_p99_mm": 0.011478978048637942,
+        "vertical_residual_41ms_peak_mm": 0.05000292682932894
+      },
+      "checkpoint_contact": {}
+    },
+    {
+      "id": "turn-30-pivot-parallel-202",
+      "kind": "turn",
+      "method": "pivot",
+      "seed": 202,
+      "condition": "parallel",
+      "route_angle": -30,
+      "sensor_ready": {
+        "generation": 9,
+        "reset_stamp": 48.581,
+        "ready_stamp": 48.641,
+        "cloud_stamp": 48.601,
+        "finite_xyz": 9646,
+        "imu_stamp": 48.639,
+        "joint_stamp": 48.621,
+        "joint_names": [
+          "fl_steer_joint",
+          "fl_wheel_joint",
+          "fr_steer_joint",
+          "fr_wheel_joint",
+          "rl_steer_joint",
+          "rl_wheel_joint",
+          "rr_steer_joint",
+          "rr_wheel_joint"
+        ],
+        "joint_count": 8
+      },
+      "initial_map_prior": [
+        -37.22943025597861,
+        -92.45793544569027,
+        -0.5820992979257129
+      ],
+      "initial_h16": {
+        "phase": "drive",
+        "selection": [
+          5,
+          null
+        ],
+        "stopped": true,
+        "stream_active": false,
+        "owner_present": true,
+        "generation": 9
+      },
+      "valid_start": true,
+      "start_error_m": 1.4328886868647354e-05,
+      "start_pose": [
+        -37.217942188476,
+        -92.468515496558,
+        4.2646364300809,
+        0.0087546987612616,
+        -0.0094312090676715,
+        -0.58543482107188
+      ],
+      "start_angles": [
+        1.5707995245489,
+        1.5707889624311,
+        1.5708226581039,
+        1.5707907716845
+      ],
+      "start_rpm": [
+        -0.015036562066843,
+        -0.015142774169738,
+        -0.021367297838375,
+        -0.015247465358838
+      ],
+      "start_t": 48.721,
+      "end_t": 61.141,
+      "elapsed_s": 12.420000000000002,
+      "active_wall_s": 12.783309914999904,
+      "episode_wall_s": 14.47987425100007,
+      "geometry_choice": "pivot",
+      "success": true,
+      "reason": "success",
+      "min_edge_m": 1.3962337643621998,
+      "min_obstacle_m": 0.049569795602712324,
+      "min_clearance_m": 0.049569795602712324,
+      "trace": "runs/p4_202-1/traces/turn-30-pivot-parallel-202.csv.gz",
+      "samples": 622,
+      "tag_received": 0,
+      "gyro_samples": 622,
+      "clouds": 124,
+      "last_cloud_xyz": 9776,
+      "scored_h16_masks": [
+        12440,
+        12440
+      ],
+      "fault_or_breach": false,
+      "dock_t": null,
+      "dock_error": null,
+      "final_pose": [
+        -37.472313828153,
+        -92.670163153442,
+        4.2608155097344,
+        0.0028637609270618,
+        0.019339202530751,
+        -2.503028123461
+      ],
+      "est_final": [
+        -37.485196039283345,
+        -92.66452577424579,
+        -2.5034505215069753
+      ],
+      "final_rpm": [
+        0.00019520551474843,
+        0.00022062981910323,
+        0.0001316110704447,
+        9.8608666208479e-06
+      ],
+      "phase_times": [
+        [
+          48.721,
+          "drive"
+        ],
+        [
+          57.641,
+          "halt"
+        ],
+        [
+          57.901,
+          "drive"
+        ]
+      ],
+      "stages": [
+        {
+          "label": "corner",
+          "start_t": 48.721,
+          "end_t": 57.601
+        },
+        {
+          "label": "move",
+          "start_t": 57.601,
+          "end_t": 60.581
+        },
+        {
+          "label": "finish",
+          "start_t": 60.581,
+          "end_t": 61.141
+        }
+      ],
+      "events": [
+        {
+          "t": 57.621,
+          "command": "halt",
+          "op": 38654705777,
+          "session": 38654705665
+        },
+        {
+          "t": 57.841,
+          "completed": "H",
+          "op": 38654705777,
+          "session": 38654705665
+        },
+        {
+          "t": 61.141,
+          "command": "release",
+          "op": 38654705859,
+          "session": 38654705665
+        }
+      ],
+      "run": "p4_202-1",
+      "physical_obstacle_contact": false,
+      "coverage_valid": true,
+      "four_wheel_fraction": 1.0,
+      "mechanics": {
+        "physics_steps": 12420,
+        "endpoints_exclusive_start_inclusive_end": true,
+        "coverage_valid": true,
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "four_wheels": 12420,
+        "four_wheel_fraction": 1.0,
+        "body_wing_contact_steps": 0,
+        "max_depth_mm_per_wheel": [
+          5.14239,
+          5.49012,
+          4.56802,
+          3.61911
+        ],
+        "depth_p99_mm_per_wheel": [
+          5.086475999999999,
+          5.4605962,
+          4.016907399999998,
+          3.5567039
+        ],
+        "max_abs_travel_mm_per_wheel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_upward_force_N_per_wheel": [
+          -22.971407,
+          18.4547995,
+          -26.291930999999998,
+          34.070913000000004
+        ],
+        "fraction_all_upward_forces_gt_1N": 0.1282608695652174,
+        "min_base_origin_above_CAD_at_20ms_m": 0.04879310203321907,
+        "min_wheel_hub_above_CAD_at_20ms_m": [
+          0.04846161447420716,
+          0.048172437917121336,
+          0.049004682205599615,
+          0.04991357286037079
+        ],
+        "vertical_residual_41ms_p99_mm": 0.013509239024207503,
+        "vertical_residual_41ms_peak_mm": 0.02627097561092029
+      },
+      "checkpoint_contact": {}
+    }
+  ],
+  "contact_archives": {
+    "route101-1": {
+      "file": "contacts.csv.gz",
+      "gzip_sha256": "cfaf12f0ef98a675342de146d9f45631050c3e9bf37cf905c3205d0530efffe2",
+      "original_sha256": "fd9f70c436e128faa5b6e6e2618ea5cbeee6d3b33e6e3920aa21ac3fdfb933b6"
+    },
+    "route102-1": {
+      "file": "contacts.csv.gz",
+      "gzip_sha256": "1c4f8063420dd5502f71d23f34e7a8185a5c6301c5891599d89a4ce3ba358c05",
+      "original_sha256": "6cf81344acbfab49f20647cba627c483fe909311224e52aecc90e0ee1ba80124"
+    },
+    "p4_202-1": {
+      "file": "contacts.csv.gz",
+      "gzip_sha256": "e20c716b1e2376143794b32376bc581a29b9fbbc9d817fa84369b9ded9134151",
+      "original_sha256": "18cd195be8e71a26e9542c1bad00d3165b6b2850ca60c6b837b742200032e6c2"
+    }
+  }
+}

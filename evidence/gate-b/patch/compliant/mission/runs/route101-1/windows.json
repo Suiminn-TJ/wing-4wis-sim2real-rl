@@ -1,0 +1,40 @@
+[
+  {
+    "id": "route-30-route-stopped-101",
+    "start_t": 3.421,
+    "end_t": 73.201,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": true
+  },
+  {
+    "id": "route-30-route-stopped-101-0-leg-0",
+    "start_t": 3.421,
+    "end_t": 9.821,
+    "angle": -30
+  },
+  {
+    "id": "route-30-route-stopped-101-1-leg-1",
+    "start_t": 9.821,
+    "end_t": 14.721,
+    "angle": -30
+  },
+  {
+    "id": "route-30-route-stopped-101-2-leg-2",
+    "start_t": 14.721,
+    "end_t": 38.941,
+    "angle": -30
+  },
+  {
+    "id": "route-30-route-stopped-101-3-leg-3",
+    "start_t": 38.941,
+    "end_t": 45.821,
+    "angle": -30
+  },
+  {
+    "id": "route-30-route-stopped-101-4-leg-4",
+    "start_t": 45.821,
+    "end_t": 73.201,
+    "angle": -30
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "rubber-8800": {
+    "interpretation": "Pilot. Airport ground asset interfered with the original flat pose; level readings invalid. No formal eligibility. P2 and worst wing outputs retained.",
+    "files": {
+      "contacts.csv.gz": "ef603992ab107bdfba2a750fa992621043c3ece1645b9d7db60520f66939de2d",
+      "calibration.json": "2315d0c0727fabb6468e498a2ba2fd0727c4fa2ad1ac39a4a79360673dae65a7",
+      "runtime.json": "e0fabe5e38cdfdfd1550b9a1f253cb7bccdd046af8291f3b39ecefa3f324793d",
+      "launch.log": "7421ccf8c92b25a802e4a8b8ad31960945ccc16718e81ebaf09392aba23ddd2c"
+    }
+  },
+  "spring-5600": {
+    "interpretation": "Pilot. Implicit spring plus light carriage unstable at spawn, before held-out trials. Source progression and raw excursion retained in diagnostic.json.",
+    "files": {
+      "contacts.csv.gz": "ace7da9a5e241e7c1612e442a1e027e53a1a1a1242f0d1a92b24359a8cec7df9",
+      "runtime.json": "105e78d2bf9f0211aa831873f3444cd515e5f1d2da994e5ec71d918a486d95cd",
+      "launch.log": "ab29b630383b2ac88325600118231050f21c4cce313c75bdee7567ed613be153",
+      "diagnostic.json": "63dcb33802b55dabf0c0926558487a94fdf64a04c93f4cb691654248305239c2"
+    }
+  },
+  "rubber-4800": {
+    "interpretation": "Rejected. Static flat indentation ~27 mm; stiffness under low damping unsuitable.",
+    "files": {
+      "contacts.csv.gz": "239f3463aea5361d58c415a644da9c0ed2d18c6254d0e52f183e3d34fa5dc9f3",
+      "calibration.json": "c88b6cb6c821cb107a59d54b68faa952ad34a2106a3fef42759ff19ff07db13e",
+      "runtime.json": "7524b913041b11d110c3252ed7a4f2efead505e216ffc665c95c46f3601b0708",
+      "launch.log": "2ef3519927903592baab63b8d8fa2b5746e6beb2bc9c87475628ba0789fc0045"
+    }
+  },
+  "spring-explicit": {
+    "interpretation": "Recenter spring after stationary sag used up near half of available bump travel. Probe evidence retained.",
+    "files": {
+      "contacts.csv.gz": "3cf4cb6c5a863f5671146bc175d406209f8ac7ae51d87b29005ef43fd82d1e79",
+      "calibration.json": "0c76a9877bf089fe7210b4d1871ab873e2c59497f1b33a511cfc5186804ba0a0",
+      "runtime.json": "f9429298f2288c1d217f8ed746e1784f013010187f7c4247c4936d79b0bee7dd",
+      "launch.log": "f9817c23195146bad7aa2c364dc6fc9dacb2883ee08465b8c65113b55d2165b8"
+    }
+  },
+  "rubber-damped": {
+    "interpretation": "Rejected. Flat indentation ~2.28 mm; lost RL in worst wing section.",
+    "files": {
+      "contacts.csv.gz": "d433b07fd618e57593d4e61707073c3c2727173cd76ea00a4fe8f0e64fa5c421",
+      "calibration.json": "30caeb2c71cd0e3990bd15047974eb3a2a0da0bc6abe653b091f732585a35673",
+      "runtime.json": "960f7bd81053c5a613b96c50cbffac66b017db9651a6dd2dc9b003589dd68671",
+      "launch.log": "f866d793af1c3fd15dbc3ca2e6e4e9ebc6486684d9dcafb80cf7084218b4764f"
+    }
+  },
+  "spring-centered": {
+    "interpretation": "Flat compression within target. Alternative with higher stiffness lost more wheel support in independent off-route stress.",
+    "files": {
+      "contacts.csv.gz": "038078b75a446b3627ae754ed3702765d32909eb423f9250ad8f2ebf7662bd0a",
+      "calibration.json": "32be184717963ca987d1c3a83a311611daec352ee68617b7528d10552b1755a0",
+      "runtime.json": "2c915cfd5a4ef6434b9e65fbc1936ac481ba6eec7b95337049f0bcd38ebba0d0",
+      "launch.log": "55c059b82c0e2ed4dfb913ea9c8851f34416885ec73e9fb08474f809d1b5d4c7"
+    }
+  },
+  "rubber-4050": {
+    "interpretation": "First frozen rubber-only submission, parameters fixed without held-out data.",
+    "files": {
+      "contacts.csv.gz": "f2a7a3cf67b2e67944c56d6bb0400c7a34efa6f304f7ef09171d36b1d2cfee4d",
+      "calibration.json": "c017eb6d7a45de4659ac548d4c311a80658f9d9236c138d3467a51887fe0c407",
+      "runtime.json": "03bf4792d47619854a6ef7cad0a2ece2ed6b93d081ab8602407b6f3b680504a3",
+      "launch.log": "bca3621880387391fba622a236d7ec6ccb1d9006d2e8b3038e77471ea116d2c0"
+    }
+  },
+  "spring-4800": {
+    "interpretation": "Second frozen submission with centered passive micro-suspension, parameters fixed without held-out data.",
+    "files": {
+      "contacts.csv.gz": "e0bcf150c3badb8d05bed122462f1fd7c29677607863fa08d07921c88a372ad8",
+      "calibration.json": "a68332020f508fd6c69877d889d30149f97a137c7a802f97f1fcf6ccc56fb111",
+      "runtime.json": "d0e629637b4d61a0260b6002ac7e4f4b59e63ba794b217241cdbadbecf7383a4",
+      "launch.log": "1a5f3129cc1fb4185a2276874d2bbfd32dd748cb7fee8baf0d880821d01b02f1"
+    }
+  }
+}

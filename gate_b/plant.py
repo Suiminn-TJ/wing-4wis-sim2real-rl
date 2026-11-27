@@ -1,0 +1,369 @@
+"""Trusted Gazebo process. The seven public primitives consume sensor estimates only."""
+import argparse
+from contextlib import ExitStack
+import json
+import math
+import os
+from pathlib import Path
+import random
+import sys
+import time
+import uuid
+
+from gate_a.run import world, dump
+from gate_a.mission import PreviousReleaseTimeout, reset_and_claim, tick_option
+from gate_a.policy import Navigation, turn2, wrap, limit
+from gate_a.ros_sensors import Sensors
+from gate_scene.geometry import WingSurface, entry, route, TAG, TAG_YAW
+from gate_scene.camera import TagCamera
+from gate_h16.session import Session
+from .actions import MODE, stop_event
+from gate_scene.score import ClearanceTrace
+from .native_score import NativeScore
+from .native import allocate
+from .reward import route_terms
+from .safety import SteeringSafety
+from .scan import SectorMap
+
+
+def primitives(a,p,pivot):
+    """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
+    phase=p["phase"]
+    gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
+    d=math.hypot(gx,gy)
+    speed=min(.16 if phase==0 else .22,.85*d)
+    yaw=limit(1.6*err,.30)
+    f=l=w=0.
+    mode=MODE[a] or p["mode"]
+    if a==0:
+        # Rotation shim, then pure pursuit with a bounded curvature/approach speed.
+        bearing=math.atan2(gy,gx)
+        if d<.023:w=yaw
+        elif abs(bearing)>.48:w=limit(1.6*bearing,.30)
+        else:
+            curvature=2*math.sin(bearing)/max(.12,d)
+            f=min(speed,.30/max(.001,abs(curvature)))
+            w=limit(f*curvature,.30)
+    elif a==1:
+        bearing=math.atan2(gy,gx)
+        sign=1.
+        if abs(bearing)>math.pi/2:
+            bearing=wrap(bearing+math.pi)
+            sign=-1.
+        f=speed*sign
+        w=.30*bearing/(math.pi/2)
+    elif a in (2,3,4):w=yaw
+    elif a==5:
+        w=yaw
+        if d>0:f,l=gx*speed/d,gy*speed/d
+        if (phase==0 and d<.014) or (phase==1 and d<.017):
+            f=l=0.
+            if abs(err)<=math.radians(1.5):w=0.
+    if a==6:
+        pivot=p["pivot"]
+    return dict(mode=mode,pivot=pivot,forward=f/2.52,left=l/2.52,turn=w/.30)
+
+
+class Plant:
+    def __init__(self,session,sensors,surface,angle):
+        self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
+        self.has_row=False
+        self.world_id=uuid.uuid4().hex
+
+    def generation(self,native):
+        # Gazebo's generation counter restarts in a new physics process.
+        return [self.world_id,native]
+
+    def reset(self,seed,options):
+        if self.has_row:
+            self.sim.tick(switch="stop")
+        self.points=route(self.angle)
+        self.diag=bool(options.get("diagnostic_p4",False))
+        local_exit=bool(options.get("diagnostic_p5",False))
+        if local_exit and self.diag:raise ValueError("choose one diagnostic fixture")
+        if self.diag:
+            design=json.loads((Path(__file__).resolve().parents[1]/"evidence/gate-a/mission/design.json").read_text())
+            if self.angle!=-30: raise ValueError("P4 diagnostic is defined on the -30 degree route")
+            start=design["cases"]["turn"]["start"]
+        elif local_exit:start=(*self.points[-1],math.radians(self.angle))
+        else:start=(*entry(self.angle),TAG_YAW)
+        layout=options.get("layout","parallel" if seed%2 else "diagonal")
+        if layout not in (("parallel","diagonal","centered") if local_exit else ("parallel","diagonal")):raise ValueError("unknown starting wheel layout")
+        initial=[math.pi/2]*4 if layout=="parallel" else [-math.pi/2,math.pi/2,math.pi/2,-math.pi/2]
+        if layout=="centered":initial=[0.]*4
+        # Banked-wing entry with sideways wheels needs a low-energy placement.
+        # The measured loaded axle at this entry lies about 52.2 mm above the CAD skin.
+        seat=.074 if self.diag or local_exit else .052
+        self.row=reset_and_claim(self.sim,self.surface,start,initial,5,self.sensors,seat_above_skin_m=seat)
+        if hasattr(self,"archive"):
+            with (self.archive/"reset-placement.jsonl").open("a") as out:
+                out.write(json.dumps(dict(seed=seed,layout=layout,requested=start,actual=self.row.pose,
+                                          placements=self.sim.placement_evidence),allow_nan=False)+"\n")
+        self.has_row=True
+        self.native.begin(self.row.t)
+        if max(abs(a-b) for a,b in zip(self.row.angles,initial))>math.radians(1):
+            raise RuntimeError("wheel angles mismatched at reset")
+        prior=random.Random(97131+seed)
+        spec=dict(kind="route",method="route",points=self.points,goal_yaw=math.radians(self.angle),
+                  tag=list(TAG),prior=[start[0]+prior.uniform(-.012,.012),start[1]+prior.uniform(-.012,.012),
+                                      start[2]+prior.uniform(-math.radians(1),math.radians(1))])
+        self.nav=Navigation(spec)
+        self.camera=TagCamera(seed)
+        self.map=SectorMap()
+        self.safety=SteeringSafety()
+        self.safety.update(self.row.t,self.row.angle_targets,self.row.angles)
+        self.leg=4 if local_exit else (3 if self.diag else 0)
+        self.last_mode=5
+        self.switched=self.row.t
+        self.settled_from=self.row.t
+        self.dwell=self.true_dwell=None
+        self.p1_true=local_exit  # isolated P5 fixture supplies the completed prior-stage flag
+        self.exiting=False
+        self.modes=self.extra_stops=self.public_guard_holds=0
+        self.last_selection=(5,(0,0))
+        self.was_moving=False
+        self.full_steps=self.physics_steps=0
+        self.min_clr=math.inf
+        self.cloud_start=self.sensors.cloud_frames
+        self.control_ticks=self.fresh_imu_ticks=0
+        self._observe()
+        pkt=self.packet(None,False,self.clearance)
+        stamp,cloud=self.sensors.scan(self.row.t)
+        point_range=None
+        if cloud is not None and len(cloud[1]):
+            point_range=float((cloud[1]**2).sum(axis=1).min()**.5)
+        self.start_audit=dict(world_id=self.world_id,generation=self.row.generation,ready=self.sensors.reset_proof,seed=seed,
+             angle=self.angle,layout=layout,p4_diagnostic=self.diag,p5_diagnostic=local_exit,public_sectors_m=pkt["public"]["sectors"],
+             nearest_received_xyz_m=point_range,scorer_only_obstacle_m=self.clearances["obstacle_m"])
+        with (self.archive/"reset-audit.jsonl").open("a") as f:
+            f.write(json.dumps(self.start_audit,allow_nan=False)+"\n")
+        ready=self.sensors.ready(self.row.generation,self.row.t)
+        if not ready:raise TimeoutError("post-claim onboard observation expired")
+        pkt["ready"]=dict(generation=self.generation(self.row.generation),source_generation=self.generation(ready["generation"]),
+                          after_t=ready["reset_stamp"],finite_xyz=ready["finite_xyz"],cloud_t=ready["cloud_stamp"],
+                          imu_t=ready["imu_stamp"],joint_t=[ready["joint_stamp"]]*8)
+        return pkt
+
+    def _observe(self):
+        row=self.row
+        gyro=self.sensors.gyro(row.t)
+        self.control_ticks+=1
+        self.fresh_imu_ticks+=int(gyro is not None)
+        snapshot=dict(t=row.t,angles=row.angles,rpm=row.rpm,gyro=gyro,
+                      tag_samples=self.camera.tick(row.t,row.pose,self.surface,self.angle))
+        self.nav.estimate(snapshot)
+        pose=(self.nav.x,self.nav.y,self.nav.yaw)
+        stamp,cloud=self.sensors.scan(row.t)
+        if cloud is not None:
+            pose_capture=min(self.nav.history,key=lambda h:abs(h[0]-stamp))[1:]
+            self.map.observe(stamp,cloud[1],pose_capture)
+        self.xy=pose
+        self.clearances=self.surface.clearance(row.pose[0],row.pose[1],row.pose[5],self.angle,*row.pose[3:5])
+        self.clearance=self.clearances["min_m"]
+        self.min_clr=min(self.min_clr,self.clearance)
+        self.settled_from=(self.settled_from if self.settled_from is not None else row.t) if max(map(abs,row.rpm))<=.5 else None
+
+    def public(self):
+        row=self.row
+        x,y,yaw=self.xy
+        points=self.points
+        body=lambda p:turn2(p[0]-x,p[1]-y,-yaw)
+        goal=points[self.leg]
+        near=body(goal)
+        following=body(points[min(4,self.leg+1)])
+        self.patrol_heading=math.radians(self.angle)
+        if 0<self.leg<4:
+            previous=points[self.leg-1]
+            self.patrol_heading=math.atan2(goal[1]-previous[1],goal[0]-previous[0])
+        turn=0.
+        if 0<self.leg<4:
+            nxt=points[self.leg+1]
+            turn=wrap(math.atan2(nxt[1]-goal[1],nxt[0]-goal[0])-self.patrol_heading)
+        selection=self.sim.control.selection
+        mode=(selection[0] if selection else self.last_mode)
+        pivot=(selection[1] if selection and selection[1] else (0,0))
+        if (mode,tuple(pivot))!=self.last_selection:
+            self.last_selection=(mode,tuple(pivot))
+            self.modes+=1
+            self.switched=row.t
+            self.last_mode=mode
+        imu=self.sensors.inertial(row.t)[1]
+        vx=sum(.0535*math.tau/60*v*math.cos(a) for v,a in zip(row.rpm,row.angles))/4
+        vy=sum(.0535*math.tau/60*v*math.sin(a) for v,a in zip(row.rpm,row.angles))/4
+        age=min(10.,max(0.,row.t-self.nav.last_tag))
+        return dict(t=row.t,angles=row.angles,rpm=row.rpm,mode=mode,pivot=pivot,settled=row.stopped,
+             stream_active=self.sim.control.stream is not None,since_switch_s=row.t-self.switched,
+             twist=[vx,vy,imu[0] if imu else 0.],attitude=list(imu[1:]) if imu else [0.,0.],
+             phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),age<=.22,age],
+             lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
+             corner_rad=turn,sectors=self.map.distances(row.t,self.xy))
+
+    def packet(self,outcome,at_p1,minimum):
+        pub=self.public()
+        remaining,h=route_terms(self.row.pose[:2],self.row.pose[5],self.points,self.leg,TAG_YAW,self.patrol_heading)
+        return dict(public=pub,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
+                    score=dict(remaining_m=remaining,heading_error_rad=h,min_clearance_m=minimum,
+                               p1_reached=at_p1,outcome=outcome),
+                    metrics={**self.safety.summary(),"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
+                             "native_scored_steps":self.native.steps,"native_four_wheel_steps":self.native.full,
+                             "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
+                             "public_guard_holds":self.public_guard_holds,"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
+                             "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
+                             "fresh_imu_ticks":self.fresh_imu_ticks,"control_ticks":self.control_ticks,"p5_exit_in_progress":self.exiting,
+                             "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
+                             "owner_present":bool(self.row.owner)})
+
+    def advance(self,action,pivot,deadline):
+        begin=self.row.t
+        active_s=0.
+        minimum=self.clearance
+        accepted=False
+        outcome=event=None
+        old_leg=self.leg
+        watchdog=time.monotonic()+75.
+        physical=ClearanceTrace(self.surface,self.angle)
+        while self.row.t+1e-8<deadline:
+            if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
+            p=self.public()
+            cmd=primitives(action,p,pivot)
+            public_hold=False
+            if action==5 and not self.exiting and self.dwell is None:
+                direction=round(math.atan2(cmd["left"],cmd["forward"])/(math.pi/4))%8
+                translating=math.hypot(cmd["forward"],cmd["left"])>1e-9
+                unknown=(translating and p["sectors"][direction]<=0) or (
+                    abs(cmd["turn"])>1e-9 and min(p["sectors"])<=0)
+                if self.map.obstacle_margin<=0 or unknown:
+                    public_hold=True
+                    self.public_guard_holds+=1
+                    cmd=dict(mode=5,pivot=(0,0),forward=0.,left=0.,turn=0.)
+            # Deterministic standstill and finite dwell once the public endpoint is inside tolerance.
+            if self.dwell is not None or self.exiting:
+                cmd=dict(mode=p["mode"],pivot=p["pivot"],forward=0.,left=0.,turn=0.)
+            actual=self.row.angles
+            if self.exiting:self.sim.tick(mode=p["mode"],pivot=p["pivot"],exiting=True)
+            else:tick_option(self.sim,cmd)
+            raw=None
+            if self.sim.bus.kind=="V":
+                raw,_=allocate(self.sim.bus.args,actual)
+            self.row=self.sim.read()
+            self.safety.update(self.row.t,self.row.angle_targets,self.row.angles,raw)
+            self.physics_steps+=len(self.row.contact_masks)
+            self.full_steps+=sum(m==15 for m in self.row.contact_masks)
+            self._observe()
+            row=self.row
+            prior=p
+            selection=(cmd["mode"],tuple(cmd["pivot"]) if cmd["mode"]==4 else None)
+            selected=self.sim.control.selection==selection and self.sim.control.phase=="drive"
+            if selected:
+                active_s+=row.t-prior["t"]
+            p=self.public()
+            if max(map(abs,row.rpm))>.5:self.was_moving=True
+            elif self.was_moving and self.settled_from is not None and row.t-self.settled_from>=.2:
+                if self.dwell is None and not self.exiting and p["corner_m"]>.03:self.extra_stops+=1
+                self.was_moving=False
+            post_contact=self.native.read(row.t,physical)
+            minimum=min(minimum,self.clearance,physical.edge_lower,physical.post_min)
+            self.min_clr=min(self.min_clr,minimum)
+            if post_contact or min(physical.post_min,self.clearances["obstacle_m"])<=0:outcome="collision"
+            elif min(physical.edge_lower,self.clearances["edge_m"])<=0:outcome="off_wing"
+            elif row.fault or self.sim.control.phase in ("blocked","fault_hold","control_lost"):outcome="h16_fault"
+            if outcome:break
+            if row.t>=deadline-1e-8:
+                outcome="timeout"
+                break
+            if self.exiting:
+                if self.sim.control.phase=="idle" and not row.owner:
+                    if self.sim.control.centered is not True:
+                        outcome="h16_fault"
+                    else:
+                        gx,gy=self.points[-1]
+                        centered=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03 and
+                                  abs(wrap(math.radians(self.angle)-row.pose[5]))<=math.radians(3))
+                        outcome="success" if self.p1_true and self.true_dwell is not None and centered else "early_finish"
+                    break
+                continue
+            gx,gy=self.points[self.leg]
+            xy=math.hypot(self.nav.x-gx,self.nav.y-gy)
+            yawgoal=TAG_YAW if self.leg==0 else self.patrol_heading
+            yawerr=wrap(yawgoal-self.nav.yaw)
+            reached=xy<=.03 and abs(yawerr)<=math.radians(1.5 if self.leg==0 else 3.)
+            if self.leg in (0,4):
+                if self.leg==0:reached=reached and row.t-self.nav.last_tag<=.22
+                held=reached and max(map(abs,row.rpm))<=.5
+                self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
+                true_ok=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03 and
+                         abs(wrap(yawgoal-row.pose[5]))<=math.radians(3) and max(map(abs,row.rpm))<=.5)
+                self.true_dwell=(self.true_dwell if self.true_dwell is not None else row.t) if true_ok else None
+                if self.dwell is not None and row.t-self.dwell>=.5-1e-8:
+                    qualified=self.true_dwell is not None and row.t-self.true_dwell>=.5-1e-8
+                    if self.leg==0:
+                        accepted=qualified
+                        self.p1_true=qualified
+                        self.leg=1
+                        self.dwell=self.true_dwell=None
+                    else:
+                        self.exiting=True
+                        if not qualified:self.true_dwell=None
+            elif xy<=.03:
+                self.leg+=1
+            if self.exiting:continue
+            corner=(0<old_leg<4 and prior["corner_m"]>.25>=p["corner_m"] and abs(p["corner_rad"])>.25)
+            active_sector=round(math.atan2(cmd["left"],cmd["forward"])/(math.pi/4))%8
+            lost_support=prior["sectors"][active_sector]>0 and p["sectors"][active_sector]<=0
+            event=stop_event(action,active_s,error_rad=yawerr,waypoint=self.leg!=old_leg,corner=corner,
+                          alert=public_hold or self.map.obstacle_margin<.05 or lost_support,p1_qualified=accepted,settled_duration_s=0. if self.settled_from is None
+                          else row.t-max(self.settled_from,begin),executing=selected)
+            if event:
+                break
+        packet=self.packet(outcome,accepted,minimum)
+        packet["metrics"].update(option_active_s=active_s,option_end=outcome or event)
+        return packet
+
+
+def serve(args):
+    out=Path(args.out).resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    surface=WingSurface()
+    os.environ["GATE_LIVE_NATIVE"]="1"
+    os.environ["WING_GATE_SYNC_COHORT"]="1"
+    with ExitStack() as stack:
+        address,contact_file=stack.enter_context(world(args,out))
+        sensors=Sensors()
+        stack.callback(sensors.close)
+        session=stack.enter_context(Session(address))
+        plant=Plant(session,sensors,surface,args.angle)
+        plant.archive=out
+        plant.native=NativeScore(contact_file)
+        stack.callback(plant.native.close)
+        print(json.dumps({"ready":True}),flush=True)
+        for line in sys.stdin:
+            msg=json.loads(line)
+            if msg["op"]=="close":break
+            if msg["op"]=="reset":
+                try:
+                    result=plant.reset(msg["seed"],msg["options"])
+                except PreviousReleaseTimeout as error:
+                    previous={**error.previous,"world_id":plant.world_id,"engine":out.name}
+                    record=dict(seed=msg["seed"],options=msg["options"],previous=previous,
+                                frame_columns=["sim_s","phase","stopped","plant_owner","bus_owner",
+                                               "fl_rpm","fr_rpm","rl_rpm","rr_rpm"],frames=error.frames)
+                    with (out/"reset-recovery.jsonl").open("a") as f:
+                        f.write(json.dumps(record,allow_nan=False)+"\n")
+                    # An active episode, a fault, or failure to prepare a new fixture is fatal.
+                    # Only recycle a used world that could not complete its old stationary release.
+                    if not plant.has_row or previous["fault"] or previous["phase"] not in ("release","idle"):
+                        raise
+                    print(json.dumps(dict(restart_required="previous_session_release_timeout",
+                                          previous=previous),allow_nan=False),flush=True)
+                    return
+            elif msg["op"]=="step":result=plant.advance(msg["a"],msg["pivot"],msg["deadline"])
+            else:raise ValueError("unsupported driver request")
+            print(json.dumps(result,allow_nan=False,separators=(",",":")),flush=True)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--out",required=True)
+    parser.add_argument("--domain",type=int,required=True)
+    parser.add_argument("--angle",type=int,choices=(-30,-40),required=True)
+    serve(parser.parse_args())

@@ -1,0 +1,28 @@
+{
+  "model": "tire",
+  "parameters": {
+    "WING_TIRE_SUSPENSION": "0",
+    "WING_TIRE_KP": "4050",
+    "WING_TIRE_KD": "550"
+  },
+  "cases": [
+    [
+      "route101",
+      "route",
+      0,
+      1
+    ],
+    [
+      "route102",
+      "route",
+      1,
+      1
+    ],
+    [
+      "p4_202",
+      "pairs",
+      12,
+      4
+    ]
+  ]
+}

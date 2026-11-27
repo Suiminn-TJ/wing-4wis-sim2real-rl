@@ -1,0 +1,61 @@
+{
+  "system": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.10.12",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "python_full_version": "3.10.12",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.10",
+    "sys_platform": "linux"
+  },
+  "upgraded": [
+    {
+      "name": "stable_baselines3",
+      "version": "2.8.0",
+      "python": ">=3.10",
+      "requires": [
+        "gymnasium<1.3.0,>=0.29.1",
+        "numpy<3.0,>=1.20",
+        "torch<3.0,>=2.3",
+        "cloudpickle",
+        "pandas",
+        "matplotlib"
+      ],
+      "url": "https://files.pythonhosted.org/packages/85/1b/8046baf1e7756006eab991cd3260c4342c515dd6b536bc2d03df4b6f35aa/stable_baselines3-2.8.0-py3-none-any.whl",
+      "sha256": "8c19d960b534a909f46dac5227662fc2d6be380e5c66cb04e1ad23edb23dc5a2"
+    },
+    {
+      "name": "sb3_contrib",
+      "version": "2.8.0",
+      "python": ">=3.10",
+      "requires": [
+        "stable_baselines3<3.0,>=2.8.0"
+      ],
+      "url": "https://files.pythonhosted.org/packages/8c/17/3a00211e7453d382b98783995174e1f587c461719ac916078bac26dbe597/sb3_contrib-2.8.0-py3-none-any.whl",
+      "sha256": "14c81ce4e15c747a13e2b1a8945e7658da6e320b1341b9e971358c35837598b2"
+    },
+    {
+      "name": "onnx",
+      "version": "1.17.0",
+      "python": ">=3.8",
+      "requires": [
+        "numpy >=1.20",
+        "protobuf >=3.20.2"
+      ],
+      "url": "https://files.pythonhosted.org/packages/dd/5b/c4f95dbe652d14aeba9afaceb177e9ffc48ac3c03048dd3f872f26f07e34/onnx-1.17.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "3193a3672fc60f1a18c0f4c93ac81b761bc72fd8a6c2035fa79ff5969f07713e"
+    }
+  ],
+  "rollback": {
+    "file_directory": "/home/wingrl/.cache/wing-gate-b/rollback-de1502a",
+    "sha256": {
+      "sb3_contrib-2.2.1-py3-none-any.whl": "2416d2f31bec9e479f4a3e9093f218d7162ea78359f7d2f7f01c5cce71c89300",
+      "imitation-1.0.1-py3-none-any.whl": "b2024f479c0871000a9abf07c09669143332cd66b67b20c13683ff9b80e075b3",
+      "stable_baselines3-2.2.1-py3-none-any.whl": "ccb3405e244c3f0b284b3487436d99c782f1243229aa466cb4ceba93807e7428"
+    }
+  }
+}

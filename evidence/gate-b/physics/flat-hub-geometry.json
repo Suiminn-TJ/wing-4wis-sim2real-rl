@@ -1,0 +1,61 @@
+{
+  "flat_plane_z_m": 1.0,
+  "radius_m": 0.0535,
+  "equation": "measured base plane and joints: z_hub = z_base - x*sin(pitch) + y*sin(roll)*cos(pitch) + q*cos(roll)*cos(pitch); tire_sag = radius - hub_height; total = tire_sag + (q - reference)*cos(roll)*cos(pitch)",
+  "profiles": {
+    "rubber-4050": {
+      "steps": 2000,
+      "wheel_order": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "median_hub_height_mm": [
+        48.565343450000086,
+        48.56551505000009,
+        48.565324950000075,
+        48.56549655000008
+      ],
+      "median_radius_minus_hub_mm": [
+        4.934656549999916,
+        4.934484949999915,
+        4.93467504999992,
+        4.934503449999919
+      ],
+      "median_total_sag_mm": [
+        4.934656549999916,
+        4.934484949999915,
+        4.93467504999992,
+        4.934503449999919
+      ]
+    },
+    "spring-4800": {
+      "steps": 2000,
+      "wheel_order": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "median_hub_height_mm": [
+        52.96456328576183,
+        52.964638477255505,
+        52.96364694533089,
+        52.9637168399271
+      ],
+      "median_radius_minus_hub_mm": [
+        0.5354367142381757,
+        0.535361522744495,
+        0.5363530546691093,
+        0.5362831600729013
+      ],
+      "median_total_sag_mm": [
+        5.691515847648844,
+        5.689726590766522,
+        5.693421174554732,
+        5.691620347622919
+      ]
+    }
+  }
+}

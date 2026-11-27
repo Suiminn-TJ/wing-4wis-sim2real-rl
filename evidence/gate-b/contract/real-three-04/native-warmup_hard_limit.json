@@ -1,0 +1,132 @@
+{
+  "phase": "warmup_hard_limit",
+  "evidence": "post-ODE 1 ms re-read of exact (start, end] episode windows",
+  "windows": [
+    {
+      "slot": 0,
+      "epoch": [
+        "ef4b32ebc2dc4e458dbec228e41c3c9f",
+        3
+      ],
+      "source": "engine-0-0b0079ed8c7446dd8c66dbbd0b0ed5d0/contacts.csv.gz",
+      "source_sha256": "715e034bb4e697561706a22951610b4b58f6ade2c48bfd377501d495e2e2ef2d",
+      "start_exclusive_ns": 2121000000,
+      "end_inclusive_ns": 5121000000,
+      "expected_steps": 3000,
+      "counted_steps": 3000,
+      "missing_steps": 0,
+      "wheel_mask_histogram": {
+        "15": 3000
+      },
+      "four_wheel_steps": 3000,
+      "contact_pairs_by_step": {
+        "chassis_on_wing": 0,
+        "wheel_obstacle": 0,
+        "any_chassis_obstacle": 0,
+        "ground_wheels": 0
+      },
+      "online_native_steps": 2999,
+      "online_four_wheel_steps": 2999,
+      "online_last_step_lag": 1,
+      "last_physical_step": {
+        "step": 5121,
+        "sim_ns": 5121000000,
+        "wheel_mask": 15,
+        "obstacle_mask": 0,
+        "body_wing": 0
+      },
+      "oldest_newest_contact_offsets_ns": [
+        [
+          0,
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "epoch": [
+        "7569a4f148e645818105dbee00a26d81",
+        5
+      ],
+      "source": "engine-1-35450be6cd994a11a514b59a23f6de84/contacts.csv.gz",
+      "source_sha256": "5c26caf3a6d58cf277aebda40947e8dc64a081b6cad05eb8018c197a6949c0d7",
+      "start_exclusive_ns": 4121000000,
+      "end_inclusive_ns": 7121000000,
+      "expected_steps": 3000,
+      "counted_steps": 3000,
+      "missing_steps": 0,
+      "wheel_mask_histogram": {
+        "15": 3000
+      },
+      "four_wheel_steps": 3000,
+      "contact_pairs_by_step": {
+        "chassis_on_wing": 0,
+        "wheel_obstacle": 0,
+        "any_chassis_obstacle": 0,
+        "ground_wheels": 0
+      },
+      "online_native_steps": 2999,
+      "online_four_wheel_steps": 2999,
+      "online_last_step_lag": 1,
+      "last_physical_step": {
+        "step": 7121,
+        "sim_ns": 7121000000,
+        "wheel_mask": 15,
+        "obstacle_mask": 0,
+        "body_wing": 0
+      },
+      "oldest_newest_contact_offsets_ns": [
+        [
+          0,
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "epoch": [
+        "20a88a5223ba41749b701bb5bb3c1eb4",
+        3
+      ],
+      "source": "engine-2-5afe0cde20eb48b88883b344d4ae0f1f/contacts.csv.gz",
+      "source_sha256": "199997a843956de870783bb9bed2b8187cd77ac59a823f6382fdb66e66e87c0a",
+      "start_exclusive_ns": 2121000000,
+      "end_inclusive_ns": 5121000000,
+      "expected_steps": 3000,
+      "counted_steps": 3000,
+      "missing_steps": 0,
+      "wheel_mask_histogram": {
+        "15": 3000
+      },
+      "four_wheel_steps": 3000,
+      "contact_pairs_by_step": {
+        "chassis_on_wing": 0,
+        "wheel_obstacle": 0,
+        "any_chassis_obstacle": 0,
+        "ground_wheels": 0
+      },
+      "online_native_steps": 2999,
+      "online_four_wheel_steps": 2999,
+      "online_last_step_lag": 1,
+      "last_physical_step": {
+        "step": 5121,
+        "sim_ns": 5121000000,
+        "wheel_mask": 15,
+        "obstacle_mask": 0,
+        "body_wing": 0
+      },
+      "oldest_newest_contact_offsets_ns": [
+        [
+          0,
+          0,
+          3000
+        ]
+      ]
+    }
+  ],
+  "total_steps": 9000,
+  "total_four_wheel_steps": 9000,
+  "online_native_steps": 8997
+}

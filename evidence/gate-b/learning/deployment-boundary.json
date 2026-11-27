@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "domain": 116,
+  "simulation": {
+    "launch": [
+      "ros2",
+      "launch",
+      "wing_nav_chassis_sim",
+      "chassis.launch.py",
+      "gui:=false",
+      "world:=/home/wingrl/wing_gate_b/build/gate-scene/gate-minus30.world",
+      "enable_lidar:=true",
+      "chassis_config:=/home/wingrl/wing_gate_b/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+      "x:=-42.49",
+      "y:=-94.54",
+      "z:=4.255",
+      "yaw:=0.4"
+    ],
+    "library_maps": [
+      "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_state.so",
+      "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_velodyne_laser.so",
+      "/home/wingrl/wing_gate_b/build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+      "/home/wingrl/wing_gate_b/build/gate-scene/libgate_scene_contacts.so"
+    ],
+    "domain": 116,
+    "port": 15516,
+    "world": "/home/wingrl/wing_gate_b/build/gate-scene/gate-minus30.world",
+    "server_pid": 942
+  },
+  "model_sha256": "b616ca3c9ac7b801b91d874e662113ec0abef2f95034ab7c2322e3a3bf07ba7b",
+  "private_positive": {
+    "odom": 126,
+    "dynamic_truth": 97,
+    "world_odom": 1,
+    "self_echo": 127,
+    "entity_pose_read": true,
+    "domain": 116,
+    "reset_service": true,
+    "model_state_services": [
+      "/gate_private/get_entity_state"
+    ],
+    "gazebo_transport": true,
+    "scorer_path_visible": true,
+    "network_namespace": "net:[4026531833]",
+    "ipc_namespace": "ipc:[4026532201]"
+  },
+  "policy_negative": {
+    "odom": 0,
+    "dynamic_truth": 0,
+    "world_odom": 0,
+    "self_echo": 375,
+    "entity_pose_read": false,
+    "domain": 116,
+    "reset_service": false,
+    "model_state_services": [],
+    "gazebo_transport": false,
+    "scorer_path_visible": false,
+    "network_namespace": "net:[4026532225]",
+    "ipc_namespace": "ipc:[4026532223]"
+  },
+  "resident_actor": {
+    "ready": true,
+    "inputs": [
+      "public",
+      "masks"
+    ],
+    "net": "net:[4026532225]",
+    "ipc": "ipc:[4026532223]"
+  },
+  "rejected_extra_inputs": {
+    "critic": {
+      "error": "exactly public and masks are required"
+    },
+    "odom": {
+      "error": "exactly public and masks are required"
+    },
+    "score": {
+      "error": "exactly public and masks are required"
+    }
+  },
+  "rejected_empty_mask": {
+    "error": "invalid scaled public features or action mask"
+  },
+  "single_legal_actions": [
+    {
+      "action": 1
+    },
+    {
+      "action": 6
+    }
+  ]
+}

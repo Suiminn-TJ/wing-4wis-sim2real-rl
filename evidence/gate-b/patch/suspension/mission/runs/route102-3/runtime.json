@@ -1,0 +1,26 @@
+{
+  "launch": [
+    "ros2",
+    "launch",
+    "wing_nav_chassis_sim",
+    "chassis.launch.py",
+    "gui:=false",
+    "world:=/home/wingrl/wing_gate_b/build/gate-scene/gate-minus30.world",
+    "enable_lidar:=true",
+    "chassis_config:=/home/wingrl/wing_gate_b/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+    "x:=-42.49",
+    "y:=-94.54",
+    "z:=4.255",
+    "yaw:=0.4"
+  ],
+  "library_maps": [
+    "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_state.so",
+    "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_velodyne_laser.so",
+    "/home/wingrl/wing_gate_b/build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+    "/home/wingrl/wing_gate_b/build/gate-scene/libgate_scene_contacts.so"
+  ],
+  "domain": 92,
+  "port": 15492,
+  "world": "/home/wingrl/wing_gate_b/build/gate-scene/gate-minus30.world",
+  "server_pid": 493
+}

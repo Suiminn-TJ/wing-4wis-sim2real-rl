@@ -1,0 +1,39 @@
+{
+  "reason": "intentional early stop: 3 s fixed-action warmup repeatedly reset two validated slots while the third returned a legal safe hold every 20 ms; 30 s common release has not occurred",
+  "reset_seeds": {
+    "engine-0-86530873c680478aa85779e0d1a73513": [
+      941001,
+      333662898,
+      801325692,
+      601063349,
+      656497095,
+      1301205224,
+      120021667,
+      774757397,
+      2000639086,
+      1883764694,
+      1318734401,
+      1309919067,
+      979072760
+    ],
+    "engine-1-ebd4c1e2b3e64bb1b922ae78a761d0bd": [
+      941002,
+      1007918385,
+      897202125,
+      988983710,
+      2043983836,
+      2012994811,
+      689690797,
+      1681558984,
+      152351739,
+      1526448724,
+      1985563040,
+      112750651,
+      679841788
+    ],
+    "engine-2-e6e6bf66265c4b90810d1a1bdf6637a2": [
+      941003
+    ]
+  },
+  "throughput_release_exists": false
+}

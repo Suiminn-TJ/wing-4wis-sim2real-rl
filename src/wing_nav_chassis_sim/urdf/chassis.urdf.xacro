@@ -35,7 +35,9 @@
   <xacro:property name="body_height" value="0.07"/>
   <xacro:property name="body_center_z" value="${wheel_radius + 0.015 + body_height / 2}"/>
   <xacro:property name="wheel_mass" value="0.5"/>
-  <xacro:property name="steer_mass" value="1.0"/>
+  <xacro:property name="suspension_on" value="$(optenv WING_TIRE_SUSPENSION 0)"/>
+  <xacro:property name="carrier_mass" value="0.5"/>
+  <xacro:property name="steer_mass" value="${1.0 - (carrier_mass if suspension_on else 0)}"/>
   <xacro:property name="steer_radius" value="0.02"/>
   <xacro:property name="steer_height" value="${wheel_radius + 0.015}"/>
   <xacro:property name="steering_torque" value="5.0"/>
@@ -77,6 +79,25 @@
 
   <!-- 转向轴穿过接地点；舵角绕 +Z，所有车轮的正转轴均为 +Y，因此正轮速沿本轮 +X 前进。 -->
   <xacro:macro name="wheel_module" params="prefix x y">
+    <xacro:if value="${suspension_on}">
+      <link name="${prefix}_carrier_link">
+        <inertial>
+          <mass value="${carrier_mass}"/>
+          <inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.00025" iyz="0" izz="0.0001"/>
+        </inertial>
+      </link>
+      <joint name="${prefix}_suspension_joint" type="prismatic">
+        <parent link="base_link"/><child link="${prefix}_carrier_link"/>
+        <origin xyz="${x} ${y} 0"/><axis xyz="0 0 1"/>
+        <limit lower="-0.008" upper="0.008" velocity="1.0" effort="500"/>
+        <dynamics damping="$(optenv WING_SUSPENSION_D 90.0)" friction="0"/>
+      </joint>
+      <gazebo reference="${prefix}_suspension_joint">
+        <implicitSpringDamper>false</implicitSpringDamper>
+        <springReference>$(optenv WING_SUSPENSION_REF -0.0044)</springReference>
+        <springStiffness>$(optenv WING_SUSPENSION_K 5600.0)</springStiffness>
+      </gazebo>
+    </xacro:if>
     <link name="${prefix}_steer_link">
       <inertial>
         <origin xyz="0 0 ${steer_height / 2}"/>
@@ -92,9 +113,14 @@
       </visual>
     </link>
     <joint name="${prefix}_steer_joint" type="revolute">
-      <parent link="base_link"/>
+      <xacro:if value="${suspension_on}">
+        <parent link="${prefix}_carrier_link"/>
+      </xacro:if>
+      <xacro:unless value="${suspension_on}">
+        <parent link="base_link"/>
+        <origin xyz="${x} ${y} 0"/>
+      </xacro:unless>
       <child link="${prefix}_steer_link"/>
-      <origin xyz="${x} ${y} 0"/>
       <axis xyz="0 0 1"/>
       <limit lower="$(arg steering_min)" upper="$(arg steering_max)"
              effort="${steering_torque}" velocity="${steering_rate}"/>
@@ -129,8 +155,9 @@
       <material>Gazebo/Black</material>
       <mu1>1.0</mu1>
       <mu2>1.0</mu2>
-      <kp>1000000.0</kp>
-      <kd>100.0</kd>
+      <!-- Per-contact coefficients; the loaded radius is validated after ODE settling. -->
+      <kp>$(optenv WING_TIRE_KP 1000000.0)</kp>
+      <kd>$(optenv WING_TIRE_KD 100.0)</kd>
       <minDepth>0.0001</minDepth>
       <maxVel>0.1</maxVel>
       <selfCollide>false</selfCollide>

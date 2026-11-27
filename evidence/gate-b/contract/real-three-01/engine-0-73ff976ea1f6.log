@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 330, in <module>
+    serve(parser.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 319, in serve
+    if msg["op"]=="reset":result=plant.reset(msg["seed"],msg["options"])
+                                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 88, in reset
+    self.row=reset_and_claim(self.sim,self.surface,start,initial,5,self.sensors)
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 85, in reset_and_claim
+    raise RuntimeError(f"new fixture never settled: {row}")
+RuntimeError: new fixture never settled: {'generation': 3, 'seq': 351, 't': 8.121, 'fault': False, 'stopped': False, 'owner': 0, 'operation': 0, 'contact_masks': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 'contacts': [1, 1, 1, 1], 'angles': [1.5707677565743, 1.5708650291233, 1.5708767833655, 1.5708644881784], 'rpm': [-0.014462657992893, -0.096520425401602, 0.0067188060924393, 0.22079446417895], 'pose': [-43.008428566276, -94.23641220575, 4.2278007283485, -0.049322226863115, -0.027407467319477, -0.52830181804925], 'steer_rates': [-0.0033043181344719, 0.0069735629946041, 0.010384364181935, 0.00081037407869458], 'z_active': False, 'drive_targets': [0.0, 0.0, 0.0, 0.0], 'angle_targets': [1.5707963267949, 1.5707963267949, 1.5707963267949, 1.5707963267949]}

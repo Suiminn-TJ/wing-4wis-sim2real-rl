@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 337, in <module>
+    record=dict(seed=msg["seed"],options=msg["options"],previous=previous,
+    ^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 326, in serve
+    plant.native=NativeScore(contact_file)
+                                     ^^^^^
+  File "/home/wingrl/wing_gate_b/gate_b/plant.py", line 91, in reset
+    if layout not in (("parallel","diagonal","centered") if local_exit else ("parallel","diagonal")):raise ValueError("unknown starting wheel layout")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wingrl/wing_gate_b/gate_a/mission.py", line 69, in reset_and_claim
+    super().__init__(f"previous H16 session did not return ownership: {self.previous}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: previous session did not return ownership: release, {'generation': 7, 'seq': 2210, 't': 53.261, 'fault': False, 'stopped': False, 'owner': 0, 'operation': 0, 'contact_masks': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 'contacts': [1, 1, 1, 1], 'angles': [1.5707049826877, 1.5709808055437, 1.5708976860792, 1.5706636340972], 'rpm': [-0.17663773746671, 0.59541051067866, -0.25833232699605, 0.50967843281622], 'pose': [-43.004796191709, -94.226825334173, 4.2274700350596, -0.028022013294395, -0.026980544221743, -0.56130561816742], 'steer_rates': [0.0004242233858769, 0.0037884354625316, -0.0015391135047648, -0.0002322849723584], 'z_active': False, 'drive_targets': [0.0, 0.0, 0.0, 0.0], 'angle_targets': [1.5707963267949, 1.5707963267949, 1.5707963267949, 1.5707963267949]}

@@ -1,0 +1,229 @@
+{
+  "config": {
+    "WING_TIRE_KP": "1000000",
+    "WING_TIRE_KD": "100",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "5600",
+    "WING_SUSPENSION_D": "60"
+  },
+  "windows": [
+    {
+      "name": "level",
+      "start": 2.161,
+      "end": 4.161,
+      "pose": [
+        240.0,
+        240.0,
+        1.074,
+        0.0
+      ]
+    },
+    {
+      "name": "p2",
+      "start": 5.681,
+      "end": 7.681,
+      "pose": [
+        -42.08,
+        -94.87,
+        4.255659002122745,
+        -0.5235987755982988
+      ]
+    },
+    {
+      "name": "worst",
+      "start": 9.201,
+      "end": 11.201,
+      "pose": [
+        -40.87,
+        -95.17,
+        4.233717589486777,
+        -0.5235987755982988
+      ]
+    },
+    {
+      "name": "moving",
+      "start": 11.261,
+      "end": 17.261
+    }
+  ],
+  "results": {
+    "level": {
+      "steps": 2000,
+      "four_steps": 1999,
+      "four_fraction": 0.9995,
+      "wheel_steps": [
+        1999,
+        1999,
+        1999,
+        1999
+      ],
+      "depth_mm_median": [
+        0.12680999999999998,
+        0.12680999999999998,
+        0.1256,
+        0.12561
+      ],
+      "travel_mm_median": [
+        4.4287600000000005,
+        4.4283150000000004,
+        4.415085,
+        4.414795
+      ],
+      "total_compression_mm_median": [
+        4.55556,
+        4.555189999999999,
+        4.54038,
+        4.540145
+      ],
+      "depth_mm_max": 0.12778,
+      "travel_mm_max": 4.546729999999999,
+      "vertical_load_N_median": [
+        39.115782499999995,
+        39.111326,
+        39.035286,
+        39.030375
+      ],
+      "vertical_load_sum_N_median": 156.29458,
+      "chassis_z_spread_mm_p99_p01": 7.000000001866624e-05,
+      "chassis_z_peak_to_peak_mm": 3206.7004699999993,
+      "body_wing_steps": 0,
+      "obstacle_steps": 0,
+      "planar_distance_m": 437.84384795351343
+    },
+    "p2": {
+      "steps": 2000,
+      "four_steps": 1999,
+      "four_fraction": 0.9995,
+      "wheel_steps": [
+        1999,
+        1999,
+        1999,
+        1999
+      ],
+      "depth_mm_median": [
+        0.11603999999999999,
+        0.132515,
+        0.130695,
+        0.14084
+      ],
+      "travel_mm_median": [
+        5.48418,
+        3.4594500000000004,
+        3.863165,
+        4.8616
+      ],
+      "total_compression_mm_median": [
+        5.613685,
+        3.592525,
+        3.994360000000001,
+        5.002305000000001
+      ],
+      "depth_mm_max": 0.15020999999999998,
+      "travel_mm_max": 6.54579,
+      "vertical_load_N_median": [
+        44.904497,
+        33.7366885,
+        36.271668,
+        41.5519415
+      ],
+      "vertical_load_sum_N_median": 156.3289835,
+      "chassis_z_spread_mm_p99_p01": 0.07489060000054337,
+      "chassis_z_peak_to_peak_mm": 3.8442500000002156,
+      "body_wing_steps": 0,
+      "obstacle_steps": 0,
+      "planar_distance_m": 1.246524060789184
+    },
+    "worst": {
+      "steps": 2000,
+      "four_steps": 2000,
+      "four_fraction": 1.0,
+      "wheel_steps": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "depth_mm_median": [
+        0.11452,
+        0.13563999999999998,
+        0.12845,
+        0.115855
+      ],
+      "travel_mm_median": [
+        5.325385,
+        3.91749,
+        2.500755,
+        5.90892
+      ],
+      "total_compression_mm_median": [
+        5.440575,
+        4.052945,
+        2.6286650000000003,
+        6.024235
+      ],
+      "depth_mm_max": 0.14275,
+      "travel_mm_max": 7.04341,
+      "vertical_load_N_median": [
+        44.0220725,
+        36.2901575,
+        28.455188,
+        47.427024
+      ],
+      "vertical_load_sum_N_median": 156.2087565,
+      "chassis_z_spread_mm_p99_p01": 0.1163103000001442,
+      "chassis_z_peak_to_peak_mm": 0.12081000000030429,
+      "body_wing_steps": 0,
+      "obstacle_steps": 0,
+      "planar_distance_m": 0.00047848988829248684
+    },
+    "moving": {
+      "steps": 6000,
+      "four_steps": 3614,
+      "four_fraction": 0.6023333333333334,
+      "wheel_steps": [
+        6000,
+        6000,
+        3614,
+        6000
+      ],
+      "depth_mm_median": [
+        0.14636,
+        0.119615,
+        0.11401,
+        0.14265
+      ],
+      "travel_mm_median": [
+        7.835330000000002,
+        1.434815,
+        0.35876,
+        7.57945
+      ],
+      "total_compression_mm_median": [
+        7.974959999999999,
+        1.5586849999999999,
+        0.47409999999999997,
+        7.73698
+      ],
+      "depth_mm_max": 0.24539,
+      "travel_mm_max": 8.05493,
+      "vertical_load_N_median": [
+        5.526256500000001,
+        1.5085675,
+        0.0,
+        8.136812500000001
+      ],
+      "vertical_load_sum_N_median": 25.050868,
+      "chassis_z_spread_mm_p99_p01": 35.155622400000475,
+      "chassis_z_peak_to_peak_mm": 35.3236800000003,
+      "body_wing_steps": 0,
+      "obstacle_steps": 0,
+      "planar_distance_m": 0.6527839758231134
+    }
+  },
+  "sources": {
+    "src/wing_nav_chassis_sim/urdf/chassis.urdf.xacro": "f5318320c1c44e8e00cf1829feea4eee8af6b4ea5e04029cbabe90e5538a8c7e",
+    "gate_scene/contacts.cpp": "a7a5d700a0f42fff019abc24de450e5dd12036b390b9a47d07f643870969fd64",
+    "build/gate-scene/gate-minus107.world": "1d147078e2f6df266202ed63332e528027236c71826835b3598e49f540796ccc",
+    "build/gate-scene/libgate_scene_contacts.so": "cd1e06446113ecd29d34ac32c1ebc4a77f0cdf536293bed29fc92f2e1cf605ac"
+  }
+}

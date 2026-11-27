@@ -1,0 +1,8 @@
+{
+  "included_episodes": 0,
+  "stage": "before H16 claim and start clock",
+  "reason": "reproduced stale readiness vs measured stopped interval/claim edge failure",
+  "original_sha256": "4a8287a4ea76c8025ec7685c5432dfd3a18ef883230419d711c9b80d4d5ad42e",
+  "gzip_sha256": "4aee0e4f7f3e373079f6afbf37003bfbe7c500106bcbbda9d6be27ef715daabc",
+  "original_bytes": 1426425
+}

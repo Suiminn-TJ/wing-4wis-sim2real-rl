@@ -1,0 +1,181 @@
+{
+  "source": "real Gazebo on frozen spring-4800 diagnostic; no optimizer or formal evaluation",
+  "profile": "spring-4800",
+  "physics_parameters": {
+    "WING_TIRE_KP": "45000",
+    "WING_TIRE_KD": "450",
+    "WING_TIRE_SUSPENSION": "1",
+    "WING_SUSPENSION_K": "4800",
+    "WING_SUSPENSION_D": "110",
+    "WING_SUSPENSION_REF": "-0.0052"
+  },
+  "profile_index_sha256": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+  "passed": false,
+  "duration_per_worker_s": 3.0,
+  "initial_resets": [
+    {
+      "generation": [
+        "55afd8c7e3134e30b40810e87a8fff92",
+        3
+      ],
+      "ready": {
+        "generation": [
+          "55afd8c7e3134e30b40810e87a8fff92",
+          3
+        ],
+        "source_generation": [
+          "55afd8c7e3134e30b40810e87a8fff92",
+          3
+        ],
+        "after_t": 1.921,
+        "finite_xyz": 10311,
+        "cloud_t": 2.114,
+        "imu_t": 2.118,
+        "joint_t": [
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101,
+          2.101
+        ]
+      },
+      "time": 2.121,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "02d4b2ba1aa043ef851fa8bb26b47652",
+        5
+      ],
+      "ready": {
+        "generation": [
+          "02d4b2ba1aa043ef851fa8bb26b47652",
+          5
+        ],
+        "source_generation": [
+          "02d4b2ba1aa043ef851fa8bb26b47652",
+          5
+        ],
+        "after_t": 3.941,
+        "finite_xyz": 10332,
+        "cloud_t": 4.134,
+        "imu_t": 4.141,
+        "joint_t": [
+          4.121,
+          4.121,
+          4.121,
+          4.121,
+          4.121,
+          4.121,
+          4.121,
+          4.121
+        ]
+      },
+      "time": 4.141,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    },
+    {
+      "generation": [
+        "a5b755cc4b8f46f7b89b2ed6a1357303",
+        3
+      ],
+      "ready": {
+        "generation": [
+          "a5b755cc4b8f46f7b89b2ed6a1357303",
+          3
+        ],
+        "source_generation": [
+          "a5b755cc4b8f46f7b89b2ed6a1357303",
+          3
+        ],
+        "after_t": 1.921,
+        "finite_xyz": 10257,
+        "cloud_t": 2.706,
+        "imu_t": 2.738,
+        "joint_t": [
+          2.721,
+          2.721,
+          2.721,
+          2.721,
+          2.721,
+          2.721,
+          2.721,
+          2.721
+        ]
+      },
+      "time": 2.741,
+      "public_keys": [
+        "angles",
+        "attitude",
+        "corner_m",
+        "corner_rad",
+        "heading_rad",
+        "lookahead",
+        "mode",
+        "p1",
+        "phase",
+        "pivot",
+        "rpm",
+        "sectors",
+        "settled",
+        "since_switch_s",
+        "stream_active",
+        "t",
+        "twist"
+      ],
+      "min_sector_m": 0.0,
+      "max_sector_m": 0.0
+    }
+  ],
+  "failure": "KeyboardInterrupt()",
+  "remaining_after_failure": [],
+  "close_error": "EOFError()",
+  "remaining_owned_processes": [],
+  "wall_including_startup_shutdown_s": 98.28332867000017,
+  "min_available_gib": 5.159614562988281,
+  "peak_tree_rss_gib": 7.5475616455078125,
+  "max_simultaneous_gzservers": 3
+}

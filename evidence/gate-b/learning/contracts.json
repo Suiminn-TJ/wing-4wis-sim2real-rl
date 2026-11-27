@@ -1,0 +1,89 @@
+{
+  "fixture": "synthetic protocol only; 3 CPU subprocesses; no navigation or physical claims",
+  "workers": 3,
+  "worker_pids": [
+    1383,
+    1384,
+    1385
+  ],
+  "bc_rows": 12,
+  "dagger_rows": 12,
+  "bc_loss_last": 1.7787842750549316,
+  "dagger_loss_last": 1.762157917022705,
+  "exact_zero_invalid_gradient": true,
+  "exact_logit_infinity": true,
+  "invalid_label_rejected": true,
+  "critic_perturbation_actor_max_diff": 0.0,
+  "critic_value_max_diff": 0.31516700983047485,
+  "synthetic_policy_steps_before_quota": 72,
+  "exact_episode_quota": {
+    "episodes": 4,
+    "steps": 16,
+    "expert_prefix": 8,
+    "allocated_learner_steps": 8,
+    "unallocated_peer_steps": 8,
+    "records": [
+      {
+        "id": 0,
+        "slot": 0,
+        "steps": 4,
+        "sim_s": 0.8,
+        "reason": "timeout"
+      },
+      {
+        "id": 1,
+        "slot": 1,
+        "steps": 4,
+        "sim_s": 6.0,
+        "reason": "timeout"
+      },
+      {
+        "id": 2,
+        "slot": 2,
+        "steps": 4,
+        "sim_s": 12.0,
+        "reason": "timeout"
+      },
+      {
+        "id": 3,
+        "slot": 0,
+        "steps": 4,
+        "sim_s": 0.8,
+        "reason": "timeout"
+      }
+    ]
+  },
+  "verified_prefix_excluded": 12,
+  "eligible_minibatch_steps": 12,
+  "terminal_bootstraps_zero": true,
+  "save_load_exact": true,
+  "onnx": {
+    "inputs": [
+      "public",
+      "masks"
+    ],
+    "rows": 32,
+    "max_abs_probability_error": 2.9802322387695312e-08,
+    "identical_actions": 32,
+    "illegal_nonzero_probabilities": 0,
+    "graph_initializers": [
+      "actor.0.weight",
+      "actor.0.bias",
+      "actor.2.weight",
+      "actor.2.bias",
+      "actor.4.weight",
+      "actor.4.bias"
+    ]
+  },
+  "maskable_evaluation": {
+    "episodes": 4,
+    "mean_return": -25.775,
+    "seeds": [
+      80001,
+      80002,
+      80003,
+      80004
+    ],
+    "jailed_onnx_sha256": "b616ca3c9ac7b801b91d874e662113ec0abef2f95034ab7c2322e3a3bf07ba7b"
+  }
+}

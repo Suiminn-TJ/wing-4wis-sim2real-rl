@@ -1,0 +1,21 @@
+{
+  "fixture": "P5 local only, prior P1 supplied by test",
+  "steps": [
+    {
+      "tau": 1.3399999999999999,
+      "reason": "success",
+      "reward": 38.676163655049145,
+      "parts": {
+        "time": -1.3399999999999999,
+        "shaping": 0.01616365504914373,
+        "clearance": -0.0,
+        "p1": 0.0,
+        "terminal": 40.0
+      },
+      "phase": "idle",
+      "centered": true,
+      "owner": false
+    }
+  ],
+  "correct_success": true
+}

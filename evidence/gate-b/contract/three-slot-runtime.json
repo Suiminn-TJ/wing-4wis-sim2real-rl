@@ -1,0 +1,22 @@
+{
+  "physics": "spring-4800",
+  "sha256": {
+    "gate_b/plant.py": "ffbedc33d41d07fb6091d781a6c28c91795804b736163ff64810d11be3364e53",
+    "gate_b/worker.py": "3fc993009e70d05667af648ab45113c7b059411772bc187714610ebf3099de53",
+    "gate_b/actions.py": "a0a1e332c40d7d7c02eb6ecc9936eb75085592f004fa803cc9fc3e9aec7e596a",
+    "gate_b/env.py": "7850ee0a55c6de834a86e710b477ae8fb33acc9f8c207fbb4776bc616a1118ed",
+    "gate_b/scan.py": "9cd6aadaf5d8070b5f94d61020e4e9d7b09ce6e8c6a810e8153a173f8cc05294",
+    "gate_b/native_score.py": "d22dcbaa47a30cc7852c58464968863f71287f557423ca4e79d10f6799e24b11",
+    "gate_a/mission.py": "7d737350718b299235fb257b8d9d3d400ba5f91a6580fe70558487452f24a550",
+    "gate_a/ros_sensors.py": "7541d35e2cac38e370c168c7fd5bfa14ab0a2b1ef6f8219eb089f924a4cbeae4",
+    "src/wing_nav_chassis_sim/src/gate_socket.hpp": "0cb2ba111af5f94795a51448fcb94649219e113fc3177559f1cdf2bae99eebf7",
+    "build/gate-scene/libgate_scene_contacts.so": "7c72d8011a36d0fa3466ae9bc130c40ae1c658ab5ed216814408293cf308bda4",
+    "build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so": "6a4e844f8d409dedced79ddd6ebfab0113bdd6da89e2242304db35501f503405",
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660"
+  },
+  "capture": "final plant including active-duration and public-hold fixes; Gate B private socket 120 wall seconds",
+  "qa_after_explicit_limit_trials": {
+    "gate_b/env.py": "d6da43d95e6083ab69c3b53313f7e30741b2273f2ecb7358f9f84df8ad13866a",
+    "change": "default 35 s for local P4/P5 diagnostics, 135 s for route; all real-three runs pass explicit clock limits"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "included_episodes": 0,
+  "stage": "before H16 claim and before mission clock start",
+  "reason": "claim refused after fresh sensors",
+  "raw_bytes": 1943762,
+  "raw_sha256": "4eb041d0da46b479e7cb5e106abf90a9caaac50c66f8bbf68c0564ad4d62c1d7",
+  "gzip_sha256": "4c0a1f26c402feeefa10911a3a49689350b2e703a6326072745d1083bbba6625"
+}

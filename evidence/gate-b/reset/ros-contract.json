@@ -1,0 +1,30 @@
+{
+  "real_ros_loopback": {
+    "generation": 7,
+    "reset_stamp": 0.8,
+    "ready_stamp": 1.0,
+    "cloud_stamp": 1.0,
+    "finite_xyz": 1,
+    "imu_stamp": 1.0,
+    "joint_stamp": 1.0,
+    "joint_names": [
+      "fl_steer_joint",
+      "fl_wheel_joint",
+      "fr_steer_joint",
+      "fr_wheel_joint",
+      "rl_steer_joint",
+      "rl_wheel_joint",
+      "rr_steer_joint",
+      "rr_wheel_joint"
+    ],
+    "joint_count": 8
+  },
+  "wrong_generation_and_stale_imu_blocked": true,
+  "pre_reset_stamp_rejected": true,
+  "late_writer_after_rewind_rejected": true,
+  "missing_channel_rejected": true,
+  "empty_cloud_rejected": true,
+  "nonfinite_joint_rejected": true,
+  "pause_keeps_sim_age": true,
+  "rewind_clears_prior_evidence": true
+}

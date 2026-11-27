@@ -1,0 +1,68 @@
+{
+  "scope": "P0 contracts and diagnostic windows only. No formal training, method comparison or suspended-physics release.",
+  "passed": true,
+  "checks": {
+    "dependencies_and_exact_masks": {
+      "passed": true,
+      "evidence": [
+        "learning/runtime.json",
+        "learning/contracts.json",
+        "learning/after-check.txt"
+      ]
+    },
+    "gym_public_actor_and_privileged_critic": {
+      "passed": true,
+      "evidence": [
+        "learning/deployment-boundary.json",
+        "learning/contracts.json",
+        "contract/real-three-07/summary.json"
+      ]
+    },
+    "duration_gae_reward_and_hard_deadline": {
+      "passed": true,
+      "evidence": [
+        "contract/checks.json",
+        "contract/deadlines.json",
+        "contract/real-three-07/summary.json"
+      ]
+    },
+    "event_actions_and_onboard_blind_spots": {
+      "passed": true,
+      "evidence": [
+        "contract/checks.json",
+        "contract/local-p5-01/result.json",
+        "contract/real-three-07/summary.json"
+      ]
+    },
+    "mechanical_steering_safety": {
+      "passed": true,
+      "evidence": [
+        "contract/checks.json",
+        "contract/real-three-07/transitions.jsonl",
+        "contract/real-three-07/native-throughput.json"
+      ]
+    }
+  },
+  "gazebo": {
+    "three_workers": true,
+    "rtf": 1.5849097056131836,
+    "counted_sim_s": 90.0,
+    "e2e_wall_s": 56.785569348999616,
+    "cold_lifecycle_wall_s": 89.9590458990001,
+    "scored_transitions": [
+      26,
+      27,
+      26
+    ],
+    "exact_native_steps": 90000,
+    "online_native_steps": 89997,
+    "native_full_support_steps": 89989,
+    "blind_p4_pivot_masked": true
+  },
+  "limitations": [
+    "P4 pivot actuation cannot be measured through the live blind-sector mask at this snapshot.",
+    "Hard-limit diagnostic rollouts are not navigation success.",
+    "Actor artifact is a contract-test model.",
+    "No real tire load curve or formal Gate B models."
+  ]
+}
