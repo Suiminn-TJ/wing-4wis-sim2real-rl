@@ -5,6 +5,7 @@
 #include <gazebo/physics/ContactManager.hh>
 #include <gazebo/physics/physics.hh>
 
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <cstdint>
@@ -49,7 +50,7 @@ class WingContacts final : public gazebo::WorldPlugin {
     world_=std::move(world);
     contacts_=world_->Physics()->GetContactManager();
     contacts_->SetNeverDropContacts(true);
-    std::fputs("epoch,step,sim_ns,mask,obstacle_mask,body_obstacle,n_contacts,contact_min_ns,contact_max_ns,x,y,z,roll,pitch,yaw\n",out_);
+    std::fputs("epoch,step,sim_ns,mask,obstacle_mask,body_obstacle,n_contacts,contact_min_ns,contact_max_ns,x,y,z,roll,pitch,yaw,ground_mask,body_wing,depth_fl,depth_fr,depth_rl,depth_rr,up_fl,up_fr,up_rl,up_rr,travel_fl,travel_fr,travel_rl,travel_rr\n",out_);
     std::fflush(out_);
     connection_=gazebo::event::Events::ConnectWorldUpdateEnd(std::bind(&WingContacts::sample,this));
     gzmsg<<"Gate A post-ODE contact scoring enabled\n";
@@ -72,13 +73,18 @@ class WingContacts final : public gazebo::WorldPlugin {
       if (!robot) return;
       base_=robot->GetLink("base_link");
       if (!base_) return;
+      const std::array<std::string,4> corners{"fl","fr","rl","rr"};
+      for (std::size_t i=0; i<corners.size(); ++i)
+        suspension_[i]=robot->GetJoint(corners[i]+"_suspension_joint");
     }
     const auto time=nanos(world_->SimTime());
     if (last_step_time_==time) return;
     if (last_step_time_>time) ++epoch_;
     last_step_time_=time;
     unsigned mask=0, obstacle_mask=0;
-    bool body_obstacle=false;
+    bool body_obstacle=false, body_wing=false;
+    unsigned ground_mask=0;
+    std::array<double,4> depths{}, upward{};
     std::int64_t oldest=-1,newest=-1;
     auto count=contacts_->GetContactCount();
     for (unsigned i=0;i<count;++i) {
@@ -94,7 +100,22 @@ class WingContacts final : public gazebo::WorldPlugin {
       if (!prefix(car,"robot1::")) continue;
       const auto &other=first_is_robot?b:a;
       const auto bit=wheel_bit(car);
-      if (prefix(other,"c919_inspection_aircraft::")) mask|=bit;
+      const bool wing=prefix(other,"c919_inspection_aircraft::");
+      const bool ground=prefix(other,"ground_plane::");
+      if (wing) {
+        mask|=bit;
+        body_wing|=bit==0;
+      }
+      if (ground) ground_mask|=bit;
+      if (bit && (wing || ground)) {
+        std::size_t wheel=0;
+        while ((1U<<wheel)!=bit) ++wheel;
+        for (int j=0; j<contact->count; ++j) {
+          depths[wheel]=std::max(depths[wheel],contact->depths[j]);
+          const auto &w=contact->wrench[j];
+          upward[wheel]+=(first_is_robot?w.body1Force:w.body2Force).Z();
+        }
+      }
       if (prefix(other,"gate_obstacle::")) {
         obstacle_mask|=bit;
         body_obstacle=true;
@@ -103,10 +124,14 @@ class WingContacts final : public gazebo::WorldPlugin {
     const auto pose=base_->WorldPose();
     const auto angles=pose.Rot().Euler();
     auto step=world_->Iterations();
-    std::fprintf(out_,"%u,%u,%lld,%u,%u,%d,%u,%lld,%lld,%.8f,%.8f,%.8f,%.8f,%.8f,%.8f\n",
+    std::fprintf(out_,"%u,%u,%lld,%u,%u,%d,%u,%lld,%lld,%.8f,%.8f,%.8f,%.8f,%.8f,%.8f,%u,%d",
        epoch_,step,static_cast<long long>(time),mask,obstacle_mask,body_obstacle?1:0,count,
        static_cast<long long>(oldest),static_cast<long long>(newest),pose.Pos().X(),pose.Pos().Y(),
-       pose.Pos().Z(),angles.X(),angles.Y(),angles.Z());
+       pose.Pos().Z(),angles.X(),angles.Y(),angles.Z(),ground_mask,body_wing?1:0);
+    for (const double v:depths) std::fprintf(out_,",%.8f",v);
+    for (const double v:upward) std::fprintf(out_,",%.6f",v);
+    for (const auto &joint:suspension_) std::fprintf(out_,",%.8f",joint?joint->Position(0):0.);
+    std::fputc('\n',out_);
     if (step%200==0) std::fflush(out_);
   }
 
@@ -115,6 +140,7 @@ class WingContacts final : public gazebo::WorldPlugin {
   std::FILE *out_=nullptr;
   gazebo::physics::WorldPtr world_;
   gazebo::physics::LinkPtr base_;
+  std::array<gazebo::physics::JointPtr,4> suspension_{};
   gazebo::physics::ContactManager *contacts_=nullptr;
   gazebo::event::ConnectionPtr connection_;
 };
