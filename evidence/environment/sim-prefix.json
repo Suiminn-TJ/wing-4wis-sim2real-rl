@@ -1,0 +1,82 @@
+{
+  "prefix": "/home/wingrl/.local/wing-sim",
+  "environment": {
+    "CC": null,
+    "CXX": null,
+    "GAZEBO_PLUGIN_PATH": "/home/wingrl/.local/wing-sim/lib/gazebo-11/plugins:",
+    "GAZEBO_RESOURCE_PATH": "/home/wingrl/.local/wing-sim/share/gazebo-11:",
+    "GAZEBO_MODEL_PATH": "/home/wingrl/.local/wing-sim/share/gazebo-11/models:",
+    "SDF_PATH": null,
+    "OGRE_RESOURCE_PATH": "/home/wingrl/.local/wing-sim/lib/OGRE",
+    "AMENT_PREFIX_PATH": "/home/wingrl/.local/wing-sim",
+    "LD_LIBRARY_PATH": ":/home/wingrl/.local/wing-sim/lib/gazebo-11/plugins:",
+    "ROS_DISTRO": "humble"
+  },
+  "tools": {
+    "gzserver": "/home/wingrl/.local/wing-sim/bin/gzserver",
+    "gz11": "/home/wingrl/.local/wing-sim/bin/gz11",
+    "ros2": "/home/wingrl/.local/wing-sim/bin/ros2",
+    "colcon": "/home/wingrl/.local/wing-sim/bin/colcon",
+    "cmake": "/home/wingrl/.local/wing-sim/bin/cmake",
+    "pkg-config": "/home/wingrl/.local/wing-sim/bin/pkg-config",
+    "Xvfb": "/usr/bin/Xvfb",
+    "xauth": "/usr/bin/xauth",
+    "git": "/usr/bin/git",
+    "make": "/home/wingrl/.local/wing-sim/bin/make",
+    "cc": "/home/wingrl/.local/wing-sim/bin/cc",
+    "c++": "/home/wingrl/.local/wing-sim/bin/c++"
+  },
+  "ros_packages": {
+    "gazebo_dev": "/home/wingrl/.local/wing-sim",
+    "gazebo_ros": "/home/wingrl/.local/wing-sim",
+    "gazebo_plugins": "/home/wingrl/.local/wing-sim",
+    "velodyne_gazebo_plugins": "/home/wingrl/.local/wing-sim",
+    "ament_cmake": "/home/wingrl/.local/wing-sim",
+    "nav_msgs": "/home/wingrl/.local/wing-sim",
+    "robot_state_publisher": "/home/wingrl/.local/wing-sim",
+    "xacro": "/home/wingrl/.local/wing-sim",
+    "tf2_ros": "/home/wingrl/.local/wing-sim",
+    "sensor_msgs_py": "/home/wingrl/.local/wing-sim"
+  },
+  "plugins": {
+    "libgazebo.so.11": {
+      "path": "/home/wingrl/.local/wing-sim/lib/libgazebo.so.11.15.1",
+      "selected_dependencies": [
+        "libsdformat9.so.9 => /home/wingrl/.local/wing-sim/lib/./libsdformat9.so.9 (0x000074a950000000)",
+        "libprotobuf.so.35.1.0 => /home/wingrl/.local/wing-sim/lib/./libprotobuf.so.35.1.0 (0x000074a94fc00000)",
+        "libOgreMain.so.1.10.12 => /home/wingrl/.local/wing-sim/lib/././libOgreMain.so.1.10.12 (0x000074a94ee00000)"
+      ]
+    },
+    "libgazebo_ros_init.so": {
+      "path": "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_init.so",
+      "selected_dependencies": [
+        "libprotobuf.so.35.1.0 => /home/wingrl/.local/wing-sim/lib/libprotobuf.so.35.1.0 (0x000070bc05c00000)",
+        "libsdformat9.so.9 => /home/wingrl/.local/wing-sim/lib/./libsdformat9.so.9 (0x000070bc04a00000)",
+        "libOgreMain.so.1.10.12 => /home/wingrl/.local/wing-sim/lib/./libOgreMain.so.1.10.12 (0x000070bbf0c00000)"
+      ]
+    },
+    "libgazebo_ros_factory.so": {
+      "path": "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_factory.so",
+      "selected_dependencies": [
+        "libsdformat9.so.9 => /home/wingrl/.local/wing-sim/lib/libsdformat9.so.9 (0x0000719510600000)",
+        "libprotobuf.so.35.1.0 => /home/wingrl/.local/wing-sim/lib/libprotobuf.so.35.1.0 (0x0000719510200000)"
+      ]
+    },
+    "libgazebo_ros_imu_sensor.so": {
+      "path": "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_imu_sensor.so",
+      "selected_dependencies": [
+        "libsdformat9.so.9 => /home/wingrl/.local/wing-sim/lib/libsdformat9.so.9 (0x00007f4a58e00000)",
+        "libOgreMain.so.1.10.12 => /home/wingrl/.local/wing-sim/lib/./libOgreMain.so.1.10.12 (0x00007f4a57600000)",
+        "libprotobuf.so.35.1.0 => /home/wingrl/.local/wing-sim/lib/./libprotobuf.so.35.1.0 (0x00007f4a56e00000)"
+      ]
+    },
+    "libgazebo_ros_velodyne_laser.so": {
+      "path": "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_velodyne_laser.so",
+      "selected_dependencies": [
+        "libsdformat9.so.9 => /home/wingrl/.local/wing-sim/lib/libsdformat9.so.9 (0x00007d7651a00000)",
+        "libprotobuf.so.35.1.0 => /home/wingrl/.local/wing-sim/lib/libprotobuf.so.35.1.0 (0x00007d7651600000)",
+        "libOgreMain.so.1.10.12 => /home/wingrl/.local/wing-sim/lib/./libOgreMain.so.1.10.12 (0x00007d764ae00000)"
+      ]
+    }
+  }
+}

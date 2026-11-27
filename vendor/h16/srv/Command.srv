@@ -1,0 +1,78 @@
+# 命令常量由 ROS 同时生成给 C++ 节点和 Python 客户端。
+uint8 CLAIM=1
+uint8 RELEASE=2
+uint8 HEARTBEAT=3
+uint8 CONTROL_LOST=4
+uint8 OPEN=5
+uint8 OPEN_CALIBRATION=6
+uint8 CLOSE=7
+uint8 STOP=8
+uint8 HALT=9
+uint8 PARK=10
+uint8 DISABLE=11
+uint8 RESET_FAULT=12
+uint8 PREPARE=13
+uint8 START=14
+uint8 CANCEL=15
+uint8 SET_VELOCITY=16
+uint8 SET_STEERING=17
+uint8 REFERENCE_ANGLES=18
+uint8 REFERENCE_POSE=19
+uint8 BEGIN_CALIBRATION=20
+uint8 ENABLE_STEERING=21
+uint8 DISABLE_STEERING=22
+uint8 STEERING_SPEED=23
+uint8 MOTOR_POSITION=24
+uint8 JOG=25
+uint8 CAPTURE_ZERO=26
+uint8 BENCH_DRIVE=27
+uint8 OPEN_DRIVING=28
+uint8 CLAIM_BOOT=29
+
+uint8 command
+string owner
+uint64 session_id
+uint64 request_id
+# 使用系统时间；请求有效期 ttl_ms 为 1～2000 毫秒。
+builtin_interfaces/Time issued_at
+uint32 ttl_ms
+
+# 启动或取消已受理的操作。
+uint64 operation_id
+
+# 整车运动：参考点处的车体速度，以及参考点在车体坐标系的位置。
+float64 vx_mps
+float64 vy_mps
+float64 yaw_rate_radps
+float64 reference_x_m
+float64 reference_y_m
+
+# 四轮转向按 FL/FR/RL/RR 排列；参考角按电机 ID1～4 排列，表示相对零位的偏移。
+float64[4] steering_angles_rad
+float64[4] reference_angles_deg
+# 固定姿态：rotate、lateral、crab_forward、turn、park、forward、crab_reverse 对应 0～6。
+uint8 pose
+
+# 转向电机的使能速度、绝对位置或微调角度。
+uint8 motor_id
+float64 motor_rpm
+float64 absolute_deg
+float64 delta_deg
+
+# 标定时分别确认可转动范围无干涉，以及保存零位前已实际朝前。
+bool path_clear
+bool forward_aligned
+
+# 驱动诊断：三个数组逐项对应控制器、通道、转速。
+uint32[] controllers
+uint8[] channels
+int32[] drive_rpms
+bool wheels_lifted
+---
+bool accepted
+# 通过会话校验后观察到的 SDK 故障锁存，独立于命令是否受理。
+bool fault_latched
+uint64 session_id
+uint64 lease_ms
+uint64 operation_id
+string message

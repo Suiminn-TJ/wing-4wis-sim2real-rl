@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "source_and_copy_matches": 27,
+    "manifest_sha256": "5f85b2a7f200c2d5eb57a78a29a37caf5eaeac846cdb2052be012c0c94d71b10"
+  },
+  "h16": {
+    "source_and_copy_matches": 11,
+    "manifest_sha256": "08112d8b1b5913fb9bc0b8cefe2f6a78ec1a5b78b6884b018b9d654cfcb1b843"
+  },
+  "relevant_loaded_libraries": [
+    "/home/wingrl/.local/wing-sim/lib/libgazebo.so.11.15.1",
+    "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_imu_sensor.so",
+    "/home/wingrl/.local/wing-sim/lib/libgazebo_ros_velodyne_laser.so",
+    "/home/wingrl/wing_mode_rl_ws/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so"
+  ],
+  "git_branch": "phase2/headless-baseline",
+  "git_remote": "",
+  "has_commit": false,
+  "parallel_instances_after_bench": []
+}

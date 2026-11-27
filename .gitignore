@@ -1,0 +1,10 @@
+/build/
+/install/
+/log/
+__pycache__/
+*.pyc
+/evidence/runs/*/roslog/
+/evidence/scene/flat-unlimited.world
+/evidence/scene/wing-original.world
+/evidence/scene/wing-reduced.world
+/evidence/scene/c919-collision-reduced.stl

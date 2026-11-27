@@ -1,0 +1,50 @@
+[INFO] [launch]: All log files can be found below /home/wingrl/wing_mode_rl_ws/evidence/runs/wing-reduced-nolidar-5/roslog/2026-11-27-22-41-00-577294-LAPTOP-OK3SVJ07-5332
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [5333]
+[INFO] [robot_state_publisher-2]: process started with pid [5335]
+[INFO] [static_transform_publisher-3]: process started with pid [5337]
+[INFO] [spawn_entity.py-4]: process started with pid [5339]
+[static_transform_publisher-3] [INFO] [1795790460.740388094] [world_to_robot1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'world' to 'robot1/odom'
+[robot_state_publisher-2] [WARN] [1795790460.746096217] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795790460.746166538] [robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795790460.746211870] [robot1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795790460.746222751] [robot1.robot_state_publisher]: got segment fl_steer_link
+[robot_state_publisher-2] [INFO] [1795790460.746228934] [robot1.robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1795790460.746234805] [robot1.robot_state_publisher]: got segment fr_steer_link
+[robot_state_publisher-2] [INFO] [1795790460.746240303] [robot1.robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1795790460.746246060] [robot1.robot_state_publisher]: got segment imu_link1
+[robot_state_publisher-2] [INFO] [1795790460.746252222] [robot1.robot_state_publisher]: got segment rl_steer_link
+[robot_state_publisher-2] [INFO] [1795790460.746258031] [robot1.robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1795790460.746263446] [robot1.robot_state_publisher]: got segment rr_steer_link
+[robot_state_publisher-2] [INFO] [1795790460.746269317] [robot1.robot_state_publisher]: got segment rr_wheel_link
+[spawn_entity.py-4] [INFO] [1795790460.917225526] [spawn_robot1]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795790460.917641590] [spawn_robot1]: Loading entity published on topic /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795790460.919559058] [spawn_robot1]: Waiting for entity xml on /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795790460.931267770] [spawn_robot1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795790460.931548067] [spawn_robot1]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795790461.435399849] [spawn_robot1]: Calling service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795790461.826941915] [spawn_robot1]: Spawn status: SpawnEntity: Successfully spawned entity [robot1]
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 5339]
+[gzserver-1] [INFO] [1795790462.105213153] [robot1.wing_nav_chassis]: Four-steer simulation: /robot1/cmd_vel -> /robot1/odom; truth odometry, no hardware SDK
+[robot_state_publisher-2] [WARN] [1795790470.823546451] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790473.936595607] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790477.190028832] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790480.556977167] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790483.902982465] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790487.411386961] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790490.839256169] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795790494.368880631] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795790497.931869858] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1795790497.931880460] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795790497.935315840] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1795790497.936622803] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 5335]
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 5337]
+[INFO] [gzserver-1]: process has finished cleanly [pid 5333]

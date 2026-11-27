@@ -1,0 +1,25 @@
+{
+  "scene": "wing-original",
+  "spawn": [
+    "-42",
+    "-94",
+    "4.25"
+  ],
+  "argv": [
+    "ros2",
+    "launch",
+    "wing_nav_chassis_sim",
+    "chassis.launch.py",
+    "gui:=false",
+    "world:=/home/wingrl/wing_mode_rl_ws/evidence/scene/wing-original.world",
+    "enable_lidar:=true",
+    "chassis_config:=/home/wingrl/wing_mode_rl_ws/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+    "x:=-42",
+    "y:=-94",
+    "z:=4.25"
+  ],
+  "display": ":99",
+  "cold_start_wall_s": 5.005494431999978,
+  "launch_exit": 0,
+  "client_exit": 1
+}

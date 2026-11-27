@@ -1,0 +1,3 @@
+/mnt/f/anaconda3/Library/include/google/protobuf/port_def.inc:158:2: error: #error PROTOBUF_VERSION was previously defined
+/mnt/f/anaconda3/Library/include/google/protobuf/port_def.inc:173:2: error: #error PROTOBUF_VERSION_SUFFIX was previously defined
+First configure inherited Windows PATH. Reconfigured in build/colcon with Linux-only PATH.

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>wing_nav_chassis_sim</name>
+  <version>0.1.0</version>
+  <description>Gazebo Classic model of the four-steer inspection chassis for the robot1 mission.</description>
+  <maintainer email="maintainer@example.invalid">Chassis ROS maintainers</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gazebo_dev</depend>
+  <depend>gazebo_ros</depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>tf2_ros</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>velodyne_gazebo_plugins</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

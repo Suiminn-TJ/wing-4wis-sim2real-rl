@@ -1,0 +1,63 @@
+[
+  {
+    "world": "flat-unlimited.world",
+    "command": [
+      "gz",
+      "sdf",
+      "-p",
+      "/home/wingrl/wing_mode_rl_ws/evidence/scene/flat-unlimited.world"
+    ],
+    "exit": 0,
+    "sdf_bytes": 1329,
+    "sdf_version": "1.7",
+    "models": [
+      "ground"
+    ],
+    "step_s": 0.001,
+    "rate_hz": 0.0,
+    "resolved_meshes": 0,
+    "stderr": ""
+  },
+  {
+    "world": "wing-original.world",
+    "command": [
+      "gz",
+      "sdf",
+      "-p",
+      "/home/wingrl/wing_mode_rl_ws/evidence/scene/wing-original.world"
+    ],
+    "exit": 0,
+    "sdf_bytes": 7210,
+    "sdf_version": "1.7",
+    "models": [
+      "ground_plane",
+      "c919_ground",
+      "c919_inspection_aircraft"
+    ],
+    "step_s": 0.001,
+    "rate_hz": 0.0,
+    "resolved_meshes": 4,
+    "stderr": ""
+  },
+  {
+    "world": "wing-reduced.world",
+    "command": [
+      "gz",
+      "sdf",
+      "-p",
+      "/home/wingrl/wing_mode_rl_ws/evidence/scene/wing-reduced.world"
+    ],
+    "exit": 0,
+    "sdf_bytes": 7189,
+    "sdf_version": "1.7",
+    "models": [
+      "ground_plane",
+      "c919_ground",
+      "c919_inspection_aircraft"
+    ],
+    "step_s": 0.001,
+    "rate_hz": 0.0,
+    "resolved_meshes": 4,
+    "stderr": ""
+  }
+]

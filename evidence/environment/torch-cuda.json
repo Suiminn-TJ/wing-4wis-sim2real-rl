@@ -1,0 +1,97 @@
+{
+  "recorded_utc": "2026-11-27T14:50:33.682026+00:00",
+  "distro": "WingModeRL-22.04",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+  "executable": "/home/wingrl/.local/wing-rl/bin/python",
+  "prefix": "/home/wingrl/.local/wing-rl",
+  "official_index": "https://download.pytorch.org/whl/cu118",
+  "torch_wheel_sha256_from_official_index": "89433c62b02ec802d4c0887c867d935887ae8f00d7cc549ecf1c2640d096bd4c",
+  "torch": "2.7.1+cu118",
+  "torch_cuda_runtime": "11.8",
+  "torch_cuda_available": true,
+  "cuda_driver_api_version": 12030,
+  "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 546.92, 4096 MiB",
+  "cuda_device_count": 1,
+  "packages": {
+    "torch": "2.7.1+cu118",
+    "numpy": null,
+    "gymnasium": null,
+    "stable-baselines3": null,
+    "sb3-contrib": null,
+    "imitation": null,
+    "rliable": null,
+    "onnxruntime": null,
+    "onnxruntime-gpu": null
+  },
+  "installed_distributions": [
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "filelock==4.1.0",
+    "fsspec==2026.9.0",
+    "mpmath==1.3.0",
+    "networkx==3.4.2",
+    "nvidia-cublas-cu11==11.11.3.6",
+    "nvidia-cuda-cupti-cu11==11.8.87",
+    "nvidia-cuda-nvrtc-cu11==11.8.89",
+    "nvidia-cuda-runtime-cu11==11.8.89",
+    "nvidia-cudnn-cu11==9.1.0.70",
+    "nvidia-cufft-cu11==10.9.0.58",
+    "nvidia-curand-cu11==10.3.0.86",
+    "nvidia-cusolver-cu11==11.4.1.48",
+    "nvidia-cusparse-cu11==11.7.5.86",
+    "nvidia-nccl-cu11==2.21.5",
+    "nvidia-nvtx-cu11==11.8.86",
+    "pip==25.3",
+    "setuptools==78.1.0",
+    "sympy==1.14.0",
+    "torch==2.7.1+cu118",
+    "triton==3.3.1",
+    "typing_extensions==4.16.0"
+  ],
+  "device": {
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "total_bytes": 4294443008,
+    "compute_capability": [
+      8,
+      6
+    ]
+  },
+  "test": {
+    "operation": "relu(A @ B + 2)",
+    "input_shapes": [
+      [
+        96,
+        64
+      ],
+      [
+        64,
+        80
+      ]
+    ],
+    "output_shape": [
+      96,
+      80
+    ],
+    "dtype": "torch.float32",
+    "computation_device": "cuda:0",
+    "tf32_enabled": false,
+    "cpu_sum": 130076.0,
+    "gpu_sum": 130076.0,
+    "max_abs_difference": 0.0,
+    "exact": true,
+    "first_five_gpu_values": [
+      37.0,
+      9.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak_cuda_tensor_bytes": 8595456
+  },
+  "pip_check": {
+    "exit": 0,
+    "output": "No broken requirements found."
+  },
+  "passed": true
+}

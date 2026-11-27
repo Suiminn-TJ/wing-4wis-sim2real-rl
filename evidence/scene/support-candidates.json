@@ -1,0 +1,154 @@
+{
+  "method": "Horizontal cylinder footprint support at each corner; origin frame X/Y rotated to candidate body yaw. Positive diagonal = FL+RR - FR-RL. Pose candidates are geometry-only until simulated.",
+  "original": {
+    "pose": [
+      -42.0,
+      -94.0,
+      4.25,
+      0.0
+    ],
+    "wheel_axle_z_FL_FR_RL_RR_m": [
+      4.227986332604844,
+      4.232783449518902,
+      4.225596105833647,
+      4.231916756196579
+    ],
+    "surface_z_FL_FR_RL_RR_m": [
+      4.17386937935864,
+      4.178991896296946,
+      4.171442778882822,
+      4.1781252029746225
+    ],
+    "diagonal_residual_mm": 1.523533448874126,
+    "inclination_deg": 1.250489796223156,
+    "ideal_30s_xy_envelope": [
+      -41.99828589544261,
+      -41.2685012177395,
+      -94.27827583666061,
+      -93.72311188782017
+    ],
+    "minimum_body_to_protected_boundary_m": 0.44834500586785564
+  },
+  "candidates": [
+    {
+      "pose": [
+        -42.49,
+        -94.54,
+        4.255,
+        0.4
+      ],
+      "wheel_axle_z_FL_FR_RL_RR_m": [
+        4.234580711552486,
+        4.237768209848953,
+        4.235830591983905,
+        4.23901532518228
+      ],
+      "surface_z_FL_FR_RL_RR_m": [
+        4.18079330351799,
+        4.184166081597149,
+        4.1820431839494105,
+        4.1854854738801786
+      ],
+      "diagonal_residual_mm": -0.0027650980927163005,
+      "inclination_deg": 0.7282117417659972,
+      "maximum_diagonal_residual_neighbour_14mm_mm": 0.013541848585596483,
+      "ideal_30s_xy_envelope": [
+        -42.48842120515255,
+        -41.786416789862606,
+        -94.64632025313993,
+        -94.07507372467649
+      ],
+      "minimum_body_to_protected_boundary_m": 0.5335235349884243
+    },
+    {
+      "pose": [
+        -41.81,
+        -94.02,
+        4.2492,
+        0.2
+      ],
+      "wheel_axle_z_FL_FR_RL_RR_m": [
+        4.228255485256107,
+        4.232966443094258,
+        4.228498353216831,
+        4.23320445943545
+      ],
+      "surface_z_FL_FR_RL_RR_m": [
+        4.1742235998018415,
+        4.179195549398293,
+        4.174368895508502,
+        4.179409314247403
+      ],
+      "diagonal_residual_mm": -0.004851619531898166,
+      "inclination_deg": 1.0381657773589859,
+      "maximum_diagonal_residual_neighbour_14mm_mm": 0.040433372754833385,
+      "ideal_30s_xy_envelope": [
+        -41.80832006341238,
+        -41.077865048740414,
+        -94.18517301156825,
+        -93.64154898234753
+      ],
+      "minimum_body_to_protected_boundary_m": 0.2577088368687711
+    },
+    {
+      "pose": [
+        -42.65,
+        -94.26,
+        4.2511,
+        0.4
+      ],
+      "wheel_axle_z_FL_FR_RL_RR_m": [
+        4.22926614802943,
+        4.233867043232289,
+        4.230499524365702,
+        4.235101549943977
+      ],
+      "surface_z_FL_FR_RL_RR_m": [
+        4.175274519393524,
+        4.180079635197794,
+        4.1763753907370775,
+        4.181292849615754
+      ],
+      "diagonal_residual_mm": 0.001130375415492324,
+      "inclination_deg": 1.0317512637234518,
+      "maximum_diagonal_residual_neighbour_14mm_mm": 0.059836202057184096,
+      "ideal_30s_xy_envelope": [
+        -42.648421205152545,
+        -41.9464167898626,
+        -94.36632025313993,
+        -93.79507372467648
+      ],
+      "minimum_body_to_protected_boundary_m": 0.5314225829758129
+    },
+    {
+      "pose": [
+        -41.81,
+        -93.58,
+        4.2394,
+        0.2
+      ],
+      "wheel_axle_z_FL_FR_RL_RR_m": [
+        4.212970044709681,
+        4.223356834864918,
+        4.21278518467183,
+        4.223155891934483
+      ],
+      "surface_z_FL_FR_RL_RR_m": [
+        4.158619496762827,
+        4.169206848148746,
+        4.158380892202253,
+        4.168988168319333
+      ],
+      "diagonal_residual_mm": -0.016082892584812214,
+      "inclination_deg": 2.286129146271927,
+      "maximum_diagonal_residual_neighbour_14mm_mm": 0.037863039120900055,
+      "ideal_30s_xy_envelope": [
+        -41.80832006341238,
+        -41.077865048740414,
+        -93.74517301156826,
+        -93.20154898234753
+      ],
+      "minimum_body_to_protected_boundary_m": 0.2577088368687711
+    }
+  ]
+}

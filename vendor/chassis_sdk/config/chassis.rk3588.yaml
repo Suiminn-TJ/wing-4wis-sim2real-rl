@@ -1,0 +1,53 @@
+# 日常驾驶调参入口。速度是车体中心上限；四轮组合运动还受 drive.max_motor_rpm 限制。
+operator:
+  max_linear_mps: 2.52  # 车体平移，m/s
+  max_yaw_radps: 0.30  # 车体偏航，rad/s。正常舵轮转速见 stream.steering_rate_rpm，指令保险见 steering.max_output_rpm。
+# 加速和停车松杆减速见下方 stream.drive_acceleration_rpmps / drive_deceleration_rpmps。
+mode: measured
+auto_park: false
+commissioned: true
+stream:
+  enabled: true  # Enable after actual geometry/path/update cadence verification.
+  period_ms: 20  # 50 Hz steering targets for normal driving.
+  steering_rate_rpm: 50.0  # 正常行驶舵轮输出轴转速，50 RPM = 300 °/s。
+  drive_acceleration_rpmps: 125.0  # 直行约 0.70 m/s²，现场负载下待验证。
+  drive_deceleration_rpmps: 180.0  # 回中停车和换向制动，直行约 1.01 m/s²。
+  tracking_error_limit_rad: 0.15
+steering:
+  interface: can1
+  bitrate: 1000000
+  device_index: 1
+  ids: [1, 2, 3, 4]
+  zero_file: zero_positions.txt  # Use the verified board-side file when integrating.
+  zero_verified: true
+  path_verified: true  # Set true only after confirming direct unwrapped absolute moves.
+  motor_rpm: 20.0  # 离散姿态及维护默认转速。
+  max_output_rpm: 55.0  # 所有舵速指令保险，55 RPM = 330 °/s；部署前按实物铭牌核对。
+  tracking_timeout_ms: 1000  # Sustained stream lag latches a fault; software initial value.
+  # All wheel steering ranges: [-100, +100] deg relative to forward zero (2026-11-01).
+drive:
+  interface: can0
+  bitrate: 500000
+  type: ZLAC8015D
+  controllers:  # 2026-11-04: A/B respond separately on can0 after B address persistence check.
+    - {node_id: 1}  # List index 0 = controller A (rear wheels).
+    - {node_id: 2}  # List index 1 = controller B (front wheels).
+  # Wheel drive mapping: {controller: zero-based list index, channel: 0 or 1}.
+  max_motor_rpm: 450.0  # 电机额定轮速，所有牵引目标受此限制。
+  overspeed_rpm: 550.0  # 实测超过厂家最大转速即故障停车。
+  tracking_error_rpm: 8.0  # Software initial values; verify installed acceleration/feedback.
+  tracking_timeout_ms: 1500
+# 2026-11-02: user-confirmed 370 x 260 mm steering-axis spacing and zero contact offset.
+# Origin: axle rectangle center; +x forward (drawing top), +y left, +z up.
+# ZLLG40ASM100-S V2.03: nominal diameter 107 +/- 2 mm; loaded rolling radius not calibrated.
+# 硬件映射、参数含义及修改方法见发布目录中的《使用指南.md》。
+wheels:
+  # User-confirmed hub direct drive: mechanical motor RPM equals wheel RPM.
+  FL: {steering_id: 2, drive: {controller: 1, channel: 1}, x_m: 0.185, y_m: 0.130, radius_m: 0.0535, motor_per_wheel_ratio: 1.0, steering_sign: -1, drive_sign: -1, steering_range: {minimum_rad: -1.7453292519943295, maximum_rad: 1.7453292519943295}}
+  FR: {steering_id: 1, drive: {controller: 1, channel: 0}, x_m: 0.185, y_m: -0.130, radius_m: 0.0535, motor_per_wheel_ratio: 1.0, steering_sign: -1, drive_sign: 1, steering_range: {minimum_rad: -1.7453292519943295, maximum_rad: 1.7453292519943295}}
+  RL: {steering_id: 3, drive: {controller: 0, channel: 0}, x_m: -0.185, y_m: 0.130, radius_m: 0.0535, motor_per_wheel_ratio: 1.0, steering_sign: -1, drive_sign: -1, steering_range: {minimum_rad: -1.7453292519943295, maximum_rad: 1.7453292519943295}}
+  RR: {steering_id: 4, drive: {controller: 0, channel: 1}, x_m: -0.185, y_m: -0.130, radius_m: 0.0535, motor_per_wheel_ratio: 1.0, steering_sign: -1, drive_sign: 1, steering_range: {minimum_rad: -1.7453292519943295, maximum_rad: 1.7453292519943295}}
+timing:
+  command_timeout_ms: 1000
+  feedback_timeout_ms: 800
+  pose_timeout_ms: 8000

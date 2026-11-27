@@ -1,0 +1,54 @@
+{
+  "distribution": "WingModeRL-22.04",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "os": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "cpu_count": {
+    "exit": 0,
+    "output": "6"
+  },
+  "memory": {
+    "exit": 0,
+    "output": "total        used        free      shared  buff/cache   available\nMem:     12545269760   607289344 10716807168     4337664  1221173248 11748995072\nSwap:     3221225472           0  3221225472"
+  },
+  "disk": {
+    "exit": 0,
+    "output": "Filesystem     Type     1B-blocks       Used     Available Use% Mounted on\n/dev/sdd       ext4 1081101176832 1702891520 1024405929984   1% /"
+  },
+  "wsl_gpu_device": true,
+  "nvidia_smi": {
+    "exit": 0,
+    "output": "NVIDIA GeForce RTX 3050 Laptop GPU, 546.92, 4096 MiB"
+  },
+  "python": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+  "commands": {
+    "ros2": null,
+    "gzserver": null,
+    "gz": null,
+    "conda": null,
+    "micromamba": null,
+    "cmake": null,
+    "colcon": null,
+    "Xvfb": "/usr/bin/Xvfb",
+    "nvcc": null
+  },
+  "venv_module": true,
+  "virtual_env": null,
+  "packages_in_system_python": {
+    "torch": null,
+    "gymnasium": null,
+    "stable-baselines3": null,
+    "sb3-contrib": null,
+    "imitation": null,
+    "rliable": null,
+    "onnxruntime": null,
+    "onnxruntime-gpu": null
+  },
+  "cuda_driver_api": {
+    "init": 0,
+    "get_count": 0,
+    "count": 1,
+    "get_version": 0,
+    "version": 12030
+  },
+  "recorded_utc": "2026-11-27T13:56:16.111850+00:00"
+}

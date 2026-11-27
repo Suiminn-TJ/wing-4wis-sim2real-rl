@@ -1,0 +1,67 @@
+{
+  "spawn_xyz_yaw": [
+    -42.0,
+    -94.0,
+    4.25,
+    0.0
+  ],
+  "stl_scale": 50.0,
+  "stl_translation_m": [
+    -50.0,
+    -100.0,
+    0.1
+  ],
+  "aircraft_motion": "static fixture",
+  "solver": "ODE",
+  "step_s": 0.001,
+  "update_rate_hz": 0,
+  "original_faces": 119128,
+  "reduced_faces": 95280,
+  "max_vertex_displacement_m": 0.0999694512520729,
+  "exact_contact_rectangle_xy_m": [
+    -43.5,
+    -40.5,
+    -95.5,
+    -92.5
+  ],
+  "identical_facets_projecting_into_rectangle": 405,
+  "sampled_coverage_pitch_m": 0.1,
+  "surface_z_range_m": [
+    4.017023510824508,
+    4.189486409045625
+  ],
+  "centre_test_limits_xy_m": [
+    -43.0,
+    -41.0,
+    -95.0,
+    -93.0
+  ],
+  "wheels_yaw0": {
+    "FL": {
+      "surface_z_m": 4.17386937935864,
+      "minimum_axle_z_m": 4.227986332604844,
+      "airport_terrain_z_m": 0.124985
+    },
+    "FR": {
+      "surface_z_m": 4.178991896296946,
+      "minimum_axle_z_m": 4.232783449518902,
+      "airport_terrain_z_m": 0.124985
+    },
+    "RL": {
+      "surface_z_m": 4.171442778882822,
+      "minimum_axle_z_m": 4.225596105833646,
+      "airport_terrain_z_m": 0.124985
+    },
+    "RR": {
+      "surface_z_m": 4.1781252029746225,
+      "minimum_axle_z_m": 4.231916756196579,
+      "airport_terrain_z_m": 0.124985
+    }
+  },
+  "minimum_spawn_axle_gap_m": 0.01721655048109838,
+  "mesh_sha256": {
+    "c919_single.stl": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+    "c919-collision-reduced.stl": "244b40299ab8259e4084a8ef7472d35074c0cd6471080616337a7a6e8d3c3344",
+    "base_link.STL": "d38a3c757e6bd3290387c7565bcdd8615ffff8a4814f2c5a718e787f564b0b81"
+  }
+}

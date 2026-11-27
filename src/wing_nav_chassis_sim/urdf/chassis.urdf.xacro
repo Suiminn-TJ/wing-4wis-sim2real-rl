@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<robot name="wing_nav_chassis" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- 几何与速度由 launch 读取底盘配置后传入；单位为 m、rad、s。 -->
+  <xacro:arg name="robot_namespace" default="robot1"/>
+  <xacro:arg name="half_length" default="0.185"/>
+  <xacro:arg name="half_width" default="0.130"/>
+  <xacro:arg name="wheel_radius" default="0.0535"/>
+  <xacro:arg name="steering_min" default="-1.7453292519943295"/>
+  <xacro:arg name="steering_max" default="1.7453292519943295"/>
+  <xacro:arg name="steering_rate" default="5.235987755982989"/>
+  <xacro:arg name="max_wheel_rpm" default="450.0"/>
+  <xacro:arg name="drive_acceleration_rpmps" default="125.0"/>
+  <xacro:arg name="drive_deceleration_rpmps" default="180.0"/>
+  <xacro:arg name="max_linear_mps" default="2.52"/>
+  <xacro:arg name="max_yaw_radps" default="3.141592653589793"/>
+  <xacro:arg name="command_timeout" default="1.0"/>
+  <xacro:arg name="enable_lidar" default="true"/>
+
+  <xacro:property name="half_length" value="$(arg half_length)"/>
+  <xacro:property name="half_width" value="$(arg half_width)"/>
+  <xacro:property name="wheel_radius" value="$(arg wheel_radius)"/>
+  <xacro:property name="steering_rate" value="$(arg steering_rate)"/>
+  <xacro:property name="max_wheel_rpm" value="$(arg max_wheel_rpm)"/>
+  <xacro:property name="wheel_width" value="0.041"/>
+
+  <!-- 以下质量分配、板厚、质心与接触参数为仿真假设，动力学对照前须用称重/CAD/接触辨识替换。
+       底板长宽 0.50 x 0.40 m 来自底盘.png 比例估读，厚 0.07 m 与车板质量 10 kg 未实测。
+       厂家 1.5 kg 为整个轮毂总成；暂分配旋转轮 0.5 kg 与转向模块 1.0 kg，分配本身未实测。
+       惯量按均匀箱体/圆柱计算；底板下表面高于轮顶 15 mm，转向后仍无内部碰撞。
+       base_link 位于四转向轴矩形中心、轮轴高度；平地 spawn z 应为 wheel_radius 加少量落地余量。 -->
+  <xacro:property name="body_mass" value="10.0"/>
+  <xacro:property name="body_length" value="0.50"/>
+  <xacro:property name="body_width" value="0.40"/>
+  <xacro:property name="body_height" value="0.07"/>
+  <xacro:property name="body_center_z" value="${wheel_radius + 0.015 + body_height / 2}"/>
+  <xacro:property name="wheel_mass" value="0.5"/>
+  <xacro:property name="steer_mass" value="1.0"/>
+  <xacro:property name="steer_radius" value="0.02"/>
+  <xacro:property name="steer_height" value="${wheel_radius + 0.015}"/>
+  <xacro:property name="steering_torque" value="5.0"/>
+  <!-- 厂家轮毂额定 2 Nm；转向 5 Nm 为尚待辨识的仿真执行器上限。 -->
+  <xacro:property name="drive_torque" value="2.0"/>
+
+  <material name="chassis_blue"><color rgba="0.12 0.32 0.48 1"/></material>
+  <material name="rubber"><color rgba="0.08 0.08 0.08 1"/></material>
+  <material name="aluminium"><color rgba="0.65 0.68 0.70 1"/></material>
+  <material name="sensor_black"><color rgba="0.13 0.15 0.16 1"/></material>
+
+  <!-- 根坐标不含 odom 固定关节；插件发布 robot1/odom 到 robot1/base_link 的动态 TF。 -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 ${body_center_z}"/>
+      <mass value="${body_mass}"/>
+      <inertia ixx="${body_mass * (body_width**2 + body_height**2) / 12}" ixy="0" ixz="0"
+               iyy="${body_mass * (body_length**2 + body_height**2) / 12}" iyz="0"
+               izz="${body_mass * (body_length**2 + body_width**2) / 12}"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 ${body_center_z}"/>
+      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+      <material name="chassis_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${body_center_z}"/>
+      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+    </collision>
+  </link>
+  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+
+  <!-- 供原地图使用的地面参考帧；它是车体的子帧，不约束 Gazebo 模型。 -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/><child link="base_footprint"/>
+    <origin xyz="0 0 ${-wheel_radius}"/>
+  </joint>
+
+  <!-- 转向轴穿过接地点；舵角绕 +Z，所有车轮的正转轴均为 +Y，因此正轮速沿本轮 +X 前进。 -->
+  <xacro:macro name="wheel_module" params="prefix x y">
+    <link name="${prefix}_steer_link">
+      <inertial>
+        <origin xyz="0 0 ${steer_height / 2}"/>
+        <mass value="${steer_mass}"/>
+        <inertia ixx="${steer_mass * (3 * steer_radius**2 + steer_height**2) / 12}" ixy="0" ixz="0"
+                 iyy="${steer_mass * (3 * steer_radius**2 + steer_height**2) / 12}" iyz="0"
+                 izz="${steer_mass * steer_radius**2 / 2}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 ${steer_height / 2}"/>
+        <geometry><cylinder radius="${steer_radius}" length="${steer_height}"/></geometry>
+        <material name="aluminium"/>
+      </visual>
+    </link>
+    <joint name="${prefix}_steer_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${prefix}_steer_link"/>
+      <origin xyz="${x} ${y} 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="$(arg steering_min)" upper="$(arg steering_max)"
+             effort="${steering_torque}" velocity="${steering_rate}"/>
+      <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <link name="${prefix}_wheel_link">
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" ixy="0" ixz="0"
+                 iyy="${wheel_mass * wheel_radius**2 / 2}" iyz="0"
+                 izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}"/>
+      </inertial>
+      <visual>
+        <origin rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        <material name="rubber"/>
+      </visual>
+      <collision>
+        <origin rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="${prefix}_steer_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="${drive_torque}" velocity="${max_wheel_rpm * 2 * pi / 60}"/>
+      <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+    <gazebo reference="${prefix}_steer_link"><material>Gazebo/Grey</material></gazebo>
+    <gazebo reference="${prefix}_wheel_link">
+      <material>Gazebo/Black</material>
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+      <minDepth>0.0001</minDepth>
+      <maxVel>0.1</maxVel>
+      <selfCollide>false</selfCollide>
+    </gazebo>
+  </xacro:macro>
+  <xacro:wheel_module prefix="fl" x="${half_length}" y="${half_width}"/>
+  <xacro:wheel_module prefix="fr" x="${half_length}" y="${-half_width}"/>
+  <xacro:wheel_module prefix="rl" x="${-half_length}" y="${half_width}"/>
+  <xacro:wheel_module prefix="rr" x="${-half_length}" y="${-half_width}"/>
+
+  <!-- IMU 保留旧话题和坐标名；此安装位姿为仿真约定，不能替代实车外参。 -->
+  <link name="imu_link1">
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link1"/>
+    <origin xyz="0 0 0.10"/>
+  </joint>
+  <gazebo reference="imu_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+  <gazebo reference="imu_link1">
+    <sensor name="chassis_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200</update_rate>
+      <visualize>false</visualize>
+      <plugin name="chassis_imu_ros" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <namespace>/$(arg robot_namespace)</namespace>
+          <remapping>~/out:=imu</remapping>
+        </ros>
+        <frame_name>$(arg robot_namespace)/imu_link1</frame_name>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- 保留原 ROS 2 Velodyne CPU ray 插件与点云接口；关闭此段仅用于隔离底盘验证。 -->
+  <xacro:if value="$(arg enable_lidar)">
+    <link name="velodyne_base_link">
+      <inertial>
+        <mass value="0.1"/>
+        <inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00008"/>
+      </inertial>
+      <visual>
+        <geometry><cylinder radius="0.04" length="0.04"/></geometry>
+        <material name="sensor_black"/>
+      </visual>
+    </link>
+    <joint name="velodyne_joint" type="fixed">
+      <parent link="base_link"/><child link="velodyne_base_link"/>
+      <origin xyz="0 0 0.20"/>
+    </joint>
+    <gazebo reference="velodyne_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <gazebo reference="velodyne_base_link">
+      <material>Gazebo/Black</material>
+      <sensor name="chassis_lidar" type="ray">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>440</samples><resolution>1</resolution>
+              <min_angle>${-pi}</min_angle><max_angle>${pi}</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>32</samples><resolution>1</resolution>
+              <min_angle>${-pi / 12}</min_angle><max_angle>${pi / 12}</max_angle>
+            </vertical>
+          </scan>
+          <range><min>0.3</min><max>131.0</max><resolution>0.001</resolution></range>
+        </ray>
+        <plugin name="chassis_lidar_ros" filename="libgazebo_ros_velodyne_laser.so">
+          <ros>
+            <namespace>/$(arg robot_namespace)</namespace>
+            <remapping>~/out:=/$(arg robot_namespace)/velodyne_points</remapping>
+          </ros>
+          <tf_prefix></tf_prefix>
+          <frame_name>$(arg robot_namespace)/velodyne_base_link</frame_name>
+          <organize_cloud>false</organize_cloud>
+          <min_range>0.9</min_range>
+          <max_range>130.0</max_range>
+          <gaussian_noise>0.008</gaussian_noise>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+  <!-- 唯一底盘执行插件：发布关节反馈及真值里程计，不加载 ros_control 或另一套驱动插件。 -->
+  <gazebo>
+    <plugin name="wing_nav_chassis" filename="libwing_nav_chassis_sim.so">
+      <ros><namespace>/$(arg robot_namespace)</namespace></ros>
+      <base_link>base_link</base_link>
+      <base_frame>$(arg robot_namespace)/base_link</base_frame>
+      <odom_frame>$(arg robot_namespace)/odom</odom_frame>
+      <half_length>$(arg half_length)</half_length>
+      <half_width>$(arg half_width)</half_width>
+      <wheel_radius>$(arg wheel_radius)</wheel_radius>
+      <steering_min>$(arg steering_min)</steering_min>
+      <steering_max>$(arg steering_max)</steering_max>
+      <steering_rate>$(arg steering_rate)</steering_rate>
+      <max_wheel_rpm>$(arg max_wheel_rpm)</max_wheel_rpm>
+      <drive_acceleration_rpmps>$(arg drive_acceleration_rpmps)</drive_acceleration_rpmps>
+      <drive_deceleration_rpmps>$(arg drive_deceleration_rpmps)</drive_deceleration_rpmps>
+      <max_linear_mps>$(arg max_linear_mps)</max_linear_mps>
+      <max_yaw_radps>$(arg max_yaw_radps)</max_yaw_radps>
+      <command_timeout>$(arg command_timeout)</command_timeout>
+      <steering_torque>${steering_torque}</steering_torque>
+      <drive_torque>${drive_torque}</drive_torque>
+    </plugin>
+  </gazebo>
+</robot>

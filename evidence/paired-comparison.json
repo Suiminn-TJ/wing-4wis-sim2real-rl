@@ -1,0 +1,665 @@
+{
+  "settings": {
+    "pose": [
+      -42.49,
+      -94.54,
+      4.255,
+      0.4
+    ],
+    "step_s": 0.001,
+    "duration_s": 30.0,
+    "seed": 20261127,
+    "radius_m": 1.0,
+    "config": "/home/wingrl/wing_mode_rl_ws/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+    "world_directory": "/home/wingrl/wing_mode_rl_ws/evidence/scene",
+    "display": ":99",
+    "domain": "96",
+    "gazebo_master": "http://127.0.0.1:15496"
+  },
+  "all_run_counts": {
+    "original_on": {
+      "directory": "/home/wingrl/wing_mode_rl_ws/evidence/runs/wing-full-50",
+      "planned": 50,
+      "attempted": 50,
+      "passed": 50,
+      "failed": 0,
+      "failed_seeds": {},
+      "unattempted_seeds": [],
+      "warmup_planned": 3,
+      "warmup_attempted": 3,
+      "warmup_failed_seeds": {},
+      "launch_exit": 0,
+      "client_exit": 0
+    },
+    "reduced_on": {
+      "directory": "/home/wingrl/wing_mode_rl_ws/evidence/runs/wing-reduced-lidar-5",
+      "planned": 5,
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "failed_seeds": {},
+      "unattempted_seeds": [],
+      "warmup_planned": 3,
+      "warmup_attempted": 3,
+      "warmup_failed_seeds": {},
+      "launch_exit": 0,
+      "client_exit": 0
+    },
+    "original_off": {
+      "directory": "/home/wingrl/wing_mode_rl_ws/evidence/runs/wing-original-nolidar-5",
+      "planned": 5,
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "failed_seeds": {},
+      "unattempted_seeds": [],
+      "warmup_planned": 3,
+      "warmup_attempted": 3,
+      "warmup_failed_seeds": {},
+      "launch_exit": 0,
+      "client_exit": 0
+    },
+    "reduced_off": {
+      "directory": "/home/wingrl/wing_mode_rl_ws/evidence/runs/wing-reduced-nolidar-5",
+      "planned": 5,
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "failed_seeds": {},
+      "unattempted_seeds": [],
+      "warmup_planned": 3,
+      "warmup_attempted": 3,
+      "warmup_failed_seeds": {},
+      "launch_exit": 0,
+      "client_exit": 0
+    }
+  },
+  "requested_seeds": [
+    20261127,
+    20261128,
+    20261129,
+    20261130,
+    20261131
+  ],
+  "common_successes": 5,
+  "excluded_seeds": {},
+  "paired_aggregate": {
+    "original_on": {
+      "active_rtf": 1.4387619957215094,
+      "end_to_end_rtf": 1.408505130635807,
+      "active_wall_us_per_step": 695.0419895533317,
+      "end_to_end_wall_us_per_step": 709.972564706665,
+      "gzserver_cpu_us_per_step": 773.7333333333335,
+      "peak_gzserver_rss_mib": 1713.09375,
+      "peak_client_rss_mib": 68.69921875
+    },
+    "reduced_on": {
+      "active_rtf": 1.534516485535235,
+      "end_to_end_rtf": 1.5087704793109749,
+      "active_wall_us_per_step": 651.6710699599965,
+      "end_to_end_wall_us_per_step": 662.7913348733334,
+      "gzserver_cpu_us_per_step": 735.5333333333333,
+      "peak_gzserver_rss_mib": 1704.45703125,
+      "peak_client_rss_mib": 68.484375
+    },
+    "original_off": {
+      "active_rtf": 8.759647831666431,
+      "end_to_end_rtf": 8.385939535890076,
+      "active_wall_us_per_step": 114.159840580002,
+      "end_to_end_wall_us_per_step": 119.24722277333483,
+      "gzserver_cpu_us_per_step": 150.06666666666666,
+      "peak_gzserver_rss_mib": 435.6953125,
+      "peak_client_rss_mib": 66.9609375
+    },
+    "reduced_off": {
+      "active_rtf": 8.86067779298775,
+      "end_to_end_rtf": 8.676594006005033,
+      "active_wall_us_per_step": 112.85818346666323,
+      "end_to_end_wall_us_per_step": 115.25259788667123,
+      "gzserver_cpu_us_per_step": 147.73333333333332,
+      "peak_gzserver_rss_mib": 426.85546875,
+      "peak_client_rss_mib": 67.0234375
+    }
+  },
+  "aggregate_deltas": {
+    "reduced_minus_original_on": {
+      "active_rtf": 0.09575448981372547,
+      "end_to_end_rtf": 0.1002653486751679,
+      "active_wall_us_per_step": -43.3709195933352,
+      "end_to_end_wall_us_per_step": -47.1812298333316,
+      "gzserver_cpu_us_per_step": -38.20000000000016,
+      "peak_gzserver_rss_mib": -8.63671875,
+      "peak_client_rss_mib": -0.21484375
+    },
+    "reduced_minus_original_off": {
+      "active_rtf": 0.10102996132131814,
+      "end_to_end_rtf": 0.2906544701149567,
+      "active_wall_us_per_step": -1.3016571133387629,
+      "end_to_end_wall_us_per_step": -3.994624886663601,
+      "gzserver_cpu_us_per_step": -2.333333333333343,
+      "peak_gzserver_rss_mib": -8.83984375,
+      "peak_client_rss_mib": 0.0625
+    },
+    "lidar_on_minus_off_original": {
+      "active_rtf": -7.320885835944922,
+      "end_to_end_rtf": -6.977434405254269,
+      "active_wall_us_per_step": 580.8821489733298,
+      "end_to_end_wall_us_per_step": 590.7253419333302,
+      "gzserver_cpu_us_per_step": 623.6666666666667,
+      "peak_gzserver_rss_mib": 1277.3984375,
+      "peak_client_rss_mib": 1.73828125
+    },
+    "lidar_on_minus_off_reduced": {
+      "active_rtf": -7.326161307452514,
+      "end_to_end_rtf": -7.1678235266940575,
+      "active_wall_us_per_step": 538.8128864933333,
+      "end_to_end_wall_us_per_step": 547.5387369866622,
+      "gzserver_cpu_us_per_step": 587.8,
+      "peak_gzserver_rss_mib": 1277.6015625,
+      "peak_client_rss_mib": 1.4609375
+    }
+  },
+  "per_seed": {
+    "20261127": {
+      "variant": [
+        0.9536891449932351,
+        1
+      ],
+      "conditions": {
+        "original_on": {
+          "active_rtf": 1.4822576764372501,
+          "end_to_end_rtf": 1.4635707732309653,
+          "active_wall_us_per_step": 674.6465313666628,
+          "end_to_end_wall_us_per_step": 683.2604328333294,
+          "gzserver_cpu_us_per_step": 766.3333333333336,
+          "peak_gzserver_rss_mib": 1713.07421875,
+          "peak_client_rss_mib": 68.671875
+        },
+        "reduced_on": {
+          "active_rtf": 1.5621189303620207,
+          "end_to_end_rtf": 1.5415029955714685,
+          "active_wall_us_per_step": 640.1561241999995,
+          "end_to_end_wall_us_per_step": 648.7175197666602,
+          "gzserver_cpu_us_per_step": 733.9999999999999,
+          "peak_gzserver_rss_mib": 1704.43359375,
+          "peak_client_rss_mib": 68.4453125
+        },
+        "original_off": {
+          "active_rtf": 8.568145794081683,
+          "end_to_end_rtf": 8.299591530705978,
+          "active_wall_us_per_step": 116.71136603332948,
+          "end_to_end_wall_us_per_step": 120.48785730000115,
+          "gzserver_cpu_us_per_step": 151.99999999999997,
+          "peak_gzserver_rss_mib": 435.64453125,
+          "peak_client_rss_mib": 66.91796875
+        },
+        "reduced_off": {
+          "active_rtf": 9.142954416926267,
+          "end_to_end_rtf": 8.8963223632648,
+          "active_wall_us_per_step": 109.37383633333108,
+          "end_to_end_wall_us_per_step": 112.40599870000854,
+          "gzserver_cpu_us_per_step": 146.33333333333337,
+          "peak_gzserver_rss_mib": 426.8046875,
+          "peak_client_rss_mib": 66.984375
+        }
+      },
+      "deltas": {
+        "reduced_minus_original_on": {
+          "active_rtf": 0.0798612539247705,
+          "end_to_end_rtf": 0.07793222234050323,
+          "active_wall_us_per_step": -34.49040716666332,
+          "end_to_end_wall_us_per_step": -34.54291306666926,
+          "gzserver_cpu_us_per_step": -32.33333333333371,
+          "peak_gzserver_rss_mib": -8.640625,
+          "peak_client_rss_mib": -0.2265625
+        },
+        "reduced_minus_original_off": {
+          "active_rtf": 0.5748086228445839,
+          "end_to_end_rtf": 0.596730832558821,
+          "active_wall_us_per_step": -7.337529699998399,
+          "end_to_end_wall_us_per_step": -8.081858599992614,
+          "gzserver_cpu_us_per_step": -5.6666666666666,
+          "peak_gzserver_rss_mib": -8.83984375,
+          "peak_client_rss_mib": 0.06640625
+        },
+        "lidar_on_minus_off_original": {
+          "active_rtf": -7.0858881176444335,
+          "end_to_end_rtf": -6.836020757475013,
+          "active_wall_us_per_step": 557.9351653333333,
+          "end_to_end_wall_us_per_step": 562.7725755333283,
+          "gzserver_cpu_us_per_step": 614.3333333333336,
+          "peak_gzserver_rss_mib": 1277.4296875,
+          "peak_client_rss_mib": 1.75390625
+        },
+        "lidar_on_minus_off_reduced": {
+          "active_rtf": -7.580835486564247,
+          "end_to_end_rtf": -7.354819367693331,
+          "active_wall_us_per_step": 530.7822878666684,
+          "end_to_end_wall_us_per_step": 536.3115210666516,
+          "gzserver_cpu_us_per_step": 587.6666666666665,
+          "peak_gzserver_rss_mib": 1277.62890625,
+          "peak_client_rss_mib": 1.4609375
+        }
+      },
+      "measured_behaviour": {
+        "original_on": {
+          "max_travel_m": 0.6594027094168213,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "reduced_on": {
+          "max_travel_m": 0.6593879130165345,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "original_off": {
+          "max_travel_m": 0.6592814790549324,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "reduced_off": {
+          "max_travel_m": 0.6593140419318815,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        }
+      }
+    },
+    "20261128": {
+      "variant": [
+        0.9960933991629904,
+        -1
+      ],
+      "conditions": {
+        "original_on": {
+          "active_rtf": 1.3561204696258675,
+          "end_to_end_rtf": 1.3363615052217868,
+          "active_wall_us_per_step": 737.3976150333343,
+          "end_to_end_wall_us_per_step": 748.3005130666621,
+          "gzserver_cpu_us_per_step": 812.0,
+          "peak_gzserver_rss_mib": 1713.078125,
+          "peak_client_rss_mib": 68.6796875
+        },
+        "reduced_on": {
+          "active_rtf": 1.5689146613793872,
+          "end_to_end_rtf": 1.5482203987052159,
+          "active_wall_us_per_step": 637.3832972666605,
+          "end_to_end_wall_us_per_step": 645.9028707000016,
+          "gzserver_cpu_us_per_step": 731.3333333333337,
+          "peak_gzserver_rss_mib": 1704.44140625,
+          "peak_client_rss_mib": 68.44921875
+        },
+        "original_off": {
+          "active_rtf": 8.712633272940389,
+          "end_to_end_rtf": 8.608964927720022,
+          "active_wall_us_per_step": 114.77586266666246,
+          "end_to_end_wall_us_per_step": 116.15798280001097,
+          "gzserver_cpu_us_per_step": 149.66666666666674,
+          "peak_gzserver_rss_mib": 435.65625,
+          "peak_client_rss_mib": 66.92578125
+        },
+        "reduced_off": {
+          "active_rtf": 8.678418808813694,
+          "end_to_end_rtf": 8.517078153688836,
+          "active_wall_us_per_step": 115.22836383333015,
+          "end_to_end_wall_us_per_step": 117.41115696665172,
+          "gzserver_cpu_us_per_step": 148.66666666666683,
+          "peak_gzserver_rss_mib": 426.81640625,
+          "peak_client_rss_mib": 66.99609375
+        }
+      },
+      "deltas": {
+        "reduced_minus_original_on": {
+          "active_rtf": 0.21279419175351966,
+          "end_to_end_rtf": 0.21185889348342912,
+          "active_wall_us_per_step": -100.0143177666738,
+          "end_to_end_wall_us_per_step": -102.39764236666053,
+          "gzserver_cpu_us_per_step": -80.66666666666629,
+          "peak_gzserver_rss_mib": -8.63671875,
+          "peak_client_rss_mib": -0.23046875
+        },
+        "reduced_minus_original_off": {
+          "active_rtf": -0.03421446412669482,
+          "end_to_end_rtf": -0.09188677403118639,
+          "active_wall_us_per_step": 0.45250116666768747,
+          "end_to_end_wall_us_per_step": 1.253174166640747,
+          "gzserver_cpu_us_per_step": -0.9999999999999147,
+          "peak_gzserver_rss_mib": -8.83984375,
+          "peak_client_rss_mib": 0.0703125
+        },
+        "lidar_on_minus_off_original": {
+          "active_rtf": -7.356512803314521,
+          "end_to_end_rtf": -7.272603422498236,
+          "active_wall_us_per_step": 622.6217523666719,
+          "end_to_end_wall_us_per_step": 632.1425302666512,
+          "gzserver_cpu_us_per_step": 662.3333333333333,
+          "peak_gzserver_rss_mib": 1277.421875,
+          "peak_client_rss_mib": 1.75390625
+        },
+        "lidar_on_minus_off_reduced": {
+          "active_rtf": -7.109504147434307,
+          "end_to_end_rtf": -6.9688577549836195,
+          "active_wall_us_per_step": 522.1549334333304,
+          "end_to_end_wall_us_per_step": 528.4917137333499,
+          "gzserver_cpu_us_per_step": 582.6666666666669,
+          "peak_gzserver_rss_mib": 1277.625,
+          "peak_client_rss_mib": 1.453125
+        }
+      },
+      "measured_behaviour": {
+        "original_on": {
+          "max_travel_m": 0.7018985071609182,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "reduced_on": {
+          "max_travel_m": 0.7018791203821623,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "original_off": {
+          "max_travel_m": 0.7016007932929301,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "reduced_off": {
+          "max_travel_m": 0.7015982650169038,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        }
+      }
+    },
+    "20261129": {
+      "variant": [
+        0.9523406113869752,
+        1
+      ],
+      "conditions": {
+        "original_on": {
+          "active_rtf": 1.4832729906855608,
+          "end_to_end_rtf": 1.4194258388235872,
+          "active_wall_us_per_step": 674.1847294999994,
+          "end_to_end_wall_us_per_step": 704.5102129666702,
+          "gzserver_cpu_us_per_step": 751.6666666666661,
+          "peak_gzserver_rss_mib": 1713.08203125,
+          "peak_client_rss_mib": 68.6875
+        },
+        "reduced_on": {
+          "active_rtf": 1.497306526508324,
+          "end_to_end_rtf": 1.4593552737909528,
+          "active_wall_us_per_step": 667.865919433325,
+          "end_to_end_wall_us_per_step": 685.2341016333261,
+          "gzserver_cpu_us_per_step": 736.0,
+          "peak_gzserver_rss_mib": 1704.4453125,
+          "peak_client_rss_mib": 68.4765625
+        },
+        "original_off": {
+          "active_rtf": 8.787106483231488,
+          "end_to_end_rtf": 8.061436239980372,
+          "active_wall_us_per_step": 113.80310480000541,
+          "end_to_end_wall_us_per_step": 124.04737446666634,
+          "gzserver_cpu_us_per_step": 148.99999999999997,
+          "peak_gzserver_rss_mib": 435.66796875,
+          "peak_client_rss_mib": 66.94140625
+        },
+        "reduced_off": {
+          "active_rtf": 8.873182170727064,
+          "end_to_end_rtf": 8.737090242917462,
+          "active_wall_us_per_step": 112.69914003332815,
+          "end_to_end_wall_us_per_step": 114.45458066667318,
+          "gzserver_cpu_us_per_step": 148.66666666666669,
+          "peak_gzserver_rss_mib": 426.83203125,
+          "peak_client_rss_mib": 67.0
+        }
+      },
+      "deltas": {
+        "reduced_minus_original_on": {
+          "active_rtf": 0.014033535822763232,
+          "end_to_end_rtf": 0.03992943496736556,
+          "active_wall_us_per_step": -6.318810066674473,
+          "end_to_end_wall_us_per_step": -19.276111333344147,
+          "gzserver_cpu_us_per_step": -15.66666666666606,
+          "peak_gzserver_rss_mib": -8.63671875,
+          "peak_client_rss_mib": -0.2109375
+        },
+        "reduced_minus_original_off": {
+          "active_rtf": 0.08607568749557615,
+          "end_to_end_rtf": 0.6756540029370903,
+          "active_wall_us_per_step": -1.1039647666772652,
+          "end_to_end_wall_us_per_step": -9.59279379999316,
+          "gzserver_cpu_us_per_step": -0.33333333333328596,
+          "peak_gzserver_rss_mib": -8.8359375,
+          "peak_client_rss_mib": 0.05859375
+        },
+        "lidar_on_minus_off_original": {
+          "active_rtf": -7.303833492545928,
+          "end_to_end_rtf": -6.642010401156785,
+          "active_wall_us_per_step": 560.3816246999941,
+          "end_to_end_wall_us_per_step": 580.4628385000038,
+          "gzserver_cpu_us_per_step": 602.6666666666661,
+          "peak_gzserver_rss_mib": 1277.4140625,
+          "peak_client_rss_mib": 1.74609375
+        },
+        "lidar_on_minus_off_reduced": {
+          "active_rtf": -7.37587564421874,
+          "end_to_end_rtf": -7.277734969126509,
+          "active_wall_us_per_step": 555.1667793999968,
+          "end_to_end_wall_us_per_step": 570.7795209666529,
+          "gzserver_cpu_us_per_step": 587.3333333333333,
+          "peak_gzserver_rss_mib": 1277.61328125,
+          "peak_client_rss_mib": 1.4765625
+        }
+      },
+      "measured_behaviour": {
+        "original_on": {
+          "max_travel_m": 0.6525552233495542,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "reduced_on": {
+          "max_travel_m": 0.6512143125209529,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "original_off": {
+          "max_travel_m": 0.652042587496829,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        },
+        "reduced_off": {
+          "max_travel_m": 0.6520028055288155,
+          "settled_after_last_nonzero_s": 0.3000000000000007
+        }
+      }
+    },
+    "20261130": {
+      "variant": [
+        1.02607481415506,
+        -1
+      ],
+      "conditions": {
+        "original_on": {
+          "active_rtf": 1.450287448777966,
+          "end_to_end_rtf": 1.422512756531089,
+          "active_wall_us_per_step": 689.5184818999951,
+          "end_to_end_wall_us_per_step": 702.9813935999982,
+          "gzserver_cpu_us_per_step": 770.3333333333338,
+          "peak_gzserver_rss_mib": 1713.0859375,
+          "peak_client_rss_mib": 68.6953125
+        },
+        "reduced_on": {
+          "active_rtf": 1.5283187329221353,
+          "end_to_end_rtf": 1.5043135057027996,
+          "active_wall_us_per_step": 654.3137753000035,
+          "end_to_end_wall_us_per_step": 664.7550501999983,
+          "gzserver_cpu_us_per_step": 745.9999999999999,
+          "peak_gzserver_rss_mib": 1704.453125,
+          "peak_client_rss_mib": 68.48046875
+        },
+        "original_off": {
+          "active_rtf": 8.69987187402853,
+          "end_to_end_rtf": 8.39429980840798,
+          "active_wall_us_per_step": 114.94422153333896,
+          "end_to_end_wall_us_per_step": 119.12845893333117,
+          "gzserver_cpu_us_per_step": 150.66666666666654,
+          "peak_gzserver_rss_mib": 435.6796875,
+          "peak_client_rss_mib": 66.94921875
+        },
+        "reduced_off": {
+          "active_rtf": 8.75491199079526,
+          "end_to_end_rtf": 8.638875381526576,
+          "active_wall_us_per_step": 114.22159366666166,
+          "end_to_end_wall_us_per_step": 115.75580800000958,
+          "gzserver_cpu_us_per_step": 147.99999999999994,
+          "peak_gzserver_rss_mib": 426.84765625,
+          "peak_client_rss_mib": 67.01171875
+        }
+      },
+      "deltas": {
+        "reduced_minus_original_on": {
+          "active_rtf": 0.07803128414416927,
+          "end_to_end_rtf": 0.08180074917171054,
+          "active_wall_us_per_step": -35.204706599991596,
+          "end_to_end_wall_us_per_step": -38.226343399999905,
+          "gzserver_cpu_us_per_step": -24.33333333333394,
+          "peak_gzserver_rss_mib": -8.6328125,
+          "peak_client_rss_mib": -0.21484375
+        },
+        "reduced_minus_original_off": {
+          "active_rtf": 0.05504011676673137,
+          "end_to_end_rtf": 0.24457557311859546,
+          "active_wall_us_per_step": -0.7226278666772998,
+          "end_to_end_wall_us_per_step": -3.3726509333215944,
+          "gzserver_cpu_us_per_step": -2.6666666666666003,
+          "peak_gzserver_rss_mib": -8.83203125,
+          "peak_client_rss_mib": 0.0625
+        },
+        "lidar_on_minus_off_original": {
+          "active_rtf": -7.249584425250563,
+          "end_to_end_rtf": -6.971787051876891,
+          "active_wall_us_per_step": 574.5742603666562,
+          "end_to_end_wall_us_per_step": 583.852934666667,
+          "gzserver_cpu_us_per_step": 619.6666666666673,
+          "peak_gzserver_rss_mib": 1277.40625,
+          "peak_client_rss_mib": 1.74609375
+        },
+        "lidar_on_minus_off_reduced": {
+          "active_rtf": -7.226593257873126,
+          "end_to_end_rtf": -7.134561875823777,
+          "active_wall_us_per_step": 540.0921816333419,
+          "end_to_end_wall_us_per_step": 548.9992421999888,
+          "gzserver_cpu_us_per_step": 598.0,
+          "peak_gzserver_rss_mib": 1277.60546875,
+          "peak_client_rss_mib": 1.46875
+        }
+      },
+      "measured_behaviour": {
+        "original_on": {
+          "max_travel_m": 0.7236676564229326,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "reduced_on": {
+          "max_travel_m": 0.7236557004159488,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "original_off": {
+          "max_travel_m": 0.7231608815402298,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "reduced_off": {
+          "max_travel_m": 0.7231879385066546,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        }
+      }
+    },
+    "20261131": {
+      "variant": [
+        1.0294625847018586,
+        1
+      ],
+      "conditions": {
+        "original_on": {
+          "active_rtf": 1.4296690263987606,
+          "end_to_end_rtf": 1.4068451747318844,
+          "active_wall_us_per_step": 699.4625899666668,
+          "end_to_end_wall_us_per_step": 710.8102710666648,
+          "gzserver_cpu_us_per_step": 768.3333333333337,
+          "peak_gzserver_rss_mib": 1713.09375,
+          "peak_client_rss_mib": 68.69921875
+        },
+        "reduced_on": {
+          "active_rtf": 1.5182887745700981,
+          "end_to_end_rtf": 1.493993104762238,
+          "active_wall_us_per_step": 658.6362335999941,
+          "end_to_end_wall_us_per_step": 669.3471320666807,
+          "gzserver_cpu_us_per_step": 730.3333333333333,
+          "peak_gzserver_rss_mib": 1704.45703125,
+          "peak_client_rss_mib": 68.484375
+        },
+        "original_off": {
+          "active_rtf": 9.044482294248946,
+          "end_to_end_rtf": 8.589999632780541,
+          "active_wall_us_per_step": 110.56464786667372,
+          "end_to_end_wall_us_per_step": 116.41444036666446,
+          "gzserver_cpu_us_per_step": 149.0000000000002,
+          "peak_gzserver_rss_mib": 435.6953125,
+          "peak_client_rss_mib": 66.9609375
+        },
+        "reduced_off": {
+          "active_rtf": 8.867765204789762,
+          "end_to_end_rtf": 8.603227691342896,
+          "active_wall_us_per_step": 112.7679834666651,
+          "end_to_end_wall_us_per_step": 116.23544510001314,
+          "gzserver_cpu_us_per_step": 146.9999999999999,
+          "peak_gzserver_rss_mib": 426.85546875,
+          "peak_client_rss_mib": 67.0234375
+        }
+      },
+      "deltas": {
+        "reduced_minus_original_on": {
+          "active_rtf": 0.08861974817133755,
+          "end_to_end_rtf": 0.08714793003035348,
+          "active_wall_us_per_step": -40.82635636667271,
+          "end_to_end_wall_us_per_step": -41.46313899998404,
+          "gzserver_cpu_us_per_step": -38.000000000000455,
+          "peak_gzserver_rss_mib": -8.63671875,
+          "peak_client_rss_mib": -0.21484375
+        },
+        "reduced_minus_original_off": {
+          "active_rtf": -0.17671708945918319,
+          "end_to_end_rtf": 0.01322805856235476,
+          "active_wall_us_per_step": 2.2033355999913766,
+          "end_to_end_wall_us_per_step": -0.17899526665132726,
+          "gzserver_cpu_us_per_step": -2.0000000000003126,
+          "peak_gzserver_rss_mib": -8.83984375,
+          "peak_client_rss_mib": 0.0625
+        },
+        "lidar_on_minus_off_original": {
+          "active_rtf": -7.6148132678501845,
+          "end_to_end_rtf": -7.183154458048657,
+          "active_wall_us_per_step": 588.8979420999931,
+          "end_to_end_wall_us_per_step": 594.3958307000003,
+          "gzserver_cpu_us_per_step": 619.3333333333335,
+          "peak_gzserver_rss_mib": 1277.3984375,
+          "peak_client_rss_mib": 1.73828125
+        },
+        "lidar_on_minus_off_reduced": {
+          "active_rtf": -7.3494764302196645,
+          "end_to_end_rtf": -7.1092345865806585,
+          "active_wall_us_per_step": 545.868250133329,
+          "end_to_end_wall_us_per_step": 553.1116869666675,
+          "gzserver_cpu_us_per_step": 583.3333333333334,
+          "peak_gzserver_rss_mib": 1277.6015625,
+          "peak_client_rss_mib": 1.4609375
+        }
+      },
+      "measured_behaviour": {
+        "original_on": {
+          "max_travel_m": 0.7065170322886776,
+          "settled_after_last_nonzero_s": 0.5999999999999979
+        },
+        "reduced_on": {
+          "max_travel_m": 0.7065122528031603,
+          "settled_after_last_nonzero_s": 0.3999999999999986
+        },
+        "original_off": {
+          "max_travel_m": 0.7063699801716296,
+          "settled_after_last_nonzero_s": 0.5999999999999979
+        },
+        "reduced_off": {
+          "max_travel_m": 0.7062832117777359,
+          "settled_after_last_nonzero_s": 0.5999999999999979
+        }
+      }
+    }
+  },
+  "interpretation": "Fixed-seed common successful pairs. Ratios use sums. Full-run failures and missing attempts are listed separately. Differences subtract the second named condition from the first. Steps are simulated elapsed time divided by 1 ms. Active wall and gzserver process CPU per step include enabled sensors, contact, communications and scheduling; these are not solver-only timers. End-to-end includes reset/observation/command overhead. Peak RSS is sampled. A few serial pairs show observed differences and are sensitive to warm-up and changing host load."
+}

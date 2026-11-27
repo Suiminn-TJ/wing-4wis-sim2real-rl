@@ -1,0 +1,41 @@
+{
+  "scene": "flat-reference",
+  "spawn": [
+    "0",
+    "0",
+    "0.06"
+  ],
+  "argv": [
+    "ros2",
+    "launch",
+    "wing_nav_chassis_sim",
+    "chassis.launch.py",
+    "gui:=false",
+    "world:=/home/wingrl/wing_mode_rl_ws/src/wing_nav_chassis_sim/worlds/flat.world",
+    "enable_lidar:=true",
+    "chassis_config:=/home/wingrl/wing_mode_rl_ws/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+    "x:=0",
+    "y:=0",
+    "z:=0.06"
+  ],
+  "display": ":99",
+  "cold_start_wall_s": 5.262237086000141,
+  "bench_argv": [
+    "/home/wingrl/.local/wing-sim/bin/python",
+    "/home/wingrl/wing_mode_rl_ws/bench/run_benchmark.py",
+    "--output",
+    "/home/wingrl/wing_mode_rl_ws/evidence/runs/flat-stock-01/episodes.jsonl",
+    "--episodes",
+    "1",
+    "--warmup",
+    "0",
+    "--duration",
+    "12.0",
+    "--spawn",
+    "0",
+    "0",
+    "0.06"
+  ],
+  "launch_exit": 0,
+  "client_exit": 0
+}

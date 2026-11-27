@@ -1,0 +1,31 @@
+{
+  "kind": "summary",
+  "planned": 50,
+  "attempted": 50,
+  "passed": 50,
+  "warmup_attempts": 3,
+  "warmup_failures": 0,
+  "failed": 0,
+  "valid_sim_s": 1500.0,
+  "active_wall_s": 1011.1608911930005,
+  "total_wall_s": 1029.136359053999,
+  "active_rtf": 1.4834434490739168,
+  "end_to_end_rtf": 1.4575328009777317,
+  "per_episode_e2e_median": 1.4600439139095105,
+  "per_episode_e2e_p10": 1.418806977432961,
+  "peak_gzserver_rss_kib": 1754228,
+  "peak_bench_rss_kib": 70608,
+  "peak_system_swap_used_kib": 0,
+  "complete_lidar_50x30": true,
+  "below_1_43": 8,
+  "min_rtf": 1.3363615052217868,
+  "max_rtf": 1.524999610809954,
+  "cloud_finite_min": 10294,
+  "cloud_finite_max": 10459,
+  "lidar_hz": [
+    10.0,
+    10.0
+  ],
+  "max_displacement_m": 0.7380507915286831,
+  "mean_gzserver_cpu_us_per_1ms_step": 758.2466666666668
+}

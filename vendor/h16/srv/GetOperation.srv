@@ -1,0 +1,6 @@
+uint64 operation_id
+---
+uint8 progress
+# 查询时 SDK 已锁存故障并撤销运动；停车仍需核对实测反馈。
+bool fault_latched
+string message
