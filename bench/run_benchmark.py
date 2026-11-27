@@ -7,7 +7,10 @@ import random
 import time
 from pathlib import Path
 
-from summarize_benchmark import summarize
+if __package__:
+    from .summarize_benchmark import summarize
+else:
+    from summarize_benchmark import summarize
 
 
 def motion(fraction, variant):
@@ -286,7 +289,9 @@ class Bench:
         self.variant = (rng.uniform(.95, 1.05), rng.choice((-1, 1)))
         t0 = time.monotonic()
         busy = cpu_start = None
-        self.gz_pids = gzserver_pids()
+        self.gz_pids = [self.args.gzserver_pid] if self.args.gzserver_pid else gzserver_pids()
+        if len(self.gz_pids) != 1 or Path(f"/proc/{self.gz_pids[0]}/comm").read_text().strip() != "gzserver":
+            raise RuntimeError("Cannot attribute resources to one live gzserver")
         self.record = r = dict(kind="episode", number=number, warmup=warmup, seed=seed, variant=self.variant,
                                ok=False, sim_s=0., active_wall_s=0., sensors={}, dropped_stamp={},
                                phase_peaks={}, max_travel_m=0., gzserver_rss_kib=0, bench_rss_kib=0,
@@ -355,7 +360,9 @@ class Bench:
             self.command()
             self.epoch, self.active = False, None
             self.sample_resources()
-            r["total_wall_s"] = time.monotonic() - t0
+            r["wall_start_monotonic"] = t0
+            r["wall_end_monotonic"] = time.monotonic()
+            r["total_wall_s"] = r["wall_end_monotonic"] - t0
         return r
 
 
@@ -367,6 +374,9 @@ def main():
     p.add_argument("--duration", type=float, default=30., help="simulated seconds, minimum 8")
     p.add_argument("--spawn", type=float, nargs=3, default=(-42., -94., 4.25), metavar=("X", "Y", "Z"))
     p.add_argument("--radius", type=float, default=1., help="maximum allowed XY distance from spawn in m")
+    p.add_argument("--gzserver-pid", type=int)
+    p.add_argument("--cohort", type=Path)
+    p.add_argument("--worker", type=int, default=0)
     p.add_argument("--seed", type=int, default=20261127)
     p.add_argument("--reset-timeout", type=float, default=40., help="wall s per reset/readiness")
     p.add_argument("--wall-timeout", type=float, default=180., help="wall s per rollout")
@@ -395,7 +405,15 @@ def main():
         bench = Bench(node, args)
         try:
             consecutive_failures = 0
+            if args.cohort:
+                if __package__:
+                    from .cohort_sync import isolate, formal_barrier
+                else:
+                    from cohort_sync import isolate, formal_barrier
+                isolate(bench, args.cohort, args.worker)
             for warmup, count in [(True, args.warmup), (False, args.episodes)]:
+                if args.cohort and not warmup:
+                    formal_barrier(bench, args.cohort, args.worker)
                 for i in range(count):
                     row = bench.episode(i, warmup)
                     records.append(row)

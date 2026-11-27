@@ -1,0 +1,1 @@
+{"instances": 2, "stage": "quick", "episodes": 6, "warmup_per_worker": 1, "seed": 20261127, "sizes": [3, 3], "duration": 30.0, "min_available_kib": 2097152}

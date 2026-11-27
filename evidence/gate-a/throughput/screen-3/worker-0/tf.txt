@@ -1,0 +1,32 @@
+[INFO] [1795793741.706660127] [tf2_echo]: Waiting for transform world ->  robot1/velodyne_base_link: Invalid frame ID "world" passed to canTransform argument target_frame - frame does not exist
+At time 14.1000000
+- Translation: [-42.491, -94.537, 4.437]
+- Rotation: in Quaternion (xyzw) [-0.007, 0.000, 0.199, 0.980]
+- Rotation: in RPY (radian) [-0.013, 0.004, 0.400]
+- Rotation: in RPY (degree) [-0.760, 0.201, 22.921]
+- Matrix:
+  0.921 -0.389 -0.002 -42.491
+  0.389  0.921  0.014 -94.537
+ -0.004 -0.013  1.000  4.437
+  0.000  0.000  0.000  1.000
+At time 18.941000000
+- Translation: [-42.491, -94.538, 4.437]
+- Rotation: in Quaternion (xyzw) [-0.007, 0.000, 0.199, 0.980]
+- Rotation: in RPY (radian) [-0.013, 0.004, 0.400]
+- Rotation: in RPY (degree) [-0.760, 0.201, 22.921]
+- Matrix:
+  0.921 -0.389 -0.002 -42.491
+  0.389  0.921  0.014 -94.538
+ -0.004 -0.013  1.000  4.437
+  0.000  0.000  0.000  1.000
+At time 23.781000000
+- Translation: [-42.491, -94.538, 4.437]
+- Rotation: in Quaternion (xyzw) [-0.007, 0.000, 0.199, 0.980]
+- Rotation: in RPY (radian) [-0.013, 0.004, 0.400]
+- Rotation: in RPY (degree) [-0.760, 0.201, 22.922]
+- Matrix:
+  0.921 -0.389 -0.002 -42.491
+  0.389  0.921  0.014 -94.538
+ -0.004 -0.013  1.000  4.437
+  0.000  0.000  0.000  1.000
+[INFO] [1795793746.557930147] [rclcpp]: signal_handler(SIGINT/SIGTERM)

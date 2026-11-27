@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /home/wingrl/wing_gate_a/evidence/gate-a/throughput/resources-3/worker-1/roslog/2026-11-28-00-10-29-541372-LAPTOP-OK3SVJ07-3776
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [3784]
+[INFO] [robot_state_publisher-2]: process started with pid [3790]
+[INFO] [static_transform_publisher-3]: process started with pid [3808]
+[INFO] [spawn_entity.py-4]: process started with pid [3814]
+[static_transform_publisher-3] [INFO] [1795795829.755078170] [world_to_robot1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'world' to 'robot1/odom'
+[robot_state_publisher-2] [WARN] [1795795829.786711833] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795795829.786760596] [robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795795829.788763655] [robot1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795795829.788787463] [robot1.robot_state_publisher]: got segment fl_steer_link
+[robot_state_publisher-2] [INFO] [1795795829.788792079] [robot1.robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1795795829.788795750] [robot1.robot_state_publisher]: got segment fr_steer_link
+[robot_state_publisher-2] [INFO] [1795795829.788799336] [robot1.robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1795795829.788802954] [robot1.robot_state_publisher]: got segment imu_link1
+[robot_state_publisher-2] [INFO] [1795795829.788806625] [robot1.robot_state_publisher]: got segment rl_steer_link
+[robot_state_publisher-2] [INFO] [1795795829.788810434] [robot1.robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1795795829.788813744] [robot1.robot_state_publisher]: got segment rr_steer_link
+[robot_state_publisher-2] [INFO] [1795795829.788817097] [robot1.robot_state_publisher]: got segment rr_wheel_link
+[robot_state_publisher-2] [INFO] [1795795829.788820449] [robot1.robot_state_publisher]: got segment velodyne_base_link
+[spawn_entity.py-4] [INFO] [1795795830.012971818] [spawn_robot1]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795795830.013393645] [spawn_robot1]: Loading entity published on topic /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795795830.015428113] [spawn_robot1]: Waiting for entity xml on /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795795830.026956214] [spawn_robot1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795795830.027228930] [spawn_robot1]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795795830.781153552] [spawn_robot1]: Calling service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795795834.812193237] [spawn_robot1]: Spawn status: SpawnEntity: Successfully spawned entity [robot1]
+[gzserver-1] [INFO] [1795795834.820967248] [robot1.chassis_lidar_ros]: Velodyne laser plugin missing <min_intensity>, defaults to no clipping
+[gzserver-1] [INFO] [1795795834.822851989] [robot1.chassis_lidar_ros]: Velodyne laser plugin ready
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 3814]
+[gzserver-1] [INFO] [1795795835.136399768] [robot1.wing_nav_chassis]: Four-steer simulation: /robot1/cmd_vel -> /robot1/odom; truth odometry, no hardware SDK
+[robot_state_publisher-2] [WARN] [1795795844.428600374] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795795868.363720858] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[robot_state_publisher-2] [WARN] [1795795890.437612316] [robot1.robot_state_publisher]: Moved backwards in time, re-publishing joint transforms!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[static_transform_publisher-3] [INFO] [1795795912.463570428] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795795912.463571809] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[ERROR] [static_transform_publisher-3]: process has died [pid 3808, exit code -2, cmd '/home/wingrl/.local/wing-sim/lib/tf2_ros/static_transform_publisher --frame-id world --child-frame-id robot1/odom --ros-args -r __node:=world_to_robot1_odom --params-file /tmp/launch_params_0hy1ls4k'].
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795795912.470071840] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 3790]
+[INFO] [gzserver-1]: process has finished cleanly [pid 3784]

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "dock-30-omni-parallel-207",
+    "start_t": 2.041,
+    "end_t": 6.101,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-207",
+    "start_t": 7.921,
+    "end_t": 19.721,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-207",
+    "start_t": 21.561,
+    "end_t": 28.181,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-207",
+    "start_t": 29.981,
+    "end_t": 44.981,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-207",
+    "start_t": 46.821,
+    "end_t": 64.361,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-207",
+    "start_t": 66.201,
+    "end_t": 85.581,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-207",
+    "start_t": 87.421,
+    "end_t": 103.161,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-207",
+    "start_t": 104.981,
+    "end_t": 120.741,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-208",
+    "start_t": 122.561,
+    "end_t": 147.141,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-208",
+    "start_t": 148.961,
+    "end_t": 155.641,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-208",
+    "start_t": 157.461,
+    "end_t": 168.841,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-208",
+    "start_t": 170.641,
+    "end_t": 175.301,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-208",
+    "start_t": 177.141,
+    "end_t": 192.761,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-208",
+    "start_t": 194.581,
+    "end_t": 210.301,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-208",
+    "start_t": 212.141,
+    "end_t": 232.081,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-208",
+    "start_t": 233.901,
+    "end_t": 251.341,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-209",
+    "start_t": 253.141,
+    "end_t": 258.581,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-209",
+    "start_t": 260.381,
+    "end_t": 272.381,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-209",
+    "start_t": 274.181,
+    "end_t": 282.081,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-209",
+    "start_t": 283.881,
+    "end_t": 296.921,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-209",
+    "start_t": 298.721,
+    "end_t": 316.421,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-209",
+    "start_t": 318.221,
+    "end_t": 337.581,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-209",
+    "start_t": 339.381,
+    "end_t": 355.021,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-209",
+    "start_t": 356.821,
+    "end_t": 372.321,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-210",
+    "start_t": 374.121,
+    "end_t": 387.601,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-210",
+    "start_t": 389.421,
+    "end_t": 396.141,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-210",
+    "start_t": 397.941,
+    "end_t": 411.421,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-210",
+    "start_t": 413.221,
+    "end_t": 418.401,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-210",
+    "start_t": 420.221,
+    "end_t": 435.981,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-210",
+    "start_t": 437.801,
+    "end_t": 452.961,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-210",
+    "start_t": 454.761,
+    "end_t": 474.161,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-210",
+    "start_t": 475.981,
+    "end_t": 493.021,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  }
+]

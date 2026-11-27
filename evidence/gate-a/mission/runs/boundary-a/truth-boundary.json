@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "private_positive": {
+    "odom": 126,
+    "dynamic_truth": 91,
+    "world_odom": 1,
+    "self_echo": 127,
+    "entity_pose_read": true,
+    "domain": 91,
+    "reset_service": true,
+    "model_state_services": [
+      "/gate_private/get_entity_state"
+    ],
+    "gazebo_transport": true,
+    "scorer_path_visible": true,
+    "network_namespace": "net:[4026531833]",
+    "ipc_namespace": "ipc:[4026532201]"
+  },
+  "policy_negative": {
+    "odom": 0,
+    "dynamic_truth": 0,
+    "world_odom": 0,
+    "self_echo": 374,
+    "entity_pose_read": false,
+    "domain": 91,
+    "reset_service": false,
+    "model_state_services": [],
+    "gazebo_transport": false,
+    "scorer_path_visible": false,
+    "network_namespace": "net:[4026532228]",
+    "ipc_namespace": "ipc:[4026532226]"
+  }
+}

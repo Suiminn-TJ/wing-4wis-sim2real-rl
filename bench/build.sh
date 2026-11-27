@@ -4,12 +4,17 @@ cd "$(dirname "$0")/.."
 : "${CONDA_PREFIX:?Activate the RoboStack wing-sim environment}"
 export PATH="$CONDA_PREFIX/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export CMAKE_BUILD_PARALLEL_LEVEL=2
-mkdir -p evidence/environment build
-colcon build --build-base build/colcon --base-paths src --packages-select wing_nav_chassis_sim --executor sequential \
-    --cmake-args "-DCHASSIS_SDK_SOURCE_DIR=$PWD/vendor/chassis_sdk" -DCMAKE_BUILD_TYPE=Release \
-    > evidence/environment/colcon-build.log 2>&1 || { tail -n 12 evidence/environment/colcon-build.log; exit 1; }
-grep -E 'Finished|Summary' evidence/environment/colcon-build.log
-source install/local_setup.bash
+build_evidence="${WING_BUILD_EVIDENCE:-evidence/environment}"
+mkdir -p "$build_evidence" build
+package_src="${WING_BARE_SRC:-src}"
+sdk_src="${WING_BARE_SDK:-$PWD/vendor/chassis_sdk}"
+install_base="${WING_BARE_INSTALL:-$PWD/install}"
+colcon --log-base "${WING_BARE_LOG_BASE:-log}" build --build-base "${WING_BARE_BUILD_BASE:-build/colcon}" --install-base "$install_base" \
+    --base-paths "$package_src" --packages-select wing_nav_chassis_sim --executor sequential \
+    --cmake-args "-DCHASSIS_SDK_SOURCE_DIR=$sdk_src" -DCMAKE_BUILD_TYPE=Release \
+    > "$build_evidence/colcon-build.log" 2>&1 || { tail -n 12 "$build_evidence/colcon-build.log"; exit 1; }
+grep -E 'Finished|Summary' "$build_evidence/colcon-build.log"
+source "$install_base/local_setup.bash"
 python - <<'PY'
 import os, shlex, subprocess
 flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "gazebo"], text=True)
@@ -24,10 +29,10 @@ PY
     ros2 pkg prefix velodyne_gazebo_plugins
     python --version
     cmake --version
-    ldd install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so
-} > evidence/environment/build-runtime.txt
-if grep -q 'not found' evidence/environment/build-runtime.txt; then
-    cat evidence/environment/build-runtime.txt
+    ldd "$install_base/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so"
+} > "$build_evidence/build-runtime.txt"
+if grep -q 'not found' "$build_evidence/build-runtime.txt"; then
+    cat "$build_evidence/build-runtime.txt"
     exit 1
 fi
-head -n 8 evidence/environment/build-runtime.txt
+head -n 8 "$build_evidence/build-runtime.txt"

@@ -1,0 +1,55 @@
+{
+  "rule": "repeat every method in a cell if any has no cloud, no finite XYZ on its last cloud, or <95% recent gyroscope samples; independent of time and success",
+  "comparisons": [
+    {
+      "id": "dock-30-omni-parallel-201",
+      "original": {
+        "run": "m1-pairs0",
+        "elapsed_s": 4.02,
+        "samples": 202,
+        "gyro_samples": 9,
+        "clouds": 0,
+        "last_cloud_xyz": 0,
+        "success": true,
+        "reason": "success",
+        "trace": "runs/m1-pairs0/traces/dock-30-omni-parallel-201.csv.gz"
+      },
+      "retest": {
+        "run": "m1-sensors",
+        "elapsed_s": 4.039999999999999,
+        "samples": 203,
+        "gyro_samples": 203,
+        "clouds": 40,
+        "last_cloud_xyz": 10366,
+        "success": true,
+        "reason": "success",
+        "trace": "runs/m1-sensors/traces/dock-30-omni-parallel-201.csv.gz"
+      }
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-201",
+      "original": {
+        "run": "m1-pairs0",
+        "elapsed_s": 12.079999999999998,
+        "samples": 605,
+        "gyro_samples": 605,
+        "clouds": 120,
+        "last_cloud_xyz": 10364,
+        "success": true,
+        "reason": "success",
+        "trace": "runs/m1-pairs0/traces/dock-30-turn_drive-parallel-201.csv.gz"
+      },
+      "retest": {
+        "run": "m1-sensors",
+        "elapsed_s": 17.14,
+        "samples": 858,
+        "gyro_samples": 858,
+        "clouds": 171,
+        "last_cloud_xyz": 10356,
+        "success": true,
+        "reason": "success",
+        "trace": "runs/m1-sensors/traces/dock-30-turn_drive-parallel-201.csv.gz"
+      }
+    }
+  ]
+}

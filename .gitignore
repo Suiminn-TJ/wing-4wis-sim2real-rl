@@ -8,3 +8,6 @@ __pycache__/
 /evidence/scene/wing-original.world
 /evidence/scene/wing-reduced.world
 /evidence/scene/c919-collision-reduced.stl
+/evidence/gate-a/**/roslog/
+/evidence/gate-a/**/gzlog/
+/evidence/gate-a/throughput/wing-original.world

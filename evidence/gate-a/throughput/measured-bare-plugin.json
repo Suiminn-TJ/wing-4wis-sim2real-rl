@@ -1,0 +1,30 @@
+{
+  "source_commit": "8a4204e45063421d68053e10876ddd5f95643f69",
+  "plugin_source_path": "src/wing_nav_chassis_sim",
+  "sdk_path": "vendor/chassis_sdk",
+  "measured_plugin_path": "/home/wingrl/wing_gate_a/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+  "measured_plugin_bytes": 1332384,
+  "measured_plugin_sha256": "b670ea2503722c390c50cc29675edc2c7c959b10722b5106023721d68a606a37",
+  "world_sha256": "ad20d24b1de549a06dfc36107f18184f14844b98940e37dda40e4abf68cfcaa0",
+  "world": "evidence/gate-a/throughput/wing-original.world",
+  "formal_process_mappings": [
+    {
+      "worker": "worker-0",
+      "gzserver_pid": 4514,
+      "map_record": "7b4e78012000-7b4e78087000 r--p 00000000 08:30 228632                     /home/wingrl/wing_gate_a/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+      "mapped_inode": 228632
+    },
+    {
+      "worker": "worker-1",
+      "gzserver_pid": 4543,
+      "map_record": "78982c113000-78982c188000 r--p 00000000 08:30 228632                     /home/wingrl/wing_gate_a/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+      "mapped_inode": 228632
+    },
+    {
+      "worker": "worker-2",
+      "gzserver_pid": 4504,
+      "map_record": "792b0beba000-792b0bf2f000 r--p 00000000 08:30 228632                     /home/wingrl/wing_gate_a/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+      "mapped_inode": 228632
+    }
+  ]
+}

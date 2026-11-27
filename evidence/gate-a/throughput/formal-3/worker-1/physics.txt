@@ -1,0 +1,1 @@
+engine=ODE step=0.001 update_rate=0 sim_enabled=1 contacts_samples=3458 four_same_sample=3457 fl=3457 fr=3457 rl=3457 rr=3457

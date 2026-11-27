@@ -1,0 +1,16 @@
+[
+  {
+    "id": "historical-fr-zero",
+    "start_t": 20.541,
+    "end_t": 22.541,
+    "angle": -30,
+    "keep_pose": true
+  },
+  {
+    "id": "historical-four",
+    "start_t": 23.581,
+    "end_t": 25.581,
+    "angle": -30,
+    "keep_pose": true
+  }
+]

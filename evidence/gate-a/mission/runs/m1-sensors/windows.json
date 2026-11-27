@@ -1,0 +1,18 @@
+[
+  {
+    "id": "dock-30-omni-parallel-201",
+    "start_t": 2.361,
+    "end_t": 6.401,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-201",
+    "start_t": 8.241,
+    "end_t": 25.381,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  }
+]

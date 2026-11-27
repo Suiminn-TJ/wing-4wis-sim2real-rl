@@ -1,0 +1,194 @@
+[
+  {
+    "id": "dock-30-omni-parallel-201",
+    "start_t": 2.041,
+    "end_t": 6.061,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-201",
+    "start_t": 7.881,
+    "end_t": 19.961,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-201",
+    "start_t": 21.761,
+    "end_t": 28.921,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-201",
+    "start_t": 30.741,
+    "end_t": 45.681,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-201",
+    "start_t": 47.481,
+    "end_t": 64.321,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-201",
+    "start_t": 66.141,
+    "end_t": 85.381,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-201",
+    "start_t": 87.201,
+    "end_t": 102.781,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-201",
+    "start_t": 104.621,
+    "end_t": 120.421,
+    "angle": -30,
+    "keep_pose": true,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-202",
+    "start_t": 122.261,
+    "end_t": 149.261,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-202",
+    "start_t": 151.081,
+    "end_t": 159.381,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-202",
+    "start_t": 161.181,
+    "end_t": 179.801,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-202",
+    "start_t": 181.641,
+    "end_t": 187.241,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-202",
+    "start_t": 189.081,
+    "end_t": 204.401,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-202",
+    "start_t": 206.241,
+    "end_t": 222.561,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-202",
+    "start_t": 224.361,
+    "end_t": 244.201,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-202",
+    "start_t": 246.021,
+    "end_t": 263.641,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-203",
+    "start_t": 265.441,
+    "end_t": 269.661,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-203",
+    "start_t": 271.481,
+    "end_t": 286.321,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-203",
+    "start_t": 288.121,
+    "end_t": 297.301,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-203",
+    "start_t": 299.101,
+    "end_t": 313.921,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-203",
+    "start_t": 315.721,
+    "end_t": 332.921,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-203",
+    "start_t": 334.721,
+    "end_t": 354.261,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-203",
+    "start_t": 356.061,
+    "end_t": 371.821,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-203",
+    "start_t": 373.621,
+    "end_t": 389.461,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  }
+]

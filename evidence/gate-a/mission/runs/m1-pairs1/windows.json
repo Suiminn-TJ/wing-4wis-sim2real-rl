@@ -1,0 +1,194 @@
+[
+  {
+    "id": "dock-30-turn_drive-diagonal-204",
+    "start_t": 2.001,
+    "end_t": 14.801,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-204",
+    "start_t": 16.601,
+    "end_t": 24.101,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-204",
+    "start_t": 25.901,
+    "end_t": 37.921,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-204",
+    "start_t": 39.741,
+    "end_t": 44.461,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-204",
+    "start_t": 46.301,
+    "end_t": 62.141,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-204",
+    "start_t": 63.981,
+    "end_t": 79.621,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-204",
+    "start_t": 81.461,
+    "end_t": 100.701,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-204",
+    "start_t": 102.541,
+    "end_t": 119.661,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-205",
+    "start_t": 121.481,
+    "end_t": 126.481,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-205",
+    "start_t": 128.321,
+    "end_t": 141.861,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-205",
+    "start_t": 143.681,
+    "end_t": 151.181,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-205",
+    "start_t": 153.021,
+    "end_t": 166.421,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-205",
+    "start_t": 168.241,
+    "end_t": 184.801,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-205",
+    "start_t": 186.641,
+    "end_t": 206.401,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-205",
+    "start_t": 208.241,
+    "end_t": 223.741,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-205",
+    "start_t": 225.581,
+    "end_t": 241.461,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-diagonal-206",
+    "start_t": 243.301,
+    "end_t": 257.421,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-diagonal-206",
+    "start_t": 259.221,
+    "end_t": 266.701,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-turn_drive-parallel-206",
+    "start_t": 268.501,
+    "end_t": 280.701,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "dock-30-omni-parallel-206",
+    "start_t": 282.501,
+    "end_t": 287.301,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-diagonal-206",
+    "start_t": 289.101,
+    "end_t": 305.021,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-diagonal-206",
+    "start_t": 306.821,
+    "end_t": 322.261,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-center-parallel-206",
+    "start_t": 324.061,
+    "end_t": 343.081,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  },
+  {
+    "id": "turn-30-pivot-parallel-206",
+    "start_t": 344.881,
+    "end_t": 361.381,
+    "angle": -30,
+    "keep_pose": false,
+    "checkpoints": false
+  }
+]

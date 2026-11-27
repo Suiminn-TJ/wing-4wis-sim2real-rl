@@ -1,0 +1,202 @@
+{
+  "description": "Original STL; XY registration plus CAD upper-skin projection. A clean height query is geometric support only.",
+  "-30": {
+    "angle_deg": -30,
+    "waypoints": [
+      [
+        -42.49,
+        -94.54,
+        4.183217847664747
+      ],
+      [
+        -42.07966679003209,
+        -94.86928203230276,
+        4.181659831981607
+      ],
+      [
+        -38.161539030917346,
+        -91.84288568297004,
+        4.17419198068718
+      ],
+      [
+        -37.21793032464094,
+        -92.46850746123495,
+        4.214101919292387
+      ],
+      [
+        -41.35328240239904,
+        -95.53114736709749,
+        4.147362437817662
+      ]
+    ],
+    "entry": [
+      -43.00961524227066,
+      -94.24000000000001,
+      4.175559132051728
+    ],
+    "post": [
+      -36.728095878030075,
+      -92.45577109937491,
+      0.12,
+      0.4
+    ],
+    "post_base_z": 4.2180614135907,
+    "post_base_surface_range_m": [
+      4.216597448832902,
+      4.219458236247116
+    ],
+    "footprint_m": [
+      0.5,
+      0.4
+    ],
+    "grid_pitch_m": 0.05,
+    "grid_clearance_deduction_m": 0.035355339059327376,
+    "approach": {
+      "stations": 13,
+      "four_footprint_queries": 52,
+      "wing_z_range_m": [
+        4.175559132051728,
+        4.183217847664747
+      ],
+      "min_fixed_edge_m": 2.1546969867804733,
+      "min_fixed_post_m": 5.693583222053492,
+      "max_abs_fixed_twist_mm": 3.489687433360089,
+      "worst_fixed": {
+        "x": -43.00961524227066,
+        "y": -94.24000000000001,
+        "segment": 0,
+        "f": 0.0
+      }
+    },
+    "route": {
+      "stations": 238,
+      "four_footprint_queries": 952,
+      "wing_z_range_m": [
+        4.147362437817662,
+        4.214101919292387
+      ],
+      "min_fixed_edge_m": 0.7388305902731773,
+      "min_fixed_post_m": 0.05691992190523412,
+      "max_abs_fixed_twist_mm": 5.497520821721835,
+      "worst_fixed": {
+        "x": -40.87149381081557,
+        "y": -95.17433495088049,
+        "segment": 3,
+        "f": 0.883495145631068
+      }
+    }
+  },
+  "-40": {
+    "angle_deg": -40,
+    "waypoints": [
+      [
+        -42.49,
+        -94.54,
+        4.183217847664747
+      ],
+      [
+        -42.14307989835306,
+        -94.93553311248652,
+        4.1816455910389925
+      ],
+      [
+        -37.75894909292503,
+        -92.6354902692123,
+        4.20774399369939
+      ],
+      [
+        -36.93831400487864,
+        -93.41546337917642,
+        4.187437329157601
+      ],
+      [
+        -41.54266263099301,
+        -95.71347855084059,
+        4.139706275758168
+      ]
+    ],
+    "entry": [
+      -43.00961524227066,
+      -94.24000000000001,
+      4.175559132051728
+    ],
+    "post": [
+      -36.45370959813672,
+      -93.48797937028395,
+      0.12,
+      0.4
+    ],
+    "post_base_z": 4.170435649203852,
+    "post_base_surface_range_m": [
+      4.158824070741105,
+      4.1811016647782475
+    ],
+    "footprint_m": [
+      0.5,
+      0.4
+    ],
+    "grid_pitch_m": 0.05,
+    "grid_clearance_deduction_m": 0.035355339059327376,
+    "approach": {
+      "stations": 13,
+      "four_footprint_queries": 52,
+      "wing_z_range_m": [
+        4.175559132051728,
+        4.183217847664747
+      ],
+      "min_fixed_edge_m": 2.1546969867804733,
+      "min_fixed_post_m": 5.68720029321003,
+      "max_abs_fixed_twist_mm": 3.489687433360089,
+      "worst_fixed": {
+        "x": -43.00961524227066,
+        "y": -94.24000000000001,
+        "segment": 0,
+        "f": 0.0
+      }
+    },
+    "route": {
+      "stations": 238,
+      "four_footprint_queries": 952,
+      "wing_z_range_m": [
+        4.139706275758168,
+        4.209499350515372
+      ],
+      "min_fixed_edge_m": 0.5758637359292484,
+      "min_fixed_post_m": 0.056919921905232984,
+      "max_abs_fixed_twist_mm": 6.093609921808962,
+      "worst_fixed": {
+        "x": -38.41349366178907,
+        "y": -94.15172066718533,
+        "segment": 3,
+        "f": 0.32038834951456313
+      }
+    }
+  },
+  "camera": {
+    "tag_world_xyz": [
+      -42.0656,
+      -94.785,
+      4.1819
+    ],
+    "tag_axis_yaw_rad": -0.5235987755982988,
+    "world_tag_surface_z": 4.181912671314374,
+    "seed": 20261127,
+    "aligned_delivered": 200,
+    "aligned_valid": 189,
+    "aligned_mean_x_m": 0.4900085296836921,
+    "aligned_mean_y_m": -0.0005323196271202881,
+    "aligned_sd_x_m": 0.009840235828928068,
+    "aligned_sd_y_m": 0.010476753777543302,
+    "delay_s": [
+      0.0600478909170743,
+      0.09954446637734904
+    ],
+    "entry_valid": 0,
+    "burst_dropped": 3,
+    "identical_replay": true
+  },
+  "historic_contact_reference": {
+    "wing-smoke-01": "engine=ODE step=0.001 update_rate=0 sim_enabled=1 contacts_samples=16600 four_same_sample=0 fl=16600 fr=0 rl=16600 rr=16599",
+    "wing-supported-01": "engine=ODE step=0.001 update_rate=0 sim_enabled=1 contacts_samples=16362 four_same_sample=16362 fl=16362 fr=16362 rl=16362 rr=16362"
+  }
+}

@@ -1,0 +1,70 @@
+Starting >>> wing_nav_chassis_sim
+--- stderr: wing_nav_chassis_sim
+CMake Warning (policy) at /home/wingrl/.local/wing-sim/share/cmake-4.5/Modules/FindPkgConfig.cmake:1075 (_pkgconfig_set):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "_pkgconfig_set" called with arguments containing backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "-L/home/wingrl/.local/wing-sim/lib;-lassimp;-lstdc++;-loptimized\;/home/wingrl/.local/wing-sim/lib/libz.so\;debug\;/home/wingrl/.local/wing-sim/lib/libz.so"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "-L/home/wingrl/.local/wing-sim/lib;-lassimp;-lstdc++;-loptimized\\;/home/wingrl/.local/wing-sim/lib/libz.so\\;debug\\;/home/wingrl/.local/wing-sim/lib/libz.so"
+
+  so that argument parsing will preserve the original values.
+Call Stack (most recent call first):
+  /home/wingrl/.local/wing-sim/share/cmake-4.5/Modules/FindPkgConfig.cmake:1143 (_pkgconfig_parse_flags)
+  /home/wingrl/.local/wing-sim/share/cmake-4.5/Modules/FindPkgConfig.cmake:1283 (_pkgconfig_get_combined_flags)
+  /home/wingrl/.local/wing-sim/share/cmake-4.5/Modules/FindPkgConfig.cmake:1302 (_pkg_check_modules_internal)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/Findassimp.cmake:20 (pkg_check_modules)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/DARTFindassimp.cmake:9 (find_package)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/dart_dartComponent.cmake:6 (include)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/DARTConfig.cmake:73 (include)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/DARTConfig.cmake:133 (dart_traverse_components)
+  /home/wingrl/.local/wing-sim/share/dart/cmake/DARTConfig.cmake:181 (dart_package_init)
+  /home/wingrl/.local/wing-sim/lib/cmake/gazebo/gazebo-config.cmake:156 (find_package)
+  /home/wingrl/.local/wing-sim/share/gazebo_dev/cmake/gazebo_dev-extras.cmake:3 (find_package)
+  /home/wingrl/.local/wing-sim/share/gazebo_dev/cmake/gazebo_devConfig.cmake:41 (include)
+  CMakeLists.txt:4 (find_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at /home/wingrl/.local/wing-sim/lib/cmake/gazebo/gazebo-config.cmake:187 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /home/wingrl/.local/wing-sim/share/gazebo_dev/cmake/gazebo_dev-extras.cmake:3 (find_package)
+  /home/wingrl/.local/wing-sim/share/gazebo_dev/cmake/gazebo_devConfig.cmake:41 (include)
+  CMakeLists.txt:4 (find_package)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+In file included from /home/wingrl/.local/wing-sim/include/gazebo-11/gazebo/sensors/SensorTypes.hh:23,
+                 from /home/wingrl/.local/wing-sim/include/gazebo-11/gazebo/common/Plugin.hh:42,
+                 from /home/wingrl/wing_gate_a/src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp:4:
+/home/wingrl/.local/wing-sim/include/gazebo-11/gazebo/common/EnumIface.hh:180:12: warning: 'template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator' is deprecated [-Wdeprecated-declarations]
+  180 |     : std::iterator<std::bidirectional_iterator_tag, Enum>
+      |            ^~~~~~~~
+In file included from /home/wingrl/.local/wing-sim/lib/gcc/x86_64-conda-linux-gnu/15.3.0/include/c++/bits/stl_algobase.h:65,
+                 from /home/wingrl/.local/wing-sim/lib/gcc/x86_64-conda-linux-gnu/15.3.0/include/c++/array:45,
+                 from /home/wingrl/wing_gate_a/vendor/chassis_sdk/include/chassis_sdk/types.hpp:3,
+                 from /home/wingrl/wing_gate_a/vendor/chassis_sdk/include/chassis_sdk/config.hpp:3,
+                 from /home/wingrl/wing_gate_a/vendor/chassis_sdk/include/chassis_sdk/kinematics.hpp:2,
+                 from /home/wingrl/wing_gate_a/vendor/chassis_sdk/include/chassis_sdk/stream.hpp:2,
+                 from /home/wingrl/wing_gate_a/src/wing_nav_chassis_sim/src/chassis_sim_control.hpp:3,
+                 from /home/wingrl/wing_gate_a/src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp:1:
+/home/wingrl/.local/wing-sim/lib/gcc/x86_64-conda-linux-gnu/15.3.0/include/c++/bits/stl_iterator_base_types.h:129:34: note: declared here
+  129 |     struct _GLIBCXX17_DEPRECATED iterator
+      |                                  ^~~~~~~~
+---
+Finished <<< wing_nav_chassis_sim [34.2s]
+
+Summary: 1 package finished [34.4s]
+  1 package had stderr output: wing_nav_chassis_sim

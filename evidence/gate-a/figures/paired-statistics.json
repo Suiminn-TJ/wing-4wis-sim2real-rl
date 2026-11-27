@@ -1,0 +1,3196 @@
+{
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261127,
+    "confidence": 0.95,
+    "resampling_unit": "matched seed"
+  },
+  "paired_time_definition": "T(reference) - T(candidate); positive is faster for candidate",
+  "paired_clearance_definition": "min clearance(candidate) - min clearance(reference)",
+  "sensor_sensitivity_rule": "Each method needs positive frame and last valid XYZ counts, plus gyro coverage at least 0.95 per active decision sample",
+  "four_wheel_every_step_definition": "Complete 1 ms scorer coverage and four_wheel_fraction = 1 for both methods",
+  "qualified_pairs": 46,
+  "qualified_pairs_with_every_step_four_wheel_support": 0,
+  "attempted": 96,
+  "effects": [
+    {
+      "kind": "dock",
+      "block": "primary",
+      "route_angle": -30,
+      "condition": "parallel",
+      "candidate": "omni",
+      "reference": "turn_drive",
+      "expected_or_observed_seeds": 10,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 10,
+        "tie": 0,
+        "loss": 0
+      },
+      "frozen_win_fraction_all_qualified": 1.0,
+      "candidate_min_clearance_m": {
+        "n": 10,
+        "median": 2.1603216289495117,
+        "ci95": [
+          2.1594109215827233,
+          2.1640214022436015
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 10,
+        "median": 2.1573387470989247,
+        "ci95": [
+          2.1539752973203474,
+          2.1595603970946584
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 10,
+        "median": 8.020000000000007,
+        "ci95": [
+          7.0600000000000165,
+          10.779999999999973
+        ]
+      },
+      "time_saved_s": {
+        "n": 10,
+        "median": 8.020000000000007,
+        "ci95": [
+          7.0600000000000165,
+          10.779999999999973
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 10,
+        "median": 0.005243683842868219,
+        "ci95": [
+          0.000797343374577153,
+          0.009209528508295817
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 10,
+        "median": 0.005243683842868219,
+        "ci95": [
+          0.000797343374577153,
+          0.009209528508295817
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 10,
+        "median": 0.005403963082402097,
+        "ci95": [
+          0.003392485870882922,
+          0.00961890116734887
+        ]
+      }
+    },
+    {
+      "kind": "dock",
+      "block": "primary",
+      "route_angle": -30,
+      "condition": "diagonal",
+      "candidate": "omni",
+      "reference": "turn_drive",
+      "expected_or_observed_seeds": 10,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 10,
+        "tie": 0,
+        "loss": 0
+      },
+      "frozen_win_fraction_all_qualified": 1.0,
+      "candidate_min_clearance_m": {
+        "n": 10,
+        "median": 2.158750404912613,
+        "ci95": [
+          2.1560931398617567,
+          2.16381957205007
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 10,
+        "median": 2.1559379541519057,
+        "ci95": [
+          2.154018024862493,
+          2.1594490591140043
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 10,
+        "median": 6.699999999999989,
+        "ci95": [
+          5.600000000000003,
+          12.840000000000002
+        ]
+      },
+      "time_saved_s": {
+        "n": 10,
+        "median": 6.699999999999989,
+        "ci95": [
+          5.600000000000003,
+          12.840000000000002
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 10,
+        "median": 0.0027902454284693956,
+        "ci95": [
+          5.7450215553256356e-05,
+          0.006073660511892065
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 10,
+        "median": 0.0027902454284693956,
+        "ci95": [
+          5.7450215553256356e-05,
+          0.006073660511892065
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 10,
+        "median": 0.006934808227178291,
+        "ci95": [
+          0.0013800809380923873,
+          0.008959785363438222
+        ]
+      }
+    },
+    {
+      "kind": "dock",
+      "block": "stop_roll",
+      "route_angle": -30,
+      "condition": "stopped",
+      "candidate": "omni",
+      "reference": "turn_drive",
+      "expected_or_observed_seeds": 3,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 3,
+        "tie": 0,
+        "loss": 0
+      },
+      "frozen_win_fraction_all_qualified": 1.0,
+      "candidate_min_clearance_m": {
+        "n": 3,
+        "median": 2.159356470966539,
+        "ci95": [
+          2.1588050020134535,
+          2.1649442553434723
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 3,
+        "median": 2.15950308884202,
+        "ci95": [
+          2.1467040896198055,
+          2.1631114757024434
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 3,
+        "median": 9.620000000000001,
+        "ci95": [
+          7.659999999999997,
+          9.760000000000005
+        ]
+      },
+      "time_saved_s": {
+        "n": 3,
+        "median": 9.620000000000001,
+        "ci95": [
+          7.659999999999997,
+          9.760000000000005
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 3,
+        "median": 0.0018327796410289032,
+        "ci95": [
+          -0.00014661787548098104,
+          0.012100912393647967
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 3,
+        "median": 0.0018327796410289032,
+        "ci95": [
+          -0.00014661787548098104,
+          0.012100912393647967
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 3,
+        "median": 0.0016147488298319246,
+        "ci95": [
+          -0.001929594372583665,
+          0.013340470311810293
+        ]
+      }
+    },
+    {
+      "kind": "dock",
+      "block": "stop_roll",
+      "route_angle": -30,
+      "condition": "rolling",
+      "candidate": "omni",
+      "reference": "turn_drive",
+      "expected_or_observed_seeds": 3,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 3,
+        "tie": 0,
+        "loss": 0
+      },
+      "frozen_win_fraction_all_qualified": 1.0,
+      "candidate_min_clearance_m": {
+        "n": 3,
+        "median": 2.161021016468733,
+        "ci95": [
+          2.155833140479113,
+          2.1635999346528827
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 3,
+        "median": 2.160012198877547,
+        "ci95": [
+          2.1556808982001314,
+          2.16343454263791
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 3,
+        "median": 9.419999999999987,
+        "ci95": [
+          7.299999999999997,
+          13.380000000000003
+        ]
+      },
+      "time_saved_s": {
+        "n": 3,
+        "median": 9.419999999999987,
+        "ci95": [
+          7.299999999999997,
+          13.380000000000003
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 3,
+        "median": 0.00016539201497289824,
+        "ci95": [
+          0.00015224227898169573,
+          0.0010088175911859842
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 3,
+        "median": 0.00016539201497289824,
+        "ci95": [
+          0.00015224227898169573,
+          0.0010088175911859842
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 3,
+        "median": 0.003888589057701175,
+        "ci95": [
+          -0.0079422779697218,
+          0.011464951306945359
+        ]
+      }
+    },
+    {
+      "kind": "turn",
+      "block": "primary",
+      "route_angle": -30,
+      "condition": "parallel",
+      "candidate": "pivot",
+      "reference": "center",
+      "expected_or_observed_seeds": 10,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 10,
+        "tie": 0,
+        "loss": 0
+      },
+      "frozen_win_fraction_all_qualified": 1.0,
+      "candidate_min_clearance_m": {
+        "n": 10,
+        "median": 0.05119608366358884,
+        "ci95": [
+          0.05119604955299811,
+          0.051196748858255925
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 10,
+        "median": 0.050647350589732576,
+        "ci95": [
+          0.04903521020273263,
+          0.050668208225141204
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 10,
+        "median": 2.3499999999999943,
+        "ci95": [
+          2.029999999999987,
+          2.5
+        ]
+      },
+      "time_saved_s": {
+        "n": 10,
+        "median": 2.3499999999999943,
+        "ci95": [
+          2.029999999999987,
+          2.5
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 10,
+        "median": 0.0005490626849633251,
+        "ci95": [
+          0.0005281653937442427,
+          0.002160812334551787
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 10,
+        "median": -0.13476016082970488,
+        "ci95": [
+          -0.13568639407143301,
+          -0.13366940981788544
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 10,
+        "median": 0.0005490626849633251,
+        "ci95": [
+          0.0005281653937442427,
+          0.002160812334551787
+        ]
+      }
+    },
+    {
+      "kind": "turn",
+      "block": "primary",
+      "route_angle": -30,
+      "condition": "diagonal",
+      "candidate": "pivot",
+      "reference": "center",
+      "expected_or_observed_seeds": 10,
+      "excluded": {},
+      "both_four_wheel_every_step": {
+        "qualified_pairs": 0,
+        "seeds": [],
+        "time_saved_s": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        },
+        "extra_clearance_m": {
+          "n": 0,
+          "median": null,
+          "ci95": null
+        }
+      },
+      "frozen_geometry_outcomes": {
+        "win": 6,
+        "tie": 1,
+        "loss": 3
+      },
+      "frozen_win_fraction_all_qualified": 0.6,
+      "candidate_min_clearance_m": {
+        "n": 10,
+        "median": 0.048783893903407746,
+        "ci95": [
+          0.04878125778229306,
+          0.04878613783649467
+        ]
+      },
+      "reference_min_clearance_m": {
+        "n": 10,
+        "median": 0.04974467152421917,
+        "ci95": [
+          0.0497422798552529,
+          0.04974730941855918
+        ]
+      },
+      "frozen_time_advantage_s": {
+        "n": 10,
+        "median": 0.13999999999999346,
+        "ci95": [
+          -0.09999999999999432,
+          0.3800000000000239
+        ]
+      },
+      "time_saved_s": {
+        "n": 10,
+        "median": 0.13999999999999346,
+        "ci95": [
+          -0.09999999999999432,
+          0.3800000000000239
+        ]
+      },
+      "extra_clearance_m": {
+        "n": 10,
+        "median": -0.0009599831528158409,
+        "ci95": [
+          -0.0009633365967694069,
+          -0.0009583132960408053
+        ]
+      },
+      "edge_clearance_difference_m": {
+        "n": 10,
+        "median": -0.1342201479545625,
+        "ci95": [
+          -0.13423454472221308,
+          -0.1342098264682291
+        ]
+      },
+      "obstacle_clearance_difference_m": {
+        "n": 10,
+        "median": -0.0009599831528158409,
+        "ci95": [
+          -0.0009633365967694069,
+          -0.0009583132960408053
+        ]
+      }
+    }
+  ],
+  "cross_state": [
+    {
+      "kind": "dock",
+      "block": "primary",
+      "route_angle": -30,
+      "condition_order": [
+        "parallel",
+        "diagonal"
+      ],
+      "paired_seeds": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210
+      ],
+      "excluded_cross_geometry": [],
+      "both_conditions_all_four_every_step_seeds": [],
+      "time_saved_by_condition": [
+        {
+          "n": 10,
+          "median": 8.020000000000007,
+          "ci95": [
+            7.0600000000000165,
+            10.779999999999973
+          ]
+        },
+        {
+          "n": 10,
+          "median": 6.699999999999989,
+          "ci95": [
+            5.600000000000003,
+            12.840000000000002
+          ]
+        }
+      ],
+      "median_per_seed_time_gain_change_s": {
+        "n": 10,
+        "median": -1.480000000000004,
+        "ci95": [
+          -3.490000000000009,
+          2.4599999999999937
+        ]
+      },
+      "opposite_median_signs": false,
+      "bootstrap_flip": false
+    },
+    {
+      "kind": "dock",
+      "block": "stop_roll",
+      "route_angle": -30,
+      "condition_order": [
+        "stopped",
+        "rolling"
+      ],
+      "paired_seeds": [
+        501,
+        502,
+        503
+      ],
+      "excluded_cross_geometry": [],
+      "both_conditions_all_four_every_step_seeds": [],
+      "time_saved_by_condition": [
+        {
+          "n": 3,
+          "median": 9.620000000000001,
+          "ci95": [
+            7.659999999999997,
+            9.760000000000005
+          ]
+        },
+        {
+          "n": 3,
+          "median": 9.419999999999987,
+          "ci95": [
+            7.299999999999997,
+            13.380000000000003
+          ]
+        }
+      ],
+      "median_per_seed_time_gain_change_s": {
+        "n": 3,
+        "median": 1.759999999999991,
+        "ci95": [
+          -2.460000000000008,
+          3.7600000000000016
+        ]
+      },
+      "opposite_median_signs": false,
+      "bootstrap_flip": false
+    },
+    {
+      "kind": "turn",
+      "block": "primary",
+      "route_angle": -30,
+      "condition_order": [
+        "parallel",
+        "diagonal"
+      ],
+      "paired_seeds": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210
+      ],
+      "excluded_cross_geometry": [],
+      "both_conditions_all_four_every_step_seeds": [],
+      "time_saved_by_condition": [
+        {
+          "n": 10,
+          "median": 2.3499999999999943,
+          "ci95": [
+            2.029999999999987,
+            2.5
+          ]
+        },
+        {
+          "n": 10,
+          "median": 0.13999999999999346,
+          "ci95": [
+            -0.09999999999999432,
+            0.3800000000000239
+          ]
+        }
+      ],
+      "median_per_seed_time_gain_change_s": {
+        "n": 10,
+        "median": -2.11000000000001,
+        "ci95": [
+          -2.5999999999999943,
+          -1.8199999999999932
+        ]
+      },
+      "opposite_median_signs": false,
+      "bootstrap_flip": false
+    }
+  ],
+  "routes": [
+    {
+      "route_angle": -30,
+      "attempts": 2,
+      "successes": 2,
+      "failures": {}
+    },
+    {
+      "route_angle": -40,
+      "attempts": 2,
+      "successes": 1,
+      "failures": {
+        "estimator_termination_failed_truth_gate": 1
+      }
+    }
+  ],
+  "all_attempts_safety": [
+    {
+      "id": "route-30-route-stopped-101",
+      "kind": "route",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "route",
+      "seed": 101,
+      "reason": "success",
+      "min_clearance_m": 0.07777445129598878,
+      "min_edge_m": 0.7302817068545778,
+      "min_obstacle_m": 0.07777445129598878,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 101,
+      "contact_samples": 71020,
+      "four_wheel_fraction": 0.0014225352112676056,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 10.956,
+        "rl": 13.489,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "route-30-route-stopped-102",
+      "kind": "route",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "route",
+      "seed": 102,
+      "reason": "success",
+      "min_clearance_m": 0.06895232417516509,
+      "min_edge_m": 0.7211862087904426,
+      "min_obstacle_m": 0.06895232417516509,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 65,
+      "contact_samples": 71600,
+      "four_wheel_fraction": 0.0009080748812517463,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 10.59,
+        "rl": 13.609,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "route-40-route-stopped-101",
+      "kind": "route",
+      "condition": "stopped",
+      "route_angle": -40,
+      "method": "route",
+      "seed": 101,
+      "reason": "success",
+      "min_clearance_m": 0.04129902661638868,
+      "min_edge_m": 0.5246440873172957,
+      "min_obstacle_m": 0.04129902661638868,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 98,
+      "contact_samples": 71340,
+      "four_wheel_fraction": 0.0013740886146943355,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.107,
+        "rl": 38.406,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "route-40-route-stopped-102",
+      "kind": "route",
+      "condition": "stopped",
+      "route_angle": -40,
+      "method": "route",
+      "seed": 102,
+      "reason": "estimator_termination_failed_truth_gate",
+      "min_clearance_m": 0.019830138190059327,
+      "min_edge_m": 0.45927216522835135,
+      "min_obstacle_m": 0.019830138190059327,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 88,
+      "contact_samples": 71600,
+      "four_wheel_fraction": 0.0012293936853869797,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 5.09,
+        "rl": 35.767,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-201",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 2.1674591539225547,
+      "min_edge_m": 2.1674591539225547,
+      "min_obstacle_m": 5.70589573261012,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4060,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.055,
+        "rl": 0.225,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-201",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 2.154551184365547,
+      "min_edge_m": 2.154551184365547,
+      "min_obstacle_m": 5.700303635666096,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 41,
+      "contact_samples": 17160,
+      "four_wheel_fraction": 0.0023920653442240374,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 6.407,
+        "rl": 0.192,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-201",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 2.1557685845435923,
+      "min_edge_m": 2.1557685845435923,
+      "min_obstacle_m": 5.704766939756726,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 7180,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.107,
+        "rl": 0.132,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-201",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 2.1552568818364652,
+      "min_edge_m": 2.1552568818364652,
+      "min_obstacle_m": 5.698931527972483,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 62,
+      "contact_samples": 14960,
+      "four_wheel_fraction": 0.004149933065595716,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 9.176,
+        "rl": 0.286,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-201",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 0.051196066496430576,
+      "min_edge_m": 1.4003181227202082,
+      "min_obstacle_m": 0.051196066496430576,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 16860,
+      "four_wheel_fraction": 0.02678147268408551,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.734,
+        "fr": 2.873,
+        "rl": 2.978,
+        "rr": 7.576
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-201",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 0.04903084562693649,
+      "min_edge_m": 1.5339875325380936,
+      "min_obstacle_m": 0.04903084562693649,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 807,
+      "contact_samples": 19260,
+      "four_wheel_fraction": 0.041943866943866946,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.846,
+        "fr": 2.869,
+        "rl": 6.602,
+        "rr": 1.828
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-201",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 0.04878384918001191,
+      "min_edge_m": 1.4000513466010733,
+      "min_obstacle_m": 0.04878384918001191,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15600,
+      "four_wheel_fraction": 0.02894736842105263,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.759,
+        "fr": 3.9,
+        "rl": 2.124,
+        "rr": 7.791
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-201",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 201,
+      "reason": "success",
+      "min_clearance_m": 0.04974203534467869,
+      "min_edge_m": 1.5342902711020847,
+      "min_obstacle_m": 0.04974203534467869,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 833,
+      "contact_samples": 15820,
+      "four_wheel_fraction": 0.05272151898734177,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.932,
+        "fr": 0.282,
+        "rl": 2.936,
+        "rr": 2.052
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-202",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 2.161960695883834,
+      "min_edge_m": 2.161960695883834,
+      "min_obstacle_m": 5.690592237868092,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 2986,
+      "contact_samples": 27020,
+      "four_wheel_fraction": 0.11059259259259259,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 14.82,
+        "rl": 0.06,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-202",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 2.1636417673477917,
+      "min_edge_m": 2.1636417673477917,
+      "min_obstacle_m": 5.698975782106463,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 8320,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 5.485,
+        "rl": 0.144,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-202",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 2.1615838432808827,
+      "min_edge_m": 2.1615838432808827,
+      "min_obstacle_m": 5.694919256742111,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 9,
+      "contact_samples": 18640,
+      "four_wheel_fraction": 0.0004833512352309345,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 9.621,
+        "rl": 0.194,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-202",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 2.1567543246396164,
+      "min_edge_m": 2.1567543246396164,
+      "min_obstacle_m": 5.692185260508332,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 5620,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.615,
+        "rl": 0.224,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-202",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 0.049747733028100316,
+      "min_edge_m": 1.5342894395878195,
+      "min_obstacle_m": 0.049747733028100316,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 787,
+      "contact_samples": 15340,
+      "four_wheel_fraction": 0.051370757180156656,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.832,
+        "fr": 0.306,
+        "rl": 2.936,
+        "rr": 1.703
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-202",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 0.04878256236386552,
+      "min_edge_m": 1.4000592746444047,
+      "min_obstacle_m": 0.04878256236386552,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 16340,
+      "four_wheel_fraction": 0.027634803921568626,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.759,
+        "fr": 3.899,
+        "rl": 2.124,
+        "rr": 11.483
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-202",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 0.05064972565869477,
+      "min_edge_m": 1.5360303221638287,
+      "min_obstacle_m": 0.05064972565869477,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 828,
+      "contact_samples": 19860,
+      "four_wheel_fraction": 0.041733870967741934,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.929,
+        "fr": 3.058,
+        "rl": 6.985,
+        "rr": 2.031
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-202",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 202,
+      "reason": "success",
+      "min_clearance_m": 0.051196740130359464,
+      "min_edge_m": 1.4004713931824642,
+      "min_obstacle_m": 0.051196740130359464,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 450,
+      "contact_samples": 17640,
+      "four_wheel_fraction": 0.02553916004540295,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.731,
+        "fr": 2.43,
+        "rl": 2.982,
+        "rr": 11.898
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-203",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 2.1597206386211436,
+      "min_edge_m": 2.1597206386211436,
+      "min_obstacle_m": 5.699311510436487,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4240,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.668,
+        "rl": 0.223,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-203",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 2.1541810841865585,
+      "min_edge_m": 2.1541810841865585,
+      "min_obstacle_m": 5.694993994495319,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 27,
+      "contact_samples": 14860,
+      "four_wheel_fraction": 0.0018194070080862533,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 5.774,
+        "rl": 0.194,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-203",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 2.1560931398617567,
+      "min_edge_m": 2.1560931398617567,
+      "min_obstacle_m": 5.701124227105547,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 9200,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.025,
+        "rl": 0.118,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-203",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 2.15323909633312,
+      "min_edge_m": 2.15323909633312,
+      "min_obstacle_m": 5.693273706617462,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 31,
+      "contact_samples": 14840,
+      "four_wheel_fraction": 0.0020917678812415654,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 6.109,
+        "rl": 0.141,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-203",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 0.05119607656871181,
+      "min_edge_m": 1.4003179348782118,
+      "min_obstacle_m": 0.05119607656871181,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17220,
+      "four_wheel_fraction": 0.02622093023255814,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.732,
+        "fr": 2.873,
+        "rl": 2.978,
+        "rr": 7.435
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-203",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 0.05068370780098788,
+      "min_edge_m": 1.5353174317563163,
+      "min_obstacle_m": 0.05068370780098788,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 796,
+      "contact_samples": 19560,
+      "four_wheel_fraction": 0.040736949846468785,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.86,
+        "fr": 2.636,
+        "rl": 6.614,
+        "rr": 2.078
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-203",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 0.04878428308341168,
+      "min_edge_m": 1.400063308336277,
+      "min_obstacle_m": 0.04878428308341168,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15780,
+      "four_wheel_fraction": 0.028616751269035533,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.76,
+        "fr": 3.901,
+        "rl": 2.125,
+        "rr": 7.421
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-203",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 203,
+      "reason": "success",
+      "min_clearance_m": 0.04974639188704713,
+      "min_edge_m": 1.5342647254181796,
+      "min_obstacle_m": 0.04974639188704713,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 785,
+      "contact_samples": 15860,
+      "four_wheel_fraction": 0.04955808080808081,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.804,
+        "fr": 0.312,
+        "rl": 2.937,
+        "rr": 2.073
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-204",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 2.1551724025473518,
+      "min_edge_m": 2.1551724025473518,
+      "min_obstacle_m": 5.6999307758199595,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 51,
+      "contact_samples": 12820,
+      "four_wheel_fraction": 0.003984375,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.87,
+        "rl": 0.459,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-204",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 2.159208601729006,
+      "min_edge_m": 2.159208601729006,
+      "min_obstacle_m": 5.706593961978301,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 7520,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.445,
+        "rl": 0.14,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-204",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 2.1566461829368784,
+      "min_edge_m": 2.1566461829368784,
+      "min_obstacle_m": 5.702632965460411,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 29,
+      "contact_samples": 12040,
+      "four_wheel_fraction": 0.0024126455906821965,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 6.257,
+        "rl": 0.413,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-204",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 2.1615939961880297,
+      "min_edge_m": 2.1615939961880297,
+      "min_obstacle_m": 5.704336376918484,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4740,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.296,
+        "rl": 0.226,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-204",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 0.0497422798552529,
+      "min_edge_m": 1.5342697308469824,
+      "min_obstacle_m": 0.0497422798552529,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 789,
+      "contact_samples": 15860,
+      "four_wheel_fraction": 0.04981060606060606,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.831,
+        "fr": 0.283,
+        "rl": 2.936,
+        "rr": 2.071
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-204",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 0.048780777325948876,
+      "min_edge_m": 1.400057871628522,
+      "min_obstacle_m": 0.048780777325948876,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15660,
+      "four_wheel_fraction": 0.028836317135549874,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.76,
+        "fr": 3.899,
+        "rl": 2.124,
+        "rr": 7.406
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-204",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 0.048982781729589225,
+      "min_edge_m": 1.533990577796776,
+      "min_obstacle_m": 0.048982781729589225,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 817,
+      "contact_samples": 19260,
+      "four_wheel_fraction": 0.042463617463617466,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.766,
+        "fr": 2.866,
+        "rl": 6.607,
+        "rr": 1.838
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-204",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 204,
+      "reason": "success",
+      "min_clearance_m": 0.05119672278265444,
+      "min_edge_m": 1.400333357180659,
+      "min_obstacle_m": 0.05119672278265444,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17140,
+      "four_wheel_fraction": 0.026343457943925234,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.732,
+        "fr": 2.873,
+        "rl": 2.978,
+        "rr": 7.663
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-205",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 2.1591012045443034,
+      "min_edge_m": 2.1591012045443034,
+      "min_obstacle_m": 5.706188247136651,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 5020,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.575,
+        "rl": 0.226,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-205",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 2.1595603970946584,
+      "min_edge_m": 2.1595603970946584,
+      "min_obstacle_m": 5.698822110412153,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 29,
+      "contact_samples": 13560,
+      "four_wheel_fraction": 0.0021418020679468243,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.846,
+        "rl": 0.227,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-205",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 2.1582922080962206,
+      "min_edge_m": 2.1582922080962206,
+      "min_obstacle_m": 5.692697860407112,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 7520,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.459,
+        "rl": 0.135,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-205",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 2.1598583791290715,
+      "min_edge_m": 2.1598583791290715,
+      "min_obstacle_m": 5.700355950222077,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 12,
+      "contact_samples": 13420,
+      "four_wheel_fraction": 0.0008955223880597015,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 5.372,
+        "rl": 0.194,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-205",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 0.05119680403830271,
+      "min_edge_m": 1.4004769205605059,
+      "min_obstacle_m": 0.05119680403830271,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 450,
+      "contact_samples": 16580,
+      "four_wheel_fraction": 0.02717391304347826,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.731,
+        "fr": 2.43,
+        "rl": 2.982,
+        "rr": 7.433
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-205",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 0.050151489922937414,
+      "min_edge_m": 1.5345873315509515,
+      "min_obstacle_m": 0.050151489922937414,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 783,
+      "contact_samples": 19780,
+      "four_wheel_fraction": 0.039625506072874496,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.848,
+        "fr": 2.517,
+        "rl": 6.838,
+        "rr": 2.077
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-205",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 0.0487843517945703,
+      "min_edge_m": 1.4000570943420643,
+      "min_obstacle_m": 0.0487843517945703,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15520,
+      "four_wheel_fraction": 0.029096774193548388,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.759,
+        "fr": 3.9,
+        "rl": 2.124,
+        "rr": 7.416
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-205",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 205,
+      "reason": "success",
+      "min_clearance_m": 0.04974279222198513,
+      "min_edge_m": 1.534269158141926,
+      "min_obstacle_m": 0.04974279222198513,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 784,
+      "contact_samples": 15900,
+      "four_wheel_fraction": 0.04937027707808564,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.819,
+        "fr": 0.301,
+        "rl": 2.937,
+        "rr": 2.079
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-206",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 2.1566190264673457,
+      "min_edge_m": 2.1566190264673457,
+      "min_obstacle_m": 5.703710641281284,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 26,
+      "contact_samples": 14140,
+      "four_wheel_fraction": 0.0018413597733711049,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 5.414,
+        "rl": 0.219,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-206",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 2.1530038417938893,
+      "min_edge_m": 2.1530038417938893,
+      "min_obstacle_m": 5.7006353913732255,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 7500,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.208,
+        "rl": 0.136,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-206",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 2.1488247906072844,
+      "min_edge_m": 2.1488247906072844,
+      "min_obstacle_m": 5.692183271143569,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 7,
+      "contact_samples": 12220,
+      "four_wheel_fraction": 0.0005737704918032787,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.098,
+        "rl": 0.424,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-206",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 2.1604743283862757,
+      "min_edge_m": 2.1604743283862757,
+      "min_obstacle_m": 5.705317707782713,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4820,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.597,
+        "rl": 0.226,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-206",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 0.049747312245359,
+      "min_edge_m": 1.5342657508613586,
+      "min_obstacle_m": 0.049747312245359,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 770,
+      "contact_samples": 15940,
+      "four_wheel_fraction": 0.04836683417085427,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.793,
+        "fr": 0.309,
+        "rl": 2.937,
+        "rr": 3.429
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-206",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 0.04879017779504549,
+      "min_edge_m": 1.400057957143361,
+      "min_obstacle_m": 0.04879017779504549,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15460,
+      "four_wheel_fraction": 0.02920984455958549,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.764,
+        "fr": 3.9,
+        "rl": 2.125,
+        "rr": 7.403
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-206",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 0.05064497552077038,
+      "min_edge_m": 1.535008387367222,
+      "min_obstacle_m": 0.05064497552077038,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 773,
+      "contact_samples": 19040,
+      "four_wheel_fraction": 0.04064143007360673,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.808,
+        "fr": 2.601,
+        "rl": 6.26,
+        "rr": 3.186
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-206",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 206,
+      "reason": "success",
+      "min_clearance_m": 0.05119608641903234,
+      "min_edge_m": 1.4004875625859168,
+      "min_obstacle_m": 0.05119608641903234,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 450,
+      "contact_samples": 16520,
+      "four_wheel_fraction": 0.02727272727272727,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.733,
+        "fr": 2.431,
+        "rl": 2.982,
+        "rr": 7.453
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-207",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 2.1664488082991733,
+      "min_edge_m": 2.1664488082991733,
+      "min_obstacle_m": 5.702195635198093,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4080,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.293,
+        "rl": 0.226,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-207",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 2.158031311260971,
+      "min_edge_m": 2.158031311260971,
+      "min_obstacle_m": 5.696979805977313,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 100,
+      "contact_samples": 11820,
+      "four_wheel_fraction": 0.00847457627118644,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.4,
+        "rl": 0.287,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-207",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 2.156744472190795,
+      "min_edge_m": 2.156744472190795,
+      "min_obstacle_m": 5.69699263066991,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 6640,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.006,
+        "rl": 0.182,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-207",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 2.154018024862493,
+      "min_edge_m": 2.154018024862493,
+      "min_obstacle_m": 5.695309437828269,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 106,
+      "contact_samples": 15020,
+      "four_wheel_fraction": 0.007066666666666666,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.76,
+        "rl": 0.222,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-207",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 0.05119677493385741,
+      "min_edge_m": 1.400310107470945,
+      "min_obstacle_m": 0.05119677493385741,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17560,
+      "four_wheel_fraction": 0.02571265678449259,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.735,
+        "fr": 3.149,
+        "rl": 2.965,
+        "rr": 7.603
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-207",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 0.0506574579565007,
+      "min_edge_m": 1.536023024507162,
+      "min_obstacle_m": 0.0506574579565007,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 834,
+      "contact_samples": 19400,
+      "four_wheel_fraction": 0.04303405572755418,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 5.031,
+        "fr": 3.057,
+        "rl": 6.985,
+        "rr": 1.623
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-207",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 0.04878125778229306,
+      "min_edge_m": 1.400055797894239,
+      "min_obstacle_m": 0.04878125778229306,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15760,
+      "four_wheel_fraction": 0.028653113087674716,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.761,
+        "fr": 3.9,
+        "rl": 2.124,
+        "rr": 7.581
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-207",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 207,
+      "reason": "success",
+      "min_clearance_m": 0.04974221155333711,
+      "min_edge_m": 1.5342890598490093,
+      "min_obstacle_m": 0.04974221155333711,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 844,
+      "contact_samples": 15780,
+      "four_wheel_fraction": 0.053553299492385784,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.948,
+        "fr": 0.287,
+        "rl": 2.934,
+        "rr": 1.386
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-208",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 2.1423200577361574,
+      "min_edge_m": 2.1423200577361574,
+      "min_obstacle_m": 5.692269119688632,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 25,
+      "contact_samples": 24600,
+      "four_wheel_fraction": 0.0010170870626525631,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 10.074,
+        "rl": 0.156,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-208",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 2.16404544812114,
+      "min_edge_m": 2.16404544812114,
+      "min_obstacle_m": 5.707450740077012,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 6700,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.385,
+        "rl": 0.131,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-208",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 2.153399410275148,
+      "min_edge_m": 2.153399410275148,
+      "min_obstacle_m": 5.6886543785377395,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 47,
+      "contact_samples": 11400,
+      "four_wheel_fraction": 0.004130052724077329,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.187,
+        "rl": 0.222,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-208",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 2.160168929512748,
+      "min_edge_m": 2.160168929512748,
+      "min_obstacle_m": 5.70084520964814,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4680,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.892,
+        "rl": 0.226,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-208",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 0.04974730941855918,
+      "min_edge_m": 1.5342895560177157,
+      "min_obstacle_m": 0.04974730941855918,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 770,
+      "contact_samples": 15640,
+      "four_wheel_fraction": 0.04929577464788732,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.777,
+        "fr": 0.306,
+        "rl": 2.936,
+        "rr": 3.211
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-208",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 0.04878103184313948,
+      "min_edge_m": 1.4000501586536236,
+      "min_obstacle_m": 0.04878103184313948,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 15740,
+      "four_wheel_fraction": 0.028689567430025445,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.759,
+        "fr": 3.9,
+        "rl": 2.124,
+        "rr": 7.405
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-208",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 0.050678958493781706,
+      "min_edge_m": 1.5360289503045028,
+      "min_obstacle_m": 0.050678958493781706,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 797,
+      "contact_samples": 19960,
+      "four_wheel_fraction": 0.03996990972918756,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.869,
+        "fr": 3.057,
+        "rl": 6.986,
+        "rr": 2.101
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-208",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 208,
+      "reason": "success",
+      "min_clearance_m": 0.051195972303913484,
+      "min_edge_m": 1.4003425562330698,
+      "min_obstacle_m": 0.051195972303913484,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17460,
+      "four_wheel_fraction": 0.025860091743119266,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.732,
+        "fr": 2.872,
+        "rl": 2.98,
+        "rr": 7.896
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-209",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 2.161623333672836,
+      "min_edge_m": 2.161623333672836,
+      "min_obstacle_m": 5.699763865632052,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 5460,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.576,
+        "rl": 0.229,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-209",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 2.159569454373327,
+      "min_edge_m": 2.159569454373327,
+      "min_obstacle_m": 5.694682305348359,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 22,
+      "contact_samples": 12020,
+      "four_wheel_fraction": 0.0018333333333333333,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.524,
+        "rl": 0.229,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-209",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 2.1635936959790003,
+      "min_edge_m": 2.1635936959790003,
+      "min_obstacle_m": 5.695446947657712,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 7920,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.848,
+        "rl": 0.132,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-209",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 2.1594490591140043,
+      "min_edge_m": 2.1594490591140043,
+      "min_obstacle_m": 5.688240517361697,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 46,
+      "contact_samples": 13060,
+      "four_wheel_fraction": 0.00352760736196319,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.73,
+        "rl": 0.133,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-209",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 0.05119608090814534,
+      "min_edge_m": 1.400309244138409,
+      "min_obstacle_m": 0.05119608090814534,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17720,
+      "four_wheel_fraction": 0.025480225988700565,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.732,
+        "fr": 3.149,
+        "rl": 2.965,
+        "rr": 8.836
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-209",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 0.05066771881998319,
+      "min_edge_m": 1.5360594187003618,
+      "min_obstacle_m": 0.05066771881998319,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 848,
+      "contact_samples": 19380,
+      "four_wheel_fraction": 0.043801652892561986,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 5.081,
+        "fr": 3.058,
+        "rl": 6.986,
+        "rr": 0.964
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-209",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 0.04878799258957767,
+      "min_edge_m": 1.4000606015102237,
+      "min_obstacle_m": 0.04878799258957767,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 450,
+      "contact_samples": 15660,
+      "four_wheel_fraction": 0.02877237851662404,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.76,
+        "fr": 3.901,
+        "rl": 2.125,
+        "rr": 11.241
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-209",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 209,
+      "reason": "success",
+      "min_clearance_m": 0.049746423416607455,
+      "min_edge_m": 1.5342712932817562,
+      "min_obstacle_m": 0.049746423416607455,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 845,
+      "contact_samples": 15520,
+      "four_wheel_fraction": 0.05451612903225807,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.945,
+        "fr": 0.287,
+        "rl": 2.937,
+        "rr": 1.825
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-diagonal-210",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 2.158395894910054,
+      "min_edge_m": 2.158395894910054,
+      "min_obstacle_m": 5.696401612348787,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 55,
+      "contact_samples": 13500,
+      "four_wheel_fraction": 0.004080118694362018,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.169,
+        "rl": 0.247,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-diagonal-210",
+      "kind": "dock",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 2.166507016752184,
+      "min_edge_m": 2.166507016752184,
+      "min_obstacle_m": 5.706470662587578,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 6740,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.207,
+        "rl": 0.135,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-parallel-210",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 2.158259799920418,
+      "min_edge_m": 2.158259799920418,
+      "min_obstacle_m": 5.694860172371726,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 31,
+      "contact_samples": 13500,
+      "four_wheel_fraction": 0.0022997032640949557,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.624,
+        "rl": 0.345,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-parallel-210",
+      "kind": "dock",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 2.159441777271431,
+      "min_edge_m": 2.159441777271431,
+      "min_obstacle_m": 5.701907143596023,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 5200,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.636,
+        "rl": 0.225,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-diagonal-210",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 0.04974295116139121,
+      "min_edge_m": 1.534272557916881,
+      "min_obstacle_m": 0.04974295116139121,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 832,
+      "contact_samples": 15780,
+      "four_wheel_fraction": 0.05279187817258883,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.94,
+        "fr": 0.282,
+        "rl": 2.936,
+        "rr": 2.218
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-diagonal-210",
+      "kind": "turn",
+      "condition": "diagonal",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 0.04878393862680358,
+      "min_edge_m": 1.4000443258076178,
+      "min_obstacle_m": 0.04878393862680358,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 450,
+      "contact_samples": 15180,
+      "four_wheel_fraction": 0.029683377308707123,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.759,
+        "fr": 3.901,
+        "rl": 2.125,
+        "rr": 7.823
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-center-parallel-210",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "center",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 0.04903521020273263,
+      "min_edge_m": 1.5339893005265768,
+      "min_obstacle_m": 0.04903521020273263,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 829,
+      "contact_samples": 19420,
+      "four_wheel_fraction": 0.042731958762886595,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 4.936,
+        "fr": 2.868,
+        "rl": 6.606,
+        "rr": 2.066
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "turn-30-pivot-parallel-210",
+      "kind": "turn",
+      "condition": "parallel",
+      "route_angle": -30,
+      "method": "pivot",
+      "seed": 210,
+      "reason": "success",
+      "min_clearance_m": 0.05119602253728442,
+      "min_edge_m": 1.4003300278688033,
+      "min_obstacle_m": 0.05119602253728442,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 451,
+      "contact_samples": 17060,
+      "four_wheel_fraction": 0.02646713615023474,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 1.734,
+        "fr": 2.872,
+        "rl": 2.978,
+        "rr": 7.801
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-stopped-501",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 501,
+      "reason": "success",
+      "min_clearance_m": 2.1649442553434723,
+      "min_edge_m": 2.1649442553434723,
+      "min_obstacle_m": 5.7034414394209465,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 3460,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.33,
+        "rl": 0.089,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-stopped-501",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 501,
+      "reason": "success",
+      "min_clearance_m": 2.1631114757024434,
+      "min_edge_m": 2.1631114757024434,
+      "min_obstacle_m": 5.701826690591115,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 79,
+      "contact_samples": 13080,
+      "four_wheel_fraction": 0.006049004594180705,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 7.003,
+        "rl": 0.157,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-rolling-501",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 501,
+      "reason": "success",
+      "min_clearance_m": 2.1635999346528827,
+      "min_edge_m": 2.1635999346528827,
+      "min_obstacle_m": 5.700493384172069,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 3060,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 2.951,
+        "rl": 0.086,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-rolling-501",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 501,
+      "reason": "success",
+      "min_clearance_m": 2.16343454263791,
+      "min_edge_m": 2.16343454263791,
+      "min_obstacle_m": 5.696604795114368,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 65,
+      "contact_samples": 16440,
+      "four_wheel_fraction": 0.003958587088915956,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 10.855,
+        "rl": 0.188,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-stopped-502",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 502,
+      "reason": "success",
+      "min_clearance_m": 2.1467040896198055,
+      "min_edge_m": 2.1467040896198055,
+      "min_obstacle_m": 5.687821834440134,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 89,
+      "contact_samples": 14240,
+      "four_wheel_fraction": 0.006258790436005626,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 8.911,
+        "rl": 0.129,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-stopped-502",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 502,
+      "reason": "success",
+      "min_clearance_m": 2.1588050020134535,
+      "min_edge_m": 2.1588050020134535,
+      "min_obstacle_m": 5.701162304751945,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4480,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.13,
+        "rl": 0.123,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-rolling-502",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 502,
+      "reason": "success",
+      "min_clearance_m": 2.1556808982001314,
+      "min_edge_m": 2.1556808982001314,
+      "min_obstacle_m": 5.687601781116675,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 65,
+      "contact_samples": 11560,
+      "four_wheel_fraction": 0.005632582322357019,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 6.188,
+        "rl": 0.273,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-rolling-502",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 502,
+      "reason": "success",
+      "min_clearance_m": 2.155833140479113,
+      "min_edge_m": 2.155833140479113,
+      "min_obstacle_m": 5.699066732423621,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 4260,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.159,
+        "rl": 0.088,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-stopped-503",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 503,
+      "reason": "success",
+      "min_clearance_m": 2.159356470966539,
+      "min_edge_m": 2.159356470966539,
+      "min_obstacle_m": 5.693465895701888,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 3860,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.746,
+        "rl": 0.112,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-stopped-503",
+      "kind": "dock",
+      "condition": "stopped",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 503,
+      "reason": "success",
+      "min_clearance_m": 2.15950308884202,
+      "min_edge_m": 2.15950308884202,
+      "min_obstacle_m": 5.695395490074472,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 21,
+      "contact_samples": 11520,
+      "four_wheel_fraction": 0.0018260869565217392,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.131,
+        "rl": 0.217,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-omni-rolling-503",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "omni",
+      "seed": 503,
+      "reason": "success",
+      "min_clearance_m": 2.161021016468733,
+      "min_edge_m": 2.161021016468733,
+      "min_obstacle_m": 5.69574723235331,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 0,
+      "contact_samples": 3840,
+      "four_wheel_fraction": 0.0,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 3.741,
+        "rl": 0.158,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    },
+    {
+      "id": "dock-30-turn_drive-rolling-503",
+      "kind": "dock",
+      "condition": "rolling",
+      "route_angle": -30,
+      "method": "turn_drive",
+      "seed": 503,
+      "reason": "success",
+      "min_clearance_m": 2.160012198877547,
+      "min_edge_m": 2.160012198877547,
+      "min_obstacle_m": 5.703689510323032,
+      "nonpositive_edge_clearance": false,
+      "nonpositive_obstacle_clearance": false,
+      "reported_physical_obstacle_contact": false,
+      "full_support_samples": 17,
+      "contact_samples": 13260,
+      "four_wheel_fraction": 0.001283987915407855,
+      "coverage_valid": true,
+      "longest_no_contact_s_by_wheel": {
+        "fl": 0.0,
+        "fr": 4.152,
+        "rl": 0.169,
+        "rr": 0.0
+      },
+      "partial_support_observed": true
+    }
+  ],
+  "geometry_win_tie_s": 0.02
+}

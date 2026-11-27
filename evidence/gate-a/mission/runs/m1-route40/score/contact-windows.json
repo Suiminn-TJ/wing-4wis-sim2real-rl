@@ -1,0 +1,1220 @@
+[
+  {
+    "window": {
+      "id": "route-40-route-stopped-101",
+      "start_t": 4.701,
+      "end_t": 76.021,
+      "angle": -40,
+      "keep_pose": true,
+      "checkpoints": true
+    },
+    "checkpoints": {
+      "P1": {
+        "xy": [
+          -42.49,
+          -94.54
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.005647463512128115,
+        "visits": 1,
+        "steps": 4581,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          4546,
+          1437,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          4535,
+          176,
+          0
+        ]
+      },
+      "P2": {
+        "xy": [
+          -42.14307989835306,
+          -94.93553311248652
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.018481259646117458,
+        "visits": 1,
+        "steps": 2252,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          1645,
+          2066,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          1038,
+          1593,
+          0
+        ]
+      },
+      "P3": {
+        "xy": [
+          -37.75894909292503,
+          -92.6354902692123
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.06781070671011004,
+        "visits": 1,
+        "steps": 1682,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          639,
+          1682,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          408,
+          1682,
+          0
+        ]
+      },
+      "P4": {
+        "xy": [
+          -36.93831400487864,
+          -93.41546337917642
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.037303956779062085,
+        "visits": 1,
+        "steps": 4837,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          4227,
+          4837,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          4227,
+          4837,
+          0
+        ]
+      },
+      "P5": {
+        "xy": [
+          -41.54266263099301,
+          -95.71347855084059
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.0033858625115527775,
+        "visits": 1,
+        "steps": 3236,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          0,
+          3236,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          0,
+          3236,
+          0
+        ]
+      },
+      "worst_fixed": {
+        "xy": [
+          -38.41349366178907,
+          -94.15172066718533
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.025487161743408298,
+        "visits": 1,
+        "steps": 879,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          0,
+          879,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          0,
+          879,
+          0
+        ]
+      }
+    },
+    "clearance": {
+      "post_min_m": 0.04129902661638868,
+      "post_min_location": {
+        "sim_t": 47.221,
+        "x": -36.94203158,
+        "y": -93.4631402
+      },
+      "edge_min_bracket_m": [
+        0.5246440873172957,
+        0.5267961800703028
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 47.22,
+        "x": -36.94203206,
+        "y": -93.46313998
+      },
+      "edge_samples": 3567,
+      "max_interpolated_pose_bound_m": 0.00688400385051274
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 71320,
+    "measured_steps": 71320,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 98,
+    "four_wheel_fraction": 0.0013740886146943355,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 43.894,
+        "longest_no_contact_s": 7.107,
+        "longest_start": {
+          "sim_t": 62.553,
+          "x": -39.47944217,
+          "y": -94.70312224
+        }
+      },
+      "rl": {
+        "no_contact_s": 63.867,
+        "longest_no_contact_s": 38.406,
+        "longest_start": {
+          "sim_t": 37.616,
+          "x": -37.97548286,
+          "y": -92.8144259
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 71320
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-101-0-leg-0",
+      "start_t": 4.701,
+      "end_t": 11.601,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 5.700820716876398,
+      "post_min_location": {
+        "sim_t": 10.202,
+        "x": -42.50710315,
+        "y": -94.52821799
+      },
+      "edge_min_bracket_m": [
+        2.17049928777682,
+        2.1721486867006927
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 10.2,
+        "x": -42.50712068,
+        "y": -94.52820879
+      },
+      "edge_samples": 346,
+      "max_interpolated_pose_bound_m": 0.004621068273859665
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 6900,
+    "measured_steps": 6900,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 98,
+    "four_wheel_fraction": 0.014202898550724638,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 6.398,
+        "longest_no_contact_s": 3.415,
+        "longest_start": {
+          "sim_t": 8.187,
+          "x": -42.57036487,
+          "y": -94.48686383
+        }
+      },
+      "rl": {
+        "no_contact_s": 3.695,
+        "longest_no_contact_s": 2.51,
+        "longest_start": {
+          "sim_t": 4.702,
+          "x": -43.00972728,
+          "y": -94.23976426
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 6900
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-101-1-leg-1",
+      "start_t": 11.601,
+      "end_t": 16.061,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 5.451056661284671,
+      "post_min_location": {
+        "sim_t": 16.061,
+        "x": -42.1573203,
+        "y": -94.9161501
+      },
+      "edge_min_bracket_m": [
+        1.677265676639264,
+        1.678102849635265
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 16.06,
+        "x": -42.15733683,
+        "y": -94.91613506
+      },
+      "edge_samples": 224,
+      "max_interpolated_pose_bound_m": 0.00688400385051274
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 4460,
+    "measured_steps": 4460,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 4.167,
+        "longest_no_contact_s": 1.918,
+        "longest_start": {
+          "sim_t": 13.673,
+          "x": -42.28729363,
+          "y": -94.77258142
+        }
+      },
+      "rl": {
+        "no_contact_s": 2.793,
+        "longest_no_contact_s": 1.35,
+        "longest_start": {
+          "sim_t": 12.586,
+          "x": -42.44754834,
+          "y": -94.59543184
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 4460
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-101-2-leg-2",
+      "start_t": 16.061,
+      "end_t": 40.281,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 1.1287419596979675,
+      "post_min_location": {
+        "sim_t": 40.281,
+        "x": -37.75497484,
+        "y": -92.70371926
+      },
+      "edge_min_bracket_m": [
+        1.583406309157946,
+        1.5838317850312
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 40.28,
+        "x": -37.75499608,
+        "y": -92.70372993
+      },
+      "edge_samples": 1212,
+      "max_interpolated_pose_bound_m": 0.005713764318867928
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 24220,
+    "measured_steps": 24220,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 13.026,
+        "longest_no_contact_s": 4.938,
+        "longest_start": {
+          "sim_t": 33.474,
+          "x": -38.78905321,
+          "y": -93.22488842
+        }
+      },
+      "rl": {
+        "no_contact_s": 21.639,
+        "longest_no_contact_s": 8.206,
+        "longest_start": {
+          "sim_t": 16.062,
+          "x": -42.15730377,
+          "y": -94.91616514
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 24220
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-101-3-leg-3",
+      "start_t": 40.281,
+      "end_t": 47.121,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 0.0424172628748648,
+      "post_min_location": {
+        "sim_t": 47.121,
+        "x": -36.94281579,
+        "y": -93.4622447
+      },
+      "edge_min_bracket_m": [
+        0.5282799292272803,
+        0.5283379251067658
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 47.12,
+        "x": -36.94283388,
+        "y": -93.46222737
+      },
+      "edge_samples": 343,
+      "max_interpolated_pose_bound_m": 0.005923076063738653
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 6840,
+    "measured_steps": 6840,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 5.856,
+        "longest_no_contact_s": 1.319,
+        "longest_start": {
+          "sim_t": 45.803,
+          "x": -36.98676354,
+          "y": -93.4213631
+        }
+      },
+      "rl": {
+        "no_contact_s": 6.84,
+        "longest_no_contact_s": 6.84,
+        "longest_start": {
+          "sim_t": 40.282,
+          "x": -37.7549536,
+          "y": -92.70370859
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 6840
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-101-4-leg-4",
+      "start_t": 47.121,
+      "end_t": 76.021,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 0.04129902661638868,
+      "post_min_location": {
+        "sim_t": 47.221,
+        "x": -36.94203158,
+        "y": -93.4631402
+      },
+      "edge_min_bracket_m": [
+        0.5246440873172957,
+        0.5267961800703028
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 47.22,
+        "x": -36.94203206,
+        "y": -93.46313998
+      },
+      "edge_samples": 1446,
+      "max_interpolated_pose_bound_m": 0.005726011939237318
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 28900,
+    "measured_steps": 28900,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 14.447,
+        "longest_no_contact_s": 7.107,
+        "longest_start": {
+          "sim_t": 62.553,
+          "x": -39.47944217,
+          "y": -94.70312224
+        }
+      },
+      "rl": {
+        "no_contact_s": 28.9,
+        "longest_no_contact_s": 28.9,
+        "longest_start": {
+          "sim_t": 47.122,
+          "x": -36.94279783,
+          "y": -93.46226194
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 28900
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102",
+      "start_t": 79.501,
+      "end_t": 151.081,
+      "angle": -40,
+      "keep_pose": true,
+      "checkpoints": true
+    },
+    "checkpoints": {
+      "P1": {
+        "xy": [
+          -42.49,
+          -94.54
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.0014261446796818796,
+        "visits": 1,
+        "steps": 4368,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          4368,
+          1884,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          4368,
+          215,
+          0
+        ]
+      },
+      "P2": {
+        "xy": [
+          -42.14307989835306,
+          -94.93553311248652
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.013731119225959829,
+        "visits": 1,
+        "steps": 2331,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          1716,
+          2178,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          1352,
+          1723,
+          0
+        ]
+      },
+      "P3": {
+        "xy": [
+          -37.75894909292503,
+          -92.6354902692123
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.11989193407048733,
+        "visits": 0,
+        "steps": 0,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "P4": {
+        "xy": [
+          -36.93831400487864,
+          -93.41546337917642
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.06173409247699978,
+        "visits": 1,
+        "steps": 2050,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          1071,
+          2050,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          1039,
+          2050,
+          0
+        ]
+      },
+      "P5": {
+        "xy": [
+          -41.54266263099301,
+          -95.71347855084059
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.035712552939096025,
+        "visits": 1,
+        "steps": 3122,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          3071,
+          3122,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          2855,
+          3122,
+          0
+        ]
+      },
+      "worst_fixed": {
+        "xy": [
+          -38.41349366178907,
+          -94.15172066718533
+        ],
+        "radius_m": 0.1,
+        "closest_m": 0.0804916282456302,
+        "visits": 1,
+        "steps": 539,
+        "four_wheel_steps": 0,
+        "missing_steps": [
+          0,
+          0,
+          539,
+          0
+        ],
+        "longest_missing_steps": [
+          0,
+          0,
+          539,
+          0
+        ]
+      }
+    },
+    "clearance": {
+      "post_min_m": 0.019830138190059327,
+      "post_min_location": {
+        "sim_t": 124.656,
+        "x": -36.91480709,
+        "y": -93.51834052
+      },
+      "edge_min_bracket_m": [
+        0.45927216522835135,
+        0.4632158011271062
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 124.82,
+        "x": -36.925661,
+        "y": -93.52356064
+      },
+      "edge_samples": 3580,
+      "max_interpolated_pose_bound_m": 0.007132651809540266
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 71580,
+    "measured_steps": 71580,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 88,
+    "four_wheel_fraction": 0.0012293936853869797,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 36.794,
+        "longest_no_contact_s": 5.09,
+        "longest_start": {
+          "sim_t": 82.885,
+          "x": -42.57717668,
+          "y": -94.48556727
+        }
+      },
+      "rl": {
+        "no_contact_s": 62.554,
+        "longest_no_contact_s": 35.767,
+        "longest_start": {
+          "sim_t": 115.315,
+          "x": -37.70346953,
+          "y": -92.77392943
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 71580
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102-0-leg-0",
+      "start_t": 79.501,
+      "end_t": 86.521,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 5.6920495031135365,
+      "post_min_location": {
+        "sim_t": 85.541,
+        "x": -42.49788323,
+        "y": -94.53112505
+      },
+      "edge_min_bracket_m": [
+        2.1599466372218616,
+        2.162744038713805
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 85.9,
+        "x": -42.4980473,
+        "y": -94.53345554
+      },
+      "edge_samples": 352,
+      "max_interpolated_pose_bound_m": 0.0048238685476031645
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 7020,
+    "measured_steps": 7020,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 88,
+    "four_wheel_fraction": 0.012535612535612535,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 6.56,
+        "longest_no_contact_s": 3.637,
+        "longest_start": {
+          "sim_t": 82.885,
+          "x": -42.57717668,
+          "y": -94.48556727
+        }
+      },
+      "rl": {
+        "no_contact_s": 4.363,
+        "longest_no_contact_s": 2.51,
+        "longest_start": {
+          "sim_t": 79.502,
+          "x": -43.00973367,
+          "y": -94.23973142
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 7020
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102-1-leg-1",
+      "start_t": 86.521,
+      "end_t": 90.661,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 5.4514843349829984,
+      "post_min_location": {
+        "sim_t": 90.661,
+        "x": -42.15527079,
+        "y": -94.92088544
+      },
+      "edge_min_bracket_m": [
+        1.6739631415070797,
+        1.6742133119244116
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 90.66,
+        "x": -42.15528678,
+        "y": -94.92086592
+      },
+      "edge_samples": 208,
+      "max_interpolated_pose_bound_m": 0.007132651809540266
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 4140,
+    "measured_steps": 4140,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 3.871,
+        "longest_no_contact_s": 2.213,
+        "longest_start": {
+          "sim_t": 88.225,
+          "x": -42.28822614,
+          "y": -94.77165532
+        }
+      },
+      "rl": {
+        "no_contact_s": 2.74,
+        "longest_no_contact_s": 0.97,
+        "longest_start": {
+          "sim_t": 87.518,
+          "x": -42.3913305,
+          "y": -94.65554042
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 4140
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102-2-leg-2",
+      "start_t": 90.661,
+      "end_t": 114.881,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 1.078853952022611,
+      "post_min_location": {
+        "sim_t": 114.881,
+        "x": -37.73201913,
+        "y": -92.75256321
+      },
+      "edge_min_bracket_m": [
+        1.531006899126553,
+        1.531417667864603
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 114.88,
+        "x": -37.73204059,
+        "y": -92.75257374
+      },
+      "edge_samples": 1212,
+      "max_interpolated_pose_bound_m": 0.005665925125839428
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 24220,
+    "measured_steps": 24220,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 12.392,
+        "longest_no_contact_s": 3.838,
+        "longest_start": {
+          "sim_t": 98.508,
+          "x": -40.65943855,
+          "y": -94.19205288
+        }
+      },
+      "rl": {
+        "no_contact_s": 19.616,
+        "longest_no_contact_s": 8.45,
+        "longest_start": {
+          "sim_t": 90.662,
+          "x": -42.15525479,
+          "y": -94.92090498
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 24220
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102-3-leg-3",
+      "start_t": 114.881,
+      "end_t": 121.721,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 0.02619156206605941,
+      "post_min_location": {
+        "sim_t": 121.721,
+        "x": -36.92093856,
+        "y": -93.51706955
+      },
+      "edge_min_bracket_m": [
+        0.4677131282295781,
+        0.46779876908231827
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 121.72,
+        "x": -36.92095688,
+        "y": -93.51705269
+      },
+      "edge_samples": 343,
+      "max_interpolated_pose_bound_m": 0.006275623866312426
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 6840,
+    "measured_steps": 6840,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 5.292,
+        "longest_no_contact_s": 1.039,
+        "longest_start": {
+          "sim_t": 119.805,
+          "x": -37.00814664,
+          "y": -93.43469334
+        }
+      },
+      "rl": {
+        "no_contact_s": 6.475,
+        "longest_no_contact_s": 6.407,
+        "longest_start": {
+          "sim_t": 115.315,
+          "x": -37.70346953,
+          "y": -92.77392943
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 6840
+      }
+    ]
+  },
+  {
+    "window": {
+      "id": "route-40-route-stopped-102-4-leg-4",
+      "start_t": 121.721,
+      "end_t": 151.081,
+      "angle": -40
+    },
+    "checkpoints": {},
+    "clearance": {
+      "post_min_m": 0.019830138190059327,
+      "post_min_location": {
+        "sim_t": 124.656,
+        "x": -36.91480709,
+        "y": -93.51834052
+      },
+      "edge_min_bracket_m": [
+        0.45927216522835135,
+        0.4632158011271062
+      ],
+      "edge_sample_min_location": {
+        "sim_t": 124.82,
+        "x": -36.925661,
+        "y": -93.52356064
+      },
+      "edge_samples": 1469,
+      "max_interpolated_pose_bound_m": 0.006097459195954756
+    },
+    "logged_epochs": [
+      0
+    ],
+    "expected_steps": 29360,
+    "measured_steps": 29360,
+    "missing_steps": 0,
+    "coverage_valid": true,
+    "discontinuities": 0,
+    "nonmonotone_steps": 0,
+    "four_wheel_steps": 0,
+    "four_wheel_fraction": 0.0,
+    "any_chassis_post_contact_s": 0.0,
+    "wheel_post_contact_s": 0.0,
+    "wheels": {
+      "fl": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      },
+      "fr": {
+        "no_contact_s": 8.679,
+        "longest_no_contact_s": 3.963,
+        "longest_start": {
+          "sim_t": 143.987,
+          "x": -40.71851091,
+          "y": -95.35487936
+        }
+      },
+      "rl": {
+        "no_contact_s": 29.36,
+        "longest_no_contact_s": 29.36,
+        "longest_start": {
+          "sim_t": 121.722,
+          "x": -36.92092035,
+          "y": -93.51708629
+        }
+      },
+      "rr": {
+        "no_contact_s": 0.0,
+        "longest_no_contact_s": 0.0,
+        "longest_start": null
+      }
+    },
+    "contact_time_offsets_ns": [
+      {
+        "oldest_ns": 0,
+        "newest_ns": 0,
+        "steps": 29360
+      }
+    ]
+  }
+]

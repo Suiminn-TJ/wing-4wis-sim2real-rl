@@ -1,0 +1,82 @@
+{
+  "evidence/gate-a/mission/runs/boundary-a/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 461104,
+    "gzip_sha256": "257dda032ba804b92026e1ff0a216aeb980b2603c7c0c85274198f1604b49ff4",
+    "scored_windows": 2,
+    "uncompressed_bytes": 3127424,
+    "uncompressed_sha256": "a930c52bb4fd9d236621c476385f0e4e4af416176eb1e83e0295733c81e9056b"
+  },
+  "evidence/gate-a/mission/runs/m1-boundary/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 396384,
+    "gzip_sha256": "461bf36b2dc88546e0064f934ca1a9fbafeb26c8a70f5f7366b867202f224992",
+    "scored_windows": 2,
+    "uncompressed_bytes": 2616544,
+    "uncompressed_sha256": "6cc33250962725f4b26ca1e949614336f9a618d30ee2a5360e4c2f2e401a1c83"
+  },
+  "evidence/gate-a/mission/runs/m1-pairs0/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 13948528,
+    "gzip_sha256": "93effeafb0ec1c542013de8c7dabad2381f3dc21234cc7d295b4cc48a72fa78a",
+    "scored_windows": 24,
+    "uncompressed_bytes": 49608524,
+    "uncompressed_sha256": "a3616794e32bed8b7fa44d18127b8b5d2b16b6c403a094aa07c81ddfaad692e3"
+  },
+  "evidence/gate-a/mission/runs/m1-pairs1/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 12976265,
+    "gzip_sha256": "2b7b2ecd3acbcce49f6f4033573ca14772150191e9594c9482d83d05a5d01c56",
+    "scored_windows": 24,
+    "uncompressed_bytes": 45973496,
+    "uncompressed_sha256": "4041d644e904db21c5653fa172869bb8e7a274d92be5103158f1e1109032e626"
+  },
+  "evidence/gate-a/mission/runs/m1-pairs2/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 17747145,
+    "gzip_sha256": "c297e54d778d7549382e2ee7b50610b6fc7e69022270ed8e6ae37387c727ca2d",
+    "scored_windows": 32,
+    "uncompressed_bytes": 62897745,
+    "uncompressed_sha256": "897d584ba6732c4c5abccda0d592d7ecc8466ba3c8f2cc01084e8c925bc2db3c"
+  },
+  "evidence/gate-a/mission/runs/m1-rolling/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 4486332,
+    "gzip_sha256": "4855e5e0db7e942224bc91ef063969c1fb611be97f178b3eb188ddb9e0606c8f",
+    "scored_windows": 12,
+    "uncompressed_bytes": 16697167,
+    "uncompressed_sha256": "0821005bfd3b417fe5f454a5f0eccb7ab00a9aa1551d30f2f9ff4a2550190110"
+  },
+  "evidence/gate-a/mission/runs/m1-route30/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 5649450,
+    "gzip_sha256": "f6d8df0538993ff0dc02228fd5030070779423a36d4b63967d4618d2ee51400f",
+    "scored_windows": 12,
+    "uncompressed_bytes": 18585444,
+    "uncompressed_sha256": "22b09216ea30deddbd8d771abd8f7f062f2529758b7fe26a406f9f13a2d9ace1"
+  },
+  "evidence/gate-a/mission/runs/m1-route40/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 5731697,
+    "gzip_sha256": "c93cec52b09384a28e10dd6739c6d63fc2e4e7174859e782477e6dcb7cde4605",
+    "scored_windows": 12,
+    "uncompressed_bytes": 18907670,
+    "uncompressed_sha256": "cd8863da5c378a0ef2e0f2b14be681004c5f64a344c5aa686a7752f1757b62c8"
+  },
+  "evidence/gate-a/mission/runs/m1-sensors/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 829298,
+    "gzip_sha256": "842116a975c2aa46780b1426cde95620bbd4e88b0aa3608a912cc18d346a9062",
+    "scored_windows": 2,
+    "uncompressed_bytes": 3144639,
+    "uncompressed_sha256": "19073d2af8b38b71cd370344a55288156708ded7c03a4e0b42ac53effa6bc25c"
+  },
+  "evidence/gate-a/qualification/runs/pilot-a/contacts.csv.gz": {
+    "all_windows_complete": true,
+    "gzip_bytes": 1971804,
+    "gzip_sha256": "0363f60d1751023d4ba0b567951e99bde3325a95d064848317fd289847611556",
+    "scored_windows": 4,
+    "uncompressed_bytes": 7062004,
+    "uncompressed_sha256": "22c728c79a85a5d009e10f45045ff4e532b4956470dbe1d8f85d453f63a95557"
+  }
+}

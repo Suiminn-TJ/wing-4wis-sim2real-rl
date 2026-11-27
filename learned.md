@@ -19,3 +19,10 @@
 ## 阶段四归档与校验
 
 清理前已复核阶段三清单全部 86 项和冻结输入全部 38 项。原验收报告、通过与失败样本、环境锁、几何核验及复现实验入口均保留。`evidence/review-sha256.txt` 记录验收当时的快照，其 SHA-256 为 `a5bc262b7f21117778eefd1fa6e9360ecaa9034f5e82dff3a717f5a3286d01cb`。其中的构建插件、三个生成 world 和减面 STL 已清理，`learned.md` 与 `.gitignore` 已按归档要求更新。归档内容在仓库根目录用 `sha256sum -c evidence/archive-sha256.txt` 复核。重测按阶段三报告先生成场景，再构建；world 含工作区绝对路径，比较其字节哈希需相同根路径。
+
+## 门禁 A 实测
+
+- 裸仿真保持原 C919 碰撞、1 ms ODE 和 CPU ray。相同 6 种子对 1/2/3 实例的总 RTF 是 1.274 / 2.497 / 3.326×。正式三实例 50/50，1,500.0 仿真秒 / 438.148 墙钟秒 = 3.424×，最低可用 6.20 GiB，swap 为零。三实例同步进程树另测计时窗 RSS 5.757 GiB、平均 3.28 vCPU。报告必须注明回合吞吐与单世界速度、裸仿真与 H16 闭环各自的计时边界。[选档](evidence/gate-a/throughput/decision.json) · [同步采样](evidence/gate-a/throughput/resources-3/summary.json)
+- H16 时限、停稳窗和回正确认以同一代次的仿真时间判定。已停稳快切次帧 0.020 s，运动中换模 0.300 s。仅右前轮初值 +15° 在三种速度下都用 1.300 s 完成退出。四轮同为 +90° 时被动驱动轮超过 0.5 RPM，保留保护退出。跟踪容差 0.15 rad，回正命令上限 0.500 rad/s，实测 ODE 瞬时值可达 0.50122 rad/s。策略同域负控须同时检查 odom、动态及静态真值 TF、状态服务、原生 Gazebo 和评分文件，并保留可用的自回环正控。[H16 实测](evidence/gate-a/h16/summary.json) · [隔离实测](evidence/gate-a/mission/runs/m1-boundary/truth-boundary.json)
+- 进场用 ID 1、已知走廊和带误差的地图先验。四趟共 285,480 个 1 ms 物理步，352 步四轮同时接触且全部在进场段；进入巡检四段后为零。−30° 两趟均满足 P1/P5 门槛；−40° 种子 102 的 P5 真值误差 36.08 mm，策略估计 11.61 mm。保留过早终止及脱离接触样本。几何投影、足迹净空和四轮动态支承各须独立验收。[主路线接触](evidence/gate-a/mission/runs/m1-route30/score/contact-windows.json) · [对照路线接触](evidence/gate-a/mission/runs/m1-route40/score/contact-windows.json)
+- 首回合前在未接管状态推进物理，等待新鲜陀螺和至少两帧点云、非空 XYZ；异步 DDS 启动曾造成 0 云帧和 9/202 新鲜陀螺。发现感知不齐时以同种子重测整个方法对，并留存原轨迹。P4 对角舵态的几何规则 6 胜、1 平、3 负，同向 10 胜，跨态中位节时优势降低 2.11 s。种子 202 翻转时选错多花 1.00 s、最小净空少 0.965 mm；严格全程四轮支承的合格配对为 0/46。[复验](evidence/gate-a/mission/sensor-replay.json) · [配对数据](evidence/gate-a/figures/paired-seeds.csv)
