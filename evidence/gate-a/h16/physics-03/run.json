@@ -1,0 +1,27 @@
+{
+  "launch": [
+    "xvfb-run",
+    "-a",
+    "-s",
+    "-screen 0 800x600x24",
+    "ros2",
+    "launch",
+    "wing_nav_chassis_sim",
+    "chassis.launch.py",
+    "gui:=false",
+    "world:=/home/wingrl/wing_gate_a/evidence/gate-a/throughput/wing-original.world",
+    "chassis_config:=/home/wingrl/wing_gate_a/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+    "x:=-42.49",
+    "y:=-94.54",
+    "z:=4.255",
+    "yaw:=0.4"
+  ],
+  "plugin": "/home/wingrl/wing_gate_a/build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so",
+  "plugin_sha256": "be84c167a138aa575b95bec86b9a704ad8c9bc0a983585da7204e7a716fee17e",
+  "associated_pids": [
+    "6325"
+  ],
+  "world_sha256": "ad20d24b1de549a06dfc36107f18184f14844b98940e37dda40e4abf68cfcaa0",
+  "ros_domain_id": 90,
+  "gazebo_port": 15490
+}

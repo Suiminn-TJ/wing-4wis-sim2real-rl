@@ -1,0 +1,57 @@
+{
+  "real_state_type": "<class 'chassis_ros.msg._state.State'>",
+  "real_reply_type": "<class 'chassis_ros.srv._command.Command_Response'>",
+  "expired_request_rejected": true,
+  "duplicate_rejected": true,
+  "stale_session_rejected": true,
+  "stale_receipt_rejected": true,
+  "old_operation_unknown": true,
+  "rejected_old_session_did_not_consume_live_sequence": true,
+  "motor_drive_by_channel": [
+    [
+      0,
+      0,
+      -0.3
+    ],
+    [
+      0,
+      1,
+      -0.4
+    ],
+    [
+      1,
+      0,
+      -0.2
+    ],
+    [
+      1,
+      1,
+      -0.1
+    ]
+  ],
+  "motor_angle_by_id": [
+    [
+      1,
+      0.03
+    ],
+    [
+      2,
+      -0.04
+    ],
+    [
+      3,
+      -0.02
+    ],
+    [
+      4,
+      0.01
+    ]
+  ],
+  "interface_sha256": {
+    "src/chassis_ros/msg/DriveFeedback.msg": "ff809ee74842b0eb9cd191f6b4af17b4b2571ccaadef6de2809b1910dc80fe84",
+    "src/chassis_ros/msg/State.msg": "16e0b0aeab81a42170085a5cd3e4b0f0d490708d2e5df422aaa4c8feef7c6a08",
+    "src/chassis_ros/msg/SteeringFeedback.msg": "9069324958c6501affaffc642c35c8b7bae581810e6f98220e79512d729b6a8e",
+    "src/chassis_ros/srv/Command.srv": "54afcca241102c1ae5b98136793f3660ec88befe87fbb0b20e216aa11e6f5051",
+    "src/chassis_ros/srv/GetOperation.srv": "5f0f366d50771d24e5558d9108964abcd20e1062b129cd5edfbdf22121e20c30"
+  }
+}

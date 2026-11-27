@@ -22,6 +22,15 @@ public:
     stationary_seconds_ = 0;
   }
 
+  // The release SDK starts a discrete HALT from the four sampled motor RPMs.
+  // The existing stream brake then scales them together using the YAML deceleration.
+  void begin_measured_halt(const sdk::WheelValues &angles, const sdk::WheelValues &rpm) {
+    reset(angles);
+    targets_.motor_rpm = rpm;
+    for (double &v : targets_.motor_rpm)
+      v = std::clamp(v, -config_.max_drive_motor_rpm, config_.max_drive_motor_rpm);
+  }
+
   sdk::Result update(sdk::Motion desired, const sdk::WheelValues &angles,
                      const sdk::WheelValues &wheel_rpm, double dt) {
     if (!std::isfinite(dt) || dt <= 0 || dt > 0.25)

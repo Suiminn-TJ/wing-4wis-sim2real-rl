@@ -1,4 +1,6 @@
 #include "chassis_sim_control.hpp"
+#include "gate_profile.hpp"
+#include <cstdlib>
 
 #include <gazebo/common/Events.hh>
 #include <gazebo/common/Plugin.hh>
@@ -44,6 +46,7 @@ class ChassisSimPlugin : public gazebo::ModelPlugin {
 public:
   ~ChassisSimPlugin() override {
     update_connection_.reset();
+    pause_connection_.reset();
     command_subscription_.reset();
   }
 
@@ -64,14 +67,19 @@ public:
       odom_publisher_ = node_->create_publisher<nav_msgs::msg::Odometry>("odom", 10);
       joint_publisher_ = node_->create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
       transform_publisher_ = std::make_unique<tf2_ros::TransformBroadcaster>(node_);
-      command_subscription_ = node_->create_subscription<geometry_msgs::msg::Twist>(
+      if (const char *path = std::getenv("WING_H16_SOCKET")) {
+        gate_ = std::make_unique<GateProfile>(path, model_, base_link_, steering_, wheels_);
+        pause_connection_ = gazebo::event::Events::ConnectPause([this](bool paused) {
+          if (paused) gate_paused_.store(true);
+        });
+      } else command_subscription_ = node_->create_subscription<geometry_msgs::msg::Twist>(
           "cmd_vel", rclcpp::QoS(1),
           [this](geometry_msgs::msg::Twist::ConstSharedPtr message) { receive_command(*message); });
       Reset();
       update_connection_ = gazebo::event::Events::ConnectWorldUpdateBegin(
           std::bind(&ChassisSimPlugin::update, this, std::placeholders::_1));
       RCLCPP_INFO(node_->get_logger(), "Four-steer simulation: %s -> %s; truth odometry, no hardware SDK",
-                  command_subscription_->get_topic_name(), odom_publisher_->get_topic_name());
+                  (gate_ ? "gate/private" : command_subscription_->get_topic_name()), odom_publisher_->get_topic_name());
     } catch (const std::exception &error) {
       RCLCPP_ERROR(node_->get_logger(), "Chassis simulation plugin disabled: %s", error.what());
     }
@@ -86,6 +94,7 @@ public:
     sdk::WheelValues angles{};
     for (std::size_t index = 0; index < 4; ++index) angles[index] = steering_[index]->Position(0);
     control_->reset(angles);
+    if (gate_) gate_->invalidate();
     faulted_ = false;
     {
       std::lock_guard<std::mutex> lock(command_mutex_);
@@ -117,7 +126,8 @@ private:
     config_.drive_acceleration_rpmps = positive(sdf, "drive_acceleration_rpmps", 125);
     config_.drive_deceleration_rpmps = positive(sdf, "drive_deceleration_rpmps", 180);
     config_.max_linear_mps = positive(sdf, "max_linear_mps", 2.52);
-    config_.tracking_error_limit_rad = 0.03;
+    config_.tracking_error_limit_rad = std::getenv("WING_H16_SOCKET")
+        ? positive(sdf, "tracking_error_limit_rad", 0.15) : 0.03;
     max_yaw_radps_ = positive(sdf, "max_yaw_radps", pi);
     command_timeout_ = positive(sdf, "command_timeout", 1.0);
     steering_torque_ = positive(sdf, "steering_torque", 5);
@@ -171,13 +181,14 @@ private:
   void update(const gazebo::common::UpdateInfo &info) {
     const double now = info.simTime.Double();
     simulation_time_.store(now);
-    if (now < last_update_) {
+    if ((gate_ && gate_paused_.exchange(false)) || now < last_update_) {
       Reset();
       return;
     }
     const double physics_dt = now - last_physics_time_;
     if (physics_dt <= 0) return;
     last_physics_time_ = now;
+    if (gate_) gate_->sample_contacts();
     const double elapsed = now - last_update_;
     if (elapsed + 1e-9 < control_period) {
       apply_actuators(physics_dt);
@@ -189,9 +200,10 @@ private:
       angles[index] = steering_[index]->Position(0);
       wheel_rpm[index] = wheels_[index]->GetVelocity(0) * 60 / (2 * pi);
     }
-    if (!faulted_) {
+    if (gate_) gate_->tick(now, angles, wheel_rpm, faulted_, *control_);
+    if (!faulted_ && !(gate_ && (gate_->discrete() || gate_->did_reset()))) {
       // 慢周期不补步、不扩大一拍的参考变化；实际停稳时间也只累计这一拍。
-      const auto result = control_->update(current_command(now), angles, wheel_rpm,
+      const auto result = control_->update(gate_ ? gate_->desired() : current_command(now), angles, wheel_rpm,
                                           std::min(elapsed, control_period));
       if (result.error != sdk::Error::none) {
         faulted_ = true;
@@ -209,7 +221,13 @@ private:
       stop_joints();
       return;
     }
-    const auto &targets = control_->targets();
+    auto targets = control_->targets();
+    double rate_cap = config_.steering_rate_limit_radps;
+    if (gate_ && gate_->discrete()) {
+      targets.angle_rad = gate_->goal();
+      targets.motor_rpm = {};
+      rate_cap = std::min(rate_cap, 0.5);
+    }
     for (std::size_t index = 0; index < 4; ++index) {
       const double error = targets.angle_rad[index] - steering_[index]->Position(0);
       if (!std::isfinite(error)) {
@@ -218,7 +236,7 @@ private:
         RCLCPP_ERROR(node_->get_logger(), "Non-finite steering feedback; reset simulation to recover");
         return;
       }
-      const double rate_limit = std::min(config_.steering_rate_limit_radps, std::abs(error) / physics_dt);
+      const double rate_limit = std::min(rate_cap, std::abs(error) / physics_dt);
       const double rate = std::clamp(steering_gain * error, -rate_limit, rate_limit);
       // ODE 有限力矩关节电机驱动物理模型；不设置车体位姿或速度。
       steering_[index]->SetParam("fmax", 0, steering_torque_);
@@ -278,7 +296,9 @@ private:
   gazebo::physics::ModelPtr model_;
   gazebo::physics::LinkPtr base_link_;
   std::array<gazebo::physics::JointPtr, 4> steering_, wheels_;
-  gazebo::event::ConnectionPtr update_connection_;
+  gazebo::event::ConnectionPtr update_connection_, pause_connection_;
+  std::unique_ptr<GateProfile> gate_;
+  std::atomic<bool> gate_paused_{false};
   gazebo_ros::Node::SharedPtr node_;
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr command_subscription_;
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_publisher_;

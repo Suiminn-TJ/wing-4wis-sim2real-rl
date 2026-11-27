@@ -36,6 +36,7 @@ def chassis_parameters(path):
         "half_length": length, "half_width": width, "wheel_radius": front_left["radius_m"],
         "steering_min": front_left["steering_range"]["minimum_rad"],
         "steering_max": front_left["steering_range"]["maximum_rad"],
+        "tracking_error_limit_rad": stream["tracking_error_limit_rad"],
         "steering_rate": stream["steering_rate_rpm"] * math.tau / 60,
         "max_wheel_rpm": config["drive"]["max_motor_rpm"],
         "drive_acceleration_rpmps": stream["drive_acceleration_rpmps"],

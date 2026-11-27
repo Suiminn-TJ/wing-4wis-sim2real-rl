@@ -1,0 +1,4623 @@
+{
+  "schema": 1,
+  "sim_time_unit": "s",
+  "wheel_rate_unit": "motor rpm",
+  "angular_unit": "rad",
+  "trials_are_technical_repeats": "Same wing pose and configured inputs; empirical quantiles, not independent seeds.",
+  "percentiles": "linear interpolation at q*(n-1)",
+  "configuration": {
+    "geometry": "full C919; four equal initial angles except named independent layout tests",
+    "tracking_rad": 0.15,
+    "steering_limit_radps": 0.5,
+    "actual_standstill_rpm": 0.5,
+    "centering_band_deg": 1.0,
+    "new_stop_and_wait_s": 0.2,
+    "post_target_confirmation_s": 0.2
+  },
+  "current_runs": {
+    "validated": {
+      "plugin_sha256": "d9010e583f98acc9a755831fc545210801526331e8c0cc11db78623994190597",
+      "n": 17,
+      "pass_all_checks": false,
+      "ray": {
+        "frames": 294,
+        "valid_frames": 294,
+        "min_valid_xyz": 10323
+      },
+      "trials": [
+        {
+          "initial_deg": 2.0,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.49995148121718336,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000000018,
+          "moving_switch_s": 0.30000000000000004,
+          "exit_s": 0.7799999999999998,
+          "exit_peak_wheel_rpm": 1.2318610838431,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 1.981,
+              "command": "halt",
+              "op": 8589934595,
+              "session": 8589934593
+            },
+            {
+              "t": 1.981,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 2.221,
+              "completed": "H",
+              "op": 8589934595,
+              "session": 8589934593
+            },
+            {
+              "t": 2.261,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 2.281,
+              "command": "halt",
+              "op": 8589934596,
+              "session": 8589934593
+            },
+            {
+              "t": 2.281,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 2.501,
+              "completed": "H",
+              "op": 8589934596,
+              "session": 8589934593
+            },
+            {
+              "t": 2.541,
+              "command": "set_steering",
+              "op": 8589934597,
+              "session": 8589934593
+            },
+            {
+              "t": 2.541,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 2.781,
+              "command": "control_lost",
+              "op": 8589934598,
+              "session": 8589934593
+            },
+            {
+              "t": 2.781,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 3.001,
+              "completed": "R",
+              "op": 8589934598,
+              "session": 8589934593
+            },
+            {
+              "t": 3.041,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 2.0,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.9991629469344491,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000000018,
+          "moving_switch_s": 0.30000000000000027,
+          "exit_s": 0.7799999999999998,
+          "exit_peak_wheel_rpm": 1.2317372927286,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 3.521,
+              "command": "halt",
+              "op": 12884901891,
+              "session": 12884901889
+            },
+            {
+              "t": 3.521,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 3.761,
+              "completed": "H",
+              "op": 12884901891,
+              "session": 12884901889
+            },
+            {
+              "t": 3.801,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 3.821,
+              "command": "halt",
+              "op": 12884901892,
+              "session": 12884901889
+            },
+            {
+              "t": 3.821,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 4.041,
+              "completed": "H",
+              "op": 12884901892,
+              "session": 12884901889
+            },
+            {
+              "t": 4.081,
+              "command": "set_steering",
+              "op": 12884901893,
+              "session": 12884901889
+            },
+            {
+              "t": 4.081,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 4.321,
+              "command": "control_lost",
+              "op": 12884901894,
+              "session": 12884901889
+            },
+            {
+              "t": 4.321,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 4.541,
+              "completed": "R",
+              "op": 12884901894,
+              "session": 12884901889
+            },
+            {
+              "t": 4.581,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 2.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.2949416649320142,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000000462,
+          "moving_switch_s": 0.2999999999999998,
+          "exit_s": 0.7800000000000002,
+          "exit_peak_wheel_rpm": 1.2319199551513,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 5.061,
+              "command": "halt",
+              "op": 17179869187,
+              "session": 17179869185
+            },
+            {
+              "t": 5.061,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 5.301,
+              "completed": "H",
+              "op": 17179869187,
+              "session": 17179869185
+            },
+            {
+              "t": 5.341,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.361,
+              "command": "halt",
+              "op": 17179869188,
+              "session": 17179869185
+            },
+            {
+              "t": 5.361,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.581,
+              "completed": "H",
+              "op": 17179869188,
+              "session": 17179869185
+            },
+            {
+              "t": 5.621,
+              "command": "set_steering",
+              "op": 17179869189,
+              "session": 17179869185
+            },
+            {
+              "t": 5.621,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.861,
+              "command": "control_lost",
+              "op": 17179869190,
+              "session": 17179869185
+            },
+            {
+              "t": 5.861,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 6.081,
+              "completed": "R",
+              "op": 17179869190,
+              "session": 17179869185
+            },
+            {
+              "t": 6.121,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -2.0,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.49980850504976254,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000000462,
+          "moving_switch_s": 0.2999999999999998,
+          "exit_s": 0.7800000000000002,
+          "exit_peak_wheel_rpm": 0.97557597702177,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 6.601,
+              "command": "halt",
+              "op": 21474836483,
+              "session": 21474836481
+            },
+            {
+              "t": 6.601,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 6.841,
+              "completed": "H",
+              "op": 21474836483,
+              "session": 21474836481
+            },
+            {
+              "t": 6.881,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 6.901,
+              "command": "halt",
+              "op": 21474836484,
+              "session": 21474836481
+            },
+            {
+              "t": 6.901,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 7.121,
+              "completed": "H",
+              "op": 21474836484,
+              "session": 21474836481
+            },
+            {
+              "t": 7.161,
+              "command": "set_steering",
+              "op": 21474836485,
+              "session": 21474836481
+            },
+            {
+              "t": 7.161,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 7.401,
+              "command": "control_lost",
+              "op": 21474836486,
+              "session": 21474836481
+            },
+            {
+              "t": 7.401,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 7.621,
+              "completed": "R",
+              "op": 21474836486,
+              "session": 21474836481
+            },
+            {
+              "t": 7.661,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -2.0,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.9671803434008858,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999994,
+          "exit_peak_wheel_rpm": 0.97391868863319,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 8.141,
+              "command": "halt",
+              "op": 25769803779,
+              "session": 25769803777
+            },
+            {
+              "t": 8.141,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 8.381,
+              "completed": "H",
+              "op": 25769803779,
+              "session": 25769803777
+            },
+            {
+              "t": 8.421,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 8.441,
+              "command": "halt",
+              "op": 25769803780,
+              "session": 25769803777
+            },
+            {
+              "t": 8.441,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 8.661,
+              "completed": "H",
+              "op": 25769803780,
+              "session": 25769803777
+            },
+            {
+              "t": 8.701,
+              "command": "set_steering",
+              "op": 25769803781,
+              "session": 25769803777
+            },
+            {
+              "t": 8.701,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 8.941,
+              "command": "control_lost",
+              "op": 25769803782,
+              "session": 25769803777
+            },
+            {
+              "t": 8.941,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 9.161,
+              "completed": "R",
+              "op": 25769803782,
+              "session": 25769803777
+            },
+            {
+              "t": 9.201,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -2.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.3039163890864656,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999994,
+          "exit_peak_wheel_rpm": 0.96174391064634,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 9.681,
+              "command": "halt",
+              "op": 30064771075,
+              "session": 30064771073
+            },
+            {
+              "t": 9.681,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 9.921,
+              "completed": "H",
+              "op": 30064771075,
+              "session": 30064771073
+            },
+            {
+              "t": 9.961,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 9.981,
+              "command": "halt",
+              "op": 30064771076,
+              "session": 30064771073
+            },
+            {
+              "t": 9.981,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 10.201,
+              "completed": "H",
+              "op": 30064771076,
+              "session": 30064771073
+            },
+            {
+              "t": 10.241,
+              "command": "set_steering",
+              "op": 30064771077,
+              "session": 30064771073
+            },
+            {
+              "t": 10.241,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 10.481,
+              "command": "control_lost",
+              "op": 30064771078,
+              "session": 30064771073
+            },
+            {
+              "t": 10.481,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 10.701,
+              "completed": "R",
+              "op": 30064771078,
+              "session": 30064771073
+            },
+            {
+              "t": 10.741,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 1.5,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.49994349324022086,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999994,
+          "exit_peak_wheel_rpm": 1.2313771990097,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 11.221,
+              "command": "halt",
+              "op": 34359738371,
+              "session": 34359738369
+            },
+            {
+              "t": 11.221,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 11.461,
+              "completed": "H",
+              "op": 34359738371,
+              "session": 34359738369
+            },
+            {
+              "t": 11.501,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 11.521,
+              "command": "halt",
+              "op": 34359738372,
+              "session": 34359738369
+            },
+            {
+              "t": 11.521,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 11.741,
+              "completed": "H",
+              "op": 34359738372,
+              "session": 34359738369
+            },
+            {
+              "t": 11.781,
+              "command": "set_steering",
+              "op": 34359738373,
+              "session": 34359738369
+            },
+            {
+              "t": 11.781,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 12.021,
+              "command": "control_lost",
+              "op": 34359738374,
+              "session": 34359738369
+            },
+            {
+              "t": 12.021,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 12.241,
+              "completed": "R",
+              "op": 34359738374,
+              "session": 34359738369
+            },
+            {
+              "t": 12.281,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 1.5,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.9793386320050281,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.02000000000000135,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999994,
+          "exit_peak_wheel_rpm": 1.2314579258085,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 12.761,
+              "command": "halt",
+              "op": 38654705667,
+              "session": 38654705665
+            },
+            {
+              "t": 12.761,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 13.001,
+              "completed": "H",
+              "op": 38654705667,
+              "session": 38654705665
+            },
+            {
+              "t": 13.041,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 13.061,
+              "command": "halt",
+              "op": 38654705668,
+              "session": 38654705665
+            },
+            {
+              "t": 13.061,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 13.281,
+              "completed": "H",
+              "op": 38654705668,
+              "session": 38654705665
+            },
+            {
+              "t": 13.321,
+              "command": "set_steering",
+              "op": 38654705669,
+              "session": 38654705665
+            },
+            {
+              "t": 13.321,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 13.561,
+              "command": "control_lost",
+              "op": 38654705670,
+              "session": 38654705665
+            },
+            {
+              "t": 13.561,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 13.781,
+              "completed": "R",
+              "op": 38654705670,
+              "session": 38654705665
+            },
+            {
+              "t": 13.821,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 1.5,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.4042852745732823,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999994,
+          "exit_peak_wheel_rpm": 1.2313784622244,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 14.301,
+              "command": "halt",
+              "op": 42949672963,
+              "session": 42949672961
+            },
+            {
+              "t": 14.301,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 14.541,
+              "completed": "H",
+              "op": 42949672963,
+              "session": 42949672961
+            },
+            {
+              "t": 14.581,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 14.601,
+              "command": "halt",
+              "op": 42949672964,
+              "session": 42949672961
+            },
+            {
+              "t": 14.601,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 14.821,
+              "completed": "H",
+              "op": 42949672964,
+              "session": 42949672961
+            },
+            {
+              "t": 14.861,
+              "command": "set_steering",
+              "op": 42949672965,
+              "session": 42949672961
+            },
+            {
+              "t": 14.861,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 15.101,
+              "command": "control_lost",
+              "op": 42949672966,
+              "session": 42949672961
+            },
+            {
+              "t": 15.101,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 15.321,
+              "completed": "R",
+              "op": 42949672966,
+              "session": 42949672961
+            },
+            {
+              "t": 15.361,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -1.5,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.4995861318660703,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.02000000000000135,
+          "moving_switch_s": 0.29999999999999893,
+          "exit_s": 0.7800000000000011,
+          "exit_peak_wheel_rpm": 0.99171850511319,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 15.841,
+              "command": "halt",
+              "op": 47244640259,
+              "session": 47244640257
+            },
+            {
+              "t": 15.841,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 16.081,
+              "completed": "H",
+              "op": 47244640259,
+              "session": 47244640257
+            },
+            {
+              "t": 16.121,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.141,
+              "command": "halt",
+              "op": 47244640260,
+              "session": 47244640257
+            },
+            {
+              "t": 16.141,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.361,
+              "completed": "H",
+              "op": 47244640260,
+              "session": 47244640257
+            },
+            {
+              "t": 16.401,
+              "command": "set_steering",
+              "op": 47244640261,
+              "session": 47244640257
+            },
+            {
+              "t": 16.401,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.641,
+              "command": "control_lost",
+              "op": 47244640262,
+              "session": 47244640257
+            },
+            {
+              "t": 16.641,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.861,
+              "completed": "R",
+              "op": 47244640262,
+              "session": 47244640257
+            },
+            {
+              "t": 16.901,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -1.5,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.9945673874206262,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000003126,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999976,
+          "exit_peak_wheel_rpm": 1.0019655886581,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 17.381,
+              "command": "halt",
+              "op": 51539607555,
+              "session": 51539607553
+            },
+            {
+              "t": 17.381,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 17.621,
+              "completed": "H",
+              "op": 51539607555,
+              "session": 51539607553
+            },
+            {
+              "t": 17.661,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 17.681,
+              "command": "halt",
+              "op": 51539607556,
+              "session": 51539607553
+            },
+            {
+              "t": 17.681,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 17.901,
+              "completed": "H",
+              "op": 51539607556,
+              "session": 51539607553
+            },
+            {
+              "t": 17.941,
+              "command": "set_steering",
+              "op": 51539607557,
+              "session": 51539607553
+            },
+            {
+              "t": 17.941,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 18.181,
+              "command": "control_lost",
+              "op": 51539607558,
+              "session": 51539607553
+            },
+            {
+              "t": 18.181,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 18.401,
+              "completed": "R",
+              "op": 51539607558,
+              "session": 51539607553
+            },
+            {
+              "t": 18.441,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": -1.5,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.4000678489774292,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7800000000000011,
+          "exit_peak_wheel_rpm": 0.99041904808615,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 18.921,
+              "command": "halt",
+              "op": 55834574851,
+              "session": 55834574849
+            },
+            {
+              "t": 18.921,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 19.161,
+              "completed": "H",
+              "op": 55834574851,
+              "session": 55834574849
+            },
+            {
+              "t": 19.201,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 19.221,
+              "command": "halt",
+              "op": 55834574852,
+              "session": 55834574849
+            },
+            {
+              "t": 19.221,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 19.441,
+              "completed": "H",
+              "op": 55834574852,
+              "session": 55834574849
+            },
+            {
+              "t": 19.481,
+              "command": "set_steering",
+              "op": 55834574853,
+              "session": 55834574849
+            },
+            {
+              "t": 19.481,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 19.721,
+              "command": "control_lost",
+              "op": 55834574854,
+              "session": 55834574849
+            },
+            {
+              "t": 19.721,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 19.941,
+              "completed": "R",
+              "op": 55834574854,
+              "session": 55834574849
+            },
+            {
+              "t": 19.981,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.4996542966869083,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31390364781086,
+          "validated": true,
+          "center_operation_s": 0.4399999999999977,
+          "precenter_wait_s": 0.23999999999999844,
+          "center_peak_20ms_difference_radps": 0.41298896539424484,
+          "center_peak_sampled_joint_rate_radps": 0.19521811827906,
+          "exit_initial_angles_rad": [
+            0.0087243437649338,
+            0.0087251810017799,
+            0.0087289584869605,
+            0.0087246398712884
+          ],
+          "exit_final_angles_rad": [
+            2.6345012532403e-05,
+            -1.9704480342497e-05,
+            -2.8772878978067e-05,
+            2.0649537867179e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 20.461,
+              "command": "halt",
+              "op": 60129542147,
+              "session": 60129542145
+            },
+            {
+              "t": 20.461,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 20.701,
+              "completed": "H",
+              "op": 60129542147,
+              "session": 60129542145
+            },
+            {
+              "t": 20.741,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 20.761,
+              "command": "halt",
+              "op": 60129542148,
+              "session": 60129542145
+            },
+            {
+              "t": 20.761,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 20.981,
+              "completed": "H",
+              "op": 60129542148,
+              "session": 60129542145
+            },
+            {
+              "t": 21.021,
+              "command": "set_steering",
+              "op": 60129542149,
+              "session": 60129542145
+            },
+            {
+              "t": 21.021,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 21.461,
+              "completed": "Z",
+              "op": 60129542149,
+              "session": 60129542145
+            },
+            {
+              "t": 21.501,
+              "command": "release",
+              "op": 60129542150,
+              "session": 60129542145
+            },
+            {
+              "t": 21.501,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 21.521,
+              "completed": "R",
+              "op": 60129542150,
+              "session": 60129542145
+            },
+            {
+              "t": 21.561,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.44994818126774416,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000003126,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31390905377992,
+          "validated": true,
+          "center_operation_s": 0.4400000000000013,
+          "precenter_wait_s": 0.240000000000002,
+          "center_peak_20ms_difference_radps": 0.41298931367182534,
+          "center_peak_sampled_joint_rate_radps": 0.19522360630252,
+          "exit_initial_angles_rad": [
+            0.0087243508057417,
+            0.0087251817282752,
+            0.0087289587292281,
+            0.0087246357402657
+          ],
+          "exit_final_angles_rad": [
+            2.7477539529031e-05,
+            -1.9702742218186e-05,
+            -2.8752428044676e-05,
+            2.0657015433301e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 22.041,
+              "command": "halt",
+              "op": 64424509443,
+              "session": 64424509441
+            },
+            {
+              "t": 22.041,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 22.281,
+              "completed": "H",
+              "op": 64424509443,
+              "session": 64424509441
+            },
+            {
+              "t": 22.321,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 22.341,
+              "command": "halt",
+              "op": 64424509444,
+              "session": 64424509441
+            },
+            {
+              "t": 22.341,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 22.561,
+              "completed": "H",
+              "op": 64424509444,
+              "session": 64424509441
+            },
+            {
+              "t": 22.601,
+              "command": "set_steering",
+              "op": 64424509445,
+              "session": 64424509441
+            },
+            {
+              "t": 22.601,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 23.041,
+              "completed": "Z",
+              "op": 64424509445,
+              "session": 64424509441
+            },
+            {
+              "t": 23.081,
+              "command": "release",
+              "op": 64424509446,
+              "session": 64424509441
+            },
+            {
+              "t": 23.081,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 23.101,
+              "completed": "R",
+              "op": 64424509446,
+              "session": 64424509441
+            },
+            {
+              "t": 23.141,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.3501334291300122,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31388287798561,
+          "validated": true,
+          "center_operation_s": 0.4399999999999977,
+          "precenter_wait_s": 0.23999999999999844,
+          "center_peak_20ms_difference_radps": 0.4129890690335648,
+          "center_peak_sampled_joint_rate_radps": 0.1952184675382,
+          "exit_initial_angles_rad": [
+            0.0087243487278013,
+            0.0087251853727368,
+            0.008728969427735,
+            0.0087246461206067
+          ],
+          "exit_final_angles_rad": [
+            2.6343923604344e-05,
+            -1.9705936312064e-05,
+            -2.8769960099595e-05,
+            2.0646498794186e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 23.621,
+              "command": "halt",
+              "op": 68719476739,
+              "session": 68719476737
+            },
+            {
+              "t": 23.621,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 23.861,
+              "completed": "H",
+              "op": 68719476739,
+              "session": 68719476737
+            },
+            {
+              "t": 23.901,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 23.921,
+              "command": "halt",
+              "op": 68719476740,
+              "session": 68719476737
+            },
+            {
+              "t": 23.921,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 24.141,
+              "completed": "H",
+              "op": 68719476740,
+              "session": 68719476737
+            },
+            {
+              "t": 24.181,
+              "command": "set_steering",
+              "op": 68719476741,
+              "session": 68719476737
+            },
+            {
+              "t": 24.181,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 24.621,
+              "completed": "Z",
+              "op": 68719476741,
+              "session": 68719476737
+            },
+            {
+              "t": 24.661,
+              "command": "release",
+              "op": 68719476742,
+              "session": 68719476737
+            },
+            {
+              "t": 24.661,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 24.681,
+              "completed": "R",
+              "op": 68719476742,
+              "session": 68719476737
+            },
+            {
+              "t": 24.721,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 15.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.399764068559344,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7799999999999976,
+          "exit_peak_wheel_rpm": 1.0965157872935,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "stress",
+          "events": [
+            {
+              "t": 25.201,
+              "command": "halt",
+              "op": 73014444035,
+              "session": 73014444033
+            },
+            {
+              "t": 25.201,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 25.441,
+              "completed": "H",
+              "op": 73014444035,
+              "session": 73014444033
+            },
+            {
+              "t": 25.481,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 25.501,
+              "command": "halt",
+              "op": 73014444036,
+              "session": 73014444033
+            },
+            {
+              "t": 25.501,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 25.721,
+              "completed": "H",
+              "op": 73014444036,
+              "session": 73014444033
+            },
+            {
+              "t": 25.761,
+              "command": "set_steering",
+              "op": 73014444037,
+              "session": 73014444033
+            },
+            {
+              "t": 25.761,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 26.001,
+              "command": "control_lost",
+              "op": 73014444038,
+              "session": 73014444033
+            },
+            {
+              "t": 26.001,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 26.221,
+              "completed": "R",
+              "op": 73014444038,
+              "session": 73014444033
+            },
+            {
+              "t": 26.261,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 90.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.3513090316394598,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8000000000000007,
+          "exit_peak_wheel_rpm": 0.54061559469581,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "stress",
+          "events": [
+            {
+              "t": 26.741,
+              "command": "halt",
+              "op": 77309411331,
+              "session": 77309411329
+            },
+            {
+              "t": 26.741,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 26.981,
+              "completed": "H",
+              "op": 77309411331,
+              "session": 77309411329
+            },
+            {
+              "t": 27.021,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.041,
+              "command": "halt",
+              "op": 77309411332,
+              "session": 77309411329
+            },
+            {
+              "t": 27.041,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.261,
+              "completed": "H",
+              "op": 77309411332,
+              "session": 77309411329
+            },
+            {
+              "t": 27.301,
+              "command": "set_steering",
+              "op": 77309411333,
+              "session": 77309411329
+            },
+            {
+              "t": 27.301,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.561,
+              "command": "control_lost",
+              "op": 77309411334,
+              "session": 77309411329
+            },
+            {
+              "t": 27.561,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.781,
+              "completed": "R",
+              "op": 77309411334,
+              "session": 77309411329
+            },
+            {
+              "t": 27.821,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "clock_spread_sim_s": {
+        "fast_switch_s": 0.0,
+        "moving_switch_s": 0.0,
+        "exit_s": 0.0,
+        "center_operation_s": 3.552713678800501e-15
+      },
+      "interruptions": {
+        "pause_wall_s": 0.2511987870000212,
+        "clock_at_pause": 30.721,
+        "pre_reset_t": 31.028,
+        "post_reset_t": 0.381,
+        "rewound": true,
+        "resume_stationary_rpm": 0.00093467813136426,
+        "generation_before": 19,
+        "generation_after_resume": 20,
+        "generation_after_reset": 22,
+        "stale_packet_rejected": true
+      },
+      "pivot": {
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "pivot_wheel": "FL",
+        "commanded_pivot_peak_rpm": 0.0,
+        "max_pivot_xy_displacement_m": 0.00015897733420902998,
+        "peak_abs_pivot_rpm": 0.97514697531253,
+        "min_other_rpm": 2.8710873329054
+      }
+    },
+    "steady": {
+      "plugin_sha256": "d9010e583f98acc9a755831fc545210801526331e8c0cc11db78623994190597",
+      "n": 5,
+      "pass_all_checks": true,
+      "ray": {
+        "frames": 309,
+        "valid_frames": 309,
+        "min_valid_xyz": 10333
+      },
+      "trials": [
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 0.5,
+          "actual_rtf": 0.45555380812609414,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.020000000000000462,
+          "moving_switch_s": 0.2999999999999998,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31377210618897,
+          "validated": true,
+          "center_operation_s": 0.4399999999999995,
+          "precenter_wait_s": 0.23999999999999932,
+          "center_peak_20ms_difference_radps": 0.4129924981031264,
+          "center_peak_sampled_joint_rate_radps": 0.19521820797607,
+          "exit_initial_angles_rad": [
+            0.0087238662015627,
+            0.0087251560539299,
+            0.0087286363542187,
+            0.0087251532542503
+          ],
+          "exit_final_angles_rad": [
+            2.6399512886854e-05,
+            -1.9640610416261e-05,
+            -2.8768172139593e-05,
+            2.0681597445282e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 4.901,
+              "command": "halt",
+              "op": 8589934595,
+              "session": 8589934593
+            },
+            {
+              "t": 4.901,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 5.141,
+              "completed": "H",
+              "op": 8589934595,
+              "session": 8589934593
+            },
+            {
+              "t": 5.181,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.201,
+              "command": "halt",
+              "op": 8589934596,
+              "session": 8589934593
+            },
+            {
+              "t": 5.201,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.421,
+              "completed": "H",
+              "op": 8589934596,
+              "session": 8589934593
+            },
+            {
+              "t": 5.461,
+              "command": "set_steering",
+              "op": 8589934597,
+              "session": 8589934593
+            },
+            {
+              "t": 5.461,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.901,
+              "completed": "Z",
+              "op": 8589934597,
+              "session": 8589934593
+            },
+            {
+              "t": 5.941,
+              "command": "release",
+              "op": 8589934598,
+              "session": 8589934593
+            },
+            {
+              "t": 5.941,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 5.961,
+              "completed": "R",
+              "op": 8589934598,
+              "session": 8589934593
+            },
+            {
+              "t": 6.001,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 1.0,
+          "actual_rtf": 0.9998251271243136,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31371668294845,
+          "validated": true,
+          "center_operation_s": 0.4399999999999995,
+          "precenter_wait_s": 0.2400000000000002,
+          "center_peak_20ms_difference_radps": 0.41299211774316763,
+          "center_peak_sampled_joint_rate_radps": 0.19520654524704,
+          "exit_initial_angles_rad": [
+            0.0087238660071707,
+            0.0087251555179551,
+            0.0087286366473203,
+            0.0087251551028977
+          ],
+          "exit_final_angles_rad": [
+            2.6404419672055e-05,
+            -1.9646346768987e-05,
+            -2.8770808658152e-05,
+            2.0642941643167e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 10.481,
+              "command": "halt",
+              "op": 12884901891,
+              "session": 12884901889
+            },
+            {
+              "t": 10.481,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 10.721,
+              "completed": "H",
+              "op": 12884901891,
+              "session": 12884901889
+            },
+            {
+              "t": 10.761,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 10.781,
+              "command": "halt",
+              "op": 12884901892,
+              "session": 12884901889
+            },
+            {
+              "t": 10.781,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 11.001,
+              "completed": "H",
+              "op": 12884901892,
+              "session": 12884901889
+            },
+            {
+              "t": 11.041,
+              "command": "set_steering",
+              "op": 12884901893,
+              "session": 12884901889
+            },
+            {
+              "t": 11.041,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 11.481,
+              "completed": "Z",
+              "op": 12884901893,
+              "session": 12884901889
+            },
+            {
+              "t": 11.521,
+              "command": "release",
+              "op": 12884901894,
+              "session": 12884901889
+            },
+            {
+              "t": 11.521,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 11.541,
+              "completed": "R",
+              "op": 12884901894,
+              "session": 12884901889
+            },
+            {
+              "t": 11.581,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 0.5,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.302403654646459,
+          "completed": true,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.02000000000000135,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.8200000000000003,
+          "exit_peak_wheel_rpm": 0.31373577671039,
+          "validated": true,
+          "center_operation_s": 0.4400000000000013,
+          "precenter_wait_s": 0.240000000000002,
+          "center_peak_20ms_difference_radps": 0.4129915357182853,
+          "center_peak_sampled_joint_rate_radps": 0.19519539741056,
+          "exit_initial_angles_rad": [
+            0.0087238662708851,
+            0.0087251543146216,
+            0.0087286352381373,
+            0.0087251562035791
+          ],
+          "exit_final_angles_rad": [
+            2.6398289377561e-05,
+            -1.9650568890306e-05,
+            -2.8785922495445e-05,
+            2.0613809391001e-05
+          ],
+          "group": "clock_matrix",
+          "events": [
+            {
+              "t": 16.061,
+              "command": "halt",
+              "op": 17179869187,
+              "session": 17179869185
+            },
+            {
+              "t": 16.061,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 16.301,
+              "completed": "H",
+              "op": 17179869187,
+              "session": 17179869185
+            },
+            {
+              "t": 16.341,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.361,
+              "command": "halt",
+              "op": 17179869188,
+              "session": 17179869185
+            },
+            {
+              "t": 16.361,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 16.581,
+              "completed": "H",
+              "op": 17179869188,
+              "session": 17179869185
+            },
+            {
+              "t": 16.621,
+              "command": "set_steering",
+              "op": 17179869189,
+              "session": 17179869185
+            },
+            {
+              "t": 16.621,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 17.061,
+              "completed": "Z",
+              "op": 17179869189,
+              "session": 17179869185
+            },
+            {
+              "t": 17.101,
+              "command": "release",
+              "op": 17179869190,
+              "session": 17179869185
+            },
+            {
+              "t": 17.101,
+              "old": "set_steering",
+              "phase": "release",
+              "status": "等待 release 停稳确认 四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 17.121,
+              "completed": "R",
+              "op": 17179869190,
+              "session": 17179869185
+            },
+            {
+              "t": 17.161,
+              "old": "release",
+              "phase": "idle",
+              "status": "会话已结束。四轮回正已确认。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 15.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.2808762508986407,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7800000000000011,
+          "exit_peak_wheel_rpm": 1.0966762273862,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "stress",
+          "events": [
+            {
+              "t": 21.641,
+              "command": "halt",
+              "op": 21474836483,
+              "session": 21474836481
+            },
+            {
+              "t": 21.641,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 21.881,
+              "completed": "H",
+              "op": 21474836483,
+              "session": 21474836481
+            },
+            {
+              "t": 21.921,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 21.941,
+              "command": "halt",
+              "op": 21474836484,
+              "session": 21474836481
+            },
+            {
+              "t": 21.941,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 22.161,
+              "completed": "H",
+              "op": 21474836484,
+              "session": 21474836481
+            },
+            {
+              "t": 22.201,
+              "command": "set_steering",
+              "op": 21474836485,
+              "session": 21474836481
+            },
+            {
+              "t": 22.201,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 22.441,
+              "command": "control_lost",
+              "op": 21474836486,
+              "session": 21474836481
+            },
+            {
+              "t": 22.441,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 22.661,
+              "completed": "R",
+              "op": 21474836486,
+              "session": 21474836481
+            },
+            {
+              "t": 22.701,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "initial_deg": 90.0,
+          "pacing_rate": 0.0,
+          "actual_rtf": 1.3525548967373604,
+          "completed": false,
+          "fast_switch_s": 0.0,
+          "fast_next_feedback_s": 0.019999999999999574,
+          "moving_switch_s": 0.3000000000000007,
+          "exit_s": 0.7999999999999972,
+          "exit_peak_wheel_rpm": 0.64154625498937,
+          "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+          "group": "stress",
+          "events": [
+            {
+              "t": 27.181,
+              "command": "halt",
+              "op": 25769803779,
+              "session": 25769803777
+            },
+            {
+              "t": 27.181,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                5,
+                null
+              ]
+            },
+            {
+              "t": 27.421,
+              "completed": "H",
+              "op": 25769803779,
+              "session": 25769803777
+            },
+            {
+              "t": 27.461,
+              "old": "halt",
+              "phase": "drive",
+              "status": "新模式已就绪",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.481,
+              "command": "halt",
+              "op": 25769803780,
+              "session": 25769803777
+            },
+            {
+              "t": 27.481,
+              "old": "drive",
+              "phase": "halt",
+              "status": "等待 halt 停稳确认",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 27.701,
+              "completed": "H",
+              "op": 25769803780,
+              "session": 25769803777
+            },
+            {
+              "t": 27.741,
+              "command": "set_steering",
+              "op": 25769803781,
+              "session": 25769803777
+            },
+            {
+              "t": 27.741,
+              "old": "halt",
+              "phase": "set_steering",
+              "status": "退出中，等待四轮回到标定零位",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 28.001,
+              "command": "control_lost",
+              "op": 25769803782,
+              "session": 25769803777
+            },
+            {
+              "t": 28.001,
+              "old": "set_steering",
+              "phase": "control_lost",
+              "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "t": 28.221,
+              "completed": "R",
+              "op": 25769803782,
+              "session": 25769803777
+            },
+            {
+              "t": 28.261,
+              "old": "control_lost",
+              "phase": "idle",
+              "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+              "selection": [
+                4,
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "clock_spread_sim_s": {
+        "fast_switch_s": 0.0,
+        "moving_switch_s": 8.881784197001252e-16,
+        "exit_s": 0.0,
+        "center_operation_s": 1.7763568394002505e-15
+      },
+      "interruptions": {
+        "pause_wall_s": 0.25104001599993353,
+        "clock_at_pause": 31.201,
+        "pre_reset_t": 31.514,
+        "post_reset_t": 0.381,
+        "rewound": true,
+        "resume_stationary_rpm": 0.0019358153218898,
+        "generation_before": 7,
+        "generation_after_resume": 8,
+        "generation_after_reset": 10,
+        "stale_packet_rejected": true
+      },
+      "pivot": {
+        "wheel_order": [
+          "FL",
+          "FR",
+          "RL",
+          "RR"
+        ],
+        "pivot_wheel": "FL",
+        "commanded_pivot_peak_rpm": 0.0,
+        "max_pivot_xy_displacement_m": 0.00015923688962927494,
+        "peak_abs_pivot_rpm": 0.97588337930793,
+        "min_other_rpm": 2.8710888514086
+      }
+    }
+  },
+  "final_outcome_by_initial_deg": {
+    "2.0": {
+      "n": 3,
+      "confirmed": 0,
+      "protective_exit": 3,
+      "peak_drive_rpm_during_exit": {
+        "n": 3,
+        "min": 1.2317372927286,
+        "p10": 1.2317620509515002,
+        "median": 1.2318610838431,
+        "p90": 1.23190818088966,
+        "max": 1.2319199551513
+      }
+    },
+    "-2.0": {
+      "n": 3,
+      "confirmed": 0,
+      "protective_exit": 3,
+      "peak_drive_rpm_during_exit": {
+        "n": 3,
+        "min": 0.96174391064634,
+        "p10": 0.96417886624371,
+        "median": 0.97391868863319,
+        "p90": 0.975244519344054,
+        "max": 0.97557597702177
+      }
+    },
+    "1.5": {
+      "n": 3,
+      "confirmed": 0,
+      "protective_exit": 3,
+      "peak_drive_rpm_during_exit": {
+        "n": 3,
+        "min": 1.2313771990097,
+        "p10": 1.23137745165264,
+        "median": 1.2313784622244,
+        "p90": 1.23144203309168,
+        "max": 1.2314579258085
+      }
+    },
+    "-1.5": {
+      "n": 3,
+      "confirmed": 0,
+      "protective_exit": 3,
+      "peak_drive_rpm_during_exit": {
+        "n": 3,
+        "min": 0.99041904808615,
+        "p10": 0.990678939491558,
+        "median": 0.99171850511319,
+        "p90": 0.9999161719491181,
+        "max": 1.0019655886581
+      }
+    },
+    "0.5": {
+      "n": 6,
+      "confirmed": 6,
+      "protective_exit": 0,
+      "peak_drive_rpm_during_exit": {
+        "n": 6,
+        "min": 0.31371668294845,
+        "p10": 0.31372622982942,
+        "median": 0.31382749208729,
+        "p90": 0.31390635079539,
+        "max": 0.31390905377992
+      }
+    },
+    "15.0": {
+      "n": 2,
+      "confirmed": 0,
+      "protective_exit": 2,
+      "peak_drive_rpm_during_exit": {
+        "n": 2,
+        "min": 1.0965157872935,
+        "p10": 1.09653183130277,
+        "median": 1.09659600733985,
+        "p90": 1.09666018337693,
+        "max": 1.0966762273862
+      }
+    },
+    "90.0": {
+      "n": 2,
+      "confirmed": 0,
+      "protective_exit": 2,
+      "peak_drive_rpm_during_exit": {
+        "n": 2,
+        "min": 0.54061559469581,
+        "p10": 0.550708660725166,
+        "median": 0.59108092484259,
+        "p90": 0.631453188960014,
+        "max": 0.64154625498937
+      }
+    }
+  },
+  "full_success_branch_seconds": {
+    "fast_switch_s": {
+      "n": 6,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0,
+      "max": 0.0
+    },
+    "fast_next_feedback_s": {
+      "n": 6,
+      "min": 0.019999999999999574,
+      "p10": 0.019999999999999574,
+      "median": 0.020000000000000018,
+      "p90": 0.020000000000002238,
+      "max": 0.020000000000003126
+    },
+    "moving_switch_s": {
+      "n": 6,
+      "min": 0.2999999999999998,
+      "p10": 0.30000000000000027,
+      "median": 0.3000000000000007,
+      "p90": 0.3000000000000007,
+      "max": 0.3000000000000007
+    },
+    "exit_s": {
+      "n": 6,
+      "min": 0.8200000000000003,
+      "p10": 0.8200000000000003,
+      "median": 0.8200000000000003,
+      "p90": 0.8200000000000003,
+      "max": 0.8200000000000003
+    },
+    "center_operation_s": {
+      "n": 6,
+      "min": 0.4399999999999977,
+      "p10": 0.4399999999999977,
+      "median": 0.4399999999999995,
+      "p90": 0.4400000000000013,
+      "max": 0.4400000000000013
+    },
+    "precenter_wait_s": {
+      "n": 6,
+      "min": 0.23999999999999844,
+      "p10": 0.23999999999999844,
+      "median": 0.23999999999999977,
+      "p90": 0.240000000000002,
+      "max": 0.240000000000002
+    }
+  },
+  "successful_exit_initial_deg": [
+    0.5
+  ],
+  "fast_and_moving_including_trials_that_later_aborted": {
+    "fast_switch_s": {
+      "n": 22,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 0.0,
+      "max": 0.0
+    },
+    "fast_next_feedback_s": {
+      "n": 22,
+      "min": 0.019999999999999574,
+      "p10": 0.019999999999999574,
+      "median": 0.019999999999999574,
+      "p90": 0.02000000000000135,
+      "max": 0.020000000000003126
+    },
+    "moving_switch_s": {
+      "n": 22,
+      "min": 0.29999999999999893,
+      "p10": 0.2999999999999998,
+      "median": 0.3000000000000007,
+      "p90": 0.3000000000000007,
+      "max": 0.3000000000000007
+    }
+  },
+  "prior_profile": {
+    "pre_Z_stop_and_wait": false,
+    "version": "engineering diagnostics superseded by new per-ticket stop_and_wait",
+    "first_physical_failures": [
+      {
+        "run": "physics-02",
+        "pre_Z_stop_and_wait": false,
+        "phase_transitions": [
+          {
+            "t": 0.481,
+            "stage": "setup",
+            "phase": "idle"
+          },
+          {
+            "t": 0.841,
+            "stage": "fixture",
+            "phase": "claim"
+          },
+          {
+            "t": 0.861,
+            "stage": "fixture",
+            "phase": "feedback"
+          },
+          {
+            "t": 0.881,
+            "stage": "fixture",
+            "phase": "drive"
+          },
+          {
+            "t": 0.961,
+            "stage": "switch_while_moving",
+            "phase": "halt"
+          },
+          {
+            "t": 1.241,
+            "stage": "switch_while_moving",
+            "phase": "drive"
+          },
+          {
+            "t": 1.261,
+            "stage": "exit_center",
+            "phase": "halt"
+          },
+          {
+            "t": 1.521,
+            "stage": "exit_center",
+            "phase": "set_steering"
+          },
+          {
+            "t": 1.561,
+            "stage": "exit_center",
+            "phase": "control_lost"
+          },
+          {
+            "t": 1.821,
+            "stage": "exit_center",
+            "phase": "idle"
+          }
+        ],
+        "peak_drive_rpm_in_set_steering": 0.54342433472506,
+        "init_angles_deg": [
+          89.53,
+          89.43,
+          89.43,
+          89.48
+        ],
+        "lost_before_center_confirm": true,
+        "plugin_sha256": "be84c167a138aa575b95bec86b9a704ad8c9bc0a983585da7204e7a716fee17e"
+      },
+      {
+        "run": "physics-03",
+        "pre_Z_stop_and_wait": false,
+        "phase_transitions": [
+          {
+            "t": 0.501,
+            "stage": "setup",
+            "phase": "idle"
+          },
+          {
+            "t": 0.841,
+            "stage": "fixture",
+            "phase": "claim"
+          },
+          {
+            "t": 0.861,
+            "stage": "fixture",
+            "phase": "feedback"
+          },
+          {
+            "t": 0.881,
+            "stage": "fixture",
+            "phase": "drive"
+          },
+          {
+            "t": 0.981,
+            "stage": "switch_while_moving",
+            "phase": "halt"
+          },
+          {
+            "t": 1.261,
+            "stage": "switch_while_moving",
+            "phase": "drive"
+          },
+          {
+            "t": 1.281,
+            "stage": "exit_center",
+            "phase": "halt"
+          },
+          {
+            "t": 1.541,
+            "stage": "exit_center",
+            "phase": "set_steering"
+          },
+          {
+            "t": 1.561,
+            "stage": "exit_center",
+            "phase": "control_lost"
+          },
+          {
+            "t": 1.821,
+            "stage": "exit_center",
+            "phase": "idle"
+          }
+        ],
+        "peak_drive_rpm_in_set_steering": 1.0972678166617,
+        "init_angles_deg": [
+          14.54,
+          14.43,
+          14.43,
+          14.47
+        ],
+        "lost_before_center_confirm": true,
+        "plugin_sha256": "be84c167a138aa575b95bec86b9a704ad8c9bc0a983585da7204e7a716fee17e"
+      }
+    ],
+    "native_rate_result": [
+      {
+        "requested": 0.5,
+        "actual": 0.39183204003223016,
+        "initial_deg": 2.0,
+        "completed": false
+      },
+      {
+        "requested": 1.0,
+        "actual": 0.6328929770603876,
+        "initial_deg": 2.0,
+        "completed": false
+      },
+      {
+        "requested": 1.25,
+        "actual": 0.6977640476222581,
+        "initial_deg": 2.0,
+        "completed": false
+      },
+      {
+        "requested": 0.5,
+        "actual": 0.4000295700155865,
+        "initial_deg": -2.0,
+        "completed": false
+      },
+      {
+        "requested": 1.0,
+        "actual": 0.2101909049592203,
+        "initial_deg": -2.0,
+        "completed": false
+      },
+      {
+        "requested": 1.25,
+        "actual": 0.7269602597863034,
+        "initial_deg": -2.0,
+        "completed": false
+      },
+      {
+        "requested": 0.5,
+        "actual": 0.39643532844482815,
+        "initial_deg": 0.5,
+        "completed": true
+      },
+      {
+        "requested": 1.0,
+        "actual": 0.6419740535495385,
+        "initial_deg": 0.5,
+        "completed": true
+      },
+      {
+        "requested": 1.25,
+        "actual": 0.7342289320490286,
+        "initial_deg": 0.5,
+        "completed": true
+      }
+    ],
+    "old_must_not_mix_with_final": true
+  },
+  "contract_tests": {
+    "real_state_type": "<class 'chassis_ros.msg._state.State'>",
+    "real_reply_type": "<class 'chassis_ros.srv._command.Command_Response'>",
+    "expired_request_rejected": true,
+    "duplicate_rejected": true,
+    "stale_session_rejected": true,
+    "stale_receipt_rejected": true,
+    "old_operation_unknown": true,
+    "rejected_old_session_did_not_consume_live_sequence": true,
+    "motor_drive_by_channel": [
+      [
+        0,
+        0,
+        -0.3
+      ],
+      [
+        0,
+        1,
+        -0.4
+      ],
+      [
+        1,
+        0,
+        -0.2
+      ],
+      [
+        1,
+        1,
+        -0.1
+      ]
+    ],
+    "motor_angle_by_id": [
+      [
+        1,
+        0.03
+      ],
+      [
+        2,
+        -0.04
+      ],
+      [
+        3,
+        -0.02
+      ],
+      [
+        4,
+        0.01
+      ]
+    ],
+    "interface_sha256": {
+      "src/chassis_ros/msg/DriveFeedback.msg": "ff809ee74842b0eb9cd191f6b4af17b4b2571ccaadef6de2809b1910dc80fe84",
+      "src/chassis_ros/msg/State.msg": "16e0b0aeab81a42170085a5cd3e4b0f0d490708d2e5df422aaa4c8feef7c6a08",
+      "src/chassis_ros/msg/SteeringFeedback.msg": "9069324958c6501affaffc642c35c8b7bae581810e6f98220e79512d729b6a8e",
+      "src/chassis_ros/srv/Command.srv": "54afcca241102c1ae5b98136793f3660ec88befe87fbb0b20e216aa11e6f5051",
+      "src/chassis_ros/srv/GetOperation.srv": "5f0f366d50771d24e5558d9108964abcd20e1062b129cd5edfbdf22121e20c30"
+    }
+  },
+  "independent_single_FR": {
+    "plan": "FR-only +15 deg and +2 deg; all other angles 0. At rest without a previous velocity stream. All three real clock regimes for both angles.",
+    "trials": [
+      {
+        "corner": "FR",
+        "initial_deg": 15.0,
+        "pacing_rate": 0.5,
+        "actual_rtf": 0.4995875708610464,
+        "initial_angles_rad": [
+          -5.901598847835e-05,
+          0.26179926084109,
+          -2.191506497784e-05,
+          6.8954022415468e-05
+        ],
+        "final_angles_rad": [
+          3.4793229301222e-05,
+          9.2231938744192e-06,
+          -4.995875555025e-06,
+          -5.333174540656e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 1.3000000000000003,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50094365143217,
+        "peak_drives_rpm": 0.047849782004744,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 2.761,
+        "sim_t_physical_steering_enabled": 3.001,
+        "sim_t_center_complete": 3.681,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 2.501,
+            "command": "halt",
+            "op": 8589934594,
+            "session": 8589934593
+          },
+          {
+            "t": 2.501,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 2.721,
+            "completed": "H",
+            "op": 8589934594,
+            "session": 8589934593
+          },
+          {
+            "t": 2.761,
+            "command": "set_steering",
+            "op": 8589934595,
+            "session": 8589934593
+          },
+          {
+            "t": 2.761,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 3.681,
+            "completed": "Z",
+            "op": 8589934595,
+            "session": 8589934593
+          },
+          {
+            "t": 3.721,
+            "command": "release",
+            "op": 8589934596,
+            "session": 8589934593
+          },
+          {
+            "t": 3.721,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 3.741,
+            "completed": "R",
+            "op": 8589934596,
+            "session": 8589934593
+          },
+          {
+            "t": 3.781,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "corner": "FR",
+        "initial_deg": 15.0,
+        "pacing_rate": 1.0,
+        "actual_rtf": 0.9996755306991874,
+        "initial_angles_rad": [
+          -5.7313120552571e-05,
+          0.26179927519392,
+          -2.2243169797598e-05,
+          6.9475822392029e-05
+        ],
+        "final_angles_rad": [
+          3.5313588622188e-05,
+          9.1911798048017e-06,
+          6.4275802493796e-06,
+          -5.3365966245167e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 1.2999999999999998,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50092296810272,
+        "peak_drives_rpm": 0.045543351002519,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 4.761,
+        "sim_t_physical_steering_enabled": 5.001,
+        "sim_t_center_complete": 5.681,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 4.501,
+            "command": "halt",
+            "op": 12884901890,
+            "session": 12884901889
+          },
+          {
+            "t": 4.501,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 4.721,
+            "completed": "H",
+            "op": 12884901890,
+            "session": 12884901889
+          },
+          {
+            "t": 4.761,
+            "command": "set_steering",
+            "op": 12884901891,
+            "session": 12884901889
+          },
+          {
+            "t": 4.761,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 5.681,
+            "completed": "Z",
+            "op": 12884901891,
+            "session": 12884901889
+          },
+          {
+            "t": 5.721,
+            "command": "release",
+            "op": 12884901892,
+            "session": 12884901889
+          },
+          {
+            "t": 5.721,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 5.741,
+            "completed": "R",
+            "op": 12884901892,
+            "session": 12884901889
+          },
+          {
+            "t": 5.781,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "corner": "FR",
+        "initial_deg": 15.0,
+        "pacing_rate": 0.0,
+        "actual_rtf": 1.3464552314343956,
+        "initial_angles_rad": [
+          -5.9080061544314e-05,
+          0.26179926363439,
+          -2.1953179002665e-05,
+          6.8785467056465e-05
+        ],
+        "final_angles_rad": [
+          3.5094986497342e-05,
+          9.072124117715e-06,
+          6.316534927997e-06,
+          -5.3306116799767e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 1.2999999999999998,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50095274567852,
+        "peak_drives_rpm": 0.045359233753363,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 6.761,
+        "sim_t_physical_steering_enabled": 7.001,
+        "sim_t_center_complete": 7.681,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 6.501,
+            "command": "halt",
+            "op": 17179869186,
+            "session": 17179869185
+          },
+          {
+            "t": 6.501,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 6.721,
+            "completed": "H",
+            "op": 17179869186,
+            "session": 17179869185
+          },
+          {
+            "t": 6.761,
+            "command": "set_steering",
+            "op": 17179869187,
+            "session": 17179869185
+          },
+          {
+            "t": 6.761,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 7.681,
+            "completed": "Z",
+            "op": 17179869187,
+            "session": 17179869185
+          },
+          {
+            "t": 7.721,
+            "command": "release",
+            "op": 17179869188,
+            "session": 17179869185
+          },
+          {
+            "t": 7.721,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 7.741,
+            "completed": "R",
+            "op": 17179869188,
+            "session": 17179869185
+          },
+          {
+            "t": 7.781,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "corner": "FR",
+        "initial_deg": 2.0,
+        "pacing_rate": 0.5,
+        "actual_rtf": 0.4939633027040449,
+        "initial_angles_rad": [
+          6.2569718297212e-05,
+          0.034907018063096,
+          2.4414672734174e-05,
+          7.13779071706e-05
+        ],
+        "final_angles_rad": [
+          -3.3813375430292e-05,
+          1.0052244849845e-05,
+          1.118714539583e-05,
+          -5.746622285141e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 0.8399999999999999,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50121940874212,
+        "peak_drives_rpm": 0.0875485973284,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 8.741,
+        "sim_t_physical_steering_enabled": 8.981,
+        "sim_t_center_complete": 9.201,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 8.481,
+            "command": "halt",
+            "op": 21474836482,
+            "session": 21474836481
+          },
+          {
+            "t": 8.481,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 8.701,
+            "completed": "H",
+            "op": 21474836482,
+            "session": 21474836481
+          },
+          {
+            "t": 8.741,
+            "command": "set_steering",
+            "op": 21474836483,
+            "session": 21474836481
+          },
+          {
+            "t": 8.741,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 9.201,
+            "completed": "Z",
+            "op": 21474836483,
+            "session": 21474836481
+          },
+          {
+            "t": 9.241,
+            "command": "release",
+            "op": 21474836484,
+            "session": 21474836481
+          },
+          {
+            "t": 9.241,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 9.261,
+            "completed": "R",
+            "op": 21474836484,
+            "session": 21474836481
+          },
+          {
+            "t": 9.301,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "corner": "FR",
+        "initial_deg": 2.0,
+        "pacing_rate": 1.0,
+        "actual_rtf": 0.9912510915990971,
+        "initial_angles_rad": [
+          6.191333154959e-05,
+          0.034907023391826,
+          -2.4364519184417e-05,
+          7.1075375927876e-05
+        ],
+        "final_angles_rad": [
+          -3.3932013989713e-05,
+          9.8879095933313e-06,
+          -9.0266910248715e-06,
+          -5.7322161897133e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 0.8399999999999999,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50111178566751,
+        "peak_drives_rpm": 0.084569701737265,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 10.281,
+        "sim_t_physical_steering_enabled": 10.521,
+        "sim_t_center_complete": 10.741,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 10.021,
+            "command": "halt",
+            "op": 25769803778,
+            "session": 25769803777
+          },
+          {
+            "t": 10.021,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 10.241,
+            "completed": "H",
+            "op": 25769803778,
+            "session": 25769803777
+          },
+          {
+            "t": 10.281,
+            "command": "set_steering",
+            "op": 25769803779,
+            "session": 25769803777
+          },
+          {
+            "t": 10.281,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 10.741,
+            "completed": "Z",
+            "op": 25769803779,
+            "session": 25769803777
+          },
+          {
+            "t": 10.781,
+            "command": "release",
+            "op": 25769803780,
+            "session": 25769803777
+          },
+          {
+            "t": 10.781,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 10.801,
+            "completed": "R",
+            "op": 25769803780,
+            "session": 25769803777
+          },
+          {
+            "t": 10.841,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "corner": "FR",
+        "initial_deg": 2.0,
+        "pacing_rate": 0.0,
+        "actual_rtf": 1.4095349376897572,
+        "initial_angles_rad": [
+          6.2665625913283e-05,
+          0.034907020476385,
+          2.4372742623235e-05,
+          7.1338290490885e-05
+        ],
+        "final_angles_rad": [
+          -3.3809688300579e-05,
+          1.0053411952704e-05,
+          1.1172710334684e-05,
+          -5.7452369960131e-05
+        ],
+        "completed": true,
+        "confirmed": true,
+        "considered_stopped_at_entry": true,
+        "exit_s": 0.8399999999999999,
+        "center_command_cap_radps": 0.5,
+        "peak_measured_steer_radps": 0.50121863397288,
+        "peak_drives_rpm": 0.087616893415348,
+        "first_physical_limit_crossing": null,
+        "sim_t_center_request": 11.801,
+        "sim_t_physical_steering_enabled": 12.041,
+        "sim_t_center_complete": 12.261,
+        "reason": "会话已结束。四轮回正已确认。",
+        "events": [
+          {
+            "t": 11.541,
+            "command": "halt",
+            "op": 30064771074,
+            "session": 30064771073
+          },
+          {
+            "t": 11.541,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 11.761,
+            "completed": "H",
+            "op": 30064771074,
+            "session": 30064771073
+          },
+          {
+            "t": 11.801,
+            "command": "set_steering",
+            "op": 30064771075,
+            "session": 30064771073
+          },
+          {
+            "t": 11.801,
+            "old": "halt",
+            "phase": "set_steering",
+            "status": "退出中，等待四轮回到标定零位",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 12.261,
+            "completed": "Z",
+            "op": 30064771075,
+            "session": 30064771073
+          },
+          {
+            "t": 12.301,
+            "command": "release",
+            "op": 30064771076,
+            "session": 30064771073
+          },
+          {
+            "t": 12.301,
+            "old": "set_steering",
+            "phase": "release",
+            "status": "等待 release 停稳确认 四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 12.321,
+            "completed": "R",
+            "op": 30064771076,
+            "session": 30064771073
+          },
+          {
+            "t": 12.361,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。四轮回正已确认。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      }
+    ],
+    "lateral_negative_control": [
+      {
+        "label": "all_plus_90",
+        "preset_angle_deg": [
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        "initial_pose": [
+          -42.489726874153,
+          -94.540227020537,
+          4.2365139232751,
+          -0.013115436381307,
+          0.0035118610468066,
+          0.40267476852356
+        ],
+        "measured_initial_angle_rad": [
+          1.570796692673,
+          1.5707966837406,
+          1.5707933678925,
+          1.5707951794353
+        ],
+        "initial_drive_rpm": [
+          0.0056858672022813,
+          0.0061156478034828,
+          0.0050921535945142,
+          0.0056155456107793
+        ],
+        "initial_drive_target_rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measured_initial_contacts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "commanded_twist_ref": [
+          0.0,
+          0.1008,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mode": 5,
+        "common_time": {
+          "t": 0.5999999999999996,
+          "angles": [
+            1.570796577953,
+            1.5707967505781,
+            1.5707967834806,
+            1.5707968718229
+          ],
+          "targets": [
+            1.5707963267949,
+            1.5707963267949,
+            1.5707963267949,
+            1.5707963267949
+          ],
+          "drive_rpm": [
+            17.998194932033,
+            17.998217924887,
+            17.998020251015,
+            17.998021186766
+          ],
+          "target_rpm": [
+            17.991945716258,
+            17.991945716258,
+            17.991945716258,
+            17.991945716258
+          ],
+          "displacement_body_xy_m": [
+            -7.5080494539546405e-06,
+            0.054205457693553824
+          ]
+        },
+        "first_drive_s": 0.019999999999999574,
+        "goal_met": true,
+        "time_to_0p10m_lateral_s": 1.0599999999999987,
+        "body_xy_at_goal_m": [
+          -1.357256092162501e-05,
+          0.10060784533785333
+        ],
+        "stop_time_from_first_command_s": 1.42,
+        "stopped_displacement_body_xy_m": [
+          -1.4647475401363685e-05,
+          0.1047653759165228
+        ],
+        "stopped_yaw_change_rad": 3.964423314001264e-05,
+        "stop_confirmed": true,
+        "events": [
+          {
+            "t": 14.161,
+            "command": "halt",
+            "op": 34359738380,
+            "session": 34359738369
+          },
+          {
+            "t": 14.161,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              5,
+              null
+            ]
+          },
+          {
+            "t": 14.461,
+            "completed": "H",
+            "op": 34359738380,
+            "session": 34359738369
+          },
+          {
+            "t": 14.501,
+            "old": "halt",
+            "phase": "drive",
+            "status": "新模式已就绪",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 14.521,
+            "command": "release",
+            "op": 34359738381,
+            "session": 34359738369
+          },
+          {
+            "t": 14.521,
+            "old": "drive",
+            "phase": "release",
+            "status": "等待 release 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 14.541,
+            "completed": "R",
+            "op": 34359738381,
+            "session": 34359738369
+          },
+          {
+            "t": 14.581,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。 请回中并重新拨 SW1 接管。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "label": "diagonal_flips",
+        "preset_angle_deg": [
+          -90.0,
+          90.0,
+          90.0,
+          -90.0
+        ],
+        "initial_pose": [
+          -42.489725663935,
+          -94.540223158827,
+          4.2365138692088,
+          -0.013115314504767,
+          0.0035122532293888,
+          0.40270716305037
+        ],
+        "measured_initial_angle_rad": [
+          -1.5707968600658,
+          1.5707967048969,
+          1.5707933461008,
+          -1.57079716095
+        ],
+        "initial_drive_rpm": [
+          -0.0058180162938869,
+          0.0063249233225063,
+          0.0056306229683174,
+          -0.0058360226963905
+        ],
+        "initial_drive_target_rpm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measured_initial_contacts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "commanded_twist_ref": [
+          0.0,
+          0.1008,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mode": 5,
+        "common_time": {
+          "t": 0.5999999999999996,
+          "angles": [
+            -1.5707965154095,
+            1.5707967331109,
+            1.5707967871063,
+            -1.5707968043657
+          ],
+          "targets": [
+            -1.5707963267949,
+            1.5707963267949,
+            1.5707963267949,
+            -1.5707963267949
+          ],
+          "drive_rpm": [
+            -17.998149500706,
+            17.998172764135,
+            17.997989804211,
+            -17.997990829398
+          ],
+          "target_rpm": [
+            -17.991945716258,
+            17.991945716258,
+            17.991945716258,
+            -17.991945716258
+          ],
+          "displacement_body_xy_m": [
+            -7.768269769125452e-06,
+            0.054205014414369236
+          ]
+        },
+        "first_drive_s": 0.019999999999999574,
+        "goal_met": true,
+        "time_to_0p10m_lateral_s": 1.0600000000000005,
+        "body_xy_at_goal_m": [
+          -1.3908719018497495e-05,
+          0.10060692144775499
+        ],
+        "stop_time_from_first_command_s": 1.42,
+        "stopped_displacement_body_xy_m": [
+          -1.4813638978435073e-05,
+          0.1047629301226791
+        ],
+        "stopped_yaw_change_rad": 3.849840013997463e-05,
+        "stop_confirmed": true,
+        "events": [
+          {
+            "t": 16.361,
+            "command": "halt",
+            "op": 38654705676,
+            "session": 38654705665
+          },
+          {
+            "t": 16.361,
+            "old": "drive",
+            "phase": "halt",
+            "status": "等待 halt 停稳确认",
+            "selection": [
+              5,
+              null
+            ]
+          },
+          {
+            "t": 16.661,
+            "completed": "H",
+            "op": 38654705676,
+            "session": 38654705665
+          },
+          {
+            "t": 16.701,
+            "old": "halt",
+            "phase": "drive",
+            "status": "新模式已就绪",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 16.721,
+            "command": "release",
+            "op": 38654705677,
+            "session": 38654705665
+          },
+          {
+            "t": 16.721,
+            "old": "drive",
+            "phase": "release",
+            "status": "等待 release 停稳确认",
+            "selection": [
+              1,
+              null
+            ]
+          },
+          {
+            "t": 16.741,
+            "completed": "R",
+            "op": 38654705677,
+            "session": 38654705665
+          },
+          {
+            "t": 16.781,
+            "old": "release",
+            "phase": "idle",
+            "status": "会话已结束。 请回中并重新拨 SW1 接管。",
+            "selection": [
+              1,
+              null
+            ]
+          }
+        ]
+      }
+    ],
+    "lateral_comparison": {
+      "n_pairs": 1,
+      "physical_goal_lateral_m": 0.1,
+      "common_elapsed_sim_s": 0.6,
+      "max_target_wheel_xy_difference_rpm": 1.2563708543558693e-13,
+      "same_commanded_wheel_vectors": true,
+      "expected_target_rpm_sign_flips": true,
+      "expected_actual_rpm_sign_flips": true,
+      "largest_measured_rpm_magnitude_difference": 4.543132700263186e-05,
+      "flip_indices": [
+        0,
+        3
+      ],
+      "goal_b_minus_a_s": 1.7763568394002505e-15,
+      "stop_b_minus_a_s": 0.0,
+      "common_measured_lateral_b_minus_a_m": -4.4327918458791915e-07,
+      "goal_met_both": true
+    },
+    "ray_valid_frames": 145,
+    "by_angle": {
+      "2.0": {
+        "n": 3,
+        "confirmed": 3,
+        "successful_exit_s": {
+          "n": 3,
+          "min": 0.8399999999999999,
+          "p10": 0.8399999999999999,
+          "median": 0.8399999999999999,
+          "p90": 0.8399999999999999,
+          "max": 0.8399999999999999
+        },
+        "measured_steer_peak_radps": {
+          "n": 3,
+          "min": 0.50111178566751,
+          "p10": 0.501133155328584,
+          "median": 0.50121863397288,
+          "p90": 0.501219253788272,
+          "max": 0.50121940874212
+        },
+        "drive_peak_rpm": {
+          "n": 3,
+          "min": 0.084569701737265,
+          "p10": 0.085165480855492,
+          "median": 0.0875485973284,
+          "p90": 0.08760323419795839,
+          "max": 0.087616893415348
+        }
+      },
+      "15.0": {
+        "n": 3,
+        "confirmed": 3,
+        "successful_exit_s": {
+          "n": 3,
+          "min": 1.2999999999999998,
+          "p10": 1.2999999999999998,
+          "median": 1.2999999999999998,
+          "p90": 1.3000000000000003,
+          "max": 1.3000000000000003
+        },
+        "measured_steer_peak_radps": {
+          "n": 3,
+          "min": 0.50092296810272,
+          "p10": 0.50092710476861,
+          "median": 0.50094365143217,
+          "p90": 0.50095092682925,
+          "max": 0.50095274567852
+        },
+        "drive_peak_rpm": {
+          "n": 3,
+          "min": 0.045359233753363,
+          "p10": 0.0453960572031942,
+          "median": 0.045543351002519,
+          "p90": 0.047388495804299,
+          "max": 0.047849782004744
+        }
+      }
+    }
+  },
+  "source_note": "Current adapter digests; the post-run stale-sequence regression only moves sequence advancement past acceptance, exercised in contract.json. Physical binary SHA is recorded separately for each run.",
+  "code_sha256": {
+    "src/wing_nav_chassis_sim/src/gate_profile.hpp": "250491a1836123b490ef55af18daaeb761b7476286595c74deda6e531c78ea8a",
+    "src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp": "4d7364c6dfcafa02c5a21226a47ff69363e40dc991035f38fec3e83b04c34be8",
+    "src/wing_nav_chassis_sim/src/chassis_sim_control.hpp": "706f735b5c99d8ebf2da8c422dfcee558553222deee25bad4c8670717677374a",
+    "gate_h16/session.py": "08ff3feffc8a4533f48830c4b2593addb1325e8108671c14113968cf59050d41",
+    "gate_h16/transport.py": "03bc8c79395c141af9cf62cb586222ca5d8eac21a994cad2c69891d8b8e01742"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "rates": [],
+  "cpu_ray": {
+    "frames": 11,
+    "valid_frames": 11,
+    "min_valid_xyz": 10348
+  }
+}

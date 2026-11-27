@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(gate_scene LANGUAGES CXX)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GAZEBO REQUIRED IMPORTED_TARGET gazebo)
+add_library(gate_scene_contacts SHARED contacts.cpp)
+target_compile_features(gate_scene_contacts PRIVATE cxx_std_17)
+target_link_libraries(gate_scene_contacts PRIVATE PkgConfig::GAZEBO)

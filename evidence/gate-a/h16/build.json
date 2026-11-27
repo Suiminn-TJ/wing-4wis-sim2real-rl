@@ -1,0 +1,19 @@
+{
+  "build": [
+    "Finished <<< chassis_ros [0.53s]",
+    "Finished <<< wing_nav_chassis_sim [26.5s]",
+    "Summary: 2 packages finished [27.2s]"
+  ],
+  "profile_plugin_sha256": "d9010e583f98acc9a755831fc545210801526331e8c0cc11db78623994190597",
+  "command": "micromamba run -p ~/.local/wing-sim bash gate_h16/build.sh",
+  "parallel_compile_limit": 1,
+  "frozen": {
+    "vendor/chassis_sdk/src/kinematics.cpp": "1edb801128ecf4a5df135deff3fe479f2e85e92da170adaf196ce6c557486bab",
+    "vendor/chassis_sdk/src/stream.cpp": "6f9b78db3297bf1fb3315c79e3c229b42af4c112d62016c7fbce8783f83a10cf",
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "26929fc494be3b67f0f5c00315f1e916ea827056a9308c3e017118533c2c7572",
+    "vendor/h16/chassis_tools/client.py": "ebb237cd4e24a0f3cd4611dee12a615b9fa7e11132894c2110a15c827344d385",
+    "vendor/h16/chassis_tools/h16/input.py": "043a2ee07a172f3a32a2b6a555217fe751c6089ad905a4fc5e51dcc0681a2f13",
+    "vendor/h16/chassis_tools/h16/control.py": "c59d9cedf8eb5c8f478456d2a8dd2d6f186cb37bf7ba3f5fb789ce0f28b2ee93",
+    "vendor/h16/chassis_tools/stream.py": "86a73eee96cbd07310c921c964cdd2a4c9556bba92d977f05b9952ba2429aa6f"
+  }
+}

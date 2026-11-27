@@ -8,6 +8,7 @@
   <xacro:arg name="steering_min" default="-1.7453292519943295"/>
   <xacro:arg name="steering_max" default="1.7453292519943295"/>
   <xacro:arg name="steering_rate" default="5.235987755982989"/>
+  <xacro:arg name="tracking_error_limit_rad" default="0.15"/>
   <xacro:arg name="max_wheel_rpm" default="450.0"/>
   <xacro:arg name="drive_acceleration_rpmps" default="125.0"/>
   <xacro:arg name="drive_deceleration_rpmps" default="180.0"/>
@@ -232,6 +233,7 @@
       <wheel_radius>$(arg wheel_radius)</wheel_radius>
       <steering_min>$(arg steering_min)</steering_min>
       <steering_max>$(arg steering_max)</steering_max>
+      <tracking_error_limit_rad>$(arg tracking_error_limit_rad)</tracking_error_limit_rad>
       <steering_rate>$(arg steering_rate)</steering_rate>
       <max_wheel_rpm>$(arg max_wheel_rpm)</max_wheel_rpm>
       <drive_acceleration_rpmps>$(arg drive_acceleration_rpmps)</drive_acceleration_rpmps>
