@@ -12,6 +12,14 @@ def stamp(msg):
     return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
 
 
+def euler_yaw_rate(pitch, roll, q, r):
+    """World-vertical heading rate from body-frame gyro, without an absolute yaw."""
+    cp = math.cos(pitch)
+    if abs(cp) < 1e-6 or not math.isfinite(q) or not math.isfinite(r):
+        return None
+    return (math.sin(roll)*q + math.cos(roll)*r) / cp
+
+
 def joint_count(msg):
     if (len(msg.name) != len(set(msg.name)) or len(msg.name) != len(msg.position)
             or len(msg.name) != len(msg.velocity)):
@@ -55,7 +63,13 @@ class SensorWindow:
 
     def inertial(self, now):
         with self.lock:
-            return self._last("imu",now,.10)
+            t, value = self._last("imu",now,.10)
+            return t, value[:3] if value is not None else None
+
+    def heading_rates(self, now):
+        with self.lock:
+            return [(t, v[3]) for t, v in self.data["imu"]
+                    if t <= now+1e-9 and len(v) >= 4 and v[3] is not None]
 
     def scan(self, now):
         with self.lock:
@@ -95,7 +109,8 @@ class Sensors(SensorWindow):
             x,y,z,w = (v/norm for v in (x,y,z,w))
             pitch = math.asin(max(-1.,min(1.,2*(w*y-z*x))))
             roll = math.atan2(2*(w*x+y*z),1-2*(x*x+y*y))
-            self.put("imu",stamp(m),info["source_timestamp"],(wz,pitch,roll))
+            yaw_rate = euler_yaw_rate(pitch,roll,float(m.angular_velocity.y),wz)
+            self.put("imu",stamp(m),info["source_timestamp"],(wz,pitch,roll,yaw_rate))
 
         def joints(m, info):
             self.put("joints",stamp(m),info["source_timestamp"],joint_count(m))

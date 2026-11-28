@@ -55,3 +55,7 @@
 - 修正版本让每个搜索分支都以同一公开目标和后续路段计算剩余代价，并在对位完成前计入待付的驻留与回正。在 12 趟开发数据中，首个巡检段有 50 个航向已齐且仍需移动的公开快照。旧教师在其中 27 个选择中心转，修正后为 0 个。新教师单动作耗时验证 MAE 为 0.11369 s，模型 SHA-256 为 `7fa9398841253841cabce26b45789ec13c382d45063f44f0674f47ac1b04af9c`。M1 训练保留真实奖励及其势函数分量，部署侧以公开势函数换算叶价值。[配对快照](evidence/tournament/algorithms/revised-teacher/planning-waypoints-candidate-02.json) · [M1 价值契约](evidence/tournament/algorithms/revised-teacher/planning-m1-gauge-candidate-02.json)
 - 新教师三槽开发复测从原始进场起点出发，三趟均通过公开 P1 切换，在 135 s 超时，分别执行 96、101、102 个决策。航向已齐且距门槛 30–300 mm 时，三趟的重复原地对齐累计最长连续时间均为 0 s。该复测只验证原退化已消除。严格三事件搜索在远离目标且接近硬截止时仍可能偏好短动作。[三趟真实终态](evidence/tournament/algorithms/revised-teacher/physical-candidate-02.json) · [固定截止反事实](evidence/tournament/algorithms/revised-teacher/planning-near-deadline-limit.json)
 - −30°、B5 主配置、训练种子 7321 的前 100 回合都将公开目标推进到 P5。1 ms 车体中心真值依次命中五个 30 mm 圆盘的回合数为 100、97、90、8、0。盲区限速时间中位数为 133.80 s，截止时距 P5 中位数为 2.246 m。解读超时需把公开航点、真实位置和实际保护分支对在同一时钟上。[训练回合路径和距离预算](evidence/tournament/algorithms/b5-primary-7321-bc/b5-first100-route-budget.json)
+
+## 暂停打擂后的板端开发复核
+
+三例最终开发复核均在 135 s 超时，正式训练保持停止。截止时车体距 P5 分别为 787.7、27.8、376.7 mm，同刻公开定位误差为 17.9、10.5、10.3 mm。第二例已进入位置圆盘，航向仍差 11.0°。诊断必须分别保留任务剩余距离、同钟定位误差、点云可用性和支点实际转角。记录盲区限速分支还须复核该拍是否真的限幅。折返处保存每格最后真实见证的龄期、累计行程和遮挡状态，才能判断记忆何时失效。[三例实测与预算](evidence/onboard-map-repair/修复诊断与压缩预算.md)

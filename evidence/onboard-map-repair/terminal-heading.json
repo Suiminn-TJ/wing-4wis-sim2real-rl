@@ -1,0 +1,8 @@
+{
+  "scope": "public route, numerical 20ms constant-speed yaw reference; no Gazebo episodes",
+  "turn_deg": 113.47636833492989,
+  "speed_m_s": 0.22,
+  "old_peak_requested_yaw_rate_rad_s": 3.843608665981846,
+  "new_peak_requested_yaw_rate_rad_s": 0.2999993707767823,
+  "ideal_proportional_servo_error_at_30mm_deg": 0.6333882885385517
+}

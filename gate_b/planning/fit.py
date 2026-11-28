@@ -28,7 +28,7 @@ def bundle(folder,method,seed,timing=None,network=None,*,probe=False):
     if network is not None:
         shutil.copyfile(network,folder/"networks.npz")
         files["networks.npz"]=sha(folder/"networks.npz")
-    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",planner_revision=2,
+    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",planner_revision=4,
         value_target="physical_reward_minus_pbrs" if method.startswith("M1") else None,
         files=files,public_source={k:sha(ROOT/k) for k in PUBLIC_SOURCE},runtime={} if method=="B3" else {k:sha(ROOT/k) for k in RUNTIME},probe=probe))
 

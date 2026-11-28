@@ -32,7 +32,7 @@ class TournamentActor(JailedActor):
             allowed=[]
             if spec["kind"]=="planning":
                 allowed=["gate_b/planning/__init__.py","gate_b/planning/model.py","gate_b/planning/policy.py","gate_b/planning/fsm.py",
-                         "gate_b/native.py","gate_b/observations.py","gate_b/actions.py",
+                         "gate_b/native.py","gate_b/observations.py","gate_b/actions.py","gate_b/onboard_pose.py",
                          "build/gate-b/libgate_allocator.so","vendor/chassis_sdk/config/chassis.rk3588.yaml"]
                 for name in allowed:
                     dest=app/name

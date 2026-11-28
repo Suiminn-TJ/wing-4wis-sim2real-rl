@@ -1,0 +1,37 @@
+{
+  "status": "proposal only; no training authorization",
+  "end_to_end_rtf_assumption": 1.8,
+  "methods": 13,
+  "train_initializations": 2,
+  "training_route": -30,
+  "development_calibration": 6,
+  "matched_b5_variants": 3,
+  "b5_per_variant_seed": {
+    "expert": 6,
+    "on_policy": 4,
+    "DAgger_rounds": 1
+  },
+  "m1_real_episodes_per_seed": 12,
+  "m2_variants": 4,
+  "m2_real_episodes_per_variant_seed": 12,
+  "physical_training_episodes": 180,
+  "selection_episodes": 0,
+  "model_selection": "pre-registered final checkpoint",
+  "static_deployments": 5,
+  "learned_deployments": 16,
+  "holdout_per_route": 4,
+  "layouts_per_route": {
+    "parallel": 2,
+    "diagonal": 2
+  },
+  "paired_heldout_episodes": 168,
+  "total_new_episodes": 354,
+  "wall_limit_h": 8,
+  "stop_condition": "no launches before explicit approval and passing corrected smoke; preserve partial attempts if wall budget expires",
+  "statistical_scope": "exploratory paired comparisons; two initializations and four cases per route",
+  "hours_without_optimization_or_startup": {
+    "70s": 3.824,
+    "95s": 5.19,
+    "135s": 7.375
+  }
+}

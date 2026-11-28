@@ -8,13 +8,14 @@ import os
 import numpy as np
 
 from ..native import ROOT
+from ..onboard_pose import ROUTE_FINAL_TURN_RAD, terminal_fraction
 from .fsm import Hysteresis, goal, inputs
-from .model import DT, FEATURES, GAMMA, PublicHorizon, estimate_time, one_option, option, project
+from .model import DT, FEATURES, GAMMA, PublicHorizon, estimate_time, one_option, option, ordinary_scale, project, reference, servo_time, tuning
 
 METHODS=("B3","B4","B4-2","M1","M1-no-residual")
 RUNTIME=("build/gate-b/libgate_allocator.so","vendor/chassis_sdk/config/chassis.rk3588.yaml")
 PUBLIC_SOURCE=("gate_b/planning/__init__.py","gate_b/planning/policy.py","gate_b/planning/model.py",
-               "gate_b/planning/fsm.py","gate_b/actions.py","gate_b/native.py","gate_b/observations.py")
+               "gate_b/planning/fsm.py","gate_b/onboard_pose.py","gate_b/actions.py","gate_b/native.py","gate_b/observations.py")
 
 
 def sha(path):
@@ -31,22 +32,12 @@ def residual_input(x, a):
     return np.concatenate((x[:12],x[19:22],x[52:],np.eye(7,dtype=np.float32)[a]))
 
 
-def servo_time(error, tolerance, cap, gain):
-    """Time to tolerance under the same capped proportional approach law."""
-    if error<=tolerance:
-        return 0.
-    knee=cap/gain
-    cruise=max(0.,error-max(tolerance,knee))/cap
-    approach=math.log(max(1.,min(error,knee)/tolerance))/gain
-    return cruise+approach
-
-
 def local_cost(x, timing, horizon):
     dx,dy,e=goal(x)
-    bearing=int(round(math.atan2(dy,dx)/(math.pi/4)))%8
-    unknown=x[43+bearing]<=0
-    speed=.08 if unknown else (.16 if x[27]<.5 else .22)
-    yaw=.12 if unknown else .30
+    vx,vy,w,_,_=reference(x,5,(0,0))
+    scale=ordinary_scale(x,vx,vy,w)
+    speed=scale*(.16 if x[27]<.5 else .22)
+    yaw=scale*.30
     dock=horizon.phase==0 or horizon.final
     d=math.hypot(dx,dy)
     tolerance=(.014 if horizon.phase==0 else .017) if dock else .030
@@ -65,7 +56,20 @@ def local_cost(x, timing, horizon):
     unpaid_dwell=.5*timing[6] if dock else 0.
     unpaid_exit=0.
     if horizon.final:
-        travel=max(0.,np.max(np.abs(x[:4]))*math.radians(100)-math.radians(1))
+        if d<=.030 and abs(e)<=yaw_band:
+            angle=float(np.max(np.abs(x[:4])))*math.radians(100)
+        elif d<=.030:
+            # Only heading remains. The Mode 5 finishing command is a centre
+            # turn and must slew its wheels before the terminal zero command.
+            angle=math.atan2(tuning()[2],tuning()[3])
+        else:
+            # Predict the finishing omni translation in the terminal probe
+            # frame. This cannot be inferred from the *current* wheel angles.
+            final_err=e+ROUTE_FINAL_TURN_RAD*(1.-terminal_fraction(d,ROUTE_FINAL_TURN_RAD))
+            bearing=math.atan2(dy,dx)-final_err
+            angle=abs(math.atan2(math.sin(bearing),math.cos(bearing)))
+            angle=min(angle,math.pi-angle)
+        travel=max(0.,angle-math.radians(1))
         unpaid_exit=(.4+travel/.5)*timing[7]
     return horizon.tail_s+time_to_capture+setup*min(1.,time_to_capture/.2)+unpaid_dwell+unpaid_exit
 
@@ -101,8 +105,16 @@ class Planner:
                 if leaf:
                     children.append((parent,legal,score,discount,path,True))
                     continue
+                # A heading option already inside its event band immediately
+                # hands control back. Do not spend search levels repeating it
+                # when a translation toward the outstanding point is legal.
+                dx,dy,err=goal(parent)
+                heading_done=(abs(err)<math.radians(3) and math.hypot(dx,dy)>.030
+                              and any(legal[a] for a in (0,1,5)))
                 for a in np.flatnonzero(legal):
                     a=int(a)
+                    if heading_done and a in (2,3,4):
+                        continue
                     q=option(parent,a)
                     tau=estimate_time(q,self.coefficients)
                     if self.method=="M1":

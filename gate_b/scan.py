@@ -15,6 +15,11 @@ NOISE_PAD = 3*.008
 SCAN_MAX_AGE = .25
 # These are public observation thresholds, not bounds on real slip or unseen objects.
 MIN_OBSTACLE_MARGIN = .0092
+# At the 0.08 m/s caution cap, 8 s covers just 0.64 m of the 0.90 m near blind zone.
+# Retain directly witnessed cells across a continuous approach of at most 2 m / 25 s.
+MEMORY_DISTANCE_M = 2.
+MEMORY_MAX_S = 25.
+BODY_CORNER_M = math.hypot(*BODY_HALF)
 
 
 class SectorMap:
@@ -24,16 +29,24 @@ class SectorMap:
         self.cell, self.lifetime = cell, lifetime
         self.size = math.ceil(10./cell)
         # Each layer stores its own most recent supporting measurement in simulation seconds.
-        self.layers = np.full((4,self.size,self.size), -np.inf, dtype=np.float64)
+        self.layers = np.full((5,self.size,self.size), -np.inf, dtype=np.float64)
         self.origin = None
         self.last = -math.inf
         self.last_pose = None
         self.cached = None
         self.obstacle_margin = math.inf
         self.stats = {}
+        self.witness_trace = None
         self.occupied_history = deque()
+        self.motion_history = deque()
+        self.travel = 0.
+        self.obstacle_cache = None
         self.last_obstacle_xyz = self.last_support_xyz = np.empty((0,3))
         self.last_obstacle_xy = self.last_support_xy = np.empty((0,2))
+
+    def enable_witness_trace(self):
+        # Diagnostic-only latest positive support/free timestamp and cumulative odometry.
+        self.witness_trace=np.full((4,self.size,self.size),-np.inf)
 
     def _center(self, pose):
         center = np.floor(np.asarray(pose[:2])/self.cell).astype(int)
@@ -45,11 +58,14 @@ class SectorMap:
             return
         self.origin += offset
         self.layers = np.roll(self.layers, (-int(offset[0]),-int(offset[1])), axis=(1,2))
+        if self.witness_trace is not None:
+            self.witness_trace=np.roll(self.witness_trace,(-int(offset[0]),-int(offset[1])),axis=(1,2))
         for axis, shift in enumerate(offset, start=1):
             if shift:
                 clear = [slice(None)]*3
                 clear[axis] = slice(-shift,None) if shift>0 else slice(None,-shift)
                 self.layers[tuple(clear)] = -np.inf
+                if self.witness_trace is not None:self.witness_trace[tuple(clear)]=-np.inf
 
     def _indices(self, xy):
         return np.floor(xy/self.cell).astype(int)-self.origin
@@ -59,6 +75,9 @@ class SectorMap:
             ix = self._indices(xy)
             ix = ix[((ix>=0)&(ix<self.size)).all(axis=1)]
             self.layers[layer,ix[:,0],ix[:,1]] = stamp
+            if self.witness_trace is not None and layer<2 and math.isfinite(stamp):
+                self.witness_trace[layer,ix[:,0],ix[:,1]]=stamp
+                self.witness_trace[layer+2,ix[:,0],ix[:,1]]=self.travel
 
     def observe(self, stamp, xyz, pose, attitude=None):
         """Register a measured scan at its own stamp. Missing or invalid IMU does not refresh it."""
@@ -77,9 +96,18 @@ class SectorMap:
             dt = stamp-self.last
             jump = math.dist(pose[:2], self.last_pose[:2])
             yaw_jump = abs(math.remainder(pose[2]-self.last_pose[2],math.tau))
-            if jump>.08+.35*dt or yaw_jump>.12+.35*dt:
+            if dt>SCAN_MAX_AGE or jump>.08+.35*dt or yaw_jump>.12+.35*dt:
                 self.layers.fill(-np.inf)
+                if self.witness_trace is not None:self.witness_trace.fill(-np.inf)
                 self.occupied_history.clear()
+                self.motion_history.clear()
+                self.travel=0.
+            else:
+                self.travel+=jump+BODY_CORNER_M*yaw_jump
+        self.motion_history.append((stamp,self.travel))
+        while (len(self.motion_history)>512 or stamp-self.motion_history[0][0]>MEMORY_MAX_S
+               or self.travel-self.motion_history[0][1]>MEMORY_DISTANCE_M):
+            self.motion_history.popleft()
         x,y,yaw = pose
         roll,pitch = attitude
         cr,sr = math.cos(roll),math.sin(roll)
@@ -178,11 +206,28 @@ class SectorMap:
         self._mark(0,xy[support],stamp)
         self._mark(2,xy[high],stamp)
         self._mark(3,xy[low],stamp)
+        # A newly measured positive return occludes older evidence strictly behind it.
+        # Carve no free space behind the endpoint. Fresh measurements from a later
+        # viewpoint can establish visibility again. Keep this independent of drop vetoes.
+        if high.any():
+            sectors=slots[high]
+            nearest=np.argsort(radius[high])
+            _,first=np.unique(sectors[nearest],return_index=True)
+            chosen=np.flatnonzero(high)[nearest[first]]
+            rays=offsets[chosen]
+            length=np.linalg.norm(rays,axis=1)
+            keep=(length>.01)&(length<2.)
+            if keep.any():
+                length=length[keep]
+                depth=np.arange(self.cell,2.,self.cell*.5)[None,:]
+                i,j=np.nonzero(length[:,None]+depth<=2.)
+                xy_shadow=origin+(rays[keep]/length[:,None])[i]*(length[i]+depth[0,j])[:,None]
+                self._mark(4,xy_shadow,stamp)
         # Cache measured obstacle coordinates at 4 mm precision for collision geometry;
         # the 40 mm observation grid must not move a near post by half its cell.
         voxels = np.unique(np.floor(xy[high]/.004).astype(np.int32),axis=0)
         self.occupied_history.append((stamp,voxels))
-        while self.occupied_history and self.occupied_history[0][0]<stamp-self.lifetime:
+        while self.occupied_history and self.occupied_history[0][0]<self.motion_history[0][0]:
             self.occupied_history.popleft()
         self.obstacle_cache = None
         # Interpolate only measured four-vertex patches below one tyre diameter.
@@ -226,12 +271,27 @@ class SectorMap:
                       "fit_axle_intercept_m":intercept,"imu_roll_pitch_rad":list(map(float,attitude))}
         return True
 
-    def _samples(self, now, xy):
+    def _cutoff(self, now, pose):
+        if not self.motion_history:
+            return now-self.lifetime
+        advance=math.dist(pose[:2],self.last_pose[:2])
+        turn=abs(math.remainder(pose[2]-self.last_pose[2],math.tau))
+        dt=now-self.last
+        if advance>.08+.35*max(dt,0.) or turn>.12+.35*max(dt,0.):
+            return math.inf
+        distance=self.travel+advance+BODY_CORNER_M*turn
+        return next((stamp for stamp,traveled in self.motion_history
+                     if now-stamp<=MEMORY_MAX_S and distance-traveled<=MEMORY_DISTANCE_M),math.inf)
+
+    def _samples(self, now, xy, cutoff=None):
         ix = self._indices(xy)
         valid = ((ix>=0)&(ix<self.size)).all(axis=-1)
         safe = np.clip(ix,0,self.size-1)
         stamps = self.layers[:,safe[...,0],safe[...,1]]
-        return (stamps >= now-self.lifetime)&(stamps<=now+1e-8)&valid
+        floor=now-self.lifetime if cutoff is None else cutoff
+        known=(stamps[:4]>=floor)&(stamps[:4]<=now+1e-8)&valid
+        known[:2] &= stamps[:2]>stamps[4]
+        return known
 
     def distances(self, now, pose):
         key = (float(now),tuple(pose),self.last)
@@ -244,10 +304,11 @@ class SectorMap:
             radii = hull+self.cell*np.arange(1,int(2.6/self.cell)+1)[None,None,:]
             theta = a+pose[2]
             xy = np.stack((pose[0]+radii*np.cos(theta),pose[1]+radii*np.sin(theta)),axis=-1)
-            support,free,occupied,drop = self._samples(now,xy)
+            cutoff=self._cutoff(now,pose)
+            support,free,occupied,drop = self._samples(now,xy,cutoff)
             first = np.cumprod(support & free & ~occupied & ~drop,axis=-1).sum(axis=-1)
             margins = np.maximum(0.,first.min(axis=1)*self.cell-math.sqrt(2)*self.cell).tolist()
-            seen = np.argwhere(self.layers[2]>=now-self.lifetime)
+            seen = np.argwhere(self.layers[2]>=cutoff)
             if len(seen):
                 q = (seen+self.origin+.5)*self.cell-np.asarray(pose[:2])
                 c,s = math.cos(pose[2]),math.sin(pose[2])
@@ -257,7 +318,7 @@ class SectorMap:
         self.cached = (key,margins)
         return margins
 
-    def sweep(self, now, pose, pivot, angle_rad, *, dx=0., dy=0., uncertainty_m=NOISE_PAD, debug=False):
+    def sweep(self, now, pose, pivot, angle_rad, *, dx=0., dy=0., uncertainty_m=NOISE_PAD, debug=False, witness_debug=False):
         """Sweep chassis + four rolling patches; pivot is the H16 normalised axis code.
 
         dx/dy are in the current body axes, in addition to rotation about the
@@ -315,15 +376,23 @@ class SectorMap:
                               & (wheel[:,0]>=max(0.,PATCH_RADIUS-self.cell/math.sqrt(2))**2))
             per_wheel.append(required)
             support_cells |= required
-        support,free,obstacle,drop = self._samples(now,xy)
+        cutoff=self._cutoff(now,pose)
+        if not math.isfinite(cutoff):
+            report["reason"]="unregistered_pose"
+            return report
+        support,free,obstacle,drop = self._samples(now,xy,cutoff)
+        safe=np.clip(ix,0,self.size-1)
+        in_map=((ix>=0)&(ix<self.size)).all(axis=1)
+        stamps=self.layers[:,safe[:,0],safe[:,1]]
+        shadow=stamps[4]
+        occluded=in_map&(shadow>=cutoff)&((support_cells&(shadow>=stamps[0]))|(hull_cells&(shadow>=stamps[1])))
         # A measured obstacle in the growing sweep or intersecting the starting
         # hull remains a veto; unknown cells under the present hull confer no evidence.
-        if self.obstacle_cache is None or not self.obstacle_cache[0]<=now<=self.obstacle_cache[2]:
-            batches = [r for t,r in self.occupied_history if now-t<=self.lifetime and len(r)]
-            all_xy = (np.unique(np.concatenate(batches),axis=0)+.5)*.004 if batches else np.empty((0,2))
-            expiry = min((t+self.lifetime for t,r in self.occupied_history if now-t<=self.lifetime),default=now)
-            self.obstacle_cache = (now,all_xy,expiry)
-        ox = self.obstacle_cache[1]
+        if self.obstacle_cache is None or self.obstacle_cache[0]!=cutoff:
+            batches=[r for t,r in self.occupied_history if cutoff<=t<=now and len(r)]
+            all_xy=(np.unique(np.concatenate(batches),axis=0)+.5)*.004 if batches else np.empty((0,2))
+            self.obstacle_cache=(cutoff,all_xy)
+        ox=self.obstacle_cache[1]
         extent = math.hypot(*BODY_HALF)+uncertainty_m+.15
         ox = ox[((ox>=world.min(axis=0)-extent)&(ox<=world.max(axis=0)+extent)).all(axis=1)]
         margin = None
@@ -347,21 +416,23 @@ class SectorMap:
         missing_h = int((hull_cells&~free).sum())
         observed = ns+nh-missing_s-missing_h
         known = (missing_s==0 and missing_h==0 and ns+nh>0)
-        why = ("obstacle" if block_count else "below_surface" if hole.any() else
+        why = ("obstacle" if block_count else "below_surface" if hole.any() else "occluded_sweep" if occluded.any() else
                "unknown_support" if missing_s else "unknown_hull" if missing_h else
                "unresolved_sweep" if not known else "observed_sweep")
-        authorized = known and not block_count and not hole.any()
+        authorized = known and not block_count and not hole.any() and not occluded.any()
         report.update(authorized=bool(authorized),observable=bool(known),reason=why,
                       covered_fraction=observed/(ns+nh) if ns+nh else 0.,
                       support_known=ns-missing_s,support_required=ns,hull_known=nh-missing_h,hull_required=nh,
                       unknown_support=missing_s,unknown_hull=missing_h,obstacle_cells=block_count,
-                      drop_cells=int(hole.sum()),min_obstacle_m=margin,
+                      drop_cells=int(hole.sum()),occluded_cells=int(occluded.sum()),evidence_floor_s=float(cutoff),min_obstacle_m=margin,
                       margin_m=min(.10,margin if margin is not None else .10) if authorized else -1.,
                       sampling_inflation_m=float(travel/(2*count)),sample_poses=count+1)
         report["wheel_support"] = {name:dict(required=int(cells.sum()),known=int((cells&support).sum()),
                                              below=int((cells&drop).sum()))
                                    for name,cells in zip(("FL","FR","RL","RR"),per_wheel)}
-        if debug:
+        if witness_debug and self.witness_trace is None:
+            raise ValueError("per-cell witness diagnostics require collection from reset")
+        if debug or witness_debug:
             report["blocked_4mm_xy"]=ox[conservative<=MIN_OBSTACLE_MARGIN].tolist() if len(ox) else []
             for name,missing,layer in (("support",support_cells&~support,0),("hull",hull_cells&~free,1)):
                 unknown = []
@@ -370,5 +441,20 @@ class SectorMap:
                     stamp = self.layers[layer,cell[0],cell[1]] if ((cell>=0)&(cell<self.size)).all() else -np.inf
                     unknown.append(dict(odom_xy=xy[k].tolist(),body_xy=[float(bx[k]),float(by[k])],
                                         age_s=float(now-stamp) if np.isfinite(stamp) else None))
+                    if witness_debug:
+                        at=unknown[-1]
+                        loc=(int(safe[k,0]),int(safe[k,1]))
+                        witness=float(self.witness_trace[layer,loc[0],loc[1]]) if in_map[k] else -math.inf
+                        travel=float(self.witness_trace[layer+2,loc[0],loc[1]]) if in_map[k] else -math.inf
+                        current_travel=self.travel+math.dist(pose[:2],self.last_pose[:2])+BODY_CORNER_M*abs(math.remainder(pose[2]-self.last_pose[2],math.tau))
+                        elapsed=now-witness if math.isfinite(witness) else None
+                        distance=current_travel-travel if math.isfinite(travel) else None
+                        at.update(odom_cell=(ix[k]+self.origin).tolist(),last_positive_age_s=elapsed,
+                            since_positive_motion_m=distance,last_shadow_age_s=float(now-shadow[k]) if math.isfinite(shadow[k]) else None,
+                            shadow_blocks=bool(in_map[k] and shadow[k]>=cutoff and shadow[k]>=stamp),floor_excludes_positive=bool(math.isfinite(witness) and witness<cutoff),
+                            beyond_time_limit=elapsed is not None and elapsed>MEMORY_MAX_S,
+                            beyond_motion_limit=distance is not None and distance>MEMORY_DISTANCE_M,
+                            positive_revoked=bool(math.isfinite(witness) and not math.isfinite(stamp)),
+                            wheels=[w for w,mask in zip(("FL","FR","RL","RR"),per_wheel) if layer==0 and mask[k]])
                 report["missing_"+name]=unknown
         return report

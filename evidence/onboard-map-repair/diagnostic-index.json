@@ -1,0 +1,29 @@
+{
+  "root": "/home/wingrl/wing_tournament_runs/m2-repair-dev",
+  "sha256": {
+    "odometry-audit/summary.json": "a86444e99ed9cb0e22b6d52b584416a51855494b5d7281eaf136d22c7473a771",
+    "odometry-audit/aligned-decisions.csv.gz": "444899fb7e666e8346a1a99baa35d9f1ecdf0875f985f9cd1112c86896ffa1c3",
+    "odometry-audit/findings.md": "0950b3cb6445c16a8e3a593efb51b112f0f9f9ae0686578bd061e4980a835fe1",
+    "smoke-01-odom/decomposition.json": "053f24b668e70812af38ea7a1b76196e9df4ab9cc9275ad9977699af751353b3",
+    "smoke-01-odom/sample-frequency.json": "97d84ac22c6eb9d228b9d8abe520e4b41fa17b0614d49fda803c355eb003cad6",
+    "smoke-01-odom/tests.txt": "de0316f7b7008f9ae1ec22f29fa216b96d6171a4f0d7afa35293a518bfb825d4",
+    "smoke-01-odom/ros-reset.json": "f00a7ea5b6ea50f02284336740d8bc75ade09a500a74f73b267fd2b251af7b74",
+    "smoke-02-odom/paired.json": "c74d9b71718797f7af2d92d407be906479aae254196a664d023b7d2d533ec77c",
+    "smoke-02-odom/findings.md": "73c66734bdcb35bb60a50f74423e85ce3ac549a4e66d33b402ae85b7bedaee6d",
+    "planning-models-06/fit.json": "39529266a13174c79de1a178d0a61d7b8bd2e8ccfdaec91290feec83a666df59",
+    "planning-models-06/b4/model.json": "ff852116775b1aceeba9fce7bd685ad91053bce4e64c88239d61720736201fc5",
+    "planning-models-06/b4/timing.json": "66df180b90cd18f00e9d89a630dd7389d9aa48c77ea00f877e64265193968c32",
+    "planning-contracts-06.json": "c2b9f5468a59b5a7fd394e7ec86257e5e38e30844b2e8bde30c7083e75e8bd3e",
+    "planning-p1-06.json": "276b7c0e82c9fd66d72e2c04248510c36249e57946ee2bb66983890476fb1b45",
+    "planning-p4-04.json": "1a4148b1a59182d593387628e6944e81587ccc9968850f6f7dc566f9b3bf1768",
+    "planning-p5-06.json": "626347f038b34d0227e678c81f6c5f82b5de01c71ab808d2b950c8344a27ad91",
+    "p4-memory-offline-sensitivity.json": "5892e47d41078b1fbdc683e108f9a5f058c773208a20b117859abe7e11e45a97",
+    "smoke-02-p4-missing-cells.json": "5303493cfdbd20bf901f3b0a41275a276d103e518da77d1e5c0101dc672becfb",
+    "smoke-01/registration.json": "ed9f6b8d291aa1147f48781aa9f189fc7934fa21877dad18fa829b406170afbb",
+    "smoke-01/score.json": "f2138564f74b67178b9c54fb195379c8dda7154d39f5d31acc12f691320ba193",
+    "smoke-02/registration.json": "6eeed79b311ca58b901ef36108da875ee56928355b673178b0104b7939642f0b",
+    "smoke-02/score.json": "d9faba1d550de79887005090a2dfdf81f5836acdac62e493d5d9a7896249af16",
+    "smoke-02-planning/summary.json": "305a762af95aa25a91235f516d5de7552aa97f5ae8b878b101c59eac820263fb",
+    "smoke-02-planning/seed381003-guard-ticks.jsonl.gz": "5c8286078a3544591803192a2474ad070b53bcb5e6486d87b93525e6583676c1"
+  }
+}

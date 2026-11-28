@@ -1,0 +1,631 @@
+{
+  "scope": "CPU replay of real public lidar/IMU/odometry; ordinary sweeps are 0.066m probes, not executed trials",
+  "original_commit": "ed4b36a1e25425a53f3584080aa595900d1a9e8b",
+  "grid": 0.04,
+  "max_travel_m": 2.0,
+  "max_age_s": 25.0,
+  "checks": {
+    "known_positive": true,
+    "mirror": true,
+    "isolated_blocker_rejected": true,
+    "missing_wheel_rejected": true,
+    "missing_hull_rejected": true,
+    "stale_rejected": true,
+    "empty_cloud_no_refresh": true,
+    "missing_imu_no_refresh": true,
+    "stepped_decks_denied": [
+      -0.3,
+      -0.12,
+      0.12
+    ],
+    "frame_jump_invalidated": true,
+    "expired_support_with_fresh_scan_denied": true,
+    "fresh_disconnected_surface_revokes_old_support": true,
+    "near_blind_preserved": true,
+    "out_of_range_age_unknown": true,
+    "path_limit_unknown": true,
+    "stale_stream_denied": true,
+    "pose_jump_denied": true,
+    "archived_obstacle_veto": true,
+    "occlusion_blocks_partial_caution": true,
+    "drop_veto": true
+  },
+  "straight_fixture": {
+    "fixture": "analytic flat deck, 32x440 rays, original min range, .08m/s; separate new panel occlusion",
+    "end_s": 20.5,
+    "scored_window_s": [
+      15.5,
+      20.5
+    ],
+    "baseline": {
+      "unknown_support": 51
+    },
+    "repaired": {
+      "observed_sweep": 51
+    },
+    "panel_blocked_old_support": true,
+    "outside_panel_shadow_unchanged": true
+  },
+  "runs": [
+    {
+      "source": "evidence/tournament/upstream-5d324254/p4/nominal-d-a3-01",
+      "inputs_sha256": {
+        "cloud-index.jsonl.gz": "8280e2436d8c12540e63f4ccf84ce683f473877918e5aeea712adf557e585fc8",
+        "clouds.npy.gz": "d6e8ac1235a66f92fc310233f581ed56ad36fa4491119f059651e011c579f135",
+        "onboard.jsonl.gz": "8be790c077db5316f3e260ff0d42a9a297d056fe2f8986c85c2521756ca79e94",
+        "design.json": "595153a1526e60a21f9152fc1e138146d00ddf01827990f1f43e2170ef2ea481"
+      },
+      "time": 11.001,
+      "frames": 74,
+      "min_raw_return_m": 0.9000217914581299,
+      "ordinary_8s": {
+        "unknown_support": 55,
+        "observed_sweep": 4,
+        "obstacle": 10
+      },
+      "ordinary_repaired": {
+        "unknown_support": 55,
+        "observed_sweep": 4,
+        "obstacle": 10
+      },
+      "pivots_original": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": 0.01050479548548251
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 21,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ]
+      },
+      "pivots_repaired": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": 0.01050479548548251
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 21,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "source": "evidence/tournament/upstream-5d324254/p4/nominal-p-a3-02",
+      "inputs_sha256": {
+        "cloud-index.jsonl.gz": "9496cb28adefcaab82622df6b0b0e98c6abaddac6946eed5d6639f0348a9c207",
+        "clouds.npy.gz": "c7a3ae0b6e28161b9f0e020a8b013dffaaa94f2003dae984c1ab20387cc0388e",
+        "onboard.jsonl.gz": "82f8857924860f92a14cdf4d77a9ffed7500e1d8ccc9955ca12f32ba95f3c877",
+        "design.json": "727d26a93e44bf6437287f12239d4a77c8d4c8a065b5adca3dc25efddaa3d6cd"
+      },
+      "time": 17.861,
+      "frames": 74,
+      "min_raw_return_m": 0.90006422996521,
+      "ordinary_8s": {
+        "unknown_support": 54,
+        "observed_sweep": 5,
+        "obstacle": 9
+      },
+      "ordinary_repaired": {
+        "unknown_support": 54,
+        "observed_sweep": 5,
+        "obstacle": 9
+      },
+      "pivots_original": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": 0.010399599300137733
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 21,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ]
+      },
+      "pivots_repaired": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": 0.010399599300137733
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 21,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "source": "evidence/tournament/upstream-5d324254/p4/danger-d-a4-02",
+      "inputs_sha256": {
+        "cloud-index.jsonl.gz": "fcb4236f65246518a1acc26d82ceebda1de9d5be67d125069fc224ab5bc7a588",
+        "clouds.npy.gz": "9742614208279ee6eb6ba98b6f3bb0aba132835e27c31acf3c9fa06dee7a95fd",
+        "onboard.jsonl.gz": "736c2b4fbcb17e1dcb06073235b5f12bc4fb4c85fafbbbed8775f59c2a77e223",
+        "design.json": "dc22d934f4fe8f97215360028a7d2b8f7ffe5dedf738c6927a3d5516e895e4b2"
+      },
+      "time": 36.401,
+      "frames": 167,
+      "min_raw_return_m": 0.90006023645401,
+      "ordinary_8s": {
+        "unknown_support": 53,
+        "observed_sweep": 44
+      },
+      "ordinary_repaired": {
+        "unknown_support": 52,
+        "observed_sweep": 45
+      },
+      "pivots_original": {
+        "3": [
+          {
+            "pivot": [
+              1,
+              1
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 6,
+            "unknown_hull": 13,
+            "obstacle_cells": 506,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 0,
+            "unknown_hull": 7,
+            "obstacle_cells": 173,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": 0.03765486854065459
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 0,
+            "unknown_hull": 7,
+            "obstacle_cells": 173,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ]
+      },
+      "pivots_repaired": {
+        "3": [
+          {
+            "pivot": [
+              1,
+              1
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 8,
+            "unknown_hull": 15,
+            "obstacle_cells": 523,
+            "drop_cells": 0,
+            "occluded_cells": 16,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 0,
+            "unknown_hull": 9,
+            "obstacle_cells": 179,
+            "drop_cells": 0,
+            "occluded_cells": 9,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": 0.036794020279057225
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 0,
+            "unknown_hull": 9,
+            "obstacle_cells": 179,
+            "drop_cells": 0,
+            "occluded_cells": 9,
+            "margin_m": -1.0
+          }
+        ]
+      }
+    },
+    {
+      "source": "evidence/tournament/p4/collect-danger-parallel",
+      "inputs_sha256": {
+        "cloud-index.jsonl.gz": "e3b44f3971758fc7cc711a7de0ee97fa91f53849c6b709e89885c90a87c55c54",
+        "clouds.npy.gz": "75263163486411b6bea6c4920ca08e37bf8cbeb64d7bdb413b3225d14155a29f",
+        "onboard.jsonl.gz": "f9100df924ca18667a0326dc9c4841bdfc50158e7388b17f1f72a61fb6b7caa0",
+        "design.json": "2a29b9433d6c5547b302615f2eb01d305fd884c46a6fcb0ab63c14e3713a5fb9"
+      },
+      "time": 13.361,
+      "frames": 113,
+      "min_raw_return_m": 0.9001348614692688,
+      "ordinary_8s": {
+        "unknown_support": 57,
+        "observed_sweep": 43
+      },
+      "ordinary_repaired": {
+        "unknown_support": 53,
+        "observed_sweep": 47
+      },
+      "pivots_original": {
+        "3": [
+          {
+            "pivot": [
+              1,
+              1
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 6,
+            "unknown_hull": 13,
+            "obstacle_cells": 537,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 16,
+            "unknown_hull": 7,
+            "obstacle_cells": 185,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              1,
+              -1
+            ],
+            "authorized": false,
+            "reason": "unknown_support",
+            "unknown_support": 19,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 16,
+            "unknown_hull": 7,
+            "obstacle_cells": 185,
+            "drop_cells": 0,
+            "occluded_cells": null,
+            "margin_m": -1.0
+          }
+        ]
+      },
+      "pivots_repaired": {
+        "3": [
+          {
+            "pivot": [
+              1,
+              1
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 10,
+            "unknown_hull": 15,
+            "obstacle_cells": 573,
+            "drop_cells": 0,
+            "occluded_cells": 17,
+            "margin_m": -1.0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 2,
+            "unknown_hull": 9,
+            "obstacle_cells": 205,
+            "drop_cells": 0,
+            "occluded_cells": 10,
+            "margin_m": -1.0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              1,
+              -1
+            ],
+            "authorized": true,
+            "reason": "observed_sweep",
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "occluded_cells": 0,
+            "margin_m": 0.017939847883774968
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "authorized": false,
+            "reason": "obstacle",
+            "unknown_support": 2,
+            "unknown_hull": 9,
+            "obstacle_cells": 205,
+            "drop_cells": 0,
+            "occluded_cells": 10,
+            "margin_m": -1.0
+          }
+        ]
+      }
+    }
+  ]
+}

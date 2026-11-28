@@ -1,0 +1,75 @@
+{
+  "user_requested_stop": true,
+  "utc": "2026-11-28T10:54:51.479605+00:00",
+  "baseline": "ed4b36a1e25425a53f3584080aa595900d1a9e8b",
+  "training_run": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2",
+  "formal_source_untouched": true,
+  "supervisor_pid": 391,
+  "training_workers_after_stop": 0,
+  "gazebo_workers_after_stop": 0,
+  "sealed": 524,
+  "jobs": [
+    {
+      "variant": "no-mask",
+      "train_seed": 7321,
+      "ledger": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2/learning/b5/no-mask/7321/episodes.jsonl",
+      "ledger_sha256": "16c3d11ae7e9247c91914d0032a39b251f8d4524cffc55c63cb1fac324e5d23d",
+      "sealed": 24,
+      "attempt_errors": 0,
+      "business_outcomes": {
+        "timeout": 24
+      },
+      "unfinished": [
+        {
+          "id": "00024",
+          "files": {
+            "collect.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "attempt-0001/actions.jsonl": "20f78dc30092abefad2357ba2c0ed2d5b59815be84a5f4ad93bc03a446a53df8",
+            "attempt-0001/reset.json": "0c7954cd21cb0a460bd5f1e44d88c6fec0ccdf6424b629ece9f1be98d09bf135"
+          }
+        },
+        {
+          "id": "00025",
+          "files": {
+            "collect.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "attempt-0001/actions.jsonl": "5bacdae1c501d819b70382c9862216b97615bf5fcdfbff9b59d29afa72588e2d",
+            "attempt-0001/reset.json": "7815edcb45b42e9a1dcff22fb0c281792b6540cc53e6f03ffbb0086bd708526a"
+          }
+        },
+        {
+          "id": "00026",
+          "files": {
+            "collect.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "attempt-0001/actions.jsonl": "ae679bc01d5f73c8c703d148d9419d80509f0c3a6b3a98cca3a790b7da201363",
+            "attempt-0001/reset.json": "0cb44997025f0565311317d503719ed053d2a5ec47fe65ed3e0bf190c320fdc4"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "no-steering",
+      "train_seed": 7321,
+      "ledger": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2/learning/b5/no-steering/7321/episodes.jsonl",
+      "ledger_sha256": "3f9b90d3b1e579a2a546bd34ef8774b4d3e92afa82e3e94b312cd88e3b9d38b6",
+      "sealed": 250,
+      "attempt_errors": 4,
+      "business_outcomes": {
+        "timeout": 249,
+        "h16_fault": 1
+      },
+      "unfinished": []
+    },
+    {
+      "variant": "primary",
+      "train_seed": 7321,
+      "ledger": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2/learning/b5/primary/7321/episodes.jsonl",
+      "ledger_sha256": "92200277b18ec173cd6f631a968a7b94dc3674544a4d5ed9363b1aed949f84a0",
+      "sealed": 250,
+      "attempt_errors": 4,
+      "business_outcomes": {
+        "timeout": 250
+      },
+      "unfinished": []
+    }
+  ]
+}

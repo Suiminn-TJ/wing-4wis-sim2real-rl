@@ -24,15 +24,15 @@ OLD_SHA="c9d949336e7c51df56dd24c84151e06ed4cf25d266c07e3d2895e68e5c137dfe"
 
 
 @contextmanager
-def legacy(manifest):
-    if digest(manifest)!=OLD_SHA:
+def legacy(manifest, revision=OLD_REF, expected_sha=OLD_SHA):
+    if digest(manifest)!=expected_sha:
         raise ValueError("wrong historical mentor/model")
     with tempfile.TemporaryDirectory() as temp:
         work=Path(temp)
         for src in new_policy.PUBLIC_SOURCE:
             dest=work/src
             dest.parent.mkdir(parents=True,exist_ok=True)
-            dest.write_bytes(subprocess.check_output(["git","-C",str(ROOT),"show",OLD_REF+":"+src]))
+            dest.write_bytes(subprocess.check_output(["git","-C",str(ROOT),"show",revision+":"+src]))
         for src in new_policy.RUNTIME:
             dest=work/src
             dest.parent.mkdir(parents=True,exist_ok=True)

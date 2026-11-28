@@ -1,0 +1,116 @@
+{
+  "raw_score": "/home/wingrl/wing_tournament_runs/m2-repair-dev/smoke-01/score.json",
+  "sha256": "f2138564f74b67178b9c54fb195379c8dda7154d39f5d31acc12f691320ba193",
+  "model_sha256": "ccca95349765503d49621998c583accab58e3ef56675aaddca72f014a04dd051",
+  "passed": false,
+  "wall_s": 204.5770937030029,
+  "batch_rtf": 1.9796937803210917,
+  "cases": [
+    {
+      "seed": 381001,
+      "layout": "parallel",
+      "outcome": "timeout",
+      "elapsed_s": 135.0,
+      "qualified": false,
+      "final_p5_truth_m": 0.10372561683136573,
+      "final_true_yaw_error_deg": 94.89564805661564,
+      "final_public_to_p5_m": 0.00012746202992774912,
+      "final_nav_truth_m": 0.10374159958007391,
+      "max_nav_truth_m": 0.1041613314621313,
+      "p95_nav_truth_m": 0.10374274290835787,
+      "pose_pairs": 6751,
+      "caution_s": 51.32,
+      "caution_fraction": 0.3801481481481481,
+      "guard_hold_s": 0.1,
+      "guard_reasons": {
+        "stale_cloud": 5
+      },
+      "p4_decisions": 19,
+      "p4_with_safe_pivot": 12,
+      "p4_real_pivots": 0,
+      "actions": {
+        "5": 48,
+        "1": 38,
+        "2": 4,
+        "6": 8,
+        "0": 1
+      },
+      "contact_fraction": 0.9994148148148149,
+      "minimum_clearance_m": 0.08475961943326948,
+      "p5_exit": "not_started",
+      "steering_excess_s": 0.0
+    },
+    {
+      "seed": 381002,
+      "layout": "diagonal",
+      "outcome": "timeout",
+      "elapsed_s": 135.0,
+      "qualified": false,
+      "final_p5_truth_m": 0.07216230521357121,
+      "final_true_yaw_error_deg": 24.515732714201445,
+      "final_public_to_p5_m": 0.07827410543203489,
+      "final_nav_truth_m": 0.025814411149687026,
+      "max_nav_truth_m": 0.07742164838878049,
+      "p95_nav_truth_m": 0.07568494651062352,
+      "pose_pairs": 6751,
+      "caution_s": 52.96,
+      "caution_fraction": 0.3922962962962963,
+      "guard_hold_s": 0.14,
+      "guard_reasons": {
+        "stale_cloud": 5,
+        "unknown_support": 2
+      },
+      "p4_decisions": 12,
+      "p4_with_safe_pivot": 8,
+      "p4_real_pivots": 0,
+      "actions": {
+        "5": 29,
+        "1": 41,
+        "2": 9,
+        "6": 16,
+        "0": 6,
+        "3": 3,
+        "4": 1
+      },
+      "contact_fraction": 1.0,
+      "minimum_clearance_m": 0.12562419518198775,
+      "p5_exit": "not_started",
+      "steering_excess_s": 0.0
+    },
+    {
+      "seed": 381003,
+      "layout": "parallel",
+      "outcome": "timeout",
+      "elapsed_s": 135.0,
+      "qualified": false,
+      "final_p5_truth_m": 0.09167683188628067,
+      "final_true_yaw_error_deg": 28.758137974721336,
+      "final_public_to_p5_m": 0.05912417006435808,
+      "final_nav_truth_m": 0.07336483906899423,
+      "max_nav_truth_m": 0.07598474773318116,
+      "p95_nav_truth_m": 0.07502208864025783,
+      "pose_pairs": 6751,
+      "caution_s": 51.56,
+      "caution_fraction": 0.38192592592592595,
+      "guard_hold_s": 0.1,
+      "guard_reasons": {
+        "stale_cloud": 5
+      },
+      "p4_decisions": 20,
+      "p4_with_safe_pivot": 14,
+      "p4_real_pivots": 1,
+      "actions": {
+        "5": 50,
+        "1": 24,
+        "2": 12,
+        "6": 11,
+        "3": 2,
+        "0": 6
+      },
+      "contact_fraction": 1.0,
+      "minimum_clearance_m": 0.10989528051492586,
+      "p5_exit": "not_started",
+      "steering_excess_s": 0.0
+    }
+  ]
+}

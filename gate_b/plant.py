@@ -25,9 +25,9 @@ from .native_score import NativeScore
 from .native import AllocationRejected, allocate
 from .reward import route_terms
 from .safety import SteeringSafety
-from .scan import SectorMap
+from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, SectorMap
 from .motion_guard import guarded_command, in_entry_corridor
-from .onboard_pose import captured_pose, patrol_reference
+from .onboard_pose import RelativeHeading, captured_pose, patrol_reference
 
 
 def primitives(a,p,pivot,units,gear=HIGH_GEAR):
@@ -80,6 +80,9 @@ class Plant:
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
         self.units=H16Units.from_session(session)
         self.steering_trace=None
+        self.public_pose_trace=None
+        self.public_guard_trace=None
+        self.missing_trace=None
         self.has_row=False
         self.world_id=uuid.uuid4().hex
 
@@ -122,8 +125,11 @@ class Plant:
                                       start[2]+prior.uniform(-math.radians(1),math.radians(1))])
         self.nav=Navigation(spec)
         self.local_odom=Navigation(spec)
+        self.heading=RelativeHeading()
         self.camera=TagCamera(seed)
         self.map=SectorMap()
+        self.missing_last=-math.inf
+        if self.missing_trace is not None:self.map.enable_witness_trace()
         self.safety=SteeringSafety()
         self.rejected_allocations=0
         self.last_rejected_allocation=None
@@ -169,12 +175,15 @@ class Plant:
         gyro=self.sensors.gyro(row.t)
         self.control_ticks+=1
         self.fresh_imu_ticks+=int(gyro is not None)
-        snapshot=dict(t=row.t,angles=row.angles,rpm=row.rpm,gyro=gyro,
+        yaw_rate=self.heading.rate(row.t,self.sensors.heading_rates(row.t))
+        snapshot=dict(t=row.t,angles=row.angles,rpm=row.rpm,gyro=yaw_rate,
                       tag_samples=self.camera.tick(row.t,row.pose,self.surface,self.angle))
         self.nav.estimate(snapshot)
         self.local_odom.estimate({**snapshot,"tag_samples":[]})
         self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
         self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
+        if self.public_pose_trace is not None:
+            self.public_pose_trace.writerow((row.t, self.leg, *self.xy, *self.map_pose))
         stamp,cloud=self.sensors.scan(row.t)
         if cloud is not None and cloud[1] is not None and stamp>self.map.last:
             capture=captured_pose(self.local_odom.history,stamp)
@@ -266,6 +275,26 @@ class Plant:
                                          dx=vx*horizon,dy=vy*horizon)
                     ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
                     cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
+                    if self.public_guard_trace is not None:
+                        actual_request = requested_motion(cmd, self.units)
+                        self.public_guard_trace.writerow((self.row.t, self.leg, action, guard, check["reason"],
+                            *self.map_pose, vx, vy, wz, *actual_request, check["support_required"],
+                            check["unknown_support"], check["hull_required"], check["unknown_hull"],
+                            check["obstacle_cells"], check["drop_cells"], check["margin_m"]))
+                    if (self.missing_trace is not None and self.leg in (3,4) and action not in (3,4)
+                            and check["reason"] in ("unknown_support","unknown_hull")
+                            and self.row.t-self.missing_last>=.5-1e-8
+                            and math.dist(self.xy[:2],self.points[3])<=1.5):
+                        evidence=self.map.sweep(self.row.t,self.map_pose,cmd["pivot"],angle,
+                                                dx=vx*horizon,dy=vy*horizon,witness_debug=True)
+                        self.missing_last=self.row.t
+                        trace=dict(sim_s=self.row.t,generation=self.generation(self.row.generation),leg=self.leg,
+                            action=action,pose=self.map_pose,pivot=cmd["pivot"],angle_rad=angle,dx=vx*horizon,dy=vy*horizon,
+                            reason=check["reason"],map_cell_m=self.map.cell,cloud_age_s=check["cloud_age_s"],
+                            evidence_floor_s=check["evidence_floor_s"],max_age_s=MEMORY_MAX_S,max_motion_m=MEMORY_DISTANCE_M,
+                            wheel_support=check["wheel_support"],missing_support=evidence["missing_support"],missing_hull=evidence["missing_hull"])
+                        self.missing_trace.write(json.dumps(trace,allow_nan=False,separators=(",",":"))+"\n")
+                        self.missing_trace.flush()
                     if guard.startswith("caution_"):
                         self.caution_ticks[guard]=1+self.caution_ticks.get(guard,0)
                     elif guard!="clear":
@@ -379,6 +408,18 @@ def serve(args):
         if args.steering_trace:
             from .steering_trace import SteeringTrace
             plant.steering_trace=SteeringTrace(stack.enter_context((out/"steering.csv").open("x",newline="")))
+        if os.environ.get("WING_REPAIR_TRACE") == "1":
+            import csv
+            plant.missing_trace=stack.enter_context((out/"public-missing-cells.jsonl").open("x"))
+            file = stack.enter_context((out / "public-pose.csv").open("x", newline=""))
+            plant.public_pose_trace = csv.writer(file)
+            plant.public_pose_trace.writerow(("sim_s", "leg", "nav_x", "nav_y", "nav_yaw",
+                                              "wheel_x", "wheel_y", "wheel_yaw"))
+            file = stack.enter_context((out / "public-guard.csv").open("x", newline=""))
+            plant.public_guard_trace = csv.writer(file)
+            plant.public_guard_trace.writerow(("sim_s", "leg", "action", "guard", "reason", "x", "y", "yaw",
+                "vx_request", "vy_request", "w_request", "vx_effective", "vy_effective", "w_effective",
+                "support_required", "support_missing", "hull_required", "hull_missing", "obstacles", "drops", "margin_m"))
         plant.archive=out
         plant.native=NativeScore(contact_file)
         stack.callback(plant.native.close)

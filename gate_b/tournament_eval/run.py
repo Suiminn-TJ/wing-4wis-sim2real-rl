@@ -79,14 +79,24 @@ def simulate(run,c,slot,manifest):
                 requested=actor.act(obs["actor"],masks)
                 legal=action_mask(env.packet["public"],env.packet["pivot_options"])
                 executing=requested if legal[requested] else (6 if legal[6] else 5)
+                details = {}
+                if os.environ.get("WING_REPAIR_TRACE") == "1":
+                    details["pivot_options"] = env.packet["pivot_options"]
+                    details["angles_before"] = env.packet["public"]["angles"]
                 event(log,dict(op="request",sim_t=env.packet["public"]["t"],public=obs["actor"].tolist(),
-                               masks=masks.tolist(),requested=requested,executing=executing))
+                               masks=masks.tolist(),requested=requested,executing=executing,**details))
                 os.fsync(log.fileno())
                 obs,reward,done,trunc,info=env.step(requested)
                 if trunc or info["executed_action"]!=executing:raise RuntimeError("physical shield or terminal mismatch")
+                details = {}
+                if os.environ.get("WING_REPAIR_TRACE") == "1":
+                    details = dict(pivot_after=env.packet["public"]["pivot"],
+                                   angles_after=env.packet["public"]["angles"],
+                                   active_s=info["physics"]["option_active_s"],
+                                   option_end=info["physics"]["option_end"])
                 event(log,dict(op="transition",sim_t=env.packet["public"]["t"],requested=requested,
                                executing=executing,reward=reward,tau=info["tau_s"],reason=info["reason"],
-                               phase=env.packet["public"]["phase"],waypoint=env.packet["public"]["lookahead"][:2]))
+                               phase=env.packet["public"]["phase"],waypoint=env.packet["public"]["lookahead"][:2],**details))
                 if done:
                     dump(run/"terminal.json",dict(elapsed_s=info["elapsed_s"],reason=info["reason"],physics=info["physics"]))
                     return
@@ -263,7 +273,7 @@ def main():
             key=f"{method}/{seed or 'static'}";h=sha(path)
             if key in catalog and catalog[key]!=h:raise ValueError("bundle changed during the same evaluation")
             catalog[key]=h
-        shared=("gate_b/env.py","gate_b/actions.py","gate_b/observations.py","gate_b/plant.py","gate_b/scan.py",
+        shared=("gate_b/env.py","gate_b/actions.py","gate_b/observations.py","gate_b/onboard_pose.py","gate_b/plant.py","gate_b/scan.py",
                 "gate_b/motion_guard.py","gate_b/native_score.py","gate_b/steering_trace.py","gate_b/safety.py","gate_b/worker.py","gate_h16/units.py",
                 "gate_b/tournament_eval/server.py","gate_b/tournament_eval/deployment.py","gate_b/tournament_eval/jail.sh",
                 "gate_b/planning/fsm.py","gate_b/planning/model.py","gate_b/planning/policy.py","gate_b/native.py")

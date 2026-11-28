@@ -1,0 +1,95 @@
+{
+  "scope": "offline command-sweep comparison only, at previous publicly recorded pose, using aligned actual scans at least one prior control tick old; no counterfactual timed trajectories",
+  "original_clear_and_original_hard_vetoes_never_changed": true,
+  "scale_candidates": [
+    0.9,
+    0.8,
+    0.7,
+    0.6,
+    0.5,
+    0.4
+  ],
+  "horizon_s": 0.3,
+  "runs": [
+    {
+      "source": "nominal-d-a3-01",
+      "counts": {
+        "recorded_moving_commands": 326,
+        "original_hard_or_other_reason": 1,
+        "full_missing": 290,
+        "instrumented_equivalence_snapshots": 12,
+        "full_already_authorized": 35
+      },
+      "fractions": {},
+      "examples": [],
+      "sources": {
+        "onboard.jsonl.gz": "8be790c077db5316f3e260ff0d42a9a297d056fe2f8986c85c2521756ca79e94",
+        "clouds.npy.gz": "d6e8ac1235a66f92fc310233f581ed56ad36fa4491119f059651e011c579f135",
+        "cloud-index.jsonl.gz": "8280e2436d8c12540e63f4ccf84ce683f473877918e5aeea712adf557e585fc8"
+      }
+    },
+    {
+      "source": "nominal-p-a3-02",
+      "counts": {
+        "recorded_moving_commands": 326,
+        "original_hard_or_other_reason": 3,
+        "full_missing": 289,
+        "instrumented_equivalence_snapshots": 12,
+        "smaller_complete_above_008": 1,
+        "full_already_authorized": 34
+      },
+      "fractions": {
+        "0.9": 1
+      },
+      "examples": [
+        {
+          "t": 16.301,
+          "source_seq": 348,
+          "pose": [
+            -37.344695555261936,
+            -92.38448028712988,
+            -0.587180852437637
+          ],
+          "requested_motion": [
+            0.21999963539420134,
+            0.0004005326684286313,
+            0.002742769559921854
+          ],
+          "fraction": 0.9,
+          "full_missing": [
+            1,
+            0
+          ],
+          "certified_translation_mps": 0.198,
+          "certified_yaw_radps": 0.0024684926039296685,
+          "certified_required": [
+            58,
+            83
+          ],
+          "certified_margin_m": 0.08698351410629247
+        }
+      ],
+      "sources": {
+        "onboard.jsonl.gz": "82f8857924860f92a14cdf4d77a9ffed7500e1d8ccc9955ca12f32ba95f3c877",
+        "clouds.npy.gz": "c7a3ae0b6e28161b9f0e020a8b013dffaaa94f2003dae984c1ab20387cc0388e",
+        "cloud-index.jsonl.gz": "9496cb28adefcaab82622df6b0b0e98c6abaddac6946eed5d6639f0348a9c207"
+      }
+    },
+    {
+      "source": "danger-d-a4-02",
+      "counts": {
+        "recorded_moving_commands": 473,
+        "full_missing": 281,
+        "instrumented_equivalence_snapshots": 12,
+        "full_already_authorized": 192
+      },
+      "fractions": {},
+      "examples": [],
+      "sources": {
+        "onboard.jsonl.gz": "736c2b4fbcb17e1dcb06073235b5f12bc4fb4c85fafbbbed8775f59c2a77e223",
+        "clouds.npy.gz": "9742614208279ee6eb6ba98b6f3bb0aba132835e27c31acf3c9fa06dee7a95fd",
+        "cloud-index.jsonl.gz": "fcb4236f65246518a1acc26d82ceebda1de9d5be67d125069fc224ab5bc7a588"
+      }
+    }
+  ]
+}
