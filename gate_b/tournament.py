@@ -313,6 +313,9 @@ def main():
         if args.stage in ("all","report"):
             from .tournament_report import write_report
             write_report(root)
+            if args.stage=="all":
+                from .tournament_archive import archive
+                print(archive(root,commit=True),flush=True)
 
 
 
