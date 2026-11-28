@@ -1,0 +1,341 @@
+{
+  "restored_archived_terminal_without_resimulation": true,
+  "scope": "Offline temporary test fixtures; no trained model or formal scene evaluated. Existing pre-release native trace replay only.",
+  "public_only": {
+    "B1": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 0
+    },
+    "B2": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 5
+    },
+    "B3": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 1
+    },
+    "B4": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 46,
+        "attempted_private_read": true,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 5
+    },
+    "B4-2": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 26,
+        "attempted_private_read": true,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 5
+    },
+    "B5": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "B5-BC": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M1": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 52,
+        "attempted_private_read": true,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M2": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M2-no-steer": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M2-no-mask": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M2-no-warmup": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 0,
+        "attempted_private_read": false,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    },
+    "M1-no-residual": {
+      "abi": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "leaf": {
+        "calls": 52,
+        "attempted_private_read": true,
+        "private_read_succeeded": false
+      },
+      "read_only": true,
+      "private_path_hidden": true,
+      "action": 2
+    }
+  },
+  "heldout_plan": 2880,
+  "selection_plan": 270,
+  "slot_zero_archive": {
+    "slot": 0,
+    "epoch": [
+      "a7a2b35f21f8439780984abd37eb8d14",
+      3
+    ],
+    "source": "engine-0-30043d32f6e24b37a627cbce624d5bf3/contacts.csv.gz",
+    "source_sha256": "6de266a85894033b94f593b699a1f20a2fbee10fd9cfdb4944aed532c7f100cb",
+    "start_exclusive_ns": 6341000000,
+    "end_inclusive_ns": 12341000000,
+    "expected_steps": 6000,
+    "counted_steps": 6000,
+    "missing_steps": 0,
+    "wheel_mask_histogram": {
+      "15": 6000
+    },
+    "four_wheel_steps": 6000,
+    "contact_pairs_by_step": {
+      "chassis_on_wing": 0,
+      "wheel_obstacle": 0,
+      "any_chassis_obstacle": 0,
+      "ground_wheels": 0
+    },
+    "online_native_steps": 5999,
+    "online_four_wheel_steps": 5999,
+    "online_last_step_lag": 1,
+    "last_physical_step": {
+      "step": 12341,
+      "sim_ns": 12341000000,
+      "wheel_mask": 15,
+      "obstacle_mask": 0,
+      "body_wing": 0
+    },
+    "oldest_newest_contact_offsets_ns": [
+      [
+        0,
+        0,
+        6000
+      ]
+    ]
+  },
+  "replay_clearance": {
+    "post_min_m": 5.835774284846918,
+    "post_min_location": {
+      "sim_t": 12.341,
+      "x": -42.68294649,
+      "y": -94.42735246
+    },
+    "edge_min_bracket_m": [
+      2.340663585647098,
+      2.3409809692598063
+    ],
+    "edge_sample_min_location": {
+      "sim_t": 12.34,
+      "x": -42.68300621,
+      "y": -94.42731884
+    },
+    "edge_samples": 301,
+    "max_interpolated_pose_bound_m": 0.0022917007858571786
+  }
+}

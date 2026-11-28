@@ -11,7 +11,7 @@ import torch
 from .episode_store import atomic_json, read, seal, sha
 from .registered_workers import TrainingSlot
 from .run import run
-from .training_job import PROTOCOL, RELEASE, assignments, verified_expert, verified_release
+from .training_job import PROTOCOL, RELEASE, assignments, verified_expert, verified_release, wave_progress
 from .smdp_ppo import TimedMaskablePPO
 
 
@@ -57,6 +57,30 @@ def expert(cal):
     return lambda public,bits:int(np.flatnonzero(bits)[0])
 
 
+def check_calibration_layout(root):
+    """Exercise the fit receipt reader used by verified_expert, using temporary synthetic bytes."""
+    from gate_b.tournament import Stages
+    data=root/"retained-calibration"/"episodes"
+    data.mkdir(parents=True)
+    revision=root/"new-revision"
+    models=revision/"planning-models"
+    model=models/"b4/model.json"
+    atomic_json(model,{"fixture":True})
+    (revision/"calibration").symlink_to(data.parent,target_is_directory=True)
+    episodes=[]
+    for i in range(12):
+        item=data/f"{i:04d}.npz"
+        item.write_bytes(f"synthetic-{i}".encode())
+        episodes.append({"episode":i,"sha256":sha(item)})
+    atomic_json(models/"fit.json",dict(kind="b4",train_seed=None,release_sha256=sha(RELEASE),
+                episodes=episodes,model_sha256={"b4":sha(model)}))
+    assert Stages.fitted(models,revision/"calibration","b4",None)
+    (data/"0011.npz").write_bytes(b"changed synthetic bytes")
+    try: Stages.fitted(models,revision/"calibration","b4",None)
+    except ValueError: return
+    raise AssertionError("the twelfth linked calibration hash was not verified")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence",type=Path)
@@ -70,6 +94,10 @@ def main():
     assert len(assigned)==1000 and len({s["scene_seed"] for s in assigned})==1000
     assert [r["slot"] for r in assigned[:6]]==[0,1,2,0,1,2]
     assert len(assignments(seed,"b5",protocol))==250
+    kl=[.1*wave_progress(i,len(assigned)) for i in range(0,len(assigned),3)]
+    assert len(kl)==334 and kl[0]==.1 and kl[-1]==0 and all(a>b for a,b in zip(kl,kl[1:]))
+    assert all(s["prefix"]==round(6*wave_progress(s["id"],len(assigned))) for s in assigned)
+    assert assigned[0]["prefix"]==6 and assigned[-1]["prefix"]==0
     full_seeds=protocol["training"]["seeds"]
     reserved=set(range(381001,381013)) | set(protocol["training"]["selection_seeds"])
     for idx in range(len(full_seeds)):
@@ -79,11 +107,12 @@ def main():
     assert all(not (g & reserved) for g in scene_sets)
     assert len(set.union(*scene_sets))==sum(map(len,scene_sets))==6250
     short={**protocol,"training":{**protocol["training"],"demonstrations":4,
-                                  "dagger_episodes_per_round":1,"m2_episodes":5}}
+                                  "dagger_episodes_per_round":1,"m2_episodes":7}}
     run_fn=lambda path,j,items,stop=None:run(path,j,items,factory="gate_b.learning.registered_checks:make",
                                             stop_after_wave=stop)
     with tempfile.TemporaryDirectory(prefix="wing-learning-resume-fixture-") as tmp:
         root=Path(tmp)
+        check_calibration_layout(root)
         cal=root/"cal.json"
         atomic_json(cal,{"fixture":True})
         probe=root/"bad-teacher.json"
@@ -109,6 +138,9 @@ def main():
         assert interrupted["finished"]==3
         final=run_fn(m2,pjob,mspec)
         assert run_fn(m2,pjob,mspec)==final
+        short_kl=[u["anchor_beta"] for u in final["updates"]]
+        assert short_kl==[.1,.05,0.]
+        assert [x["prefix"] for x in mspec]==[6,6,6,3,3,3,0]
         uninterrupted=run_fn(root/"m2-reference",pjob,mspec)
         assert uninterrupted["artifacts"]["m2"]["actor_sha256"]==final["artifacts"]["m2"]["actor_sha256"]
         loaded=TimedMaskablePPO.load(str(m2/"m2.zip"),device=args.device).policy
@@ -131,10 +163,10 @@ def main():
         assert start["kl_anchor_sha256"]==meta["artifacts"]["dagger"]["actor_sha256"]
         assert sum(u["optimizer_rows"]+u["excluded_prefix"] for u in final["updates"])==sum(
             r["steps"] for r in map(json.loads,(m2/"episodes.jsonl").read_text().splitlines()))
-        assert sum(u["terminal_zero_bootstraps"] for u in final["updates"])==5
+        assert sum(u["terminal_zero_bootstraps"] for u in final["updates"])==7
         duplicate={(r["assignment"]["id"],r["assignment"]["slot"]) for r in map(
             json.loads,(m2/"episodes.jsonl").read_text().splitlines())}
-        assert len(duplicate)==5
+        assert len(duplicate)==7
         # Exercise the worker inputs directly, including a no-mask actor and a hard-mask teacher.
         ablations={}
         for variant in ("no-steering","no-mask"):
@@ -177,17 +209,22 @@ def main():
         assert recovered["steps"]==1 and recovered["sim_s"]==.5 and recovered["reason"]=="h16_fault"
         evidence=dict(source="synthetic Gym; three real CPU SB3 subprocesses; no physical or performance claim",
                       optimizer_device=args.device,accelerator=torch.cuda.get_device_name() if args.device=="cuda" else None,
-                      diagnostic_teacher_rejected=True,resumed_actor_equals_uninterrupted=True,
+                      diagnostic_teacher_rejected=True,calibration_symlink_12_hashes_checked=True,
+                      resumed_actor_equals_uninterrupted=True,
                       critic_changes_actor_max_difference=0.,critic_value_change=vdiff,singleton_mask_actions=list(range(7)),
                       distinct_training_scenes=6250,calibration_or_m1_overlap=0,
                       formal_budget=5*(3*250+250+4*1000),
+                      registered_schedule=dict(waves=len(kl),first_kl=kl[0],penultimate_kl=kl[-2],
+                                               final_kl=kl[-1],strictly_decreasing=True,
+                                               first_prefix=assigned[0]["prefix"],final_prefix=assigned[-1]["prefix"]),
+                      short_optimizer_kl=short_kl,short_final_wave_learners=final["updates"][-1]["optimizer_rows"],
                       ablation_inputs=ablations,native_fsync_before_broker_reply_recovered=True,
                       formal_m2_assignments=1000,formal_b5_assignments=250,short_b5_episodes=8,
-                      short_m2_episodes=5,resume_preserved_first_three_terminals=True,
+                      short_m2_episodes=7,resume_preserved_first_three_terminals=True,
                       no_warm_online_random=True,matched_anchor_sha256=start["kl_anchor_sha256"],
                       anchor_equals_teacher=True,ppo_prefix_excluded=sum(i["excluded_prefix"] for i in final["updates"]),
                       parent_optimizer_rows=sum(i["optimizer_rows"] for i in final["updates"]),
-                      terminal_zero_bootstraps=5,duplicate_terminals=0,onnx_parity=final["artifacts"]["m2"]["onnx_parity"],
+                      terminal_zero_bootstraps=7,duplicate_terminals=0,onnx_parity=final["artifacts"]["m2"]["onnx_parity"],
                       candidate_sets={k:[x["name"] for x in v] for k,v in meta["selection_candidates"].items()})
     atomic_json(args.evidence,evidence)
     print(json.dumps(evidence,indent=2))

@@ -28,7 +28,8 @@ def bundle(folder,method,seed,timing=None,network=None,*,probe=False):
     if network is not None:
         shutil.copyfile(network,folder/"networks.npz")
         files["networks.npz"]=sha(folder/"networks.npz")
-    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",
+    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",planner_revision=2,
+        value_target="physical_reward_minus_pbrs" if method.startswith("M1") else None,
         files=files,public_source={k:sha(ROOT/k) for k in PUBLIC_SOURCE},runtime={} if method=="B3" else {k:sha(ROOT/k) for k in RUNTIME},probe=probe))
 
 
@@ -109,7 +110,7 @@ def prepare(kind,seed,data,expert):
         feats=np.stack([option(x[i],int(a[i])).physical for i in ix])
         part=dict(x=x[ix],next=next_x[ix],a=a[ix],tau=t[ix],done=done[ix],features=feats)
         if kind=="m1":
-            part["r"]=rows["reward"][ix]
+            part["r"]=(rows["reward"]-rows["shaping"])[ix]
         parts[side].append(part)
         ledger.append(dict(**provenance,episode=eid,seed=meta["seed"],group=side,layout=meta["layout"],sha256=digest(file),
             steps=len(t),sampled=len(ix),sim_s=meta["sim_s"],wall_s=meta.get("wall_s"),
@@ -219,14 +220,19 @@ def m1_train(out,parts,seed,expert):
         for layer,key in ((0,0),(2,1)):
             for suffix,p in (("w",module[layer].weight),("b",module[layer].bias)):
                 weights[f"{name}_{suffix}{key}"]=p.detach().numpy()
+    crossed=(tr["x"][:,27]<.5)&(tr["next"][:,27]>.5)&(tr["discount"]>0)
+    with torch.no_grad():
+        handoff=20.*value(tr["next"][crossed]).mean().item() if crossed.any() else 0.
+    weights["handoff_v0"]=np.array(handoff,dtype=np.float32)
+    weights["handoff_count"]=np.array(int(crossed.sum()),dtype=np.int32)
     network=out/"networks.npz"
     np.savez(network,**weights)
     for method,name in (("M1","m1"),("M1-no-residual","m1-no-residual")):
         bundle(out/name,method,seed,timing,network)
     return dict(algorithm="two-step all legal pairs, SMDP fitted TD(0) and history-conditioned duration residual",
-        td_target="r/20 + 0.99**tau * (1-terminal) * V_target(next)",epochs=24,batch=256,
+        td_target="(r_env - physical_PBRS)/20 + 0.99**tau * (1-terminal) * V0_target(next)",epochs=24,batch=256,
         optimizer="Adam lr=.001",target_update_per_epoch=.25,hidden_units=32,seed=seed,
-        same_data_value_and_weights=True,train=quality(tr),validation_by_epoch=history,
+        same_data_value_and_weights=True,p1_handoff_count=int(crossed.sum()),p1_handoff_v0=handoff,train=quality(tr),validation_by_epoch=history,
         fixed_epoch_count=True,network_sha256=sha(network))
 
 

@@ -1,0 +1,24 @@
+{
+  "method": "B4-2",
+  "train_seed": null,
+  "abi": "public100-mask7",
+  "planner_revision": 2,
+  "value_target": null,
+  "files": {
+    "timing.json": "af6c0abd10c60f568ac17d2fe318c26c68d55fbe423a1ae7ccf1186ab74c2df3"
+  },
+  "public_source": {
+    "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+    "gate_b/planning/policy.py": "a91ba3d28b23f9a8a9b0d2798ef18ce9cc5a71481ae4a75709fcca39090bb715",
+    "gate_b/planning/model.py": "ee8fb733573112b734d23d50c41d4e946fad322cc689f8c54e04bd28b79ca4ed",
+    "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+    "gate_b/actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+    "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400"
+  },
+  "runtime": {
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5"
+  },
+  "probe": false
+}

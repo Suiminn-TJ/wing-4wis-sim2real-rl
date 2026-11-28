@@ -1,0 +1,73 @@
+{
+  "role": "three preregistered calibration seeds replayed as development QA only",
+  "model_sha256": "7fa9398841253841cabce26b45789ec13c382d45063f44f0674f47ac1b04af9c",
+  "deployment_sha256": "33919a9a3a5870f94783d497962af4534e52c6d2bb30afcb25d052e8c2144545",
+  "cases": [
+    {
+      "seed": 381001,
+      "layout": "parallel",
+      "outcome": "timeout",
+      "sim_s": 135.0,
+      "p1_public": true,
+      "decisions": 96,
+      "actions": {
+        "5": 38,
+        "1": 55,
+        "6": 2,
+        "0": 1
+      },
+      "aligned_patrol_center_requests": 0,
+      "longest_consecutive_aligned_center_s": 0.0,
+      "longest_repeated_alignment_at_near_gate_s": 0.0,
+      "public_guard_reasons": {
+        "stale_cloud": 1
+      },
+      "physical_trace": "attempts/381001/attempt-01/episode.json",
+      "physical_trace_sha256": "f759203cf89d32aaf3854db9b1d54a456de6e9d34846d58449721777caf4f76a"
+    },
+    {
+      "seed": 381002,
+      "layout": "diagonal",
+      "outcome": "timeout",
+      "sim_s": 135.0,
+      "p1_public": true,
+      "decisions": 101,
+      "actions": {
+        "5": 48,
+        "1": 50,
+        "6": 2,
+        "0": 1
+      },
+      "aligned_patrol_center_requests": 0,
+      "longest_consecutive_aligned_center_s": 0.0,
+      "longest_repeated_alignment_at_near_gate_s": 0.0,
+      "public_guard_reasons": {
+        "stale_cloud": 6
+      },
+      "physical_trace": "attempts/381002/attempt-01/episode.json",
+      "physical_trace_sha256": "85e84ce30473c13a48fa6fdf19cd6dc252a04bfa20ee4c9c3f39592937d58d6b"
+    },
+    {
+      "seed": 381003,
+      "layout": "parallel",
+      "outcome": "timeout",
+      "sim_s": 135.0,
+      "p1_public": true,
+      "decisions": 102,
+      "actions": {
+        "5": 46,
+        "1": 53,
+        "6": 2,
+        "0": 1
+      },
+      "aligned_patrol_center_requests": 0,
+      "longest_consecutive_aligned_center_s": 0.0,
+      "longest_repeated_alignment_at_near_gate_s": 0.0,
+      "public_guard_reasons": {
+        "stale_cloud": 5
+      },
+      "physical_trace": "attempts/381003/attempt-01/episode.json",
+      "physical_trace_sha256": "580feae77c91fe362dda96521e0fb3d8d8bfb8e8b5553d2fb6cbfa1b8b5d9c74"
+    }
+  ]
+}

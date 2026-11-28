@@ -7,32 +7,12 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from gate_b.evaluation import METHODS,STATIC
 from gate_b.verify_native import verify_window
-from .bundle import PLANNERS,PROTOCOL,ROOT,publish,sha
+from .bundle import PLANNERS,PROTOCOL,ROOT,publish
+from gate_b.planning.checks import fixture
+from gate_b.tournament_selection import BUNDLES
 from .deployment import TournamentActor,abi_negatives
 from .native import clearance
 from .run import conditions,dump,finalize,lines
-
-
-def planner_fixture(root,method,seed):
-    from gate_b.planning.model import FEATURES
-    from gate_b.planning.policy import RUNTIME
-    root.mkdir()
-    files={}
-    if method!="B3":
-        timing=root/"timing.json"
-        dump(timing,dict(features=list(FEATURES),coefficients=[1.]*len(FEATURES)))
-        files[timing.name]=sha(timing)
-    if method.startswith("M1"):
-        weights=root/"networks.npz"
-        params={}
-        for prefix,n in (("value",100),("residual",70)):
-            for name,shape in (("w0",(32,n)),("b0",(32,)),("w1",(1,32)),("b1",(1,))):
-                params[prefix+"_"+name]=np.zeros(shape,dtype=np.float32)
-        np.savez(weights,**params);files[weights.name]=sha(weights)
-    model=root/"model.json"
-    dump(model,dict(method=method,train_seed=seed,abi="public100-mask7",runtime={p:sha(ROOT/p) for p in RUNTIME},
-                    files=files,fixture="offline deployment isolation check"))
-    return model
 
 
 def checks():
@@ -45,11 +25,12 @@ def checks():
     evidence={}
     with TemporaryDirectory(prefix="wing-offline-deployment-") as tmp:
         root=Path(tmp);test_file=root/"private-native-score.json"
+        fixture(root/"public-fixtures")
         test_file.write_text("offline scorer sentinel\n")
         x=np.zeros(100,dtype=np.float32);x[12]=1.;x[19]=1.;x[28:30]=(.1,.15);x[43:51]=.2;x[51]=1.
         for m in METHODS:
             train=None if m in STATIC else 7321
-            model=(planner_fixture(root/m,m,train) if m in PLANNERS else None if m in ("B1","B2")
+            model=(root/"public-fixtures"/BUNDLES[m]/"model.json" if m in PLANNERS else None if m in ("B1","B2")
                    else ROOT/"evidence/gate-b/learning/contract-actor.onnx")
             path=publish(root/"bundles",m,train,model,allow_probe=True)
             if m in PLANNERS:

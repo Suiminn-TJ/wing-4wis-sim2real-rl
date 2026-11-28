@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 from queue import Empty,Queue
 import tempfile
+import time
 import traceback
 from uuid import uuid4
 
@@ -162,6 +163,9 @@ def finalize(run,c,slot,*,deadline_s=135.):
            manifest_sha256=read(run/"deployment.json")["identity"]["manifest_sha256"],
            failure_trace=None if terminal["reason"]=="success" else str((run/"decisions.jsonl").relative_to(root)),
            native_proof=str((run/"native-window.json").relative_to(root)))
+    casefile=run/"case.json"
+    started=read(casefile).get("wall_started_ns") if casefile.is_file() else None
+    m.update(case_wall_start_ns=started,case_wall_end_ns=time.time_ns() if started is not None else None)
     dump(run/"episode.json",m)
     return m
 
@@ -184,7 +188,7 @@ def work_case(root,c,slot,bundles):
             append_attempt(ledger,{**c,"reason":"infrastructure_error","source":"gazebo",
                                    "error":read(prior/"infrastructure.json")["error"],"trace":str((prior/"infrastructure.json").relative_to(root))})
     run=bucket/("attempt-"+uuid4().hex);run.mkdir()
-    dump(run/"case.json",dict(**c,slot=slot))
+    dump(run/"case.json",dict(**c,slot=slot,wall_started_ns=time.time_ns()))
     try:
         simulate(run,c,slot,locate(bundles,c["method"],c["train_seed"]))
         row=finalize(run,c,slot)

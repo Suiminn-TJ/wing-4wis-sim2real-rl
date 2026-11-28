@@ -105,23 +105,25 @@ def one_option(x,a,pivot):
     targets,rpm=allocate(motion,actual)
     targets,rpm=np.array(targets),np.array(rpm)
     steer=max(abs(targets-actual))/spin
+    last=x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001
+    capture=.030 if x[27]>.5 and not last else .023
     if a in (2,3,4):
         active=min(3.,max(0.,abs(e)-math.radians(3))/max(abs(w),1.e-9))
     elif a==6:
         active=0.
     else:
-        active=min(1.5,max(0.,d-.023)/max(.001,math.hypot(vx,vy))) if vx or vy else 1.5
-    last=x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001
+        active=min(1.5,max(0.,d-capture)/max(.001,math.hypot(vx,vy))) if vx or vy else 1.5
     at_stop=d<.03 and abs(e)<=math.radians(1.5 if x[27]<.5 else 3.)
     docking=at_stop and (last or x[27]<.5 and x[32]>.5)
     if docking:
         active=0.
-    exit_cost=.4+max(0.,max(abs(actual))-math.radians(1))/.5 if docking and last else 0.
-    if docking and last:
-        # Automatic P5 exit commands HALT then calibrated zero at 0.5 rad/s.
-        # No policy option can drive during this terminal operation.
+        brake=max(brake,max(abs(x[8:12]))*450/brake_rate)
+        # A certified stationary dwell implies that traction has stopped. P1
+        # leaves the applied steering alone; P5 then runs the actual centre path.
         motion=(0.,0.,0.,0.,0.)
-        targets=np.zeros(4);rpm=np.zeros(4);steer=0.
+        targets=np.zeros(4) if last else actual.copy()
+        rpm=np.zeros(4);steer=0.
+    exit_cost=.4+max(0.,max(abs(actual))-math.radians(1))/.5 if docking and last else 0.
     f=np.asarray((DT,active,DT*fast,.2*slow,brake,steer,.5*docking+.2*(a==6),exit_cost))
     return Option(a,mode,pivot,motion,targets,rpm,f,max(DT,float(x[51])*FULL_S),bool(docking and last))
 
@@ -140,10 +142,37 @@ def estimate_time(opt, coefficients):
     return float(np.clip(opt.physical@coefficients,DT,opt.remaining))
 
 
-def progress_phi(x):
-    dx,dy,e=goal(x)
-    return -math.hypot(dx,dy)/.22-abs(e)/.30
+@dataclass(frozen=True)
+class PublicHorizon:
+    """All alternatives within one receding search share this published spatial endpoint."""
+    phase: int
+    final: bool
+    tail_m: float
+    tail_s: float
 
+    @classmethod
+    def from_root(cls, x):
+        if x[27]<.5:
+            # Patrol waypoints have no slots before marker alignment.
+            return cls(0,False,0.,0.)
+        segment=(x[36:38].astype(float)-x[34:36])*8.
+        length=float(np.linalg.norm(segment))
+        if np.max(np.abs(segment))<.008:
+            return cls(1,True,0.,0.)
+        sector=int(round(math.atan2(segment[1],segment[0])/(math.pi/4)))%8
+        cap=.08 if x[43+sector]<=0 else .22
+        return cls(1,False,length,length/cap)
+
+    def remaining_m(self,x):
+        # Reaching the capture disk completes the local leg. Its already known
+        # suffix was present in the cost of *every* candidate from the root.
+        return max(0.,math.hypot(*goal(x)[:2])-.030)+self.tail_m
+
+    def phi(self,x):
+        return -self.remaining_m(x)/.22-abs(goal(x)[2])/.30
+
+    def crossed(self,x):
+        return self.phase==1 and not self.final and math.hypot(*goal(x)[:2])<=.030+1.e-7
 
 def project(x,m,opt,tau):
     y=x.copy()
@@ -165,10 +194,9 @@ def project(x,m,opt,tau):
     else:
         nx,ny=rotate(float(x[36])*8-tx,float(x[37])*8-ty,-theta)
         y[34:41]=(dx/8,dy/8,nx/8,ny/8,math.sin(err),math.cos(err),math.hypot(dx,dy)/8)
-        if math.hypot(dx,dy)<=.03 and math.hypot(nx-dx,ny-dy)>.03:
-            # Next waypoint was already published; the subsequent waypoint is unknown.
-            y[34:36]=(nx/8,ny/8)
-            y[40]=math.hypot(nx,ny)/8
+        # The current target and already-published following point stay in the
+        # same slots for this root. The search stops at the crossing before it
+        # would need a newly observed waypoint or a new map authorization.
     turn_limit=(.5*max(0.,tau-.5-.4) if opt.terminal_exit else tuning()[0]*tau)
     angles=x[:4]*ANGLE_LIMIT
     actual=angles+np.clip(opt.targets-angles,-turn_limit,turn_limit)

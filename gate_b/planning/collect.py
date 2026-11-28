@@ -45,12 +45,12 @@ def retrieve(path, expected=None):
     count=len(rows["action"])
     expected_fields={"actor","mask","action","tau","done","last_actor"}
     if meta["kind"]=="m1":
-        expected_fields.add("reward")
+        expected_fields.update(("reward","shaping"))
     if (set(rows)!=expected_fields or count<1 or rows["actor"].shape!=(count,100)
             or rows["last_actor"].shape!=(100,) or rows["mask"].shape!=(count,7)
             or rows["action"].shape!=(count,) or rows["tau"].shape!=(count,)
             or rows["done"].shape!=(count,) or not rows["done"][-1] or rows["done"][:-1].any()
-            or meta["kind"]=="m1" and rows["reward"].shape!=(count,)
+            or meta["kind"]=="m1" and (rows["reward"].shape!=(count,) or rows["shaping"].shape!=(count,))
             or not all(np.isfinite(v).all() for v in rows.values())
             or np.any(rows["tau"]<=0) or np.any(rows["action"]<0) or np.any(rows["action"]>6)
             or rows["mask"].dtype!=np.bool_ or rows["done"].dtype!=np.bool_
@@ -79,8 +79,9 @@ def record(path, meta, rows):
         name.unlink(missing_ok=True)
 
 
-ROW=np.dtype([("actor","<f4",(100,)),("next","<f4",(100,)),("mask","?",(7,)),
+OLD_ROW=np.dtype([("actor","<f4",(100,)),("next","<f4",(100,)),("mask","?",(7,)),
               ("a","i1"),("tau","<f8"),("r","<f8"),("done","?"),("teacher","?")])
+ROW=np.dtype(OLD_ROW.descr+[("shaping","<f8")])
 
 
 def append_audit(out,event):
@@ -111,10 +112,13 @@ def seal(out,path,attempt):
         raise RuntimeError("native terminal identity mismatch")
     log=attempt/"transitions.bin"
     size=log.stat().st_size if log.exists() else 0
-    disk=np.fromfile(log,dtype=ROW,count=size//ROW.itemsize) if size else []
+    schema=ROW if meta.get("transition_schema")==2 else OLD_ROW
+    if meta["kind"]=="m1" and schema==OLD_ROW:
+        raise RuntimeError("old M1 data lacks the physical PBRS term for the base-value target")
+    disk=np.fromfile(log,dtype=schema,count=size//schema.itemsize) if size else []
     outcome=dict(native_trace=str(native.relative_to(out)), native_sha256=digest(native),
                  reason=native_header["outcome"], generation=epoch)
-    if not len(disk) or size%ROW.itemsize or not disk["done"][-1] or disk["done"][:-1].any():
+    if not len(disk) or size%schema.itemsize or not disk["done"][-1] or disk["done"][:-1].any():
         append_audit(out,dict(state="sealed_terminal_missing_public_transition",attempt=attempt.name,
                      episode=meta["episode"],**outcome))
         raise RuntimeError(f"preserved sealed native terminal; incomplete public data: {attempt}")
@@ -127,6 +131,7 @@ def seal(out,path,attempt):
               done=disk["done"],last_actor=disk["next"][-1])
     if meta["kind"]=="m1":
         rows["reward"]=disk["r"]
+        rows["shaping"]=disk["shaping"]
     meta.update(sim_s=float(total),expert_calls=int(disk["teacher"].sum()),
                 wall_s=max(0.,log.stat().st_mtime-meta["wall_start"]),**outcome)
     record(path,meta,rows)
@@ -146,7 +151,7 @@ def physical_episode(env,out,path,attempt,identity,teacher):
     att=engine/"physics-attestation.json"
     if json.loads(att.read_text()).get("validated") is not True:
         raise RuntimeError("physical worker reset lacks rubber-tire attestation")
-    meta=dict(**identity,wall_start=start,slot=env.driver.slot,generation=env.driver.episode["generation"],
+    meta=dict(**identity,transition_schema=2,wall_start=start,slot=env.driver.slot,generation=env.driver.episode["generation"],
               engine=str(engine.relative_to(out)),attestation=str(att.relative_to(out)),
               attestation_sha256=digest(att),physical_source="Gazebo GateBEnv full route")
     start_meta(attempt,meta)
@@ -170,7 +175,8 @@ def physical_episode(env,out,path,attempt,identity,teacher):
             if trunc or info["executed_action"]!=action:
                 raise RuntimeError("unexpected truncation or shield rewrite")
             row=np.array((x,obs["actor"],m,action,info["tau_s"],r if teacher else 0.,end,
-                          teacher is not None and not explore),dtype=ROW)
+                          teacher is not None and not explore,
+                          info["reward_terms"]["shaping"] if teacher is not None else 0.),dtype=ROW)
             if spool.write(row.tobytes())!=ROW.itemsize:
                 raise IOError("incomplete public transition write")
             if end:

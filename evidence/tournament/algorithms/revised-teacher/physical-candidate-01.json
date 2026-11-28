@@ -1,0 +1,68 @@
+{
+  "role": "three preregistered calibration seeds replayed as development QA only",
+  "model_sha256": "b36538bf6562444df37f6eec8ab2e2c5e541fd1391a8b80c1e45a595e0de99ab",
+  "deployment_sha256": "d589d015c59cb5609ca206e3737760f95a607c81853bf5cd4bdb58d24423dd5b",
+  "cases": [
+    {
+      "seed": 381001,
+      "layout": "parallel",
+      "outcome": "h16_fault",
+      "sim_s": 101.68,
+      "p1_public": true,
+      "decisions": 77,
+      "actions": {
+        "5": 46,
+        "1": 31
+      },
+      "aligned_patrol_center_requests": 0,
+      "longest_consecutive_aligned_center_s": 0.0,
+      "public_guard_reasons": {
+        "stale_cloud": 5
+      },
+      "physical_trace": "attempts/381001/attempt-01/episode.json",
+      "physical_trace_sha256": "5a1a441c4bffe9e93464d230624f16132d408acc44cc298667ba869f0f4e692f"
+    },
+    {
+      "seed": 381002,
+      "layout": "diagonal",
+      "outcome": "timeout",
+      "sim_s": 135.0,
+      "p1_public": true,
+      "decisions": 217,
+      "actions": {
+        "5": 60,
+        "1": 35,
+        "6": 2,
+        "2": 120
+      },
+      "aligned_patrol_center_requests": 120,
+      "longest_consecutive_aligned_center_s": 2.6599999999999966,
+      "public_guard_reasons": {
+        "stale_cloud": 2
+      },
+      "physical_trace": "attempts/381002/attempt-01/episode.json",
+      "physical_trace_sha256": "ef31772254adf6a4b73def1a8d4ca5d31c87df4ded23fa8d1a7ad11a567ae58d"
+    },
+    {
+      "seed": 381003,
+      "layout": "parallel",
+      "outcome": "timeout",
+      "sim_s": 135.0,
+      "p1_public": true,
+      "decisions": 252,
+      "actions": {
+        "5": 62,
+        "1": 31,
+        "2": 158,
+        "6": 1
+      },
+      "aligned_patrol_center_requests": 157,
+      "longest_consecutive_aligned_center_s": 3.4000000000000057,
+      "public_guard_reasons": {
+        "stale_cloud": 1
+      },
+      "physical_trace": "attempts/381003/attempt-01/episode.json",
+      "physical_trace_sha256": "8927ea8df4adab8bafe1930372d2b0dc95688ffae2fe32649a34bcde3ad3aec3"
+    }
+  ]
+}

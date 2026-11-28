@@ -1,0 +1,56 @@
+{
+  "status": "superseded at first B5 wave; retained, closed to new assignments",
+  "source_commit": "7144542",
+  "expert_sha256": "c9d949336e7c51df56dd24c84151e06ed4cf25d266c07e3d2895e68e5c137dfe",
+  "original_run": "/home/wingrl/wing_tournament_runs/m2-5d324254",
+  "replacement": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2",
+  "registered_episode_count": 3,
+  "rows": [
+    {
+      "id": 0,
+      "seed": 2107308404,
+      "layout": "parallel",
+      "reason": "timeout",
+      "sim_s": 135.0,
+      "decisions": 5853,
+      "trace": "learning/b5/primary/7321/episodes/00000/episode.json",
+      "trace_sha256": "e761dc1a5e40d4f3616dd6385c37767c02e4c344d16e5b4b49156f511c849b37",
+      "native": "learning/b5/primary/7321/engines/engine-0-2ab3ed2d47ba4bb0b65a77e458fdad0f/terminal-3.json",
+      "native_sha256": "34006afedc7d6d36ca19f4ce63c3b291d3e83b6c4b7be6d6dd888f503eba73d4",
+      "trajectory_sha256": "9e87632633df458fc1540970330331306008d6f51ac1dbcfcbeb8c10d4a0332e"
+    },
+    {
+      "id": 1,
+      "seed": 904525734,
+      "layout": "diagonal",
+      "reason": "timeout",
+      "sim_s": 135.0,
+      "decisions": 5796,
+      "trace": "learning/b5/primary/7321/episodes/00001/episode.json",
+      "trace_sha256": "96d0ed97381d44e45a001885da41af4f4510b8c392431c38b11860f2c04e0c90",
+      "native": "learning/b5/primary/7321/engines/engine-1-de345a17e04548c498ac61c1c79ac63b/terminal-3.json",
+      "native_sha256": "7620611c91fc9d7b3ffd9445ac914ea3f39b93ae5f27d181c65b0f89ac28d002",
+      "trajectory_sha256": "0616924d5a7c2672b46a4d460b054ca7b46fa1c042ac182d109246930d5dee0a"
+    },
+    {
+      "id": 2,
+      "seed": 1406668352,
+      "layout": "parallel",
+      "reason": "timeout",
+      "sim_s": 135.0,
+      "decisions": 5826,
+      "trace": "learning/b5/primary/7321/episodes/00002/episode.json",
+      "trace_sha256": "8e50190d61abd12c4f0cf9329041f4a90c9ba18f631315e41db30d1ff39e27cc",
+      "native": "learning/b5/primary/7321/engines/engine-2-a6c9ab82253c4404b58e356ad92b87b5/terminal-3.json",
+      "native_sha256": "44709eb206d71efe6f1453525567fa7cb5ee89eaa9f6f1f1c801cc6e3ae614a7",
+      "trajectory_sha256": "ab0b5c60b027602fc47bb32564fbaf82d3c61b99abb38c9fb787c111f0564358"
+    }
+  ],
+  "total_sim_s": 405.0,
+  "training_budget_in_replacement": 25000,
+  "heldout_budget": 2880,
+  "calibration_reused_unmodified": 12,
+  "issue": "waypoint advancement added the next patrol leg to the leaf cost of only one candidate; center rotation repeated with heading already inside three degrees",
+  "revised_accounting": "User approved separate ledger for the three old business timeouts and all 25000 real training episodes with the corrected frozen teacher.",
+  "decision_source": "user ruling after independent reproduction on the original 12 calibration episodes"
+}

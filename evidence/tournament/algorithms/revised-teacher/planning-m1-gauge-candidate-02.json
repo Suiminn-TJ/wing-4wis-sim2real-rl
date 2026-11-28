@@ -1,0 +1,17 @@
+{
+  "scope": "synthetic TD and public deployment smoke only",
+  "actual_formal_training_episodes": 0,
+  "seed": 7321,
+  "train_rows": 64,
+  "validation_rows": 25,
+  "epochs": 24,
+  "td_target": "(r_env - physical_PBRS)/20 + 0.99**tau * (1-terminal) * V0_target(next)",
+  "handoff_count": 13,
+  "trained_handoff": 12.950655221939087,
+  "independent_numpy_handoff": 12.950654671742367,
+  "two_models_share_network_sha": true,
+  "public_actions": [
+    1,
+    1
+  ]
+}

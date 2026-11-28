@@ -16,7 +16,8 @@ import time
 PROJECT=Path(__file__).resolve().parents[1]
 PROTOCOL=PROJECT/"evidence/tournament/protocol.json"
 RELEASE=PROJECT/"evidence/tournament/upstream-5d324254/release.json"
-DEFAULT_RUN=Path.home()/"wing_tournament_runs/m2-5d324254"
+DEFAULT_RUN=Path.home()/"wing_tournament_runs/m2-5d324254-r2"
+PREVIOUS_RUN=PROJECT/"evidence/tournament/algorithms/teacher-r1-closeout.json"
 B5_VARIANTS=("primary","no-steering","no-mask")
 M2_VARIANTS=(*B5_VARIANTS,"no-warmstart")
 
@@ -44,6 +45,8 @@ def immutable_json(path, data):
 
 
 def register(root):
+    if (root/"superseded.json").is_file():
+        raise RuntimeError("this teacher revision was retired; its receipts remain immutable")
     release=json.loads(RELEASE.read_text())
     if not release.get("formal_training_released") or not all(release["checks"].values()):
         raise ValueError("release has not passed")
@@ -62,6 +65,7 @@ def register(root):
         raise ValueError("training quota mismatch")
     config=dict(baseline="9f5ca4e",release_sha256=digest_file(RELEASE),protocol_sha256=digest_file(PROTOCOL),
         training_route=-30,transfer_only=-40,maximum_worlds=3,training_seeds=seeds,
+        teacher_revision=2,prior_training_receipt_sha256=digest_file(PREVIOUS_RUN),prior_three_timeouts_separate=True,
         calibration_seeds=cal,b4_validation_ids=[3,7,11],selection_scenarios=[
             {"seed":s,"layout":("diagonal" if i%2 else "parallel")} for i,s in enumerate(training["selection_seeds"])],
         b5_variants=B5_VARIANTS,m2_variants=M2_VARIANTS,train_episodes_per_seed=per_seed,
@@ -71,6 +75,30 @@ def register(root):
     # JSON arrays must compare identically after a restart.
     immutable_json(root/"registration.json",json.loads(json.dumps(config)))
     return seeds
+
+
+def verify_execution(root, *, freeze=False):
+    """Bind the plant, public policy inputs, physical scoring and deployed implementations."""
+    groups={
+        "gate_a":"mission.py policy.py ros_sensors.py run.py run.sh",
+        "gate_h16":"session.py transport.py units.py",
+        "gate_scene":"geometry.py world.py camera.py score.py",
+        "gate_b":"actions.py env.py motion_guard.py native.py native_score.py observations.py onboard_pose.py plant.py reward.py safety.py scan.py steering_trace.py tournament_profile.py worker.py verify_native.py evaluation.py",
+        "gate_b/planning":"__init__.py model.py fsm.py collect.py fit.py policy.py",
+        "gate_b/learning":"deployment.py episode_store.py export.py imitation.py policy.py registered_workers.py run.py smdp_ppo.py training_job.py",
+        "gate_b/tournament_eval":"boundary.py bundle.py deployment.py jail.sh native.py run.py server.py",
+        "evidence/tournament/upstream-5d324254":"vendor-SHA256SUMS release.json p0/environment.lock",
+        "evidence/environment":"sim-prefix-lock.tsv",
+        "evidence/tournament":"protocol.json physics-manifest.json selection-protocol.json",
+    }
+    manifest=root/"execution-lock.json"
+    if not freeze and not manifest.is_file():
+        raise RuntimeError("this run has no frozen execution source manifest")
+    inputs=[Path(folder)/name for folder,names in groups.items() for name in names.split()]
+    old=json.loads(manifest.read_bytes()) if manifest.is_file() else None
+    git_head=old["git_head"] if old else subprocess.check_output(["git","rev-parse","HEAD"],cwd=PROJECT,text=True).strip()
+    immutable_json(manifest,dict(git_head=git_head,files={str(n):digest_file(PROJECT/n) for n in inputs},
+        teacher_sha256=digest_file(root/"teacher-release.json"),registration_sha256=digest_file(root/"registration.json")))
 
 
 @contextmanager
@@ -118,6 +146,12 @@ class Stages:
         stamp=time.time_ns()
         started=time.monotonic()
         processes=[]
+        opening=self.logs/f"{stamp}-{label}.started.json"
+        arguments=[[str(a) for a in args] for args in commands]
+        immutable_json(opening,dict(label=label,start_ns=stamp,supervisor_pid=os.getpid(),
+                                    supervisor_start_ticks=int(Path("/proc/self/stat").read_text().rsplit(")",1)[1].split()[19]),
+                                    boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+                                    command_arguments=arguments))
         try:
             for index,command in enumerate(commands):
                 args=[sys.executable,"-B","-m",*map(str,command)]
@@ -148,7 +182,7 @@ class Stages:
                     except subprocess.TimeoutExpired:pass
             record=dict(label=label,start_ns=stamp,wall_s=time.monotonic()-started,
                         logs=[f for _,f in processes],exit_codes=[p.returncode for p,_ in processes],
-                        command_arguments=[[str(a) for a in args] for args in commands])
+                        command_arguments=arguments)
             immutable_json(self.logs/f"{stamp}-{label}.json", record)
 
     def collect(self,kind,dest,extra=()):
@@ -181,6 +215,17 @@ class Stages:
 
     def train(self,seeds):
         if not self.expert.is_file():raise RuntimeError("B4 calibration has not finished")
+        from .tournament_eval.teacher_check import check
+        preflight=self.root/"preflight"
+        preflight.mkdir(exist_ok=True)
+        checked=next((p.parent for p in sorted(preflight.glob("teacher-r2-*/summary.json"))
+                      if json.loads(p.read_bytes())["model_sha256"]==digest_file(self.expert)),None)
+        evidence=checked or preflight/f"teacher-r2-{time.time_ns()}"
+        check(evidence,self.expert)
+        immutable_json(self.root/"teacher-release.json",dict(teacher_sha256=digest_file(self.expert),
+            corrected_fit_sha256=digest_file(self.plans/"fit.json"),qa_path=str(evidence.relative_to(self.root)),
+            qa_sha256=digest_file(evidence/"summary.json"),prior_three_timeouts_sha256=digest_file(PREVIOUS_RUN)))
+        verify_execution(self.root,freeze=True)
         self.env["WING_B4_MANIFEST"]=str(self.expert)
         for seed in seeds:
             for variant in B5_VARIANTS:
@@ -195,6 +240,7 @@ class Stages:
                 self.learn("m2",seed,variant)
 
     def learn(self,method,seed,variant):
+        verify_execution(self.root)
         dst=self.root/"learning"/method/variant/str(seed)
         cmd=["gate_b.learning.run",method,"--seed",seed,"--variant",variant,"--calibration",self.expert,
              "--out",dst,"--device","cuda"]
@@ -205,6 +251,7 @@ class Stages:
         pack_closed_native(dst)
 
     def selection(self,seeds):
+        verify_execution(self.root)
         from .evaluation import METHODS
         from .tournament_selection import prepare, choose
         prepare(self.root,seeds)
@@ -216,6 +263,7 @@ class Stages:
         choose(self.root,seeds)
 
     def heldout(self):
+        verify_execution(self.root)
         from .tournament_selection import verify_freeze
         verify_freeze(self.root)
         freeze=json.loads((self.root/"model-freeze.json").read_text())

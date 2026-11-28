@@ -21,7 +21,7 @@ def fixture(directory):
     t=directory/"timing.json"
     save_json(t,dict(features=list(FEATURES),coefficients=PRIORS.tolist(),probe=True))
     rng=np.random.default_rng(510)
-    nn={}
+    nn={"handoff_count":np.array(1,dtype=np.int32),"handoff_v0":np.array(0.,dtype=np.float32)}
     for prefix,n in (("value",100),("residual",70)):
         nn[prefix+"_w0"]=rng.normal(0,.005,(32,n)).astype("f")
         nn[prefix+"_b0"]=np.zeros(32,"f")
@@ -126,13 +126,13 @@ def recovery(tmp):
     att.write_text('{"validated":true}')
     attempt=out/"attempt"
     attempt.mkdir()
-    identity=dict(kind="b4",seed=381001,episode=0,generation=["test",2],engine="engines/unit",
+    identity=dict(kind="b4",seed=381001,episode=0,transition_schema=2,generation=["test",2],engine="engines/unit",
                   attestation="engines/unit/physics-attestation.json",attestation_sha256=digest(att),wall_start=0.)
     start_meta(attempt,identity)
     e=engine/"terminal-2.json"
     e.write_text(json.dumps(dict(generation=["test",2],seed=381001,start_s=2.,terminal_s=2.3,outcome="timeout")))
     x=example();m=np.ones(7,bool)
-    rows=np.array([(x,x,m,5,.10,0.,False,False),(x,x,m,0,.20,0.,True,False)],dtype=ROW)
+    rows=np.array([(x,x,m,5,.10,0.,False,False,0.),(x,x,m,0,.20,0.,True,False,0.)],dtype=ROW)
     spool=attempt/"transitions.bin"
     rows[:1].tofile(spool)
     try:seal(out,episode_file(out,0),attempt)
@@ -142,6 +142,19 @@ def recovery(tmp):
     assert seal(out,episode_file(out,0),attempt)
     meta,payload=retrieve(episode_file(out,0))
     assert meta["native_sha256"]==digest(e) and meta["reason"]=="timeout" and "reward" not in payload
+    # The same durable layout preserves both *true* quantities for M1's
+    # gauge transform. B4 has no reward and cannot enter this branch.
+    second=out/"attempt-m1"
+    second.mkdir()
+    m1=dict(identity,kind="m1",episode=1)
+    start_meta(second,m1)
+    training=rows.copy()
+    training["r"]=[1.2,-20.3]
+    training["shaping"]=[1.3,-.1]
+    training.tofile(second/"transitions.bin")
+    assert seal(out,episode_file(out,1),second)
+    _,payload=retrieve(episode_file(out,1))
+    assert np.allclose(payload["reward"]-payload["shaping"],[-.1,-20.2])
 
 
 def formal_evidence(file):

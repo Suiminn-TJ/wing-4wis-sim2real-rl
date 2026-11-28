@@ -1,0 +1,544 @@
+{
+  "schema": "planning-near-deadline-v1",
+  "utc": "2026-11-28T02:55:41.146387+00:00",
+  "scope": "deterministic synthetic public-input counterfactual, locked candidate 02, no Gazebo, no in-training or held-out episodes",
+  "model": {
+    "method": "B4",
+    "implementation_sha256": {
+      "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+      "gate_b/planning/policy.py": "a91ba3d28b23f9a8a9b0d2798ef18ce9cc5a71481ae4a75709fcca39090bb715",
+      "gate_b/planning/model.py": "ee8fb733573112b734d23d50c41d4e946fad322cc689f8c54e04bd28b79ca4ed",
+      "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+      "gate_b/actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+      "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+      "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400"
+    },
+    "model_sha256": "7fa9398841253841cabce26b45789ec13c382d45063f44f0674f47ac1b04af9c",
+    "timing_sha256": "af6c0abd10c60f568ac17d2fe318c26c68d55fbe423a1ae7ccf1186ab74c2df3",
+    "search_depth": 3,
+    "beam_width": 3,
+    "ranking": "elapsed physical seconds plus continuation cost"
+  },
+  "fixture": {
+    "public_telemetry": {
+      "t": 0.0,
+      "angles": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "rpm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mode": 1,
+      "pivot": [
+        0,
+        0
+      ],
+      "settled": true,
+      "stream_active": false,
+      "since_switch_s": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "attitude": [
+        0.0,
+        0.0
+      ],
+      "phase": 1,
+      "p1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lookahead": [
+        3.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "heading_rad": 0.01,
+      "corner_m": 3.0,
+      "corner_rad": 0.0,
+      "sectors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "fixed_mask": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false
+    ],
+    "elapsed_history": "all zero; History.actor enforces phase-specific zero slots",
+    "variable": "actor[51] = remaining_time_s / 135; only this scalar changes",
+    "geometric_lower_bound_s": 13.636363636363637,
+    "lower_bound_basis": "3 m straight-line distance even at the nominal 0.22 m/s upper translation speed from rest, ignoring the further leg"
+  },
+  "conditions": [
+    {
+      "remaining_time_s": 2.7,
+      "actor_indices_different_from_10s": [
+        51
+      ],
+      "first_action": 2,
+      "sorted_final_beam": [
+        {
+          "path": [
+            2,
+            6,
+            5
+          ],
+          "score": -75.4482989067902,
+          "remaining_s": 0.9540045820176601
+        },
+        {
+          "path": [
+            2,
+            6,
+            2
+          ],
+          "score": -75.77764411621094,
+          "remaining_s": 2.4203638080507517
+        },
+        {
+          "path": [
+            2,
+            5,
+            6
+          ],
+          "score": -75.80181575279958,
+          "remaining_s": 0.5896959314122796
+        }
+      ],
+      "closed_loop_model_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "step_duration_s": [
+        0.02284638062181455,
+        0.0228463806218136,
+        0.022846380621812653,
+        0.022846380621811706,
+        0.022846380621810755,
+        0.022846380621809808,
+        0.022846380621808857,
+        0.02284638062180791,
+        0.02284638062180696,
+        0.022846380621806012,
+        0.022846380621805065,
+        0.022846380621804115,
+        0.022846380621803167,
+        0.022846380621802217,
+        0.02284638062180127,
+        0.02284638062180032,
+        0.022846380621799372,
+        0.022846380621798425,
+        0.022846380621797474,
+        0.022846380621796527,
+        0.022846380621795576,
+        0.02284638062179463,
+        0.022846380621794494,
+        0.022846380621794494
+      ],
+      "model_elapsed_s": 0.5483131349232899,
+      "model_progress_m": 0.0
+    },
+    {
+      "remaining_time_s": 3.1,
+      "actor_indices_different_from_10s": [
+        51
+      ],
+      "first_action": 2,
+      "sorted_final_beam": [
+        {
+          "path": [
+            2,
+            6,
+            5
+          ],
+          "score": -75.4482989067902,
+          "remaining_s": 1.3540046755224466
+        },
+        {
+          "path": [
+            2,
+            6,
+            2
+          ],
+          "score": -75.77764411621094,
+          "remaining_s": 2.820363901555538
+        },
+        {
+          "path": [
+            5,
+            6,
+            2
+          ],
+          "score": -75.80989739987331,
+          "remaining_s": 0.9924062294885516
+        }
+      ],
+      "closed_loop_model_actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "step_duration_s": [
+        0.02284638062181455,
+        0.0228463806218136,
+        0.022846380621812653,
+        0.022846380621811706,
+        0.022846380621810755,
+        0.022846380621809808,
+        0.022846380621808857,
+        0.02284638062180791,
+        0.02284638062180696,
+        0.022846380621806012,
+        0.022846380621805065,
+        0.022846380621804115,
+        0.022846380621803167,
+        0.022846380621802217,
+        0.02284638062180127,
+        0.02284638062180032,
+        0.022846380621799372,
+        0.022846380621798425,
+        0.022846380621797474,
+        0.022846380621796527,
+        0.022846380621795576,
+        0.02284638062179463,
+        0.022846380621794494,
+        0.022846380621794494
+      ],
+      "model_elapsed_s": 0.5483131349232899,
+      "model_progress_m": 0.0
+    },
+    {
+      "remaining_time_s": 3.4,
+      "actor_indices_different_from_10s": [
+        51
+      ],
+      "first_action": 2,
+      "sorted_final_beam": [
+        {
+          "path": [
+            2,
+            6,
+            5
+          ],
+          "score": -75.4482989067902,
+          "remaining_s": 1.6540045570582151
+        },
+        {
+          "path": [
+            5,
+            5,
+            6
+          ],
+          "score": -75.48274959517164,
+          "remaining_s": 0.13034867879468948
+        },
+        {
+          "path": [
+            5,
+            6,
+            5
+          ],
+          "score": -75.48324486219153,
+          "remaining_s": 0.12985343404579908
+        }
+      ],
+      "closed_loop_model_actions": [
+        2,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "step_duration_s": [
+        0.02284638062181455,
+        0.23394334939062122,
+        0.0228463806218136,
+        0.022846380621812653,
+        0.022846380621811706,
+        0.022846380621810755,
+        0.022846380621809808,
+        0.022846380621808857,
+        0.02284638062180791,
+        0.02284638062180696,
+        0.022846380621806012,
+        0.022846380621805065,
+        0.022846380621804115,
+        0.022846380621803167,
+        0.022846380621802217,
+        0.02284638062180127,
+        0.02284638062180032,
+        0.022846380621799372,
+        0.022846380621798425,
+        0.022846380621797474,
+        0.022846380621796527,
+        0.022846380621795576,
+        0.02284638062179463,
+        0.022846380621794494
+      ],
+      "model_elapsed_s": 0.7594101036921167,
+      "model_progress_m": 0.0
+    },
+    {
+      "remaining_time_s": 10.0,
+      "actor_indices_different_from_10s": [],
+      "first_action": 5,
+      "sorted_final_beam": [
+        {
+          "path": [
+            5,
+            5,
+            5
+          ],
+          "score": -75.19150980496185,
+          "remaining_s": 5.532382987439632
+        },
+        {
+          "path": [
+            2,
+            6,
+            5
+          ],
+          "score": -75.4482989067902,
+          "remaining_s": 8.254004213958979
+        },
+        {
+          "path": [
+            5,
+            5,
+            6
+          ],
+          "score": -75.48274959517164,
+          "remaining_s": 6.730348728597164
+        }
+      ],
+      "closed_loop_model_actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5
+      ],
+      "step_duration_s": [
+        1.4892056239159404,
+        1.489205623915928,
+        1.4892056239159277,
+        1.4892056239159277,
+        1.4892056239159277,
+        0.291163475049956,
+        1.4892056239159277,
+        0.38658305585027963,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.022846380621794494,
+        0.06717028009006754
+      ],
+      "model_elapsed_s": 9.99999988319101,
+      "model_progress_m": 0.7201907126493796
+    }
+  ],
+  "forced_three_step_paths_at_3p1_s": [
+    {
+      "path": [
+        2,
+        2,
+        2
+      ],
+      "tau_s": [
+        0.02284638062181455,
+        0.0228463806218136,
+        0.022846380621812653
+      ],
+      "hit_timeout": false,
+      "score": -75.56654714744214,
+      "leaf_remaining_s": 3.03146087564528
+    },
+    {
+      "path": [
+        5,
+        5,
+        5
+      ],
+      "tau_s": [
+        1.4892056239159404,
+        1.489205623915928,
+        0.1215887936996296
+      ],
+      "hit_timeout": true,
+      "score": -95.19150911552937,
+      "leaf_remaining_s": 0.0
+    },
+    {
+      "path": [
+        0,
+        0,
+        0
+      ],
+      "tau_s": [
+        1.4892056239159401,
+        1.4892056239159277,
+        0.1215887936996296
+      ],
+      "hit_timeout": true,
+      "score": -95.55523213832149,
+      "leaf_remaining_s": 0.0
+    },
+    {
+      "path": [
+        5,
+        2,
+        2
+      ],
+      "tau_s": [
+        1.4892056239159404,
+        0.3871550124631139,
+        0.022846380621794494
+      ],
+      "hit_timeout": false,
+      "score": -75.90567908288281,
+      "leaf_remaining_s": 1.2007929990068078
+    }
+  ],
+  "actual_environment_contract": {
+    "implementation": "GateBEnv.step with synthetic driver jumping to the full real environment deadline",
+    "route_deadline_s": 135.0,
+    "tau_s": 135.0,
+    "terminated": true,
+    "truncated": false,
+    "reason": "timeout",
+    "terminal_component": -20.0,
+    "all_reward_components": {
+      "time": -135.0,
+      "shaping": 1.884848484848485,
+      "clearance": -0.0,
+      "p1": 0.0,
+      "terminal": -20.0
+    },
+    "whole_reward": -153.11515151515152,
+    "fictitious_next_value": 999.0,
+    "actual_smdp_terminal_return": -153.11515151515152,
+    "bootstraps": false,
+    "env_sha256": "68853dbdab8cddb2dfd2ac0c3610501cb34cc4528d0f892399e5d2fb9e4955e7",
+    "reward_sha256": "dae8e65ba9c4a3aa741d35c6fd34e7b638f7ff29d7f779654eb058f1f49ed3a0"
+  },
+  "interpretation": {
+    "rule": "When a branch actually touches the hard horizon it pays -20 and remaining geometric cost. A leaf after three short events can still omit the penalty even when the task is already physically infeasible.",
+    "finite_horizon_effect": "The first action reverses while geometry, wheel state, tag/scan information and masks are held fixed. A shorter legal option moves the inevitable timeout beyond the three-event preview.",
+    "probability_estimated": false,
+    "attribution": "One chosen synthetic fixture demonstrates existence. No sampling distribution or prevalence estimate. It does not establish a unique cause for candidate 01 or any actual physical outcome. Model-recursion durations and distances are simulated predictions, not actual Gazebo measurements."
+  }
+}

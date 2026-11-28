@@ -61,6 +61,16 @@ def verified_expert(manifest):
     return sha(models/"fit.json")
 
 
+def wave_progress(episode_id,total):
+    """Fraction of KL/prefix strength left at the start of a registered three-slot wave."""
+    last_wave=(total-1)//3
+    if not 0<=episode_id<total:
+        raise ValueError("episode outside registered wave schedule")
+    if last_wave==0:
+        return 0.  # A one-wave diagnostic is already the final wave.
+    return (last_wave-episode_id//3)/last_wave
+
+
 def assignments(seed,method,protocol):
     config=protocol["training"]
     if method=="b5":
@@ -82,7 +92,7 @@ def assignments(seed,method,protocol):
             excluded.add(scene)
             specs.append(dict(id=i,slot=i%3,angle=-30,train_seed=seed,stage=stage,scene_seed=scene,
                               layout="parallel" if i%2==0 else "diagonal",mix=mix,
-                              prefix=round(6*(1-(pos//3)*3/count)) if method=="m2" else 0,
+                              prefix=round(6*wave_progress(pos,count)) if method=="m2" else 0,
                               policy_seed=int(rng.integers(1,2**31-1))))
     return specs
 
@@ -180,8 +190,8 @@ def ppo_fit(model,out,records,finished,total,seed):
     model.set_logger(configure(format_strings=[]))
     model.rollout_buffer=buf
     model.num_timesteps+=n
-    # Progress at wave start controls both the prefix and KL; the last wave still contributes.
-    model._current_progress_remaining=1.-(finished-len(records))/total
+    # All final-wave learner transitions still train PPO with a zero KL coefficient.
+    model._current_progress_remaining=wave_progress(finished-len(records),total)
     np.random.seed(seed)
     torch.manual_seed(seed)
     model.train()
