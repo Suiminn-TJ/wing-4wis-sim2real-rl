@@ -1,0 +1,21 @@
+{
+  "stage": "paired-evaluation",
+  "cause": "missing generated -40 world",
+  "source": "gate_scene/world.py",
+  "source_hash": "bc59c056e4fc9ac7c3322080ba1e122ad1265eafd98ed9f7841e8ec3f8cefb07",
+  "world": "/home/wingrl/wing_tournament/build/gate-scene/gate-minus40.world",
+  "world_sha256": "934481c998f1004e3f9749c6b31030c234e0302b2b315ca0c31d773ef5752f1c",
+  "world_validation": {
+    "world_sha256": "934481c998f1004e3f9749c6b31030c234e0302b2b315ca0c31d773ef5752f1c",
+    "solver": "ode",
+    "step_s": 0.001,
+    "collision_mesh_sha256": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c"
+  },
+  "command": "python -B -m gate_scene.world --angle -40 --output build/gate-scene/gate-minus40.world",
+  "infrastructure_records": [
+    "paired-evaluation/attempts/B1-static-minus40-diagonal-87002/attempt-3c8ed802615342f48ed50b504de0ac2e/infrastructure.json",
+    "paired-evaluation/attempts/B1-static-minus40-parallel-87001/attempt-d92ce7e782e64475b5ffbf804e26e976/infrastructure.json",
+    "paired-evaluation/attempts/B1-static-minus40-parallel-87003/attempt-b0848717dc8d4f17942c409d7ab0a227/infrastructure.json"
+  ],
+  "frozen_eval_sha256": "4c7f953142b0547be1fccc56d64628d47c8db68f0f4df30c2c20aee759184865"
+}

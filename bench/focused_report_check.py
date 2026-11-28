@@ -48,7 +48,7 @@ def test():
         root.mkdir()
         plan,registration=prepare(root)
         registration.update(methods=list(dict.fromkeys(m for m,_ in plan["bundles"])),training_route=-30,transfer_only=-40,
-                            maximum_slots=3,wall_limit_s=8*3600)
+                            maximum_slots=3,wall_limit_s=8*3600,second_seed_margin=1.2)
         atomic_json(root/"focus-protocol.json",registration)
         atomic_json(root/"status.json",dict(phase="CPU-fixture-only"))
         # Before freeze, even an unreadable held-out file must not be traversed.
@@ -56,6 +56,8 @@ def test():
         cold=build(root,Path(temp)/"cold")
         assert "尚无留出评分" in cold.read_text()
         (root/"evaluation-coverage.json").unlink()
+        atomic_json(root/"teacher-release.json", dict(development_root=str(root/"dev"), model=str(root/"model.json"),
+                                                   calibration=str(root/"calibration")))
         atomic_json(root/"evaluation-freeze.json",plan)
         area=root/"paired-evaluation";area.mkdir()
         jobs=ev.cases(plan)
@@ -63,6 +65,8 @@ def test():
             name=root/"commands"/f"test-{a}"
             atomic_json(name.with_suffix(".started.json"),dict(label="test-only",started_utc_ns=a*10**9))
             atomic_json(name.with_suffix(".ended.json"),dict(ended_utc_ns=b*10**9,completed=True))
+        atomic_json(root/"second-seed-decision.json",dict(admit=False,first_wall_s=1200.,eval_reserve_s=600.,remaining_s_at_decision=660.))
+        (root/"environment.lock").write_text("synthetic CPU fixture\n")
         model_receipts(root,plan)
         training=Path(temp)/"train.csv";training.write_text("method,variant,train_seed,episode,elapsed_s,true_p5_mm\nb5,primary,7321,0,1.0,5.0\n")
         with patch.object(ev,"config",return_value=registration),patch.object(ev,"verify",side_effect=lambda p,m,s:verify(p,m,s,allow_probe=True)):
@@ -74,7 +78,15 @@ def test():
             assert list(csv.DictReader((piece.parent/"per-scenario.csv").open()))[-1]["status"]=="missing"
             assert "2.5 分钟" in piece.read_text()
             plinks=check_links(piece)
-            append_attempt(area/"ledger.jsonl",make_row(area,plan,jobs[-1]))
+            early=make_row(area,plan,jobs[-1])
+            early["reason"]="early_finish"
+            early["success"]=False
+            early["p5_exit_result"]="centered_and_released"
+            base=(area/early["trace"]).parent
+            atomic_json(area/early["trace"],early)
+            atomic_json(base/"engine-0-fixture"/"terminal-7.json",dict(generation=early["generation"],outcome="early_finish",
+                        seed=early["seed"],terminal_s=early["elapsed_s"],score=dict(p1_reached=False)))
+            append_attempt(area/"ledger.jsonl",early)
             ev.report(root,plan)
         final=build(root,Path(temp)/"full",training)
         text=final.read_text()
@@ -94,11 +106,22 @@ def test():
             with Image.open(final.parent/(kind+".png")) as pic:
                 sizes[kind]=pic.size
                 assert pic.size[0]>1500 and pic.size[1]>650 and pic.convert("L").getextrema()[0]<60
+        assert "仅成功耗时" in text and "换模 IQM" in text and "最多" in text and "P1 真值未通过" in text
+        assert "test -s build/gate-scene/gate-minus40.world" in text and "gate_scene.world --angle -40" in text
+        assert "第二种子决策" in text
+        mirrors=("focus-protocol.json","status.json","environment.lock","evaluation-freeze.json","focused-statistics.json","paired-evaluation/ledger.jsonl")
+        for n in mirrors:assert digest(final.parent/"receipts"/n)==digest(root/n)
+        for source in (root/"bundles").rglob("*"):
+            if source.is_file():assert digest(final.parent/source.relative_to(root))==digest(source)
+        index={r["path"] for r in csv.DictReader((final.parent/"evidence-sha256.csv").open())}
+        assert "bundles/B2/static/manifest.json" in index and "receipts/environment.lock" in index and "receipts/paired-evaluation/ledger.jsonl" in index
+        assert len(list((final.parent/"receipts/early-finish").rglob("terminal-7.json")))==1
+        assert read(final.parent/"summary.json")["command_union_wall_s"]==150
         nlinks=check_links(final)
         result=dict(synthetic_only=True,held_out_read=False,gazebo_started=False,
             before_freeze="poison guarded",partial_coverage="71/72",complete_coverage="72/72",
             valid_relative_links=dict(partial=plinks,complete=nlinks),metrics_rows=len(ci),indexed_episode_endpoints=len(records),
-            failure_trajectory_rows=len(failures),onnx_127mask_records=3,union_wall_s=150,images_pixels=sizes)
+            failure_trajectory_rows=len(failures),onnx_127mask_records=3,union_wall_s=150,images_pixels=sizes,local_bundles=True,local_receipts=True,early_finish_native_p1=True)
         # The report must reject a modified source; changing only the fixture is intentional.
         b2=next(r for r in records if r["method"]=="B2")
         steering=(final.parent/b2["steering_trace"]).resolve()

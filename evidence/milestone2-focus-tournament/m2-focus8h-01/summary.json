@@ -1,0 +1,247 @@
+{
+  "outcomes": {
+    "timeout": 39,
+    "success": 31,
+    "early_finish": 2
+  },
+  "physical_episodes": 72,
+  "expected": 72,
+  "complete": true,
+  "training_initializations": [
+    7321
+  ],
+  "methods": {
+    "B1": {
+      "episodes": 8,
+      "success": 0,
+      "terminal_within_50mm": 3,
+      "p5_exit_not_started": 8
+    },
+    "B2": {
+      "episodes": 8,
+      "success": 7,
+      "terminal_within_50mm": 8,
+      "p5_exit_not_started": 0
+    },
+    "B3": {
+      "episodes": 8,
+      "success": 8,
+      "terminal_within_50mm": 8,
+      "p5_exit_not_started": 0
+    },
+    "B4": {
+      "episodes": 8,
+      "success": 7,
+      "terminal_within_50mm": 7,
+      "p5_exit_not_started": 0
+    },
+    "B5": {
+      "episodes": 8,
+      "success": 0,
+      "terminal_within_50mm": 0,
+      "p5_exit_not_started": 8
+    },
+    "M1": {
+      "episodes": 8,
+      "success": 0,
+      "terminal_within_50mm": 8,
+      "p5_exit_not_started": 8
+    },
+    "M2": {
+      "episodes": 8,
+      "success": 0,
+      "terminal_within_50mm": 0,
+      "p5_exit_not_started": 8
+    },
+    "M1-no-residual": {
+      "episodes": 8,
+      "success": 1,
+      "terminal_within_50mm": 6,
+      "p5_exit_not_started": 5
+    },
+    "M2-no-steer": {
+      "episodes": 8,
+      "success": 8,
+      "terminal_within_50mm": 8,
+      "p5_exit_not_started": 0
+    }
+  },
+  "method_routes": {
+    "B1/-30": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.10577254994226959,
+      "minimum_contact_fraction": 0.9995851851851851
+    },
+    "B1/-40": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 2,
+      "minimum_clearance_m": 0.06054735490465909,
+      "minimum_contact_fraction": 0.9270814814814815
+    },
+    "B2/-30": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.0596587478632887,
+      "minimum_contact_fraction": 0.9940721649484536
+    },
+    "B2/-40": {
+      "episodes": 4,
+      "success": 3,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.06474012915105815,
+      "minimum_contact_fraction": 0.9757072714519524
+    },
+    "B3/-30": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.06024964859688453,
+      "minimum_contact_fraction": 0.9955708245243129
+    },
+    "B3/-40": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.05056021920044251,
+      "minimum_contact_fraction": 0.9737115348310365
+    },
+    "B4/-30": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.05872701098941022,
+      "minimum_contact_fraction": 0.9942004879130628
+    },
+    "B4/-40": {
+      "episodes": 4,
+      "success": 3,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.05830970816659753,
+      "minimum_contact_fraction": 0.9604391712413671
+    },
+    "B5/-30": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.0584391834891195,
+      "minimum_contact_fraction": 0.9964592592592593
+    },
+    "B5/-40": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 3,
+      "minimum_clearance_m": 0.04959007419328604,
+      "minimum_contact_fraction": 0.7371333333333333
+    },
+    "M1/-30": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.0424300452795876,
+      "minimum_contact_fraction": 0.9964666666666666
+    },
+    "M1/-40": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.046156916763768846,
+      "minimum_contact_fraction": 0.9531333333333334
+    },
+    "M1-no-residual/-30": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.03555650279656822,
+      "minimum_contact_fraction": 0.9969111111111111
+    },
+    "M1-no-residual/-40": {
+      "episodes": 4,
+      "success": 1,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 1,
+      "minimum_clearance_m": 0.05723892973130795,
+      "minimum_contact_fraction": 0.6946
+    },
+    "M2/-30": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.04065049163467499,
+      "minimum_contact_fraction": 0.996637037037037
+    },
+    "M2/-40": {
+      "episodes": 4,
+      "success": 0,
+      "below_50mm_clearance": 0,
+      "below_95pct_contact": 2,
+      "minimum_clearance_m": 0.06026409939092264,
+      "minimum_contact_fraction": 0.7837481481481482
+    },
+    "M2-no-steer/-30": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.044835162449603116,
+      "minimum_contact_fraction": 0.9950613890415979
+    },
+    "M2-no-steer/-40": {
+      "episodes": 4,
+      "success": 4,
+      "below_50mm_clearance": 1,
+      "below_95pct_contact": 0,
+      "minimum_clearance_m": 0.028026596654347674,
+      "minimum_contact_fraction": 0.9780354832748106
+    }
+  },
+  "below_50mm_clearance": 7,
+  "low_contact_by_route": {
+    "-40": 8,
+    "-30": 0
+  },
+  "minimum_four_wheel_contact_fraction": 0.6946,
+  "max_tracking_excess_s": {
+    "tracking_excess_s": 0.0,
+    "tracking_excess_fl_s": 0.0,
+    "tracking_excess_fr_s": 0.0,
+    "tracking_excess_rl_s": 0.0,
+    "tracking_excess_rr_s": 0.0
+  },
+  "b2": {
+    "max_raw_request_jump_deg": 125.60505709446967,
+    "max_reference_jump_deg": 6.000000000002871,
+    "max_actual_jump_deg": 6.0164525486014835,
+    "raw_comparable_intervals": 35997,
+    "control_intervals": 36449
+  },
+  "status_wall_s": 17371.219856353,
+  "command_union_wall_s": 17260.643150831,
+  "stages_wall_s": {
+    "train": 12719.273805607,
+    "evaluation": 4541.369345224
+  },
+  "native": {
+    "counted_steps": 8628020,
+    "four_wheel_steps": 8371729,
+    "missing_steps": 0,
+    "body_wing_steps": 1374
+  }
+}
