@@ -4,10 +4,12 @@ import math
 import numpy as np
 
 from .observations import vector
+from .onboard_pose import LINE_LATERAL_M, LINE_YAW, MODE1_TRANSLATION_DEADBAND_M, RUN_IN_M
 
 MODE = (1,2,3,4,4,5,None)
 ROTATION = (2,3,4)
 ROTATION_LIMIT_S = 3.
+ROTATION_END_RAD = math.radians(3)
 MOVE_LIMIT_S = 1.5
 OMEGA_MAX = .30
 PIVOT_EDGE_MARGIN_M = .0092
@@ -99,13 +101,46 @@ def pivot_and_margin(public,action,options=None):
     return choices[best],margins[best]
 
 
+def progress_mask(mask, error_rad, final, distance_m, settled):
+    """Intersect motion/clearance permissions with public option stopping conditions."""
+    if abs(error_rad)<ROTATION_END_RAD:
+        mask[2:5]=False
+    mode1_dead_zone=final and distance_m<MODE1_TRANSLATION_DEADBAND_M
+    if mode1_dead_zone:
+        mask[0]=False
+    # The longitudinal reserve is approached asymptotically. Use the existing
+    # docking line tolerance so measured jitter outside 60 mm cannot reopen A1.
+    if final and distance_m<=RUN_IN_M+LINE_LATERAL_M and abs(error_rad)>LINE_YAW:
+        mask[1]=False
+    # A neutral A6 preserves the current mode. It remains available to a
+    # fixed Mode 1 controller whose sole motion option cannot translate here.
+    mask[6]=not settled or mode1_dead_zone
+    return mask
+
+
+def actor_progress_mask(actor, mask):
+    """Apply the public stopping conditions to a recorded fixed-scale actor frame."""
+    x=np.asarray(actor)
+    legal=np.asarray(mask,dtype=bool).copy()
+    if x.shape!=(100,) or legal.shape!=(7,):
+        raise ValueError("expected actor[100] and mask[7]")
+    if x[27]>.5:
+        last=bool(np.array_equal(x[34:36],x[36:38]))
+        return progress_mask(legal,math.atan2(x[38],x[39]),last,
+                             math.hypot(float(x[34]),float(x[35]))*8,x[19]>.5)
+    return progress_mask(legal,math.atan2(x[30],x[31]),False,0.,x[19]>.5)
+
+
 def action_mask(public,options=None):
     mask=np.ones(7,dtype=bool)
     for act in (3,4):
         _,margin=pivot_and_margin(public,act,options)
         mask[act]=margin>=PIVOT_EDGE_MARGIN_M
-    mask[6]=not bool(public["settled"])
-    return mask
+    # Only P5 repeats its waypoint in both lookahead slots; at P1 the
+    # unused lookahead slots can be identical as well.
+    near_x,near_y,next_x,next_y=public["lookahead"]
+    final=bool(public["phase"] and near_x==next_x and near_y==next_y)
+    return progress_mask(mask,turn_error(public),final,math.hypot(near_x,near_y),public["settled"])
 
 
 def stop_event(action,active_s,*,error_rad,waypoint=False,corner=False,alert=False,
@@ -120,7 +155,7 @@ def stop_event(action,active_s,*,error_rad,waypoint=False,corner=False,alert=Fal
     if not executing:
         return None
     if action in ROTATION:
-        if abs(error_rad)<math.radians(3):
+        if abs(error_rad)<ROTATION_END_RAD:
             return "heading"
         return "rotation_limit" if active_s>=ROTATION_LIMIT_S-1e-8 else None
     if executing and p1_qualified:

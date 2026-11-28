@@ -10,7 +10,7 @@ import numpy as np
 from ..native import ROOT
 from ..onboard_pose import DOCK_RADIUS_M, LINE_LATERAL_M, LINE_YAW, RUN_IN_M
 from .fsm import Hysteresis, goal, inputs
-from .model import DT, FEATURES, GAMMA, PublicHorizon, estimate_time, one_option, option, ordinary_scale, project, reference, servo_time, tuning
+from .model import DT, FEATURES, GAMMA, PublicHorizon, estimate_time, exit_bonus, exit_duration, one_option, option, ordinary_scale, project, reference, servo_time, tuning
 
 METHODS=("B3","B4","B4-2","M1","M1-no-residual")
 RUNTIME=("build/gate-b/libgate_allocator.so","vendor/chassis_sdk/config/chassis.rk3588.yaml")
@@ -115,6 +115,8 @@ class Planner:
                     if self.method=="M1":
                         lower=min(q.remaining,max(DT,q.physical[[0,3,6,7]].sum()))
                         tau=float(np.clip(tau+small_net(self.network,"residual",residual_input(parent,a)),lower,q.remaining))
+                    if self.network is not None and q.terminal_exit:
+                        tau=min(q.remaining,max(tau,exit_duration(q)))
                     nxt,m1=project(parent,legal,q,tau)
                     if (root.phase and a==0 and (legal[1] or legal[5]) and
                             abs(goal(nxt)[2])>max(math.radians(3),abs(err))+.0001):
@@ -144,11 +146,7 @@ class Planner:
                             post_value=float(self.network["handoff_v0"].item())
                             reward+=15.+disc*(post_value-20.*small_net(self.network,"value",nxt))
                         if horizon:
-                            # A high-angle exit has censored protective aborts in QA.
-                            # Only award theoretical success for already-centred,
-                            # stationary wheels; a deadline always wins a tie.
-                            centered=abs(parent[:4]).max() <= .01 and parent[19]>.5
-                            reward += -20. if timed_out else (40. if centered else 0.)
+                            reward += exit_bonus(q,tau,nxt)
                     # Directional public clearance evidence only; zero is unknown.
                     vx,vy,w,px,py=q.motion
                     sx,sy=vx+w*py,vy-w*px

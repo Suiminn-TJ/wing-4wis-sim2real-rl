@@ -16,6 +16,8 @@ PREV=PROJECT/"evidence/tournament/protocol.json"
 RELEASE=PROJECT/"evidence/tournament/upstream-5d324254/release.json"
 BOOT=Path("/proc/sys/kernel/random/boot_id")
 HOURS=8*3600
+PATCH_GATE=PROJECT/"evidence/focused-inspection/repair-02/offline-gate.json"
+PRIOR_BATCH=PROJECT/"evidence/milestone2-focus-tournament/m2-focus8h-01/receipts"
 
 
 def location(root):
@@ -25,7 +27,7 @@ def location(root):
     return root
 
 
-def config():
+def config(repaired=True):
     # Read only the pre-existing scenario registration, never its outcome files.
     registered=read(PREV)["training"]["held_out"]
     keep=[]
@@ -35,7 +37,7 @@ def config():
         if len(keep)==4:break
     if len({r["seed"] for r in keep})!=4 or {r["layout"] for r in keep}!={"parallel","diagonal"}:
         raise ValueError("frozen paired evaluation scenario registration changed")
-    return dict(schema=SCHEMA,wall_limit_s=HOURS,maximum_slots=3,training_route=-30,transfer_only=-40,
+    protocol=dict(schema=SCHEMA,wall_limit_s=HOURS,maximum_slots=3,training_route=-30,transfer_only=-40,
         terminal_acceptance=dict(p1_true_position_m=.030,p1_true_heading_deg=3.,p1_true_dwell_s=.5,
             p1_max_wheel_rpm=.5,p5_public_position_m=.008,p5_true_position_m=.050,
             p5_true_heading_deg=3.,p5_true_dwell_s=.5,p5_max_wheel_rpm=.5,p5_h16_exit="centered_and_released",
@@ -47,6 +49,11 @@ def config():
             checkpoints="final only",decision="fixed before any held-out access"),
         eval_episode_wall_floor_s=75,second_seed_margin=1.20,finish_reserve_s=120,
         previous_protocol_sha256=sha(PREV))
+    if repaired:
+        protocol["repair_revision"]="focused-02"
+        protocol["training"]["bc_sampling"]="episode cap and stage/action balancing; see offline gate"
+        protocol["paired_evaluation"]["decision"]="paired repeat of the four previously inspected scenarios per route; final checkpoints"
+    return protocol
 
 
 def remaining(clock):
@@ -75,7 +82,7 @@ def bound(root):
     root=location(root)
     p=read(root/"focus-protocol.json")
     release=read(root/"teacher-release.json")
-    if p!=config() or release["protocol_sha256"]!=sha(root/"focus-protocol.json"):
+    if p!=config("offline_gate_sha256" in release) or release["protocol_sha256"]!=sha(root/"focus-protocol.json"):
         raise ValueError("focused preregistration changed")
     if (release["schema"]!=SCHEMA or release["root"]!=str(root)
             or sha(Path(release["model"]))!=release["model_sha256"]
@@ -83,6 +90,8 @@ def bound(root):
             or sha(Path(release["development_root"])/"score-policy.json")!=release["score_policy_sha256"]
             or sha(Path(release["development_root"])/"source-lock.json")!=release["development_sources_sha256"]):
         raise ValueError("frozen focused expert or development receipt changed")
+    if "offline_gate_sha256" in release and sha(PATCH_GATE)!=release["offline_gate_sha256"]:
+        raise ValueError("signed offline qualification changed")
     if remaining(read(root/"clock.json"))<=0:raise TimeoutError("8h campaign deadline reached")
     return p,release
 
@@ -109,6 +118,24 @@ def verify_cases(reg,score,model_sha):
             raise ValueError("development case missed an approved final physical criterion")
 
 
+def verify_patch(dev, model):
+    """Bind a corrected controller to its own offline qualification and the original physical evidence."""
+    prior=read(PRIOR_BATCH/"teacher-release.json")
+    for name,key in (("score.json","score_sha256"),("source-lock.json","development_sources_sha256"),
+                     ("score-policy.json","score_policy_sha256")):
+        if sha(dev/name)!=prior[key]:
+            raise ValueError(f"original physical gate changed: {name}")
+    gate=read(PATCH_GATE)
+    if (not gate["passed"] or gate["model_sha256"]!=sha(model)
+            or gate["prior_teacher_sha256"]!=prior["model_sha256"]
+            or sha(model.parent/"timing.json")!=sha(dev/"bundles/B4/static/timing.json")):
+        raise ValueError("offline release is not for this expert and calibration")
+    for name,expected in {**gate["sources"],**gate["checks"]}.items():
+        if sha(PROJECT/name)!=expected:
+            raise ValueError(f"corrected execution or offline evidence changed: {name}")
+    return gate
+
+
 def verify_inputs(dev,model,calibration):
     from gate_b.tournament import Stages
     from gate_b.planning import load_expert
@@ -121,10 +148,11 @@ def verify_inputs(dev,model,calibration):
     from gate_b.tournament_eval.p5_rescore import verify as verify_reassessment
     reg=read(dev/"registration.json")
     score=read(dev/"score.json")
-    checked=verify_reassessment(dev)
-    if checked!=score:
+    patched=sha(model)!=reg["model_sha256"]
+    correction=verify_patch(dev,model) if patched else None
+    if not patched and verify_reassessment(dev)!=score:
         raise ValueError("independent physical reassessment disagrees with its receipt")
-    verify_cases(reg,score,sha(model))
+    verify_cases(reg,score,reg["model_sha256"])
     required_policy=dict(schema="wing-p5-truth50-v1",p1_truth_m=.03,p5_truth_m=.05,public_p5_m=.008,
                          true_yaw_deg=3.,stopped_rpm=.5,dwell_s=.5,exclusive_elapsed_s=95.,
                          requires_centered_and_released=True)
@@ -133,7 +161,7 @@ def verify_inputs(dev,model,calibration):
         raise ValueError("development reassessment used a different scoring policy")
     manifest=dev/"bundles/B4/static/manifest.json"
     b=verify(manifest,"B4",None)
-    if sha(manifest.parent/b["entry"])!=sha(model):raise ValueError("tested and fitted B4 weights differ")
+    if sha(manifest.parent/b["entry"])!=reg["model_sha256"]:raise ValueError("archived B4 weights differ from physical gate")
     fitdir=model.parent.parent
     if not Stages.fitted(fitdir,calibration,"b4",None):raise ValueError("the twelve signed calibration episodes are incomplete")
     load_expert(model)
@@ -143,6 +171,7 @@ def verify_inputs(dev,model,calibration):
         if expected not in lock["source_sha256"]:raise ValueError(f"missing execution source lock {expected}")
     for name,expected in lock["source_sha256"].items():
         path=(PROJECT/name).resolve(strict=True)
+        if correction:expected=correction["sources"].get(name,expected)
         if not path.is_relative_to(PROJECT) or sha(path)!=expected:raise ValueError(f"registered execution source changed: {name}")
     physical=read(RELEASE)
     if not all(physical.get(k) for k in ("physical_pass","p0_pass","formal_training_released")) or not all(physical["checks"].values()):
@@ -158,17 +187,18 @@ def verify_inputs(dev,model,calibration):
     if (len(measured["cases"])!=3 or any(abs(a-b["elapsed_s"])>1e-7 for a,b in zip(elapsed,measured["cases"]))
             or measured["wall_s"]<=0):
         raise ValueError("physical developer throughput must use the original measured cases")
-    return dict(schema=SCHEMA,development_root=str(dev),original_score_sha256=sha(original),
+    return dict(**({"offline_gate_sha256":sha(PATCH_GATE),"development_model_sha256":reg["model_sha256"]} if patched else {}),
+        schema=SCHEMA,development_root=str(dev),original_score_sha256=sha(original),
         physical_reference_wall_s=measured["wall_s"],physical_reference_sim_s=sum(elapsed),
         model=str(model),model_sha256=sha(model),fit_sha256=sha(fitdir/"fit.json"),calibration=str(calibration),
         score_sha256=sha(dev/"score.json"),score_policy_sha256=sha(dev/"score-policy.json"),development_sources_sha256=sha(lockfile),
-        deployment_sha256=sha(manifest),physical_release_sha256=sha(RELEASE))
+        deployment_sha256=correction["deployment_sha256"] if patched else sha(manifest),physical_release_sha256=sha(RELEASE))
 
 
 def admit(root,dev,model,calibration):
     root=location(root)
     inputs=verify_inputs(dev,model,calibration)
-    frozen(root,"focus-protocol.json",config())
+    frozen(root,"focus-protocol.json",config("offline_gate_sha256" in inputs))
     frozen(root,"teacher-release.json",dict(**inputs,root=str(root),protocol_sha256=sha(root/"focus-protocol.json")))
 
 

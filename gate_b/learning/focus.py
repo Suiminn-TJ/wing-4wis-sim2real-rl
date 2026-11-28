@@ -3,6 +3,7 @@ import argparse
 import time
 import os
 import signal
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,6 +25,40 @@ def source_lock(root):
     locked={str(p.relative_to(PROJECT)):sha(p) for p in paths}
     frozen(root,"execution-lock.json",dict(files=locked,teacher_sha256=sha(root/"teacher-release.json"),
                                           protocol_sha256=sha(root/"focus-protocol.json")))
+
+
+def prepare_runtime(root, release):
+    from .focus_protocol import PATCH_GATE
+    from .episode_store import synced_replace
+
+    if "offline_gate_sha256" not in release:
+        return
+    frozen(root, "offline-gate.json", read(PATCH_GATE))
+    checks=read(PATCH_GATE)["checks"]
+    for name, digest in checks.items():
+        receipt=root/"repair-checks"/Path(name).name
+        if not receipt.exists():
+            synced_replace(receipt,lambda f:f.write((PROJECT/name).read_bytes()))
+        if sha(receipt)!=digest:
+            raise ValueError(f"offline receipt copy differs: {name}")
+    lock=root/"environment.lock"
+    if not lock.exists():
+        packages=subprocess.check_output([sys.executable,"-B","-m","pip","freeze","--local"])
+        synced_replace(lock,lambda f:f.write(packages))
+    worlds={}
+    for angle in (-30,-40):
+        path=PROJECT/f"build/gate-scene/gate-minus{abs(angle)}.world"
+        if not path.exists():
+            subprocess.run([sys.executable,"-B","-m","gate_scene.world","--angle",str(angle),"--output",str(path)],cwd=PROJECT,check=True)
+        worlds[str(angle)]=sha(path)
+    if worlds!=read(PATCH_GATE)["worlds"]:
+        raise ValueError("simulator world differs from the qualified registration")
+    if not (root/"reproduction.json").exists():
+        baseline=subprocess.check_output(["git","rev-parse","HEAD"],cwd=PROJECT,text=True).strip()
+        frozen(root,"reproduction.json",dict(baseline_git=baseline,branch="phase2/focused-inspection",
+               venv=sys.prefix,gazebo_env=str(Path.home()/".local/wing-sim"), environment_lock_sha256=sha(lock),
+               formal_root=str(root), protocol_sha256=sha(root/"focus-protocol.json"),worlds=worlds,
+               resume_command=f"{sys.executable} -B -m gate_b.learning.focus run {root}"))
 
 
 def training_job(root,method,variant,seed):
@@ -139,7 +174,8 @@ def freeze_bundles(root,protocol,release,seeds):
 def stage_summary(root,state,**details):
     path=root/"status.json"
     previous=read(path) if path.exists() else {}
-    data=dict(**previous);data.update(phase=state,updated_utc_ns=time.time_ns(),**details)
+    data={key:value for key,value in previous.items() if key not in ("detail","remaining_s","reserved_s")}
+    data.update(phase=state,updated_utc_ns=time.time_ns(),**details)
     atomic_json(path,data)
 
 
@@ -157,6 +193,7 @@ def campaign(root,clock,dev=None,model=None,calibration=None):
     for supplied,key in ((dev,"development_root"),(model,"model"),(calibration,"calibration")):
         if supplied and str(supplied.resolve())!=release[key]:raise ValueError("resume inputs changed")
     source_lock(root)
+    prepare_runtime(root,release)
     env={**os.environ,"OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1",
          "PYTHONDONTWRITEBYTECODE":"1","PYTHONUNBUFFERED":"1","WING_B4_MANIFEST":release["model"]}
     env.pop("WING_REPAIR_TRACE",None)

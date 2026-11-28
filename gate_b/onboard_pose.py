@@ -3,6 +3,7 @@ import math
 
 CAPTURE_M=.030
 P5_CONTROL_M=.008
+MODE1_TRANSLATION_DEADBAND_M=.023
 DOCK_RADIUS_M=.22      # one second at the public patrol speed cap
 RUN_IN_M=2*CAPTURE_M
 LINE_LATERAL_M=P5_CONTROL_M/2
@@ -31,7 +32,7 @@ def primitive_velocity(a,phase,dx,dy,err,last,tag_valid):
         return 0.,0.,yaw
     if a==0:
         bearing=math.atan2(dy,dx)
-        if d<.023:
+        if d<MODE1_TRANSLATION_DEADBAND_M:
             return 0.,0.,yaw
         if abs(bearing)>.48:
             return 0.,0.,max(-.30,min(.30,1.6*bearing))

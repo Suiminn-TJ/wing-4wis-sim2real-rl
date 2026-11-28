@@ -10,7 +10,13 @@ import numpy as np
 def resident(method,kind):
     if kind=="fixed":
         action=0 if method=="B1" else 5
-        return lambda public,masks:action
+        def actuate(public,masks):
+            if masks[action]:
+                return action
+            if method=="B1" and masks[6]:
+                return 6  # Neutral keeps Mode 1 and its normal 200 ms stop confirmation.
+            raise ValueError("fixed controller has no legal in-mode action")
+        return actuate
     if kind=="planning":
         from gate_b.planning import load_policy
         policy=load_policy(Path("/app/bundle/model.json"))

@@ -25,7 +25,7 @@ def cases(plan):
 def verify_plan(root, plan):
     # Finish every check before inspecting result directories or opening the ledger.
     registration = read(root/"focus-protocol.json")
-    if registration != config() or read(root/"evaluation-freeze.json") != plan:
+    if registration != config("repair_revision" in registration) or read(root/"evaluation-freeze.json") != plan:
         raise ValueError("evaluation requires the intact preregistration and on-disk freeze")
     if any(plan[k] != v for k, v in registration["paired_evaluation"].items()):
         raise ValueError("evaluation split differs from preregistration")

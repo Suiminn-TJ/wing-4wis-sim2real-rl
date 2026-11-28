@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from ..actions import MODE, _sweep, pivot_candidates
+from ..actions import MODE, _sweep, pivot_candidates, progress_mask
 from ..native import ROOT, allocate
 from ..onboard_pose import CAPTURE_M, P5_CONTROL_M, capture_geometry, primitive_velocity
 from ..observations import ANGLE_LIMIT
@@ -182,6 +182,25 @@ def estimate_time(opt, coefficients):
     return float(np.clip(opt.physical@coefficients,DT,opt.remaining))
 
 
+def exit_duration(opt):
+    """Physical lower bound including brake, business dwell, H16 travel and confirmation."""
+    return float(opt.physical[[0,4,6,7]].sum())
+
+
+def exit_bonus(opt, tau, successor):
+    """Score only a completed public-model release. The hard deadline wins a tie."""
+    if tau>=opt.remaining-1.e-8:
+        return -20.
+    if not opt.terminal_exit or tau+1.e-8<exit_duration(opt):
+        return 0.
+    dx,dy,yaw=goal(successor)
+    ready=(successor[19]>.5 and successor[20]<.5
+           and np.max(np.abs(successor[8:12]))*450<=.5
+           and np.max(np.abs(successor[:4]))<=.01+1.e-8
+           and capture_geometry(math.hypot(dx,dy),yaw,False))
+    return 40. if ready else 0.
+
+
 @dataclass(frozen=True)
 class PublicHorizon:
     """All alternatives within one receding search share this published spatial endpoint."""
@@ -277,7 +296,13 @@ def project(x,m,opt,tau):
         # The current target and already-published following point stay in the
         # same slots for this root. The search stops at the crossing before it
         # would need a newly observed waypoint or a new map authorization.
-    turn_limit=(.5*max(0.,tau-.5-.4) if opt.terminal_exit else tuning()[0]*tau)
+    if opt.terminal_exit:
+        # Physical order: brake, stationary business dwell, H16 quiet/confirm
+        # windows and the rate-limited travel to the one-degree band.
+        available=tau-opt.physical[0]-opt.physical[4]-opt.physical[6]-.4
+        turn_limit=.5*max(0.,available)
+    else:
+        turn_limit=tuning()[0]*tau
     angles=x[:4]*ANGLE_LIMIT
     actual=angles+np.clip(opt.targets-angles,-turn_limit,turn_limit)
     y[:4]=actual/ANGLE_LIMIT
@@ -314,5 +339,7 @@ def project(x,m,opt,tau):
     if math.hypot(tx,ty)>1.e-8 or abs(theta)>1.e-8:
         # A root arc certificate does not cover another arc from a new pose.
         future[3:5]=False
-    future[6]=not bool(y[19])
-    return y,future
+    # Ordinary options may become legal again at the next public geometry.
+    # Retain only inherited pivot evidence: a hypothetical map cannot certify it.
+    future[:3]=True
+    return y,progress_mask(future,err,bool(is_final),math.hypot(dx,dy),bool(y[19]))

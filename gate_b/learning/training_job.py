@@ -7,9 +7,9 @@ import numpy as np
 import torch
 from stable_baselines3.common.logger import configure
 
-from .episode_store import read, sha, synced_replace
+from .episode_store import atomic_json, read, sha, synced_replace
 from .export import export_actor
-from .imitation import fit_bc
+from .imitation import EPISODE_SAMPLE_CAP, STAGES, episode_indices, example_weights, fit_bc, mission_stages
 from .smdp_ppo import TimedBuffer, TimedMaskablePPO
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -155,14 +155,53 @@ def new_model(env,job):
                       kl_anchor_sha256=state_sha(model.policy.anchor) if job["method"]=="m2" else None)
 
 
-def bc_fit(model,out,records,seed,epochs):
-    examples=[]
-    for row in records:
-        p=out/"episodes"/f'{row["assignment"]["id"]:05d}'/"trajectory.npz"
-        with np.load(p,allow_pickle=False) as t:
-            examples.extend(zip(t["actor"],t["mask"],t["label"], strict=True))
-    losses=fit_bc(model.policy,examples,epochs=epochs,seed=seed)
-    return dict(examples=len(examples),epochs=epochs,loss_last=losses[-1])
+def bc_dataset(out, records, seed):
+    examples, stages, episode_ids, receipts = [], [], [], []
+    n_stages = len(STAGES)
+    available = np.zeros((n_stages, 7), dtype=int)
+    for row in sorted(records, key=lambda rec: rec["assignment"]["id"]):
+        episode_id = row["assignment"]["id"]
+        path = out/"episodes"/f"{episode_id:05d}"/"trajectory.npz"
+        if sha(path) != row["trajectory_sha256"]:
+            raise ValueError(f"source trajectory changed for BC episode {episode_id}")
+        with np.load(path, allow_pickle=False) as trajectory:
+            actor, masks, labels = (trajectory[k] for k in ("actor", "mask", "label"))
+            if (not len(labels) or labels.shape != (len(actor),) or masks.shape != (len(actor), 7)
+                    or not ((labels >= 0) & (labels < 7)).all()
+                    or not masks[np.arange(len(labels)), labels].all()):
+                raise ValueError(f"invalid expert trajectory in episode {episode_id}")
+            phase = mission_stages(actor)
+            np.add.at(available, (phase, labels), 1)
+            indices = episode_indices(phase, labels, seed, episode_id)
+            examples.extend(zip(actor[indices], masks[indices], labels[indices], strict=True))
+            stages.extend(phase[indices])
+            episode_ids.extend([episode_id] * len(indices))
+            receipts.append(dict(episode=episode_id, source_sha256=row["trajectory_sha256"],
+                                 collected=len(labels), selected_indices=indices.tolist()))
+    labels = np.asarray([label for _, _, label in examples])
+    stages = np.asarray(stages)
+    weights = example_weights(stages, labels, episode_ids)
+    selected = np.zeros_like(available)
+    weighted = np.zeros_like(available, dtype=float)
+    np.add.at(selected, (stages, labels), 1)
+    np.add.at(weighted, (stages, labels), weights / weights.sum())
+    proof = dict(schema="wing-bc-stage-action-v1", seed=seed, per_episode_cap=EPISODE_SAMPLE_CAP,
+                 stages=list(STAGES), columns="teacher action A0..A6", collected=available.tolist(),
+                 selected=selected.tolist(), objective_mass=weighted.tolist(), episodes=receipts)
+    return examples, weights, proof
+
+
+def bc_fit(model, out, records, seed, epochs):
+    examples, weights, audit = bc_dataset(out, records, seed)
+    receipt = out/f"bc-sampling-{len(records):05d}.json"
+    if receipt.exists():
+        if read(receipt) != audit:
+            raise ValueError("BC sampling receipt differs on resume")
+    else:
+        atomic_json(receipt, audit)
+    losses = fit_bc(model.policy, examples, epochs=epochs, seed=seed, sample_weights=weights)
+    return dict(examples=len(examples), collected=sum(map(sum, audit["collected"])), epochs=epochs,
+                loss_last=losses[-1], sampling=receipt.name, sampling_sha256=sha(receipt))
 
 
 def ppo_fit(model,out,records,finished,total,seed):
