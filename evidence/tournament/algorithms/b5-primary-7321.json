@@ -1,0 +1,469 @@
+{
+  "scope": "Independent read-only inspection of complete primary B5 training run, seed 7321 on the -30-degree route. Only saved training data replayed; CPU PyTorch/CPU ONNX used for verification.",
+  "audited_utc": "2026-11-28T06:49:58.252072+00:00",
+  "source": "/home/wingrl/wing_tournament_runs/m2-5d324254-r2/learning/b5/primary/7321",
+  "passed": true,
+  "registration_sha256": "5e8399f4f4d315559196e907dc6f71fceb7c8edae79b61d72a65d0bf163a70ac",
+  "assignments_sha256": "6502726c4d33cb585a113edec59a1db87612f9fcc3759f8f0ac6b22686f1c7d5",
+  "training_manifest_sha256": "8a75878ee9e62f78a357b6bbc6fa22e589a13c4124861f3b0a94c9c4f0bb2cb4",
+  "episode_ledger_sha256": "92200277b18ec173cd6f631a968a7b94dc3674544a4d5ed9363b1aed949f84a0",
+  "cuda_provenance": {
+    "registered_device": "cuda",
+    "torch_saved_policy_storage_tags_by_completed_episode": {
+      "0": [
+        "cuda:0"
+      ],
+      "50": [
+        "cuda:0"
+      ],
+      "100": [
+        "cuda:0"
+      ],
+      "150": [
+        "cuda:0"
+      ],
+      "200": [
+        "cuda:0"
+      ],
+      "250": [
+        "cuda:0"
+      ]
+    },
+    "evidence": "Read original policy.pth persistent storage locations in SB3 ZIP. Estimated minibatches use logged epoch/example counts and registered BC batch size 128. No GPU profiler trace is claimed."
+  },
+  "registered_episodes": 250,
+  "sealed_distinct_physical_episodes": 250,
+  "unique_scenario_seeds": 250,
+  "raw_native_terminal_files": 250,
+  "missing_native_terminals": 0,
+  "unaccounted_native_terminals": 0,
+  "ineligible_unsealed_attempts": [
+    {
+      "id": 50,
+      "attempt": "attempt-0001",
+      "error_type": "EOFError",
+      "reset_completed": false
+    },
+    {
+      "id": 100,
+      "attempt": "attempt-0001",
+      "error_type": "EOFError",
+      "reset_completed": false
+    },
+    {
+      "id": 150,
+      "attempt": "attempt-0001",
+      "error_type": "EOFError",
+      "reset_completed": false
+    },
+    {
+      "id": 200,
+      "attempt": "attempt-0001",
+      "error_type": "EOFError",
+      "reset_completed": false
+    }
+  ],
+  "decision_count": 27214,
+  "sim_s": 33750.0,
+  "registered_rounds": 5,
+  "periods": [
+    {
+      "stage": "bc",
+      "first_id": 0,
+      "last_id": 49,
+      "physical_episodes": 50,
+      "decisions": 5020,
+      "guided": 5020,
+      "learner": 0,
+      "learner_actions_different_from_teacher": 0,
+      "patrol_episodes": 50,
+      "sim_s": 6750.0,
+      "outcomes": {
+        "timeout": 50
+      },
+      "layouts": {
+        "parallel": 25,
+        "diagonal": 25
+      },
+      "slots": {
+        "0": 17,
+        "1": 17,
+        "2": 16
+      },
+      "label_hist": [
+        49,
+        2654,
+        1,
+        0,
+        0,
+        2240,
+        76
+      ],
+      "executed_hist": [
+        49,
+        2654,
+        1,
+        0,
+        0,
+        2240,
+        76
+      ],
+      "registered_teacher_fraction": 1,
+      "measured_teacher_fraction": 1.0,
+      "cumulative_fit_examples": 5020,
+      "fit_epochs": 12,
+      "last_minibatch_loss": 0.6293572187423706,
+      "optimizer_minibatches_from_logged_epochs": 480,
+      "cumulative_example_visits_this_fit": 60240,
+      "behavior_zip_sha256": "9f0d522189a3afdd8b295679f3ec746ca7d0788703754d9ff933e5e499371cc6",
+      "trained_actor_sha256": "5ca25a8d235115a3a212ada0e3494a0f7f95731132d2f7736881ec04cfbf920b"
+    },
+    {
+      "stage": "dagger-1",
+      "first_id": 50,
+      "last_id": 99,
+      "physical_episodes": 50,
+      "decisions": 5068,
+      "guided": 3787,
+      "learner": 1281,
+      "learner_actions_different_from_teacher": 123,
+      "patrol_episodes": 50,
+      "sim_s": 6750.0,
+      "outcomes": {
+        "timeout": 50
+      },
+      "layouts": {
+        "parallel": 25,
+        "diagonal": 25
+      },
+      "slots": {
+        "2": 17,
+        "0": 17,
+        "1": 16
+      },
+      "label_hist": [
+        48,
+        2430,
+        15,
+        0,
+        0,
+        2453,
+        122
+      ],
+      "executed_hist": [
+        67,
+        2380,
+        10,
+        0,
+        0,
+        2459,
+        152
+      ],
+      "registered_teacher_fraction": 0.75,
+      "measured_teacher_fraction": 0.7472375690607734,
+      "cumulative_fit_examples": 10088,
+      "fit_epochs": 4,
+      "last_minibatch_loss": 0.5047724843025208,
+      "optimizer_minibatches_from_logged_epochs": 316,
+      "cumulative_example_visits_this_fit": 40352,
+      "behavior_zip_sha256": "9d436e3b883e417fe1eff78ad7b18c64d021bfb7257744c7cb9000b51d5114ed",
+      "trained_actor_sha256": "12433722447ea8f7566ec1f2314f284063d094c6f1960944c0eb05a7a6218b9f"
+    },
+    {
+      "stage": "dagger-2",
+      "first_id": 100,
+      "last_id": 149,
+      "physical_episodes": 50,
+      "decisions": 5288,
+      "guided": 2672,
+      "learner": 2616,
+      "learner_actions_different_from_teacher": 420,
+      "patrol_episodes": 50,
+      "sim_s": 6750.0,
+      "outcomes": {
+        "timeout": 50
+      },
+      "layouts": {
+        "parallel": 25,
+        "diagonal": 25
+      },
+      "slots": {
+        "1": 17,
+        "2": 17,
+        "0": 16
+      },
+      "label_hist": [
+        55,
+        2005,
+        39,
+        0,
+        0,
+        3023,
+        166
+      ],
+      "executed_hist": [
+        92,
+        1946,
+        150,
+        0,
+        0,
+        2836,
+        264
+      ],
+      "registered_teacher_fraction": 0.5,
+      "measured_teacher_fraction": 0.5052950075642966,
+      "cumulative_fit_examples": 15376,
+      "fit_epochs": 4,
+      "last_minibatch_loss": 0.4874744713306427,
+      "optimizer_minibatches_from_logged_epochs": 484,
+      "cumulative_example_visits_this_fit": 61504,
+      "behavior_zip_sha256": "a0e3994d77a2eb197e6f429f0386bfb1f2f02ee2d1e538b2d09f9b729e12213e",
+      "trained_actor_sha256": "04eaf91b310da8939eead5c658c11220153e02c299e1501d250c17b45853ad11"
+    },
+    {
+      "stage": "dagger-3",
+      "first_id": 150,
+      "last_id": 199,
+      "physical_episodes": 50,
+      "decisions": 6413,
+      "guided": 1608,
+      "learner": 4805,
+      "learner_actions_different_from_teacher": 1353,
+      "patrol_episodes": 50,
+      "sim_s": 6750.0,
+      "outcomes": {
+        "timeout": 50
+      },
+      "layouts": {
+        "parallel": 25,
+        "diagonal": 25
+      },
+      "slots": {
+        "0": 17,
+        "1": 17,
+        "2": 16
+      },
+      "label_hist": [
+        76,
+        1426,
+        536,
+        0,
+        0,
+        4138,
+        237
+      ],
+      "executed_hist": [
+        207,
+        1286,
+        1280,
+        0,
+        0,
+        3122,
+        518
+      ],
+      "registered_teacher_fraction": 0.25,
+      "measured_teacher_fraction": 0.25074068298768126,
+      "cumulative_fit_examples": 21789,
+      "fit_epochs": 4,
+      "last_minibatch_loss": 0.2667732536792755,
+      "optimizer_minibatches_from_logged_epochs": 684,
+      "cumulative_example_visits_this_fit": 87156,
+      "behavior_zip_sha256": "0b25c1fdcfcdfb7b8e808c6c14339a49cbf401db190e0020e4909be5526de97a",
+      "trained_actor_sha256": "0c69ba8354734bea4348a6dc126462708d0055bc472170df8a47ba1cd3805538"
+    },
+    {
+      "stage": "dagger-4",
+      "first_id": 200,
+      "last_id": 249,
+      "physical_episodes": 50,
+      "decisions": 5425,
+      "guided": 0,
+      "learner": 5425,
+      "learner_actions_different_from_teacher": 594,
+      "patrol_episodes": 50,
+      "sim_s": 6750.0,
+      "outcomes": {
+        "timeout": 50
+      },
+      "layouts": {
+        "parallel": 25,
+        "diagonal": 25
+      },
+      "slots": {
+        "2": 17,
+        "0": 17,
+        "1": 16
+      },
+      "label_hist": [
+        46,
+        1188,
+        43,
+        0,
+        0,
+        3957,
+        191
+      ],
+      "executed_hist": [
+        80,
+        1034,
+        231,
+        0,
+        0,
+        3634,
+        446
+      ],
+      "registered_teacher_fraction": 0,
+      "measured_teacher_fraction": 0.0,
+      "cumulative_fit_examples": 27214,
+      "fit_epochs": 4,
+      "last_minibatch_loss": 0.08998332172632217,
+      "optimizer_minibatches_from_logged_epochs": 852,
+      "cumulative_example_visits_this_fit": 108856,
+      "behavior_zip_sha256": "0c71e8c2dfa3a6e37feb08cb156b50bce351be96c3b62f26cf36e7e389b26495",
+      "trained_actor_sha256": "09417c847d1f56d3b448b825dbeb51eb634107b732e00b9e764a9937c06e810d"
+    }
+  ],
+  "optimizer_example_visits_by_epoch_formula": 358108,
+  "teacher_calibration_sha256": "7fa9398841253841cabce26b45789ec13c382d45063f44f0674f47ac1b04af9c",
+  "teacher_fit_sha256": "50b4a4c7cf722b717abe4db826d22fa774210c34453c9a3c87e70615f13049c2",
+  "exact_teacher_label_replays": 27214,
+  "registered_coin_replays": 27214,
+  "matched_physical_actions": 27214,
+  "actor_tensor_sha256_by_completed_episode": {
+    "0": "617a54a4a0ad1ea7fa45fb97f3dd0a430d994648371982b8a92861f8a3e1c5ee",
+    "50": "5ca25a8d235115a3a212ada0e3494a0f7f95731132d2f7736881ec04cfbf920b",
+    "100": "12433722447ea8f7566ec1f2314f284063d094c6f1960944c0eb05a7a6218b9f",
+    "150": "04eaf91b310da8939eead5c658c11220153e02c299e1501d250c17b45853ad11",
+    "200": "0c69ba8354734bea4348a6dc126462708d0055bc472170df8a47ba1cd3805538",
+    "250": "09417c847d1f56d3b448b825dbeb51eb634107b732e00b9e764a9937c06e810d"
+  },
+  "unchanged_critic_tensor_sha256": "93517300e3cede210ae4b3a6a2f4dd3aad9ce2dbb185dbb9e3d5cd67a465e829",
+  "publish": {
+    "bc": {
+      "episodes": 50,
+      "zip_sha256": "9d436e3b883e417fe1eff78ad7b18c64d021bfb7257744c7cb9000b51d5114ed",
+      "onnx_sha256": "27be055f7ee6580f63eafbc23b9775bb7226d37f63c848488326cf79815e0f63",
+      "actor_sha256": "5ca25a8d235115a3a212ada0e3494a0f7f95731132d2f7736881ec04cfbf920b",
+      "policy_storage_tags": [
+        "cuda:0"
+      ],
+      "public_inputs": [
+        [
+          "public",
+          "tensor(float)",
+          100
+        ],
+        [
+          "masks",
+          "tensor(bool)",
+          7
+        ]
+      ],
+      "tested_rows": 27214,
+      "max_probability_error": 2.980232238769531e-07,
+      "identical_argmax": 27214,
+      "illegal_nonzero_probabilities": 0,
+      "counterfactual_masks_same_first_training_observation": {
+        "patterns": 127,
+        "max_probability_error": 1.1920928955078125e-07,
+        "illegal_nonzero": 0,
+        "singleton_action_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "dagger-round-3": {
+      "episodes": 200,
+      "zip_sha256": "0c71e8c2dfa3a6e37feb08cb156b50bce351be96c3b62f26cf36e7e389b26495",
+      "onnx_sha256": "ad80c131c95ff71632f5912a9bccc426264ffef384a231f169d9b67f59177a6a",
+      "actor_sha256": "0c69ba8354734bea4348a6dc126462708d0055bc472170df8a47ba1cd3805538",
+      "policy_storage_tags": [
+        "cuda:0"
+      ],
+      "public_inputs": [
+        [
+          "public",
+          "tensor(float)",
+          100
+        ],
+        [
+          "masks",
+          "tensor(bool)",
+          7
+        ]
+      ],
+      "tested_rows": 27214,
+      "max_probability_error": 4.76837158203125e-07,
+      "identical_argmax": 27214,
+      "illegal_nonzero_probabilities": 0,
+      "counterfactual_masks_same_first_training_observation": {
+        "patterns": 127,
+        "max_probability_error": 1.1920928955078125e-07,
+        "illegal_nonzero": 0,
+        "singleton_action_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "dagger": {
+      "episodes": 250,
+      "zip_sha256": "3e3bbe4d709452548b28e060ed1879bafaf4e370934640d0748801e7804729d5",
+      "onnx_sha256": "5099ff88e2b2d8f3281b4f16f265cfa1b1eb0453aee68b17d91a97aec8085941",
+      "actor_sha256": "09417c847d1f56d3b448b825dbeb51eb634107b732e00b9e764a9937c06e810d",
+      "policy_storage_tags": [
+        "cuda:0"
+      ],
+      "public_inputs": [
+        [
+          "public",
+          "tensor(float)",
+          100
+        ],
+        [
+          "masks",
+          "tensor(bool)",
+          7
+        ]
+      ],
+      "tested_rows": 27214,
+      "max_probability_error": 6.556510925292969e-07,
+      "identical_argmax": 27214,
+      "illegal_nonzero_probabilities": 0,
+      "counterfactual_masks_same_first_training_observation": {
+        "patterns": 127,
+        "max_probability_error": 8.940696716308594e-08,
+        "illegal_nonzero": 0,
+        "singleton_action_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "offline_bc_selectable": [
+    "bc"
+  ],
+  "dagger_candidates_priority": [
+    "dagger",
+    "dagger-round-3"
+  ],
+  "receipt_index_sha256": "3937dc966f28f4eba9b9bf9fe8df9273d75373006cb4401890f167fb7a990857",
+  "interpretation": "Outcome counts are on-policy training records; the final actor and third-round actor were compared for deployment equivalence on saved public states."
+}
