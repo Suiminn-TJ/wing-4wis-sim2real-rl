@@ -1,0 +1,23 @@
+{
+  "scope": "B4 development only",
+  "seeds": [
+    381001,
+    381002,
+    381003
+  ],
+  "angle": -30,
+  "model_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+  "layouts": [
+    "parallel",
+    "diagonal",
+    "parallel"
+  ],
+  "deadline_s": 135,
+  "required_success_before_s": 95,
+  "required_p5_position_m": 0.03,
+  "required_p5_yaw_deg": 3,
+  "required_exit": "centered_and_released",
+  "p4_pivot_as_diagnostic": true,
+  "p4_neighborhood_m": 0.6,
+  "minimum_executed_pivot_turn_deg": 1
+}

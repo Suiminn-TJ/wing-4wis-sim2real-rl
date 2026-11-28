@@ -1,0 +1,16 @@
+[
+  {
+    "obstacle_side": -1,
+    "original_blocked_voxels": 1,
+    "effective_vx_mps": 0.08191520442889919,
+    "effective_vy_mps": 0.05735764363510461,
+    "certified_margin_m": 0.019909233018555607
+  },
+  {
+    "obstacle_side": 1,
+    "original_blocked_voxels": 1,
+    "effective_vx_mps": 0.08191520442889919,
+    "effective_vy_mps": -0.05735764363510461,
+    "certified_margin_m": 0.021916138646772845
+  }
+]

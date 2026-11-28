@@ -1,0 +1,261 @@
+[
+  {
+    "seed": 381001,
+    "layout": "parallel",
+    "result": "early_finish",
+    "elapsed_s": 85.08,
+    "qualified": false,
+    "p5_exit": "centered_and_released",
+    "p5_true_error_m": 0.047528929063372194,
+    "final_public_truth_error_m": 0.022388213160381056,
+    "pose_error_peak_m": 0.037893208069836655,
+    "first_true_p5_30mm_s": null,
+    "public_leg_enter_s": {
+      "0": 0.0,
+      "1": 9.9,
+      "2": 17.48,
+      "3": 45.26,
+      "4": 53.26
+    },
+    "actual_time_by_leg_s": {
+      "0": 9.88,
+      "1": 7.58,
+      "2": 27.78,
+      "3": 8.0,
+      "4": 31.84
+    },
+    "min_clearance_m": 0.05437652100564741,
+    "simultaneous_support": 0.9943347437705689,
+    "total_caution_s": 24.580000000000002,
+    "total_hold_s": 0.1,
+    "longest_A5_positive_hold_s": 0.0,
+    "bypass_s": 2.9,
+    "p4_public_legal": 8,
+    "p4_actuated": 0,
+    "sample_at_s": 85.08,
+    "leg_at_sample": 4,
+    "distance_to_p5_at_sample_m": 0.047528929063372194,
+    "distance_to_active_point_at_sample_m": 0.047528929063372194,
+    "safety_tracking_over_s": 0.0,
+    "guard_seconds_by_leg": {
+      "0": {
+        "stale_cloud": 0.1,
+        "caution_entry": 8.76
+      },
+      "1": {
+        "caution_partial_observation": 7.58
+      },
+      "2": {
+        "caution_partial_observation": 3.02,
+        "clear": 23.08
+      },
+      "3": {
+        "clear": 4.66,
+        "obstacle_bypass": 2.9
+      },
+      "4": {
+        "clear": 24.42,
+        "caution_partial_observation": 5.22
+      }
+    },
+    "unknown_seconds_by_leg_and_layer": {
+      "('0', 'support hull')": 2.5,
+      "('0', 'support')": 6.26,
+      "('1', 'support')": 7.58,
+      "('2', 'support')": 3.02,
+      "('4', 'hull')": 5.22
+    },
+    "prior_public_leg_enter_s": {
+      "0": 0.0,
+      "1": 10.02,
+      "2": 17.04,
+      "3": 48.3,
+      "4": 65.06
+    },
+    "prior_caution_s": 56.0,
+    "prior_hold_s": 0.12,
+    "H16_final_phase": "idle",
+    "owner_at_end": false,
+    "centered_at_end": true,
+    "final_request": 0,
+    "final_angles_before_rad": [
+      9.8944353998043e-05,
+      0.00011293725229145,
+      0.00037189300337381,
+      -0.00034674707612847
+    ]
+  },
+  {
+    "seed": 381002,
+    "layout": "diagonal",
+    "result": "early_finish",
+    "elapsed_s": 110.24,
+    "qualified": false,
+    "p5_exit": "centered_and_released",
+    "p5_true_error_m": 0.03108897233520287,
+    "final_public_truth_error_m": 0.017105244184354457,
+    "pose_error_peak_m": 0.034734437047637144,
+    "first_true_p5_30mm_s": null,
+    "public_leg_enter_s": {
+      "0": 0.0,
+      "1": 9.62,
+      "2": 16.76,
+      "3": 44.56,
+      "4": 75.56
+    },
+    "actual_time_by_leg_s": {
+      "0": 9.6,
+      "1": 7.14,
+      "2": 27.8,
+      "3": 31.0,
+      "4": 34.7
+    },
+    "min_clearance_m": 0.055281621445971846,
+    "simultaneous_support": 0.9958091436865022,
+    "total_caution_s": 27.22,
+    "total_hold_s": 0.02,
+    "longest_A5_positive_hold_s": 0.0,
+    "bypass_s": 22.580000000000002,
+    "p4_public_legal": 22,
+    "p4_actuated": 0,
+    "sample_at_s": 95,
+    "leg_at_sample": 4,
+    "distance_to_p5_at_sample_m": 1.0023486130765717,
+    "distance_to_active_point_at_sample_m": 1.0023486130765717,
+    "safety_tracking_over_s": 0.0,
+    "guard_seconds_by_leg": {
+      "0": {
+        "stale_cloud": 0.02,
+        "caution_entry": 9.04
+      },
+      "1": {
+        "caution_partial_observation": 7.14
+      },
+      "2": {
+        "caution_partial_observation": 3.04,
+        "clear": 23.08
+      },
+      "3": {
+        "clear": 5.52,
+        "obstacle_bypass": 22.58,
+        "caution_partial_observation": 2.06
+      },
+      "4": {
+        "clear": 26.12,
+        "caution_partial_observation": 5.94
+      }
+    },
+    "unknown_seconds_by_leg_and_layer": {
+      "('0', 'support hull')": 2.8,
+      "('0', 'support')": 6.24,
+      "('1', 'support')": 7.14,
+      "('2', 'support')": 3.04,
+      "('3', 'hull')": 2.06,
+      "('4', 'hull')": 5.94
+    },
+    "prior_public_leg_enter_s": {
+      "0": 0.0,
+      "1": 10.6,
+      "2": 18.42,
+      "3": 52.12,
+      "4": 64.46
+    },
+    "prior_caution_s": 40.22,
+    "prior_hold_s": 0.16,
+    "H16_final_phase": "idle",
+    "owner_at_end": false,
+    "centered_at_end": true,
+    "final_request": 5,
+    "final_angles_before_rad": [
+      -3.7645605127645e-05,
+      -6.2111884026272e-05,
+      -0.00044241265469847,
+      0.00043241370133251
+    ]
+  },
+  {
+    "seed": 381003,
+    "layout": "parallel",
+    "result": "early_finish",
+    "elapsed_s": 85.52,
+    "qualified": false,
+    "p5_exit": "centered_and_released",
+    "p5_true_error_m": 0.03281346718748536,
+    "final_public_truth_error_m": 0.009278390815253059,
+    "pose_error_peak_m": 0.031744076084893894,
+    "first_true_p5_30mm_s": null,
+    "public_leg_enter_s": {
+      "0": 0.0,
+      "1": 10.82,
+      "2": 18.46,
+      "3": 45.42,
+      "4": 52.66
+    },
+    "actual_time_by_leg_s": {
+      "0": 10.8,
+      "1": 7.64,
+      "2": 26.96,
+      "3": 7.24,
+      "4": 32.88
+    },
+    "min_clearance_m": 0.10639051928805277,
+    "simultaneous_support": 0.9940130963517306,
+    "total_caution_s": 26.7,
+    "total_hold_s": 0.02,
+    "longest_A5_positive_hold_s": 0.0,
+    "bypass_s": 0.0,
+    "p4_public_legal": 7,
+    "p4_actuated": 0,
+    "sample_at_s": 85.52,
+    "leg_at_sample": 4,
+    "distance_to_p5_at_sample_m": 0.03281346718748536,
+    "distance_to_active_point_at_sample_m": 0.03281346718748536,
+    "safety_tracking_over_s": 0.0,
+    "guard_seconds_by_leg": {
+      "0": {
+        "stale_cloud": 0.02,
+        "caution_entry": 9.64
+      },
+      "1": {
+        "caution_partial_observation": 7.64
+      },
+      "2": {
+        "caution_partial_observation": 3.2,
+        "clear": 22.9
+      },
+      "3": {
+        "clear": 6.8
+      },
+      "4": {
+        "clear": 24.88,
+        "caution_partial_observation": 6.22
+      }
+    },
+    "unknown_seconds_by_leg_and_layer": {
+      "('0', 'support hull')": 3.0,
+      "('0', 'support')": 6.64,
+      "('1', 'support')": 7.64,
+      "('2', 'support')": 3.2,
+      "('4', 'hull')": 6.22
+    },
+    "prior_public_leg_enter_s": {
+      "0": 0.0,
+      "1": 10.8,
+      "2": 18.26,
+      "3": 49.16,
+      "4": 82.0
+    },
+    "prior_caution_s": 49.28,
+    "prior_hold_s": 14.66,
+    "H16_final_phase": "idle",
+    "owner_at_end": false,
+    "centered_at_end": true,
+    "final_request": 1,
+    "final_angles_before_rad": [
+      0.026571764833106,
+      0.026313221810566,
+      0.026238513032441,
+      0.026519416858235
+    ]
+  }
+]

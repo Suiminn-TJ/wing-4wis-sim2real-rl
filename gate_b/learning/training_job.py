@@ -85,7 +85,9 @@ def assignments(seed,method,protocol):
     for stage,count,mix in phases:
         for pos in range(count):
             i=len(specs)
-            rng=np.random.default_rng(np.random.SeedSequence([seed,1 if method=="b5" else 2,i]))
+            entropy=[seed,1 if method=="b5" else 2,i]
+            if "training_scene_namespace" in protocol:entropy.insert(0,protocol["training_scene_namespace"])
+            rng=np.random.default_rng(np.random.SeedSequence(entropy))
             scene=int(rng.integers(1,2**31-1))
             while scene in excluded:
                 scene=int(rng.integers(1,2**31-1))
@@ -109,11 +111,20 @@ def warm_artifact(job):
     meta=read(path/"training.json")
     reg=read(path/"registration.json")
     expected="primary" if job["variant"]=="no-warmstart" else job["variant"]
+    if job.get("focus_root"):
+        from .focus_protocol import bound, safe_output
+        focus=Path(job["focus_root"])
+        protocol,_=bound(focus)
+        safe_output(focus,path)
+        if reg.get("focus_root")!=str(focus) or reg["protocol_sha256"]!=sha(focus/"focus-protocol.json"):
+            raise ValueError("B5 warm-start does not belong to this focused batch")
+    else:
+        protocol=read(PROTOCOL) if job["source"]=="gazebo" else None
     matching=("seed","angle","calibration_sha256","release_sha256","protocol_sha256","expert_loader","source")
     if (any(reg[k]!=job[k] for k in matching) or reg["method"]!="b5" or reg["variant"]!=expected
             or reg.get("calibration_fit_sha256")!=job.get("calibration_fit_sha256")
             or meta["episodes"]!=list(range(reg["quota"]))
-            or (job["source"]=="gazebo" and reg["quota"]!=len(assignments(job["seed"],"b5",read(PROTOCOL))))
+            or (job["source"]=="gazebo" and reg["quota"]!=len(assignments(job["seed"],"b5",protocol)))
             or meta["registration_sha256"]!=sha(path/"registration.json")
             or meta["ledger_sha256"]!=sha(path/"episodes.jsonl")
             or meta["artifacts"]["dagger"]["zip_sha256"]!=sha(path/"dagger.zip")

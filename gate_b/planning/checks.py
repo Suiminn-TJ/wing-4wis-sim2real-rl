@@ -51,7 +51,9 @@ def parity():
     plant=ast.parse((ROOT/"gate_b/plant.py").read_text())
     fn=next(v for v in plant.body if isinstance(v,ast.FunctionDef) and v.name=="primitives")
     tree=ast.Module(body=[fn],type_ignores=[])
-    ns=dict(math=math,MODE=(1,2,3,4,4,5,None),HIGH_GEAR=2,wrap=wrap,
+    from gate_b.onboard_pose import capture_geometry, primitive_velocity
+    ns=dict(math=math,primitive_velocity=primitive_velocity,capture_geometry=capture_geometry,
+            MODE=(1,2,3,4,4,5,None),HIGH_GEAR=2,wrap=wrap,
             limit=lambda x,limit:max(-limit,min(limit,x)))
     exec(compile(tree,"public-primitives","exec"),ns)
     path=ROOT/"vendor/h16/chassis_tools/h16/input.py"
@@ -66,7 +68,8 @@ def parity():
         angle=rng.uniform(-math.pi,math.pi)
         x[30:32]=x[38:40]=(math.sin(angle),math.cos(angle))
         dx,dy,yaw=goal(x)
-        source=dict(phase=int(x[27]),p1=(dx,dy,yaw),lookahead=(dx,dy,0.,0.),heading_rad=yaw,mode=5,pivot=(0,0))
+        source=dict(phase=int(x[27]),p1=(dx,dy,yaw,bool(x[32]>.5),0.),
+                    lookahead=(dx,dy,float(x[36])*8,float(x[37])*8),heading_rad=yaw,mode=5,pivot=(0,0))
         for a in range(7):
             pivot=(1,-1) if a in (3,4) else (0,0)
             expected=units.reference(ns["primitives"](a,source,pivot,units))

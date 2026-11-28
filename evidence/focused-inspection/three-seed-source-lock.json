@@ -1,0 +1,22 @@
+{
+  "parent": "e89fa23e2371359bd95d881ea7d7fc92317b8024",
+  "source_sha256": {
+    "gate_b/scan.py": "a4a33e4b0c69d2944154f28c7c0ae40ffece63bb5d6abb7ab422dce7bde3ebbf",
+    "gate_b/motion_guard.py": "c558cce7533f143a6aa2e6caa65dd956c018c8629f49d6d3079735048c199591",
+    "gate_b/plant.py": "82c7836856d4db21eb8f34472d6fd912d811ffeba6414a4789219d05baf2c632",
+    "gate_b/onboard_pose.py": "86749e128cd62b4892cd24a6dba514e4a758ad39d1b26ec61a333ff2e39fab67",
+    "gate_b/planning/model.py": "e7189d2036cbd5d58b24285cc71fc398e8c83d989036c773703c9642ef9f6b5e",
+    "gate_b/planning/policy.py": "26abdf63b40f33973f71db1993ced4a7a48a95c4a5d7ed5b37fee109a003d3c1",
+    "gate_b/tournament_eval/repair_check.py": "63c50b737b7800bc837f4cc8e38b6cae2ce90599e919ef65aa13c2fd8c598e1d",
+    "evidence/tournament/physics-manifest.json": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+    "evidence/focused-inspection/development-b4/model.json": "0095de8377e8417771c6dea7fc9b7d20d974d4e05be9acbf2d302ae769981ec0"
+  },
+  "seeds": [
+    381001,
+    381002,
+    381003
+  ],
+  "pass_condition": "all three native successes with H16 centered and released, true P5 <=30mm/3deg, elapsed <95s",
+  "upstream": "5d324254",
+  "slots": 3
+}

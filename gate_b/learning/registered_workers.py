@@ -20,10 +20,11 @@ def resolve(symbol):
 
 
 class TrainingSlot(gym.Env):
-    def __init__(self,slot,out,variant,calibration,expert_loader,factory="gate_b.worker:make_env",*,calibration_sha=None):
+    def __init__(self,slot,out,variant,calibration,expert_loader,factory="gate_b.worker:make_env",*,calibration_sha=None,audit_demo=False):
         self.slot, self.out, self.variant = slot, Path(out), variant
         self.calibration, self.expert_loader, self.factory = calibration, expert_loader, factory
         self.calibration_sha = calibration_sha or sha(calibration)
+        self.audit_demo = audit_demo
         self.env = self.expert = self.model = self.cached_sha = None
         self.action_space = gym.spaces.Discrete(7)
         self.observation_space = gym.spaces.Dict({k:gym.spaces.Box(-1,1,(n,),dtype=np.float32)
@@ -138,6 +139,8 @@ class TrainingSlot(gym.Env):
                          hard_mask=hard.tolist(),action=action,label=label,teacher=bool(guided),executed_action=expected)
                 if native:
                     old=env.packet
+                    if self.audit_demo and spec["id"]<3 and spec["stage"]=="bc":
+                        req["pivot_options"]=old["pivot_options"]
                     req.update(time=old["public"]["t"],collected_p1=env.collected_p1,
                                potential=potential(old["score"]["remaining_m"],old["score"]["heading_error_rad"]))
                 append(journal,req)
@@ -145,7 +148,9 @@ class TrainingSlot(gym.Env):
                 reason=info["reason"]
                 if trunc or term != (reason is not None) or info["executed_action"]!=expected:
                     raise ValueError("truncation, terminal or physical shield disagreement")
-                append(journal,dict(kind="response",reward=float(reward),tau_s=float(info["tau_s"]),
+                detail=({"actual_pivot":env.packet["public"]["pivot"]} if self.audit_demo and native
+                        and spec["id"]<3 and spec["stage"]=="bc" else {})
+                append(journal,dict(**detail,kind="response",reward=float(reward),tau_s=float(info["tau_s"]),
                                     reason=reason,physics=info.get("physics",{}),executed_action=expected,
                                     shield_intervention=bool(info["shield_intervention"]),
                                     reward_terms=info.get("reward_terms",{})))

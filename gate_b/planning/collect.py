@@ -23,15 +23,31 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def specification(kind, seed):
-    protocol = json.loads(PROTOCOL.read_text())["training"]
+def specification(kind, seed, focus=None):
+    protocol=(focus if focus is not None else json.loads(PROTOCOL.read_text()))["training"]
     if kind == "b4":
-        if seed is not None:
+        if seed is not None or focus is not None:
             raise ValueError("B4 uses the registered common development seeds")
         return 12, 381001
     if kind != "m1" or seed not in protocol["seeds"]:
         raise ValueError("invalid registered M1 training seed")
-    return protocol["m1_episodes"], 1000000+1000*protocol["seeds"].index(seed)
+    base=focus["m1_scene_base"] if focus is not None else 1000000
+    return protocol["m1_episodes"],base+1000*protocol["seeds"].index(seed)
+
+
+def focused_inputs(root,expert,kind,seed,data,output=None):
+    if root is None:
+        return None,{}
+    from gate_b.learning.focus_protocol import bound,location
+    root=location(root)
+    if kind!="m1" or expert is None:
+        raise ValueError("focused collection and fitting require the registered M1 expert")
+    protocol,release=bound(root)
+    if (expert.resolve(strict=True)!=Path(release["model"]) or data.resolve()!=root/"m1-data"/str(seed)
+            or output is not None and output.resolve()!=root/"m1-models"/str(seed)):
+        raise ValueError("focused teacher, dataset or output differs from the registered campaign")
+    return protocol,dict(focus_protocol_sha256=digest(root/"focus-protocol.json"),
+                         focus_teacher_release_sha256=digest(root/"teacher-release.json"))
 
 
 def episode_file(root, eid):
@@ -194,8 +210,10 @@ def main():
     p.add_argument("--expert",type=Path)
     p.add_argument("--slots",type=int,default=3,choices=(1,2,3))
     p.add_argument("--slot",type=int,required=True,choices=(0,1,2))
+    p.add_argument("--focus-root",type=Path)
     a=p.parse_args()
-    n,base=specification(a.kind,a.seed)
+    focus,extra=focused_inputs(a.focus_root,a.expert,a.kind,a.seed,a.out)
+    n,base=specification(a.kind,a.seed,focus)
     if a.slot>=a.slots or (a.kind=="m1")!=(a.expert is not None):
         p.error("slot must be assigned; M1 requires exactly one frozen B4 expert")
     admission=json.loads(RELEASE.read_text())
@@ -221,7 +239,7 @@ def main():
             seed=base+eid
             layout=("parallel","diagonal")[(eid+eid//4)%2]
             identity=dict(kind=a.kind, train_seed=a.seed, episode=eid, seed=seed, angle=-30,
-                          layout=layout, expert_sha256=model_hash, release_sha256=digest(RELEASE))
+                          layout=layout, expert_sha256=model_hash, release_sha256=digest(RELEASE),**extra)
             if path.exists():
                 retrieve(path,identity)
                 continue
@@ -239,6 +257,9 @@ def main():
                     break
             if recovered:
                 continue
+            if focus is not None:
+                from gate_b.learning.focus_protocol import bound
+                bound(a.focus_root)
             attempt=attempts/uuid4().hex
             attempt.mkdir()
             append_audit(out,dict(state="started",attempt=attempt.name,slot=a.slot,wall=time.time(),**identity))

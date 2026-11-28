@@ -8,7 +8,7 @@ import tempfile
 import time
 import numpy as np
 
-from .collect import RELEASE, ROOT, digest, episode_file, retrieve, specification
+from .collect import RELEASE, ROOT, digest, episode_file, focused_inputs, retrieve, specification
 from .model import DT, FEATURES, GAMMA, PRIORS, option
 from .policy import PUBLIC_SOURCE, RUNTIME, load_expert, residual_input, sha
 
@@ -28,7 +28,7 @@ def bundle(folder,method,seed,timing=None,network=None,*,probe=False):
     if network is not None:
         shutil.copyfile(network,folder/"networks.npz")
         files["networks.npz"]=sha(folder/"networks.npz")
-    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",planner_revision=4,
+    save_json(folder/"model.json",dict(method=method,train_seed=seed,abi="public100-mask7",planner_revision=6,
         value_target="physical_reward_minus_pbrs" if method.startswith("M1") else None,
         files=files,public_source={k:sha(ROOT/k) for k in PUBLIC_SOURCE},runtime={} if method=="B3" else {k:sha(ROOT/k) for k in RUNTIME},probe=probe))
 
@@ -79,8 +79,8 @@ def receipt(file,meta):
     return matches[0]
 
 
-def prepare(kind,seed,data,expert):
-    n,base=specification(kind,seed)
+def prepare(kind,seed,data,expert,focus=None,identity=None):
+    n,base=specification(kind,seed,focus)
     if kind=="b4":
         validation=set(range(3,n,4))
     else:
@@ -92,7 +92,7 @@ def prepare(kind,seed,data,expert):
     for eid in range(n):
         file=episode_file(data,eid)
         expected=dict(kind=kind,train_seed=seed,episode=eid,seed=base+eid,angle=-30,
-            layout=("parallel","diagonal")[(eid+eid//4)%2], expert_sha256=expected_hash,release_sha256=digest(RELEASE))
+            layout=("parallel","diagonal")[(eid+eid//4)%2], expert_sha256=expected_hash,release_sha256=digest(RELEASE),**(identity or {}))
         meta,rows=retrieve(file,expected)
         if meta.get("physical_source")!="Gazebo GateBEnv full route":
             raise ValueError("formal fit requires sealed full-route Gazebo source")
@@ -243,7 +243,9 @@ def main():
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--seed",type=int)
     ap.add_argument("--expert",type=Path)
+    ap.add_argument("--focus-root",type=Path)
     a=ap.parse_args()
+    focus,identity=focused_inputs(a.focus_root,a.expert,a.kind,a.seed,a.data,a.out)
     if (a.kind=="m1")!=(a.expert is not None):
         ap.error("M1 requires a verified three-step B4 expert")
     if a.expert:
@@ -251,7 +253,7 @@ def main():
             raise ValueError("synthetic QA expert cannot produce a formal fit")
         load_expert(a.expert)
     begin=time.monotonic()
-    parts,ledger=prepare(a.kind,a.seed,a.data,a.expert)
+    parts,ledger=prepare(a.kind,a.seed,a.data,a.expert,focus,identity)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     if a.out.exists():
         raise FileExistsError(a.out)
@@ -266,7 +268,7 @@ def main():
         save_json(work/"fit.json",dict(kind=a.kind,train_seed=a.seed,release_sha256=digest(RELEASE),
                   training_expert_sha256=sha(a.expert) if a.expert else None,wall_s=time.monotonic()-begin,
                   fit_source_sha256=digest(Path(__file__)),groups=groups,episodes=ledger,report=report,
-                  model_sha256={p.parent.name:sha(p) for p in sorted(work.glob("*/model.json"))}))
+                  model_sha256={p.parent.name:sha(p) for p in sorted(work.glob("*/model.json"))},**identity))
         os.rename(work,a.out)
     finally:
         if work.exists():

@@ -1,0 +1,161 @@
+{
+  "scope": "Synthetic CPU contract with temporary mock Env and explicit mocked focus authorization local to one process. Production collector/receipt, fit, per-seed controller, fitted() verifier and read-only resident policy are unchanged. No real campaign authorization, training, physics, Gazebo, or held-out data. The two CPU networks below saw only synthetic trajectories and were deleted.",
+  "real_B4_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+  "real_B4_fit_sha256": "2a3cb38d09541829e63a5078f30e5a38ac4d334031ef2c90ac4f2f3deb8ef9c4",
+  "source_sha256": {
+    "collect": "15ca73ac2566c26e2f73eb976c5cbeb79b09a35b64c6d1497bb4fa226c3f7f2f",
+    "fit": "84d6644712639a79cede20f08ef781d9aad901c9dadf208b1eba5e7869d51779"
+  },
+  "seeds": {
+    "7321": {
+      "scene_seed_first_last": [
+        5400000,
+        5400047
+      ],
+      "unique_resets": 48,
+      "total_sealed": 48,
+      "slots": 3,
+      "per_slot_registered": 16,
+      "unexpected_resets": 0,
+      "number_of_attempts": 48,
+      "sealed_recovered_without_reset": 3,
+      "independent_splits": {
+        "train": {
+          "episodes": 36,
+          "physical_steps": 144,
+          "fitted_rows": 144,
+          "sim_s": 18.719999999999988
+        },
+        "validation": {
+          "episodes": 12,
+          "physical_steps": 48,
+          "fitted_rows": 48,
+          "sim_s": 6.239999999999998
+        }
+      },
+      "fit_source_sha256": "84d6644712639a79cede20f08ef781d9aad901c9dadf208b1eba5e7869d51779",
+      "expert_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+      "repeat_collect_preserved_episode_hashes": true,
+      "base_return_minus_shaping_verified": true,
+      "scheduled_reader_validated": true,
+      "training_expert_calls": 170,
+      "source_and_receipt_negatives": {
+        "bad_teacher": true,
+        "old_quota_data": true,
+        "changed_episode_refused": true
+      },
+      "artifacts": {
+        "M1": {
+          "archive_sha256": "e4770c418020e06f506b3c160e1ee6f0dcc462f82aa5d15d116e1dd8984e340b",
+          "weights_sha256": "155776099b1baf0ceea6c4565700dd914152ec3ea48a2c1b00de59d19004a2f9",
+          "bundle_sha256": "dc14e7d20dd1615753f9bb51db693e5a48f04d9587c81b5e2793fb8f9fdf76df",
+          "jail_action": 1,
+          "abi_refusals": {
+            "critic": true,
+            "score": true,
+            "odom": true,
+            "dynamic_tf": true,
+            "leaf_score": true,
+            "seed": true,
+            "layout": true,
+            "route_angle": true,
+            "empty_mask": true
+          }
+        },
+        "M1-no-residual": {
+          "archive_sha256": "1321dfa3fe39d3534c0ba00f73d4fef05ac6c614a1545f21e78ca672044ba347",
+          "weights_sha256": "155776099b1baf0ceea6c4565700dd914152ec3ea48a2c1b00de59d19004a2f9",
+          "bundle_sha256": "58d837db9ac1bf6b462af03b5671df7fd623069bf8da9d36dfb1e2803b0db2d4",
+          "jail_action": 1,
+          "abi_refusals": {
+            "critic": true,
+            "score": true,
+            "odom": true,
+            "dynamic_tf": true,
+            "leaf_score": true,
+            "seed": true,
+            "layout": true,
+            "route_angle": true,
+            "empty_mask": true
+          }
+        }
+      }
+    },
+    "9413": {
+      "scene_seed_first_last": [
+        5401000,
+        5401047
+      ],
+      "unique_resets": 48,
+      "total_sealed": 48,
+      "slots": 3,
+      "per_slot_registered": 16,
+      "unexpected_resets": 0,
+      "number_of_attempts": 48,
+      "sealed_recovered_without_reset": 3,
+      "independent_splits": {
+        "train": {
+          "episodes": 36,
+          "physical_steps": 144,
+          "fitted_rows": 144,
+          "sim_s": 18.719999999999988
+        },
+        "validation": {
+          "episodes": 12,
+          "physical_steps": 48,
+          "fitted_rows": 48,
+          "sim_s": 6.239999999999998
+        }
+      },
+      "fit_source_sha256": "84d6644712639a79cede20f08ef781d9aad901c9dadf208b1eba5e7869d51779",
+      "expert_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+      "repeat_collect_preserved_episode_hashes": true,
+      "base_return_minus_shaping_verified": true,
+      "scheduled_reader_validated": true,
+      "training_expert_calls": 177,
+      "source_and_receipt_negatives": {
+        "bad_teacher": true,
+        "old_quota_data": true,
+        "changed_episode_refused": true
+      },
+      "artifacts": {
+        "M1": {
+          "archive_sha256": "7ce9b54500e49074fcc8f832fda4fa7074c9eee1bdd9e575dbef308128019384",
+          "weights_sha256": "fbb3d722cfb2efd426090c716579808951747b1ed3a2c805d127636b84190dfd",
+          "bundle_sha256": "edee07618d7535970c645d31838514a5555ae48bd5c77db7f67b3478e812920c",
+          "jail_action": 5,
+          "abi_refusals": {
+            "critic": true,
+            "score": true,
+            "odom": true,
+            "dynamic_tf": true,
+            "leaf_score": true,
+            "seed": true,
+            "layout": true,
+            "route_angle": true,
+            "empty_mask": true
+          }
+        },
+        "M1-no-residual": {
+          "archive_sha256": "15abffcbca5634027c16a7f45fe5ff5e87eb3288b01da68a789c0d390e35d7a9",
+          "weights_sha256": "fbb3d722cfb2efd426090c716579808951747b1ed3a2c805d127636b84190dfd",
+          "bundle_sha256": "714da77fb0433c16910367c4cc588e21f3f8f411d2e7a73a888c962b8a9905db",
+          "jail_action": 0,
+          "abi_refusals": {
+            "critic": true,
+            "score": true,
+            "odom": true,
+            "dynamic_tf": true,
+            "leaf_score": true,
+            "seed": true,
+            "layout": true,
+            "route_angle": true,
+            "empty_mask": true
+          }
+        }
+      }
+    }
+  },
+  "temporary_resources_cleaned": true,
+  "physical_episode_count": 0
+}

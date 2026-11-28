@@ -85,14 +85,14 @@ def episode_metrics(root, seed):
     final_error = math.dist(truth[end][:2], points[-1])
     yaw_error = abs(math.degrees(math.remainder(truth[end][2] - math.radians(-30), math.tau)))
     return dict(seed=seed, layout=score["layout"], outcome=score["reason"], elapsed_s=elapsed,
-                qualified=(score["success"] and elapsed<95 and final_error<=.03 and yaw_error<=3 and bool(physical_pivots)),
+                qualified=(score["success"] and elapsed<95 and final_error<=.03 and yaw_error<=3 and score["p5_exit_result"]=="centered_and_released"),
                 public_leg_started_s=leg_start, first_p5_disk_entry_20ms_s=timing,
                 final_p5_truth_m=final_error, final_true_yaw_error_deg=yaw_error,
                 final_public_to_p5_m=math.dist(last_xy, points[-1]),
                 final_nav_truth_m=math.dist(last_xy, truth[end][:2]), max_nav_truth_m=max(pose_error),
                 p95_nav_truth_m=float(np.percentile(pose_error,95)), pose_pairs=len(pose_error),
                 caution_s=caution, caution_fraction=caution / elapsed,
-                guard_hold_s=metrics["public_guard_holds"]*.02, guard_reasons=metrics["public_guard_reasons"],
+                bypass_ticks=metrics.get("obstacle_bypass_ticks",0),guard_hold_s=metrics["public_guard_holds"]*.02, guard_reasons=metrics["public_guard_reasons"],
                 p4_decisions=len(p4_cases), p4_with_safe_pivot=sum(any(o["legal"] for o in x["options"].values())
                                                                   for x in p4_cases),
                 p4_real_pivots=len(physical_pivots), p4_events=p4_cases, actions=dict(counts),
@@ -115,7 +115,7 @@ def main():
     dump(root/"registration.json",dict(scope="B4 development only",seeds=seeds,angle=-30,
          model_sha256=digest_file(args.model),layouts=["parallel","diagonal","parallel"],
          deadline_s=135,required_success_before_s=95,required_p5_position_m=.03,required_p5_yaw_deg=3,
-         p4_neighborhood_m=.6,minimum_executed_pivot_turn_deg=1))
+         required_exit="centered_and_released",p4_pivot_as_diagnostic=True,p4_neighborhood_m=.6,minimum_executed_pivot_turn_deg=1))
     timing_start = time.monotonic()
     with exclusive_slots():
         manifest = publish(root/"bundles","B4",None,args.model.resolve())

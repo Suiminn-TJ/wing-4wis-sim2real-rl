@@ -1,0 +1,171 @@
+{
+  "scope": "CPU public kinematic and SDK-allocation checks only. No tyre dynamics, sensors, H16 timing or actual business episodes; aggregate angles describe instantaneous allocated targets.",
+  "model_sha256": "0095de8377e8417771c6dea7fc9b7d20d974d4e05be9acbf2d302ae769981ec0",
+  "references_deg": {
+    "-30": [
+      [
+        -30.0,
+        -30.0
+      ],
+      [
+        -30.0,
+        -30.0
+      ],
+      [
+        -30.0,
+        -30.0
+      ],
+      [
+        -30.0,
+        -30.0
+      ],
+      [
+        -30.0,
+        -30.0
+      ]
+    ],
+    "-40": [
+      [
+        -30.0,
+        -30.0
+      ],
+      [
+        -40.0,
+        -40.0
+      ],
+      [
+        -40.0,
+        -40.0
+      ],
+      [
+        -40.0,
+        -40.0
+      ],
+      [
+        -40.0,
+        -40.0
+      ]
+    ]
+  },
+  "ordinary_actuator_control": {
+    "n": 96,
+    "all_captured": true,
+    "max_elapsed_s": 5.24,
+    "max_public_capture_distance_m": 0.02999884059042905,
+    "max_last_nonzero_allocated_steering_deg": 0.0,
+    "conditions": "24 evenly spaced approach rays, initial distance .25m, mode2 error 0\u00b0, mode5 errors -12/0/12\u00b0, 20ms ideal body motion"
+  },
+  "planner_model_rollouts": [
+    {
+      "bearing_deg": 0,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.02968362160027027,
+      "final_yaw_error_deg": 0.0
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.029566505062949354,
+      "final_yaw_error_deg": 0.0
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": 3,
+      "model_terminal_exit": false,
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_xy_error_m": 0.2500000020741938,
+      "final_yaw_error_deg": 3.000000013495513
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": -6,
+      "model_terminal_exit": false,
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "final_xy_error_m": 0.25000000564698194,
+      "final_yaw_error_deg": -3.000000013495513
+    },
+    {
+      "bearing_deg": 90,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.02984835596156948,
+      "final_yaw_error_deg": 0.0
+    }
+  ],
+  "roundoff_boundary": "Exactly three degrees stored as float32 sine/cosine is 3.0000000135deg on reconstruction. Two fully analytic previews repeat the center-rotation label without progress. New code was not applied. Check only actual time-indexed physical decisions for occurrence."
+}

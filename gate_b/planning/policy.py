@@ -8,7 +8,7 @@ import os
 import numpy as np
 
 from ..native import ROOT
-from ..onboard_pose import ROUTE_FINAL_TURN_RAD, terminal_fraction
+from ..onboard_pose import DOCK_RADIUS_M, LINE_LATERAL_M, LINE_YAW, RUN_IN_M
 from .fsm import Hysteresis, goal, inputs
 from .model import DT, FEATURES, GAMMA, PublicHorizon, estimate_time, one_option, option, ordinary_scale, project, reference, servo_time, tuning
 
@@ -40,14 +40,17 @@ def local_cost(x, timing, horizon):
     yaw=scale*.30
     dock=horizon.phase==0 or horizon.final
     d=math.hypot(dx,dy)
-    tolerance=(.014 if horizon.phase==0 else .017) if dock else .030
     yaw_band=math.radians(1.5 if horizon.phase==0 else 3.)
-    in_dwell=(dock and d<=.030 and abs(e)<=yaw_band and x[19]>.5
-              and (horizon.phase!=0 or x[32]>.5))
-    # When already stationary inside the acceptance disk a fresh hold can start.
-    # Otherwise the reference omni controller works toward its inner stop band.
-    move=0. if in_dwell else servo_time(d,tolerance,speed,.85)
+    move=servo_time(d,horizon.capture_m,speed,.85)
     turn=servo_time(abs(e),yaw_band,yaw,1.6)
+    if horizon.final and horizon.capture_m<d<=DOCK_RADIUS_M:
+        if abs(dy)>LINE_LATERAL_M or abs(e)>LINE_YAW:
+            # The finishing primitive first removes lateral/pointing error,
+            # then covers the reserved final longitudinal approach.
+            reserve=min(RUN_IN_M,math.sqrt(max(0.,DOCK_RADIUS_M**2-dy*dy)))
+            align=max(servo_time(abs(dy),LINE_LATERAL_M,speed,.85),
+                      servo_time(abs(e),LINE_YAW,yaw,1.6))
+            move=max(move,align+servo_time(reserve,horizon.capture_m,speed,.85))
     # Roll out the public omni finishing policy at the leaf. Delaying movement
     # in repeated instant options must not erase the unavoidable steering/setup.
     finish=one_option(x,5,(0,0))
@@ -56,19 +59,11 @@ def local_cost(x, timing, horizon):
     unpaid_dwell=.5*timing[6] if dock else 0.
     unpaid_exit=0.
     if horizon.final:
-        if d<=.030 and abs(e)<=yaw_band:
+        if d<=horizon.capture_m and abs(e)<=yaw_band:
             angle=float(np.max(np.abs(x[:4])))*math.radians(100)
-        elif d<=.030:
-            # Only heading remains. The Mode 5 finishing command is a centre
-            # turn and must slew its wheels before the terminal zero command.
-            angle=math.atan2(tuning()[2],tuning()[3])
         else:
-            # Predict the finishing omni translation in the terminal probe
-            # frame. This cannot be inferred from the *current* wheel angles.
-            final_err=e+ROUTE_FINAL_TURN_RAD*(1.-terminal_fraction(d,ROUTE_FINAL_TURN_RAD))
-            bearing=math.atan2(dy,dx)-final_err
-            angle=abs(math.atan2(math.sin(bearing),math.cos(bearing)))
-            angle=min(angle,math.pi-angle)
+            # The public terminal approach ends on the body longitudinal axis.
+            angle=0.
         travel=max(0.,angle-math.radians(1))
         unpaid_exit=(.4+travel/.5)*timing[7]
     return horizon.tail_s+time_to_capture+setup*min(1.,time_to_capture/.2)+unpaid_dwell+unpaid_exit
@@ -109,7 +104,7 @@ class Planner:
                 # hands control back. Do not spend search levels repeating it
                 # when a translation toward the outstanding point is legal.
                 dx,dy,err=goal(parent)
-                heading_done=(abs(err)<math.radians(3) and math.hypot(dx,dy)>.030
+                heading_done=(abs(err)<math.radians(3) and math.hypot(dx,dy)>root.capture_m
                               and any(legal[a] for a in (0,1,5)))
                 for a in np.flatnonzero(legal):
                     a=int(a)
@@ -121,6 +116,11 @@ class Planner:
                         lower=min(q.remaining,max(DT,q.physical[[0,3,6,7]].sum()))
                         tau=float(np.clip(tau+small_net(self.network,"residual",residual_input(parent,a)),lower,q.remaining))
                     nxt,m1=project(parent,legal,q,tau)
+                    if (root.phase and a==0 and (legal[1] or legal[5]) and
+                            abs(goal(nxt)[2])>max(math.radians(3),abs(err))+.0001):
+                        # A lateral route is traversable without turning the probe.
+                        # Keep the Mode 1 shim only when it preserves/corrects pointing.
+                        continue
                     disc=GAMMA**tau if self.network is not None else 1.
                     waypoint=root.crossed(nxt)
                     timed_out=q.remaining<=tau+1.e-8

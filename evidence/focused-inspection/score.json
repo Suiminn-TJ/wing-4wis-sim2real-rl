@@ -1,0 +1,2533 @@
+{
+  "passed": false,
+  "development_only": true,
+  "cases": [
+    {
+      "seed": 381001,
+      "layout": "parallel",
+      "outcome": "early_finish",
+      "elapsed_s": 85.08,
+      "qualified": false,
+      "public_leg_started_s": {
+        "0": 0.0,
+        "1": 9.9,
+        "2": 17.48,
+        "3": 45.26,
+        "4": 53.26
+      },
+      "first_p5_disk_entry_20ms_s": {
+        "200mm": 78.24,
+        "30mm": null
+      },
+      "final_p5_truth_m": 0.047528929063372194,
+      "final_true_yaw_error_deg": 0.31823075189707445,
+      "final_public_to_p5_m": 0.02978071924423228,
+      "final_nav_truth_m": 0.022388213160381056,
+      "max_nav_truth_m": 0.037893208069836655,
+      "p95_nav_truth_m": 0.03619709650820557,
+      "pose_pairs": 4255,
+      "caution_s": 24.580000000000002,
+      "caution_fraction": 0.2889045604137283,
+      "bypass_ticks": 145,
+      "guard_hold_s": 0.1,
+      "guard_reasons": {
+        "stale_cloud": 5
+      },
+      "p4_decisions": 8,
+      "p4_with_safe_pivot": 8,
+      "p4_real_pivots": 0,
+      "p4_events": [
+        {
+          "relative_s": 48.24,
+          "leg": 3,
+          "requested": 6,
+          "executed": 6,
+          "signed_body_turn_deg": 0.08007887327866947,
+          "active_s": 0.44000000000000483,
+          "stop": "settled",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.044060275894493,
+            -0.044183702238627,
+            -0.042526210473875,
+            -0.042575243658078
+          ],
+          "angles_after_rad": [
+            -0.044115553883835,
+            -0.044140526895832,
+            -0.042529348841679,
+            -0.042578628965388
+          ],
+          "heading_request_deg": -0.03326280669046208,
+          "sector_m": [
+            0.42343147099018097,
+            1.0634314268827438,
+            0.943431481719017,
+            0.6234314665198326,
+            0.7434314489364624,
+            2.543431520462036,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 48.68,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.18300615751155563,
+          "active_s": 1.3399999999999963,
+          "stop": "corner_window",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.044115553883835,
+            -0.044140526895832,
+            -0.042529348841679,
+            -0.042578628965388
+          ],
+          "angles_after_rad": [
+            -0.040141650975527,
+            -0.039900061675649,
+            -0.043203717826612,
+            -0.043088085334141
+          ],
+          "heading_request_deg": -0.1063032250349955,
+          "sector_m": [
+            0.38343146443367004,
+            1.0634314268827438,
+            1.023431420326233,
+            0.6234314665198326,
+            0.7834314554929733,
+            2.543431520462036,
+            0.6634314358234406,
+            0.3434314578771591
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 50.02,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.2012416852571817,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.040141650975527,
+            -0.039900061675649,
+            -0.043203717826612,
+            -0.043088085334141
+          ],
+          "angles_after_rad": [
+            0.87530307159005,
+            0.87130707927259,
+            0.87540855893246,
+            0.87266674466524
+          ],
+          "heading_request_deg": 0.07217144507080869,
+          "sector_m": [
+            0.22343145683407784,
+            0.1834314502775669,
+            1.2234314531087875,
+            0.983431488275528,
+            0.983431488275528,
+            2.5034314393997192,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 51.52,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 2.390098599008386,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            0.87530307159005,
+            0.87130707927259,
+            0.87540855893246,
+            0.87266674466524
+          ],
+          "angles_after_rad": [
+            -0.84356670186245,
+            -0.84356750821599,
+            -0.84361063496042,
+            -0.84357875411285
+          ],
+          "heading_request_deg": -0.17885880177978758,
+          "sector_m": [
+            0.3034314513206482,
+            0.06343145854771137,
+            1.2234314531087875,
+            1.1034314334392548,
+            1.2634314596652985,
+            2.543431520462036,
+            0.5434314534068108,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.08444824839339439
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.08478233827070218
+            }
+          }
+        },
+        {
+          "relative_s": 53.02,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.00150573308560321,
+          "active_s": 0.21999999999999886,
+          "stop": "waypoint",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.84356670186245,
+            -0.84356750821599,
+            -0.84361063496042,
+            -0.84357875411285
+          ],
+          "angles_after_rad": [
+            -0.84359788958148,
+            -0.84361742460678,
+            -0.84357360896858,
+            -0.84360024785372
+          ],
+          "heading_request_deg": -2.5653563895194624,
+          "sector_m": [
+            0.02343145664781332,
+            0.0,
+            1.2234314531087875,
+            1.1034314334392548,
+            1.3434314727783203,
+            2.103431522846222,
+            0.5034314468502998,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.013579476361542369
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.018860037566888987
+            }
+          }
+        },
+        {
+          "relative_s": 53.24,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.5879944995062356,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.84359788958148,
+            -0.84361742460678,
+            -0.84357360896858,
+            -0.84360024785372
+          ],
+          "angles_after_rad": [
+            1.1795031539756,
+            1.1195067472977,
+            1.1398172780618,
+            1.075742329837
+          ],
+          "heading_request_deg": -2.5664029276310822,
+          "sector_m": [
+            0.10343145579099655,
+            0.0,
+            1.2234314531087875,
+            1.1034314334392548,
+            1.3434314727783203,
+            2.063431441783905,
+            0.5434314534068108,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.009952924112738142
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.014167302345686238
+            }
+          }
+        },
+        {
+          "relative_s": 54.74,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -1.8236301238652173,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1795031539756,
+            1.1195067472977,
+            1.1398172780618,
+            1.075742329837
+          ],
+          "angles_after_rad": [
+            1.1665877678924,
+            1.1611543027271,
+            1.1632214209929,
+            1.1577986662036
+          ],
+          "heading_request_deg": -2.005534076638938,
+          "sector_m": [
+            0.3434314578771591,
+            0.02343145664781332,
+            1.2634314596652985,
+            1.1434314399957657,
+            1.3434314727783203,
+            2.063431441783905,
+            0.5434314534068108,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.04950989399766422
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.05108004690357084
+            }
+          }
+        },
+        {
+          "relative_s": 56.24,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.12025180908425666,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1665877678924,
+            1.1611543027271,
+            1.1632214209929,
+            1.1577986662036
+          ],
+          "angles_after_rad": [
+            1.1658222653481,
+            1.1636639475978,
+            1.1644989395288,
+            1.1623389334305
+          ],
+          "heading_request_deg": -0.17441937117642867,
+          "sector_m": [
+            0.26343146339058876,
+            0.3034314513206482,
+            1.543431431055069,
+            1.2634314596652985,
+            1.3834314048290253,
+            2.5034314393997192,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        }
+      ],
+      "actions": {
+        "5": 61,
+        "6": 8,
+        "0": 2
+      },
+      "contact_fraction": 0.9943347437705689,
+      "minimum_clearance_m": 0.05437652100564741,
+      "p5_exit": "centered_and_released",
+      "steering_excess_s": 0.0,
+      "source_sha256": {
+        "attempts/381001/attempt-01/case.json": "9a77595b3564211986510a42090d0ed3a6218f230367117133cd1ba3d1d210cd",
+        "attempts/381001/attempt-01/episode.json": "96b618f1299122ccfb0252d8c9be2781055b4e07a1416104cd95315e3748dbcd",
+        "attempts/381001/attempt-01/decisions.jsonl": "aca5523a8ceb74a5d62fda733422f2f6f0ba7d7e6b056fbe4b1a3765fcf1d402",
+        "attempts/381001/attempt-01/native-window.json": "d7647f8e5b50665053929659b73ad8c5b7a850a4ddfba445aa5081b422358069",
+        "attempts/381001/attempt-01/engine-0-108996dcf9094357b3e2934997b4ba92/public-pose.csv": "317e1853882f28d66466f326c37b9c0efa5351d11632559a7236e367c56b7feb",
+        "attempts/381001/attempt-01/engine-0-108996dcf9094357b3e2934997b4ba92/public-guard.csv": "3741e7687f65752ce21fcb78c4e34023025b8239b1e7b3b631fff0c0ddb1eec8",
+        "attempts/381001/attempt-01/engine-0-108996dcf9094357b3e2934997b4ba92/contacts.csv.gz": "48d2b8891bc8ad522d77064c9440b0638400e261bc88dbe98c80484ce6ed821e",
+        "attempts/381001/attempt-01/engine-0-108996dcf9094357b3e2934997b4ba92/physics-attestation.json": "fef8f3ab0f7eb283a3f52cff128b71e1924e92aba9be90fe4482c8d7eee296b0"
+      }
+    },
+    {
+      "seed": 381002,
+      "layout": "diagonal",
+      "outcome": "early_finish",
+      "elapsed_s": 110.24,
+      "qualified": false,
+      "public_leg_started_s": {
+        "0": 0.0,
+        "1": 9.62,
+        "2": 16.76,
+        "3": 44.56,
+        "4": 75.56
+      },
+      "first_p5_disk_entry_20ms_s": {
+        "200mm": 99.74,
+        "30mm": null
+      },
+      "final_p5_truth_m": 0.03108897233520287,
+      "final_true_yaw_error_deg": 0.46957755348088565,
+      "final_public_to_p5_m": 0.02963279415603396,
+      "final_nav_truth_m": 0.017105244184354457,
+      "max_nav_truth_m": 0.034734437047637144,
+      "p95_nav_truth_m": 0.025150619772344535,
+      "pose_pairs": 5513,
+      "caution_s": 27.22,
+      "caution_fraction": 0.24691582002902757,
+      "bypass_ticks": 1129,
+      "guard_hold_s": 0.02,
+      "guard_reasons": {
+        "stale_cloud": 1
+      },
+      "p4_decisions": 23,
+      "p4_with_safe_pivot": 22,
+      "p4_real_pivots": 0,
+      "p4_events": [
+        {
+          "relative_s": 48.5,
+          "leg": 3,
+          "requested": 6,
+          "executed": 6,
+          "signed_body_turn_deg": 0.0019365973475406206,
+          "active_s": 0.4199999999999946,
+          "stop": "settled",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.03598255284335,
+            -0.035925234840025,
+            -0.03777982794068,
+            -0.037730063812067
+          ],
+          "angles_after_rad": [
+            -0.035939973522217,
+            -0.035927796599958,
+            -0.037773510418901,
+            -0.03772653194523
+          ],
+          "heading_request_deg": 0.035746280357974294,
+          "sector_m": [
+            0.3434314578771591,
+            1.0634314268827438,
+            0.983431488275528,
+            0.5834314599633217,
+            0.7034314423799515,
+            2.543431520462036,
+            0.6634314358234406,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 48.92,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.08405634629246052,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.035939973522217,
+            -0.035927796599958,
+            -0.037773510418901,
+            -0.03772653194523
+          ],
+          "angles_after_rad": [
+            -0.033283851527432,
+            -0.032884376237166,
+            -0.038143745521711,
+            -0.038000602129179
+          ],
+          "heading_request_deg": 0.03347647018127394,
+          "sector_m": [
+            0.42343147099018097,
+            1.0634314268827438,
+            0.983431488275528,
+            0.6234314665198326,
+            0.7034314423799515,
+            2.543431520462036,
+            0.6634314358234406,
+            0.3434314578771591
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 50.42,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.0052895463646433815,
+          "active_s": 0.0800000000000054,
+          "stop": "corner_window",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.033283851527432,
+            -0.032884376237166,
+            -0.038143745521711,
+            -0.038000602129179
+          ],
+          "angles_after_rad": [
+            -0.032642008056184,
+            -0.032517609555897,
+            -0.038326661368082,
+            -0.038171740722552
+          ],
+          "heading_request_deg": 0.1184573101581989,
+          "sector_m": [
+            0.22343145683407784,
+            0.22343145683407784,
+            1.1434314399957657,
+            0.943431481719017,
+            0.983431488275528,
+            2.5034314393997192,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 50.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.11057798967127083,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.032642008056184,
+            -0.032517609555897,
+            -0.038326661368082,
+            -0.038171740722552
+          ],
+          "angles_after_rad": [
+            -0.22573484007974,
+            -0.22574170369398,
+            -0.22573774597125,
+            -0.22573687091273
+          ],
+          "heading_request_deg": 0.11386330291731317,
+          "sector_m": [
+            0.1834314502775669,
+            0.1834314502775669,
+            1.1434314399957657,
+            0.943431481719017,
+            1.023431420326233,
+            2.2234314680099487,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 52.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.34096374613557984,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.22573484007974,
+            -0.22574170369398,
+            -0.22573774597125,
+            -0.22573687091273
+          ],
+          "angles_after_rad": [
+            -1.2937360979034,
+            -1.2937306944179,
+            -1.2936896111424,
+            -1.2936982274129
+          ],
+          "heading_request_deg": 0.24376664067750162,
+          "sector_m": [
+            0.3034314513206482,
+            0.02343145664781332,
+            1.3434314727783203,
+            1.1034314334392548,
+            1.3034313917160034,
+            2.143431454896927,
+            0.5434314534068108,
+            0.1834314502775669
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.08667584661182978
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.08667584661182978
+            }
+          }
+        },
+        {
+          "relative_s": 53.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.0018964903018834902,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.2937360979034,
+            -1.2937306944179,
+            -1.2936896111424,
+            -1.2936982274129
+          ],
+          "angles_after_rad": [
+            -1.2339891295799,
+            -1.2340562198821,
+            -1.2340190808118,
+            -1.2342327497414
+          ],
+          "heading_request_deg": 0.5864597324498375,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.4634314179420471,
+            1.1834314465522766,
+            1.3034313917160034,
+            2.103431522846222,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.04156680598498196
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.04156680598498196
+            }
+          }
+        },
+        {
+          "relative_s": 55.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.0846545142305803,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.2339891295799,
+            -1.2340562198821,
+            -1.2340190808118,
+            -1.2342327497414
+          ],
+          "angles_after_rad": [
+            -1.1529920914907,
+            -1.1530567770653,
+            -1.1530727428374,
+            -1.153012227238
+          ],
+          "heading_request_deg": 0.5804916981752525,
+          "sector_m": [
+            0.06343145854771137,
+            0.0,
+            1.3834314048290253,
+            1.1034314334392548,
+            1.3034313917160034,
+            2.543431520462036,
+            0.6234314665198326,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.024260788383650766
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.024260788383650766
+            }
+          }
+        },
+        {
+          "relative_s": 56.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.01045246905657543,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.1529920914907,
+            -1.1530567770653,
+            -1.1530727428374,
+            -1.153012227238
+          ],
+          "angles_after_rad": [
+            -0.73343885854244,
+            -0.73344403328211,
+            -0.73339508323016,
+            -0.73345658015272
+          ],
+          "heading_request_deg": 0.6641004506548398,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.4234314858913422,
+            1.1434314399957657,
+            1.3434314727783203,
+            2.183431386947632,
+            0.6234314665198326,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.020268291624701874
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.020268291624701874
+            }
+          }
+        },
+        {
+          "relative_s": 58.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.3012967320630845,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.73343885854244,
+            -0.73344403328211,
+            -0.73339508323016,
+            -0.73345658015272
+          ],
+          "angles_after_rad": [
+            -1.093813068817,
+            -1.0937942381871,
+            -1.0938265422551,
+            -1.0937289811239
+          ],
+          "heading_request_deg": 0.6679172905183086,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.3434314727783203,
+            1.2234314531087875,
+            1.3434314727783203,
+            2.103431522846222,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.014951931834355782
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.014972132155929694
+            }
+          }
+        },
+        {
+          "relative_s": 59.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.05727114232789517,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.093813068817,
+            -1.0937942381871,
+            -1.0938265422551,
+            -1.0937289811239
+          ],
+          "angles_after_rad": [
+            -1.1449712320874,
+            -1.1451006189937,
+            -1.1450271854189,
+            -1.1450570343009
+          ],
+          "heading_request_deg": 0.36022655891588085,
+          "sector_m": [
+            0.38343146443367004,
+            0.0,
+            1.3834314048290253,
+            1.1034314334392548,
+            1.3034313917160034,
+            2.183431386947632,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.017530749375050336
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.017530749375050336
+            }
+          }
+        },
+        {
+          "relative_s": 61.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.025349371729972647,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.1449712320874,
+            -1.1451006189937,
+            -1.1450271854189,
+            -1.1450570343009
+          ],
+          "angles_after_rad": [
+            -0.74529958187504,
+            -0.74538242097024,
+            -0.74531200535978,
+            -0.74539148650366
+          ],
+          "heading_request_deg": 0.3061957774670104,
+          "sector_m": [
+            0.1834314502775669,
+            0.0,
+            1.3834314048290253,
+            1.1034314334392548,
+            1.3034313917160034,
+            2.2234314680099487,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02067202149719516
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02067202149719516
+            }
+          }
+        },
+        {
+          "relative_s": 62.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.06739931727241914,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.74529958187504,
+            -0.74538242097024,
+            -0.74531200535978,
+            -0.74539148650366
+          ],
+          "angles_after_rad": [
+            -1.1431530892341,
+            -1.1431300743585,
+            -1.1432346287579,
+            -1.1432049227321
+          ],
+          "heading_request_deg": 0.273337231322081,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.4634314179420471,
+            1.2234314531087875,
+            1.3434314727783203,
+            2.103431522846222,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.013064557023870159
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.013168537997723174
+            }
+          }
+        },
+        {
+          "relative_s": 64.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.07573699910716346,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.1431530892341,
+            -1.1431300743585,
+            -1.1432346287579,
+            -1.1432049227321
+          ],
+          "angles_after_rad": [
+            -1.1970086520885,
+            -1.197142632587,
+            -1.1970993968743,
+            -1.1971038958069
+          ],
+          "heading_request_deg": 0.22403077228544627,
+          "sector_m": [
+            0.3434314578771591,
+            0.0,
+            1.4234314858913422,
+            1.1834314465522766,
+            1.3034313917160034,
+            2.143431454896927,
+            0.5834314599633217,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01882321518704199
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01882321518704199
+            }
+          }
+        },
+        {
+          "relative_s": 65.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.019451344186896195,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.1970086520885,
+            -1.197142632587,
+            -1.1970993968743,
+            -1.1971038958069
+          ],
+          "angles_after_rad": [
+            -0.74225169785982,
+            -0.74239290307081,
+            -0.74238814621365,
+            -0.74247569318051
+          ],
+          "heading_request_deg": 0.14831802842145075,
+          "sector_m": [
+            0.06343145854771137,
+            0.0,
+            1.3834314048290253,
+            1.1034314334392548,
+            1.3034313917160034,
+            2.2234314680099487,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02394435611886347
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02394435611886347
+            }
+          }
+        },
+        {
+          "relative_s": 67.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.01744370007275858,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.74225169785982,
+            -0.74239290307081,
+            -0.74238814621365,
+            -0.74247569318051
+          ],
+          "angles_after_rad": [
+            -0.68821144268548,
+            -0.68820682588337,
+            -0.6880644799563,
+            -0.68821085431255
+          ],
+          "heading_request_deg": 0.1419671388278377,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.4634314179420471,
+            1.2234314531087875,
+            1.3434314727783203,
+            2.103431522846222,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.012925938841396445
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.012925938841396445
+            }
+          }
+        },
+        {
+          "relative_s": 68.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.09262206532966774,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.68821144268548,
+            -0.68820682588337,
+            -0.6880644799563,
+            -0.68821085431255
+          ],
+          "angles_after_rad": [
+            -1.1009354351938,
+            -1.100865034721,
+            -1.1008661958219,
+            -1.1008063337088
+          ],
+          "heading_request_deg": 0.16175607786296414,
+          "sector_m": [
+            0.3434314578771591,
+            0.0,
+            1.4234314858913422,
+            1.1834314465522766,
+            1.3034313917160034,
+            2.103431522846222,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01676395597953609
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01676395597953609
+            }
+          }
+        },
+        {
+          "relative_s": 70.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.10152582946600232,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -1.1009354351938,
+            -1.100865034721,
+            -1.1008661958219,
+            -1.1008063337088
+          ],
+          "angles_after_rad": [
+            -0.72499159857025,
+            -0.72502832112299,
+            -0.72500954173749,
+            -0.72501881227394
+          ],
+          "heading_request_deg": 0.07412923082702166,
+          "sector_m": [
+            0.02343145664781332,
+            0.0,
+            1.3434314727783203,
+            1.0634314268827438,
+            1.1834314465522766,
+            2.2634314000606537,
+            0.6634314358234406,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02874577575336023
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.02874577575336023
+            }
+          }
+        },
+        {
+          "relative_s": 71.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.0016999657781521015,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.72499159857025,
+            -0.72502832112299,
+            -0.72500954173749,
+            -0.72501881227394
+          ],
+          "angles_after_rad": [
+            -0.68885566792913,
+            -0.68870206836514,
+            -0.68868383684844,
+            -0.68868337056486
+          ],
+          "heading_request_deg": 0.00014587742021843507,
+          "sector_m": [
+            0.3434314578771591,
+            0.0,
+            1.1834314465522766,
+            0.943431481719017,
+            1.1034314334392548,
+            2.103431522846222,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01648262698097408
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.01648262698097408
+            }
+          }
+        },
+        {
+          "relative_s": 73.0,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -1.192485599849884,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.68885566792913,
+            -0.68870206836514,
+            -0.68868383684844,
+            -0.68868337056486
+          ],
+          "angles_after_rad": [
+            0.23740490611883,
+            0.16776755441597,
+            0.16955178620362,
+            0.080855546770759
+          ],
+          "heading_request_deg": -0.0030982601406903724,
+          "sector_m": [
+            0.3034314513206482,
+            0.0,
+            1.0634314268827438,
+            0.8234314620494843,
+            1.023431420326233,
+            2.103431522846222,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.018791579172174108
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.018791579172174108
+            }
+          }
+        },
+        {
+          "relative_s": 74.5,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.08476910578960976,
+          "active_s": 1.039999999999992,
+          "stop": "waypoint",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            0.23740490611883,
+            0.16776755441597,
+            0.16955178620362,
+            0.080855546770759
+          ],
+          "angles_after_rad": [
+            1.2002639437008,
+            0.96889536423481,
+            0.97691309516262,
+            0.69722003721404
+          ],
+          "heading_request_deg": 1.1692422842014842,
+          "sector_m": [
+            0.3434314578771591,
+            0.0,
+            1.023431420326233,
+            0.6234314665198326,
+            0.7034314423799515,
+            2.103431522846222,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                0
+              ],
+              "reasons": [
+                "unknown_hull",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 75.54,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.719051719648867,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.2002639437008,
+            0.96889536423481,
+            0.97691309516262,
+            0.69722003721404
+          ],
+          "angles_after_rad": [
+            1.1598050148451,
+            1.1703671696293,
+            1.1662113004638,
+            1.1766328937868
+          ],
+          "heading_request_deg": 1.0637374376040236,
+          "sector_m": [
+            0.3434314578771591,
+            0.0,
+            0.7834314554929733,
+            0.38343146443367004,
+            0.5834314599633217,
+            2.0234315097332,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                0
+              ],
+              "reasons": [
+                "unknown_hull",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 77.04,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.37815672844870485,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1598050148451,
+            1.1703671696293,
+            1.1662113004638,
+            1.1766328937868
+          ],
+          "angles_after_rad": [
+            1.1625547095272,
+            1.1611618739757,
+            1.161693666426,
+            1.1603000520233
+          ],
+          "heading_request_deg": 0.3344167429176954,
+          "sector_m": [
+            0.3034314513206482,
+            0.06343145854771137,
+            0.6634314358234406,
+            0.42343147099018097,
+            0.5034314468502998,
+            1.7034314572811127,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": false,
+              "pivot": [
+                1,
+                0
+              ],
+              "reasons": [
+                "unknown_hull",
+                "unknown_hull"
+              ],
+              "margin_m": -1.0
+            },
+            "4": {
+              "legal": false,
+              "pivot": [
+                1,
+                0
+              ],
+              "reasons": [
+                "unknown_hull",
+                "unknown_hull"
+              ],
+              "margin_m": -1.0
+            }
+          }
+        },
+        {
+          "relative_s": 78.54,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.034390645737136225,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1625547095272,
+            1.1611618739757,
+            1.161693666426,
+            1.1603000520233
+          ],
+          "angles_after_rad": [
+            1.1623388549147,
+            1.1618577085351,
+            1.1621861118719,
+            1.1615593292314
+          ],
+          "heading_request_deg": -0.044863854970728465,
+          "sector_m": [
+            0.3034314513206482,
+            0.5034314468502998,
+            0.8234314620494843,
+            0.4634314402937889,
+            0.6234314665198326,
+            1.7434313893318176,
+            0.5034314468502998,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        }
+      ],
+      "actions": {
+        "5": 74,
+        "6": 9,
+        "1": 1
+      },
+      "contact_fraction": 0.9958091436865022,
+      "minimum_clearance_m": 0.055281621445971846,
+      "p5_exit": "centered_and_released",
+      "steering_excess_s": 0.0,
+      "source_sha256": {
+        "attempts/381002/attempt-01/case.json": "019f161917105208dda8a07eb2ddbe75f4c05b03d46bcbac7751779164d0e45d",
+        "attempts/381002/attempt-01/episode.json": "ee9a5117b5dfce86debcdf061cf4d29f9f8116123461fdee8522d21eeaca0d74",
+        "attempts/381002/attempt-01/decisions.jsonl": "5f5990fb26d29dfc9c86d9dfdb366c50611ec1b0477e2f4e3fc56a252dccdb8f",
+        "attempts/381002/attempt-01/native-window.json": "5d9556ac2c9810cebc9e6e1da8d3df73c0fb599fc1f860e5fbf29307fbbbfb6a",
+        "attempts/381002/attempt-01/engine-1-a2d142aaa09146a296dd3601f46ba607/public-pose.csv": "491106c6616e062ca0e688c8752f7764935c944fad2422cf34489ae8759111d2",
+        "attempts/381002/attempt-01/engine-1-a2d142aaa09146a296dd3601f46ba607/public-guard.csv": "21cc193dcc5cc96bad89c827a4c001fe891db6f51fc10ee673236ef7717a60cd",
+        "attempts/381002/attempt-01/engine-1-a2d142aaa09146a296dd3601f46ba607/contacts.csv.gz": "6fc8be04f3af75665a90144dac5868512573900eea09e17755ef9d486020c3b3",
+        "attempts/381002/attempt-01/engine-1-a2d142aaa09146a296dd3601f46ba607/physics-attestation.json": "1f3bfe6d57a358f131a290e20f43e156409b9103d4da8511d9ec415887fac632"
+      }
+    },
+    {
+      "seed": 381003,
+      "layout": "parallel",
+      "outcome": "early_finish",
+      "elapsed_s": 85.52,
+      "qualified": false,
+      "public_leg_started_s": {
+        "0": 0.0,
+        "1": 10.82,
+        "2": 18.46,
+        "3": 45.42,
+        "4": 52.66
+      },
+      "first_p5_disk_entry_20ms_s": {
+        "200mm": 76.6,
+        "30mm": null
+      },
+      "final_p5_truth_m": 0.03281346718748536,
+      "final_true_yaw_error_deg": 0.3775989197551451,
+      "final_public_to_p5_m": 0.029914889479329916,
+      "final_nav_truth_m": 0.009278390815253059,
+      "max_nav_truth_m": 0.031744076084893894,
+      "p95_nav_truth_m": 0.030529733069816992,
+      "pose_pairs": 4277,
+      "caution_s": 26.7,
+      "caution_fraction": 0.31220767072029937,
+      "bypass_ticks": 0,
+      "guard_hold_s": 0.02,
+      "guard_reasons": {
+        "stale_cloud": 1
+      },
+      "p4_decisions": 7,
+      "p4_with_safe_pivot": 7,
+      "p4_real_pivots": 0,
+      "p4_events": [
+        {
+          "relative_s": 48.4,
+          "leg": 3,
+          "requested": 6,
+          "executed": 6,
+          "signed_body_turn_deg": -0.011693495640824406,
+          "active_s": 0.44000000000000483,
+          "stop": "settled",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.045887659430734,
+            -0.046003189490807,
+            -0.042241689533987,
+            -0.042347613621205
+          ],
+          "angles_after_rad": [
+            -0.045872390544615,
+            -0.046016326068232,
+            -0.042250836905727,
+            -0.04237902594989
+          ],
+          "heading_request_deg": -0.07458950781266972,
+          "sector_m": [
+            0.38343146443367004,
+            1.0634314268827438,
+            1.0634314268827438,
+            0.5834314599633217,
+            0.6634314358234406,
+            2.5034314393997192,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 48.84,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.07556453881082763,
+          "active_s": 1.3399999999999963,
+          "stop": "corner_window",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.045872390544615,
+            -0.046016326068232,
+            -0.042250836905727,
+            -0.04237902594989
+          ],
+          "angles_after_rad": [
+            -0.042087608441554,
+            -0.042138292061137,
+            -0.04300886058593,
+            -0.042778994065804
+          ],
+          "heading_request_deg": -0.06380772559132283,
+          "sector_m": [
+            0.38343146443367004,
+            1.0634314268827438,
+            1.1034314334392548,
+            0.5834314599633217,
+            0.7034314423799515,
+            2.543431520462036,
+            0.6234314665198326,
+            0.3034314513206482
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                -1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                -1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 50.18,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.04800584182283569,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.042087608441554,
+            -0.042138292061137,
+            -0.04300886058593,
+            -0.042778994065804
+          ],
+          "angles_after_rad": [
+            -0.036349463649864,
+            -0.036041518161386,
+            -0.047255811000419,
+            -0.046931103144973
+          ],
+          "heading_request_deg": 0.01151876786826039,
+          "sector_m": [
+            0.22343145683407784,
+            1.023431420326233,
+            0.983431488275528,
+            0.983431488275528,
+            1.0634314268827438,
+            2.2234314680099487,
+            0.5434314534068108,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 51.68,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.04208489596795334,
+          "active_s": 0.9600000000000009,
+          "stop": "waypoint",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.036349463649864,
+            -0.036041518161386,
+            -0.047255811000419,
+            -0.046931103144973
+          ],
+          "angles_after_rad": [
+            -0.038757465278352,
+            -0.038555097779272,
+            -0.046229361816355,
+            -0.045983086983654
+          ],
+          "heading_request_deg": 0.060528105841130456,
+          "sector_m": [
+            0.06343145854771137,
+            0.02343145664781332,
+            1.1434314399957657,
+            0.943431481719017,
+            1.2234314531087875,
+            2.143431454896927,
+            0.5434314534068108,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.080704627134193
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.080704627134193
+            }
+          }
+        },
+        {
+          "relative_s": 52.64,
+          "leg": 3,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": -0.08827560749580945,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            -0.038757465278352,
+            -0.038555097779272,
+            -0.046229361816355,
+            -0.045983086983654
+          ],
+          "angles_after_rad": [
+            1.1657160593089,
+            1.1690195408807,
+            1.1677353436684,
+            1.1709181178207
+          ],
+          "heading_request_deg": 0.017707292595366967,
+          "sector_m": [
+            0.06343145854771137,
+            0.0,
+            1.2234314531087875,
+            0.943431481719017,
+            1.2634314596652985,
+            2.143431454896927,
+            0.5834314599633217,
+            0.26343146339058876
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.04256285302609269
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.04256285302609269
+            }
+          }
+        },
+        {
+          "relative_s": 54.14,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.0649315880487951,
+          "active_s": 1.5,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1657160593089,
+            1.1690195408807,
+            1.1677353436684,
+            1.1709181178207
+          ],
+          "angles_after_rad": [
+            1.1662133811497,
+            1.1674301248154,
+            1.1669075046138,
+            1.1680273343878
+          ],
+          "heading_request_deg": 0.099890056810552,
+          "sector_m": [
+            0.3034314513206482,
+            0.06343145854771137,
+            1.2234314531087875,
+            1.023431420326233,
+            1.3034313917160034,
+            2.0234315097332,
+            0.5434314534068108,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        },
+        {
+          "relative_s": 55.64,
+          "leg": 4,
+          "requested": 5,
+          "executed": 5,
+          "signed_body_turn_deg": 0.06333991129391343,
+          "active_s": 1.500000000000007,
+          "stop": "translation_limit",
+          "actual_pivot": [
+            0,
+            0
+          ],
+          "angles_before_rad": [
+            1.1662133811497,
+            1.1674301248154,
+            1.1669075046138,
+            1.1680273343878
+          ],
+          "angles_after_rad": [
+            1.1666907661413,
+            1.1657526372537,
+            1.1661189639267,
+            1.1651866006356
+          ],
+          "heading_request_deg": 0.03420837752019954,
+          "sector_m": [
+            0.3034314513206482,
+            0.3434314578771591,
+            1.3434314727783203,
+            1.2234314531087875,
+            1.3034313917160034,
+            2.543431520462036,
+            0.5834314599633217,
+            0.22343145683407784
+          ],
+          "options": {
+            "3": {
+              "legal": true,
+              "pivot": [
+                1,
+                1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            },
+            "4": {
+              "legal": true,
+              "pivot": [
+                1,
+                -1
+              ],
+              "reasons": [
+                "observed_sweep",
+                "observed_sweep"
+              ],
+              "margin_m": 0.1
+            }
+          }
+        }
+      ],
+      "actions": {
+        "5": 56,
+        "0": 1,
+        "6": 4,
+        "1": 2
+      },
+      "contact_fraction": 0.9940130963517306,
+      "minimum_clearance_m": 0.10639051928805277,
+      "p5_exit": "centered_and_released",
+      "steering_excess_s": 0.0,
+      "source_sha256": {
+        "attempts/381003/attempt-01/case.json": "d76beaf303bf2f6a65b2943f94e03894cc785528a82758807da23a5d7916a62b",
+        "attempts/381003/attempt-01/episode.json": "9e54176803e6322750d890f07777762cee9b82102130256825bedf395a92d2c0",
+        "attempts/381003/attempt-01/decisions.jsonl": "8d518d5d9b1178048b422134d57d5d36027564a95aafc2bb373a11fff68226b8",
+        "attempts/381003/attempt-01/native-window.json": "96b5e97d0770920ee669b7799999989932a68a98befcf8fe8f4a6b656c816c48",
+        "attempts/381003/attempt-01/engine-2-bcf41b221e224301b481132103db43b8/public-pose.csv": "14133479d273877bbccc8d67113cfb41b6b4fdeb1f262a8fd7f6142eeb67dbe8",
+        "attempts/381003/attempt-01/engine-2-bcf41b221e224301b481132103db43b8/public-guard.csv": "e10be339fb12682fc096d97dbb44d6437aedd17c531d29462e583dc1a5255db2",
+        "attempts/381003/attempt-01/engine-2-bcf41b221e224301b481132103db43b8/contacts.csv.gz": "df0fcf71c8dabcc9fd770b4ec44bfa328b3eb499d433c77f3f42bd1892e9f18b",
+        "attempts/381003/attempt-01/engine-2-bcf41b221e224301b481132103db43b8/physics-attestation.json": "857493997993c7f8fc65ddff180547150c10118ac4e153d1ad3c2e6a0bf21ece"
+      }
+    }
+  ],
+  "wall_s": 161.26134035899997,
+  "batch_rtf": 1.741520933503306
+}

@@ -8,7 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from ..onboard_pose import ROUTE_FINAL_TURN_RAD, terminal_fraction
+# The old P4→P5 template direction relative to the registered inspection axis.
+ARCHIVED_FINAL_TURN=-math.atan2(-4.72,-2.05)
 from .fit import save_json
 from .fsm import goal
 from .model import FULL_S, estimate_time, option, project, wrap
@@ -25,7 +26,7 @@ def yaw_corrected(x):
     current=x.copy()
     gx,gy,e=goal(current)
     d=math.hypot(gx,gy)
-    delta=ROUTE_FINAL_TURN_RAD*(terminal_fraction(d,ROUTE_FINAL_TURN_RAD)-archived_fraction(d))
+    delta=ARCHIVED_FINAL_TURN*(1.-archived_fraction(d))
     err=wrap(e+delta)
     current[38:40]=math.sin(err),math.cos(err)
     return current
@@ -63,7 +64,7 @@ def replay(folder,p):
         new_d=math.hypot(*goal(end)[:2])
         # The candidate heading increment must use *its own* endpoint rather
         # than the recorded endpoint of the historic action.
-        expected=ROUTE_FINAL_TURN_RAD*(terminal_fraction(new_d,ROUTE_FINAL_TURN_RAD)-terminal_fraction(d,ROUTE_FINAL_TURN_RAD))
+        expected=0.
         final.append(dict(elapsed_s=req["sim_t"]-t0,d_to_p5_m=d,recorded_error_deg=math.degrees(goal(x)[2]),
                      current_schedule_error_deg=math.degrees(goal(z)[2]),recorded_action=a,recorded_duration_s=ans["tau"],
                      current_forecast_of_recorded_action_s=estimate_time(old,p.coefficients),current_choice=chosen,

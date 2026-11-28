@@ -1,0 +1,195 @@
+{
+  "scope": "Private offline CPU checks on three signed development snapshots, no demonstration or evaluation episode accrued",
+  "source_sha256": "a133b82bef68d7dc68aaf39cdcd4b2a2306e1608a4388a9c7a1c0af8124d0611",
+  "matches": [
+    {
+      "input": "evidence/tournament/upstream-5d324254/p4/nominal-d-a3-01/summary.json",
+      "sha256": "f52d7a52a1ea0195e36a54e40eeecd6f63e81460b487f44d40c321809f0622fb",
+      "active_s": 1.6399999999999988,
+      "native_realized_yaw_deg": -9.823141954682427,
+      "private_scored": {
+        "3": {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "arc_rad": -0.8999999999999999,
+          "public_target_error_rad": -1.9179943622533946,
+          "mask": true,
+          "public_authorized": true,
+          "public_margin_m": 0.01050479548548251,
+          "legal": true,
+          "geometry_positive": true,
+          "safe": true,
+          "clearance_lower_m": 0.06204183394334846,
+          "clearance_sampled_m": 0.06323018424635007,
+          "post_lower_m": 0.06204183394334846,
+          "edge_lower_m": 1.4316419365187332,
+          "sampled_post_m": 0.06323018424635007,
+          "sampled_edge_m": 1.4328302868217349,
+          "interval_allowance_m": 0.0011883503030016148,
+          "samples": 208
+        },
+        "4": {
+          "pivot": [
+            -1,
+            0
+          ],
+          "arc_rad": -0.8999999999999999,
+          "public_target_error_rad": -1.9179943622533946,
+          "mask": false,
+          "public_authorized": false,
+          "public_margin_m": -1.0,
+          "legal": false,
+          "geometry_positive": null,
+          "safe": false,
+          "clearance_lower_m": null
+        }
+      }
+    },
+    {
+      "input": "evidence/tournament/upstream-5d324254/p4/nominal-p-a3-02/summary.json",
+      "sha256": "c71f5c90ad844316304fda31ad4cd1a9d4eb158d16de89a14c2497b104ff0165",
+      "active_s": 1.6800000000000033,
+      "native_realized_yaw_deg": -14.284931609042326,
+      "private_scored": {
+        "3": {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "arc_rad": -0.8999999999999999,
+          "public_target_error_rad": -1.918115648868598,
+          "mask": true,
+          "public_authorized": true,
+          "public_margin_m": 0.010399599300137733,
+          "legal": true,
+          "geometry_positive": true,
+          "safe": true,
+          "clearance_lower_m": 0.06097304304670068,
+          "clearance_sampled_m": 0.062161187172664195,
+          "post_lower_m": 0.06097304304670068,
+          "edge_lower_m": 1.4379443259366105,
+          "sampled_post_m": 0.062161187172664195,
+          "sampled_edge_m": 1.439132470062574,
+          "interval_allowance_m": 0.001188144125963511,
+          "samples": 208
+        },
+        "4": {
+          "pivot": [
+            -1,
+            0
+          ],
+          "arc_rad": -0.8999999999999999,
+          "public_target_error_rad": -1.918115648868598,
+          "mask": false,
+          "public_authorized": false,
+          "public_margin_m": -1.0,
+          "legal": false,
+          "geometry_positive": null,
+          "safe": false,
+          "clearance_lower_m": null
+        }
+      }
+    },
+    {
+      "input": "evidence/tournament/upstream-5d324254/p4/danger-d-a4-02/summary.json",
+      "sha256": "8e73aeff50f5b87a90f5645ef385f93ebcada73a5fdb5a4676a23097641e903e",
+      "active_s": 1.0600000000000023,
+      "native_realized_yaw_deg": 11.808086626893344,
+      "private_scored": {
+        "3": {
+          "pivot": [
+            1,
+            0
+          ],
+          "arc_rad": 0.8999999999999999,
+          "public_target_error_rad": 2.793989083180066,
+          "mask": false,
+          "public_authorized": false,
+          "public_margin_m": -1.0,
+          "legal": false,
+          "geometry_positive": null,
+          "safe": false,
+          "clearance_lower_m": null
+        },
+        "4": {
+          "pivot": [
+            1,
+            -1
+          ],
+          "arc_rad": 0.8999999999999999,
+          "public_target_error_rad": 2.793989083180066,
+          "mask": true,
+          "public_authorized": true,
+          "public_margin_m": 0.03765486854065459,
+          "legal": true,
+          "geometry_positive": true,
+          "safe": true,
+          "clearance_lower_m": 0.07051329362887217,
+          "clearance_sampled_m": 0.07170685266254737,
+          "post_lower_m": 0.07051329362887217,
+          "edge_lower_m": 1.0301150085268662,
+          "sampled_post_m": 0.07170685266254737,
+          "sampled_edge_m": 1.0313085675605413,
+          "interval_allowance_m": 0.001193559033675197,
+          "samples": 208
+        }
+      }
+    }
+  ],
+  "genuine_summary": {
+    "decisions": 3,
+    "decisions_with_legal_positive": 3,
+    "decisions_with_legal_positive_target_at_least_3deg": 3,
+    "by_action": {
+      "3": {
+        "candidates": 3,
+        "legal": 2,
+        "legal_and_positive": 2,
+        "positive_target_at_least_1deg": 2,
+        "positive_target_at_least_3deg": 2,
+        "selected_action": 2,
+        "active_matched_axis": 2,
+        "active_matched_and_cad_positive": 2,
+        "native_option_yaw_covered": 2,
+        "native_option_at_least_1deg": 2,
+        "native_active_yaw_covered": 0,
+        "native_active_at_least_1deg": 0
+      },
+      "4": {
+        "candidates": 3,
+        "legal": 1,
+        "legal_and_positive": 1,
+        "positive_target_at_least_1deg": 1,
+        "positive_target_at_least_3deg": 1,
+        "selected_action": 1,
+        "active_matched_axis": 1,
+        "active_matched_and_cad_positive": 1,
+        "native_option_yaw_covered": 1,
+        "native_option_at_least_1deg": 1,
+        "native_active_yaw_covered": 0,
+        "native_active_at_least_1deg": 0
+      }
+    },
+    "source": "private native pose with fixed roll/pitch; CAD grid edge and cylinder at <=0.25 degree spacing; subtract intersample footprint displacement. Whole-option net yaw can include H16 transitions; active-only yaw is reported with its own coverage."
+  },
+  "forced_unsafe_public_permission_only_in_negative_fixture": [
+    {
+      "pivot": [
+        1,
+        1
+      ],
+      "private_lower_m": -0.0960744564549532
+    },
+    {
+      "pivot": [
+        1,
+        0
+      ],
+      "private_lower_m": -0.03126757530561505
+    }
+  ],
+  "short_target_vs_observed_yaw_and_active_gate_checked": true,
+  "scoring_wall_s": 0.3175515699999778
+}

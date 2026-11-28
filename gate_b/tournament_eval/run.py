@@ -155,6 +155,7 @@ def finalize(run,c,slot,*,deadline_s=135.):
            capped_elapsed_s=terminal["elapsed_s"] if terminal["reason"]=="success" else 135.,
            successful_elapsed_s=terminal["elapsed_s"] if terminal["reason"]=="success" else None,
            min_clearance_m=min(proof["clearance"]["post_min_m"],proof["clearance"]["edge_min_bracket_m"][0]),
+           true_p5_mm=proof["clearance"]["terminal_p5"]["true_p5_mm"],
            online_min_clearance_m=s["min_clearance_m"],tracking_excess_s=s["tracking_excess_s"],
            max_reference_jump_deg=s["max_reference_jump_deg"],max_actual_jump_deg=s["max_actual_jump_deg"],
            steering_trace=steering_csv,max_raw_request_jump_deg=s["max_raw_request_jump_deg"],raw_comparable_intervals=s["raw_comparable_intervals"],

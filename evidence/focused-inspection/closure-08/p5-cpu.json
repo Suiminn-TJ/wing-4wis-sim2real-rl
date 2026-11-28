@@ -1,0 +1,264 @@
+{
+  "scope": "CPU only: no simulator/dynamics or physical performance claim; SDK allocation, public control law, archived development poses and model predictions",
+  "model_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+  "physical_experiment_source_sha256": "b86ae58a516ad84c0d643a9713f7b54caf339f6980871a03f8a47b80deefec2e",
+  "previous_physical_endpoints": {
+    "381001": {
+      "outcome": "early_finish",
+      "final_p5_truth_m": 0.047528929063372194,
+      "final_true_yaw_error_deg": 0.31823075189707445,
+      "final_public_to_p5_m": 0.02978071924423228,
+      "final_nav_truth_m": 0.022388213160381056
+    },
+    "381002": {
+      "outcome": "early_finish",
+      "final_p5_truth_m": 0.03108897233520287,
+      "final_true_yaw_error_deg": 0.46957755348088565,
+      "final_public_to_p5_m": 0.02963279415603396,
+      "final_nav_truth_m": 0.017105244184354457
+    },
+    "381003": {
+      "outcome": "early_finish",
+      "final_p5_truth_m": 0.03281346718748536,
+      "final_true_yaw_error_deg": 0.3775989197551451,
+      "final_public_to_p5_m": 0.029914889479329916,
+      "final_nav_truth_m": 0.009278390815253059
+    }
+  },
+  "capture_boundaries": [
+    {
+      "distance_m": 0.00799,
+      "p1": true,
+      "p5": true,
+      "mode5_wants_motion": false
+    },
+    {
+      "distance_m": 0.008,
+      "p1": true,
+      "p5": true,
+      "mode5_wants_motion": false
+    },
+    {
+      "distance_m": 0.00801,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.011,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.017,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.0229,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.0299,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.03,
+      "p1": true,
+      "p5": false,
+      "mode5_wants_motion": true
+    },
+    {
+      "distance_m": 0.03001,
+      "p1": false,
+      "p5": false,
+      "mode5_wants_motion": true
+    }
+  ],
+  "physical_gate_static_source": {
+    "sha256": "7ba19aade46e768c44674e56010696bcc0a6238ac5bb5b4839925d808aa16fbf",
+    "verified_conditions": [
+      "self.dwell is not None and row.t-self.dwell>=.5-1e-8",
+      "held=reached and max(map(abs,row.rpm))<=.5",
+      "reached=capture_geometry(xy,yawerr,self.leg==0,row.t-self.nav.last_tag<=.22)",
+      "true_ok=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03",
+      "self.sim.control.phase==\"idle\" and not row.owner",
+      "if self.sim.control.centered is not True:",
+      "centered=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03",
+      "abs(wrap(math.radians(self.angle)-row.pose[5]))<=math.radians(3))"
+    ]
+  },
+  "primitive_checks": {
+    "n": 96,
+    "initial_distance_m": 0.25,
+    "modes": [
+      2,
+      5
+    ],
+    "approach_bearings": 24,
+    "heading_errors_deg_mode5": [
+      -12,
+      0,
+      12
+    ],
+    "sample_s": 0.02,
+    "passed": 96,
+    "max_time_s": 7.4,
+    "max_capture_m": 0.007997381302989891,
+    "max_last_nonzero_target_deg": 0.0
+  },
+  "planner_rollouts": [
+    {
+      "bearing_deg": 0,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.007889376021921635,
+      "final_yaw_error_deg": 0.0
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.007990041428726512,
+      "final_yaw_error_deg": 0.0
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": 3,
+      "model_terminal_exit": true,
+      "actions": [
+        6,
+        5,
+        5,
+        5,
+        6,
+        5,
+        6,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.007931626783059125,
+      "final_yaw_error_deg": 0.0014831241555838543
+    },
+    {
+      "bearing_deg": -113.5,
+      "initial_yaw_error_deg": -6,
+      "model_terminal_exit": true,
+      "actions": [
+        6,
+        5,
+        5,
+        5,
+        6,
+        5,
+        6,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.007917361630574993,
+      "final_yaw_error_deg": -0.002410865218467429
+    },
+    {
+      "bearing_deg": 90,
+      "initial_yaw_error_deg": 0,
+      "model_terminal_exit": true,
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "final_xy_error_m": 0.007930504369370176,
+      "final_yaw_error_deg": 0.0
+    }
+  ],
+  "archives": [
+    {
+      "seed": 381001,
+      "actual_terminal_nav_d_m": 0.02978071924423228,
+      "nav_body_xy_m": [
+        -0.029392810533038903,
+        -0.004791025743268793
+      ],
+      "nav_error_deg": 0.05335753237423317,
+      "counterfactual_actions": [
+        5,
+        5,
+        0
+      ],
+      "forecast_distances_m": [
+        0.012669627867325802,
+        0.007898628310595264,
+        0.007898628310595264
+      ],
+      "predicted_exit": true
+    },
+    {
+      "seed": 381002,
+      "actual_terminal_nav_d_m": 0.029632794156033964,
+      "nav_body_xy_m": [
+        -0.02916076048041061,
+        -0.0052680677385549355
+      ],
+      "nav_error_deg": 0.17980805356300192,
+      "counterfactual_actions": [
+        6,
+        5,
+        5,
+        0
+      ],
+      "forecast_distances_m": [
+        0.029632793993972346,
+        0.014481961735808367,
+        0.00795567717782723,
+        0.00795567717782723
+      ],
+      "predicted_exit": true
+    },
+    {
+      "seed": 381003,
+      "actual_terminal_nav_d_m": 0.02991488947932992,
+      "nav_body_xy_m": [
+        -0.029758255939520185,
+        -0.0030572562860407253
+      ],
+      "nav_error_deg": 0.5409011585749679,
+      "counterfactual_actions": [
+        1,
+        1,
+        0
+      ],
+      "forecast_distances_m": [
+        0.008904424076529907,
+        0.007906195443773599,
+        0.007906195443773599
+      ],
+      "predicted_exit": true
+    }
+  ],
+  "archive_assumption": "Reconstruct terminal-relative P5 XY/yaw from the last onboard pose and the registered public P5; fill the other actor slots and mask from the last recorded decision. All subsequent macro states are modeled, not measured."
+}

@@ -100,7 +100,7 @@ def locked_run(out,job,specs,factory,stop_after_wave):
     sync_ledger(out,rows)
     torch.set_num_threads(1)
     workers=SubprocVecEnv([partial(TrainingSlot,i,out,job["variant"],job["calibration"],job["expert_loader"],factory,
-                                  calibration_sha=job["calibration_sha256"])
+                                  calibration_sha=job["calibration_sha256"],audit_demo=bool(job.get("focus_root")))
                            for i in range(3)],start_method="forkserver")
     try:
         progress=out/"progress.json"
@@ -142,6 +142,9 @@ def locked_run(out,job,specs,factory,stop_after_wave):
             if any(r["assignment"]!=s or r["behavior_sha256"]!=cp["sha256"]
                    for s,r in zip(selected,records,strict=True)):
                 raise ValueError("episode trajectory was collected under a different snapshot")
+            if job.get("focus_root") and stage=="bc" and start==0:
+                from .focus_demo import first_batch
+                first_batch(out,records)
             for rec in records:
                 traj=out/"episodes"/f'{rec["assignment"]["id"]:05d}'/"trajectory.npz"
                 if sha(traj)!=rec["trajectory_sha256"]:

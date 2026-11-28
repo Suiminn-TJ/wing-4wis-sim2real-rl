@@ -1,0 +1,32 @@
+{
+  "source_sha256": {
+    "gate_b/plant.py": "3c3aea5c50469e776186e018c23b1e3c7f8c258b6488a3d074be631b5859eb68",
+    "gate_b/motion_guard.py": "ef0e72ecd9c0df3bba204f054fc2bf5bd86736d3c41f091a87c1aedf2502da29",
+    "gate_b/onboard_pose.py": "9710fb0ac3dc444c3c74f2135e417e380829402c3549446cf534510784acc4bd",
+    "gate_b/scan.py": "a4a33e4b0c69d2944154f28c7c0ae40ffece63bb5d6abb7ab422dce7bde3ebbf",
+    "gate_b/tournament_eval/repair_check.py": "63c50b737b7800bc837f4cc8e38b6cae2ce90599e919ef65aa13c2fd8c598e1d",
+    "gate_b/planning/model.py": "073a24cfb09a314d6e8e118bd2af14508af84b7e793ea8e8d24ed2d91e5fa51f",
+    "gate_b/planning/policy.py": "d1ca57abcb03a8e23e83b709483aef551ffa2c5ad916f0e382a29310b16b8fea",
+    "evidence/tournament/physics-manifest.json": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+    "gate_b/actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400",
+    "gate_b/terminal_score.py": "2797140a9c9c8974a9759695328c79d31efd0fd7cf2b6dec1d6ea21b7635ffe7",
+    "gate_b/tournament_eval/p5_rescore.py": "ca42b288bef5b5b668e7b93f2c534b9ee0a233fcd1d3766a177f49318bdff11b",
+    "gate_scene/geometry.py": "0d9759470296c3dc6a776e07b799ed9a26a735a6767e01c4b54ffb048b8f1735",
+    "assets/route/putn_waypoint_generator/src/sample_waypoints.h": "40107d75af69d11a1c2b18f17bf7f625a451fcc4eaff6e55519e341c752f6ae0",
+    "gate_b/tournament_eval/native.py": "c631101c272c6e65c5d681eb15c42f785cd60af9c52143cf8ed20862803a5b4d",
+    "gate_b/tournament_eval/run.py": "ccf7ae2fcb372a84b138e9c9a051ba73e7a6931499c9583f5c7ba84a95d0d3bb"
+  },
+  "developer_model": "/home/wingrl/wing_tournament_runs/m2-repair-dev/planning-models-08/b4/model.json",
+  "model_sha256": "4976a7378e62bdcbe4aa4c6b8e05460b785c8a6f2d96f68b9214ca73f15212ab",
+  "seeds": [
+    381001,
+    381002,
+    381003
+  ],
+  "public_p5_m": 0.008,
+  "scorer_p5_m": 0.05,
+  "require_centered_and_released": true,
+  "exclusive_elapsed_s": 95,
+  "training_budget_qa_excluded": true
+}

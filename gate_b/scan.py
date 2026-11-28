@@ -19,6 +19,9 @@ MIN_OBSTACLE_MARGIN = .0092
 # Retain directly witnessed cells across a continuous approach of at most 2 m / 25 s.
 MEMORY_DISTANCE_M = 2.
 MEMORY_MAX_S = 25.
+# Only an actual anchored tyre-support return/connected patch gets this static-wing lifetime.
+STATIC_SUPPORT_MAX_S = 120.
+STATIC_SUPPORT_DISTANCE_M = 12.
 BODY_CORNER_M = math.hypot(*BODY_HALF)
 
 
@@ -28,8 +31,9 @@ class SectorMap:
             raise ValueError("invalid local grid resolution or age")
         self.cell, self.lifetime = cell, lifetime
         self.size = math.ceil(10./cell)
-        # Each layer stores its own most recent supporting measurement in simulation seconds.
-        self.layers = np.full((5,self.size,self.size), -np.inf, dtype=np.float64)
+        # Layers 0–4 hold support/free/occupied/drop/shadow stamps; layer 5 stores
+        # cumulative public wheel odometry when that support was measured.
+        self.layers = np.full((6,self.size,self.size), -np.inf, dtype=np.float64)
         self.origin = None
         self.last = -math.inf
         self.last_pose = None
@@ -75,6 +79,8 @@ class SectorMap:
             ix = self._indices(xy)
             ix = ix[((ix>=0)&(ix<self.size)).all(axis=1)]
             self.layers[layer,ix[:,0],ix[:,1]] = stamp
+            if layer==0:
+                self.layers[5,ix[:,0],ix[:,1]]=self.travel if math.isfinite(stamp) else -np.inf
             if self.witness_trace is not None and layer<2 and math.isfinite(stamp):
                 self.witness_trace[layer,ix[:,0],ix[:,1]]=stamp
                 self.witness_trace[layer+2,ix[:,0],ix[:,1]]=self.travel
@@ -283,13 +289,28 @@ class SectorMap:
         return next((stamp for stamp,traveled in self.motion_history
                      if now-stamp<=MEMORY_MAX_S and distance-traveled<=MEMORY_DISTANCE_M),math.inf)
 
-    def _samples(self, now, xy, cutoff=None):
+    def _motion_at(self,pose):
+        if self.last_pose is None:return self.travel
+        return self.travel+math.dist(pose[:2],self.last_pose[:2])+BODY_CORNER_M*abs(math.remainder(pose[2]-self.last_pose[2],math.tau))
+
+    def _samples(self, now, xy, cutoff=None, *, motion=None):
         ix = self._indices(xy)
         valid = ((ix>=0)&(ix<self.size)).all(axis=-1)
         safe = np.clip(ix,0,self.size-1)
         stamps = self.layers[:,safe[...,0],safe[...,1]]
         floor=now-self.lifetime if cutoff is None else cutoff
         known=(stamps[:4]>=floor)&(stamps[:4]<=now+1e-8)&valid
+        if motion is not None and math.isfinite(floor):
+            age=now-stamps[0]
+            distance=motion-stamps[5]
+            static=(age>=-1e-8)&(age<=STATIC_SUPPORT_MAX_S)&(distance>=-1e-8)&(distance<=STATIC_SUPPORT_DISTANCE_M)&valid
+            known[0] |= static
+            # A later drop remains a veto for the lifetime of the older static support,
+            # even when the independent short-lived drop/obstacle cache has expired.
+            known[3] |= static & np.isfinite(stamps[3]) & (stamps[3]>=stamps[0])
+        # New negative or occupied returns cannot be undone by expiry of another layer.
+        # Newer positive hits may re-establish support; recent hazards still veto independently.
+        known[0] &= (stamps[0]>stamps[3])&(stamps[0]>stamps[2])
         known[:2] &= stamps[:2]>stamps[4]
         return known
 
@@ -305,7 +326,7 @@ class SectorMap:
             theta = a+pose[2]
             xy = np.stack((pose[0]+radii*np.cos(theta),pose[1]+radii*np.sin(theta)),axis=-1)
             cutoff=self._cutoff(now,pose)
-            support,free,occupied,drop = self._samples(now,xy,cutoff)
+            support,free,occupied,drop = self._samples(now,xy,cutoff,motion=self._motion_at(pose))
             first = np.cumprod(support & free & ~occupied & ~drop,axis=-1).sum(axis=-1)
             margins = np.maximum(0.,first.min(axis=1)*self.cell-math.sqrt(2)*self.cell).tolist()
             seen = np.argwhere(self.layers[2]>=cutoff)
@@ -380,7 +401,7 @@ class SectorMap:
         if not math.isfinite(cutoff):
             report["reason"]="unregistered_pose"
             return report
-        support,free,obstacle,drop = self._samples(now,xy,cutoff)
+        support,free,obstacle,drop = self._samples(now,xy,cutoff,motion=self._motion_at(pose))
         safe=np.clip(ix,0,self.size-1)
         in_map=((ix>=0)&(ix<self.size)).all(axis=1)
         stamps=self.layers[:,safe[:,0],safe[:,1]]
@@ -446,14 +467,19 @@ class SectorMap:
                         loc=(int(safe[k,0]),int(safe[k,1]))
                         witness=float(self.witness_trace[layer,loc[0],loc[1]]) if in_map[k] else -math.inf
                         travel=float(self.witness_trace[layer+2,loc[0],loc[1]]) if in_map[k] else -math.inf
-                        current_travel=self.travel+math.dist(pose[:2],self.last_pose[:2])+BODY_CORNER_M*abs(math.remainder(pose[2]-self.last_pose[2],math.tau))
+                        current_travel=self._motion_at(pose)
+                        age_limit=STATIC_SUPPORT_MAX_S if layer==0 else MEMORY_MAX_S
+                        travel_limit=STATIC_SUPPORT_DISTANCE_M if layer==0 else MEMORY_DISTANCE_M
                         elapsed=now-witness if math.isfinite(witness) else None
                         distance=current_travel-travel if math.isfinite(travel) else None
                         at.update(odom_cell=(ix[k]+self.origin).tolist(),last_positive_age_s=elapsed,
                             since_positive_motion_m=distance,last_shadow_age_s=float(now-shadow[k]) if math.isfinite(shadow[k]) else None,
-                            shadow_blocks=bool(in_map[k] and shadow[k]>=cutoff and shadow[k]>=stamp),floor_excludes_positive=bool(math.isfinite(witness) and witness<cutoff),
-                            beyond_time_limit=elapsed is not None and elapsed>MEMORY_MAX_S,
-                            beyond_motion_limit=distance is not None and distance>MEMORY_DISTANCE_M,
+                            shadow_blocks=bool(in_map[k] and math.isfinite(shadow[k]) and shadow[k]>=stamp),
+                            floor_excludes_positive=bool(math.isfinite(witness) and (elapsed>age_limit or distance>travel_limit)) if layer==0
+                                else bool(math.isfinite(witness) and witness<cutoff),
+                            max_age_s=age_limit,max_motion_m=travel_limit,
+                            beyond_time_limit=elapsed is not None and elapsed>age_limit,
+                            beyond_motion_limit=distance is not None and distance>travel_limit,
                             positive_revoked=bool(math.isfinite(witness) and not math.isfinite(stamp)),
                             wheels=[w for w,mask in zip(("FL","FR","RL","RR"),per_wheel) if layer==0 and mask[k]])
                 report["missing_"+name]=unknown

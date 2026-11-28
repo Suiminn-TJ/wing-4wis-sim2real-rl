@@ -1,0 +1,4 @@
+seed,layout,result,qualified,elapsed_s,p5_exit,p5_true_error_m,final_public_truth_error_m,total_caution_s,total_hold_s,longest_A5_positive_hold_s,bypass_s,min_clearance_m,simultaneous_support,p4_public_legal,p4_actuated,distance_to_p5_at_sample_m
+381001,parallel,early_finish,False,85.08,centered_and_released,0.047528929063372194,0.022388213160381056,24.580000000000002,0.1,0.0,2.9,0.05437652100564741,0.9943347437705689,8,0,0.047528929063372194
+381002,diagonal,early_finish,False,110.24,centered_and_released,0.03108897233520287,0.017105244184354457,27.22,0.02,0.0,22.580000000000002,0.055281621445971846,0.9958091436865022,22,0,1.0023486130765717
+381003,parallel,early_finish,False,85.52,centered_and_released,0.03281346718748536,0.009278390815253059,26.7,0.02,0.0,0.0,0.10639051928805277,0.9940130963517306,7,0,0.03281346718748536

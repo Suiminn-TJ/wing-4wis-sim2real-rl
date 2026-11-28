@@ -1,0 +1,24 @@
+[
+  {
+    "obstacle_side": -1,
+    "original_blocked_voxels": 1,
+    "effective_vx_mps": 0.08660254037844388,
+    "effective_vy_mps": 0.04999999999999999,
+    "certified_margin_m": 0.017646208079366774
+  },
+  {
+    "obstacle_side": 1,
+    "original_blocked_voxels": 1,
+    "effective_vx_mps": 0.08660254037844388,
+    "effective_vy_mps": -0.04999999999999999,
+    "certified_margin_m": 0.019565502483738825
+  },
+  {
+    "in_disk_direct_cert_retained": true,
+    "latched_point": [
+      0.13444365081389595,
+      -0.015556349186104042
+    ],
+    "no_progress_replans": 1
+  }
+]

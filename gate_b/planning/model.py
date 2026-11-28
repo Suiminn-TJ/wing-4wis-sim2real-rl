@@ -8,7 +8,7 @@ import yaml
 
 from ..actions import MODE, _sweep, pivot_candidates
 from ..native import ROOT, allocate
-from ..onboard_pose import ROUTE_FINAL_TURN_RAD, terminal_fraction
+from ..onboard_pose import CAPTURE_M, P5_CONTROL_M, capture_geometry, primitive_velocity
 from ..observations import ANGLE_LIMIT
 from .fsm import goal
 
@@ -54,38 +54,10 @@ def turned(error, active_s, cap):
     return math.copysign(error_abs-left,error)
 
 
-def pursuit(dx,dy,d,speed,target_yaw_rate):
-    bearing=math.atan2(dy,dx)
-    if d<.023:
-        return 0.,0.,target_yaw_rate
-    if abs(bearing)>.48:
-        return 0.,0.,max(-.30,min(.30,1.6*bearing))
-    curvature=2*math.sin(bearing)/max(.12,d)
-    vx=min(speed,.30/max(.001,abs(curvature)))
-    return vx,0.,max(-.30,min(.30,vx*curvature))
-
-
 def reference(x, a, pivot):
     dx,dy,e=goal(x)
-    d=math.hypot(dx,dy)
-    speed=min(.16 if x[27]<.5 else .22,.85*d)
-    yaw=max(-.30,min(.30,1.6*e))
-    vx=vy=w=0.
-    if a==0:
-        vx,vy,w=pursuit(dx,dy,d,speed,yaw)
-    elif a==1:
-        if d:
-            vx,vy=dx*speed/d,dy*speed/d
-    elif a in (2,3,4):
-        w=yaw
-    elif a==5:
-        if d:
-            vx,vy=dx*speed/d,dy*speed/d
-        w=yaw
-        if d<(.014 if x[27]<.5 else .017):
-            vx=vy=0.
-            if abs(e)<=math.radians(1.5):
-                w=0.
+    last=bool(x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001)
+    vx,vy,w=primitive_velocity(a,int(x[27]>.5),dx,dy,e,last,x[32]>.5)
     _,_,hx,hy=tuning()
     return vx,vy,w,hx*pivot[0],hy*pivot[1]
 
@@ -163,10 +135,13 @@ def one_option(x,a,pivot):
         # Native drive time starts at mode selection and includes steering at zero
         # traction. At the 3 s cap a large initial wheel move shortens the yaw arc.
         # Fit macro time once; the same setup is never added again as steer_travel.
-        if abs(e)>math.radians(3):
+        if abs(e)>=math.radians(3):
             if changed or x[19]>.5:
                 rotation_setup=steer
-            active=min(3.,rotation_setup+servo_time(abs(e),math.radians(3),abs(w),1.6))
+            to_band=servo_time(abs(e),math.radians(3),abs(w),1.6)
+            # The physical event uses strictly <3 degrees, checked after a
+            # control tick. Project to the first tick *past* the boundary.
+            active=min(3.,rotation_setup+(math.floor(to_band/DT)+1)*DT)
         else:
             active=0.
         steer=0.
@@ -178,11 +153,11 @@ def one_option(x,a,pivot):
         active=1.5
     else:
         active=min(1.5,servo_time(d,capture,max(.001,math.hypot(vx,vy)),.85)) if vx or vy else 1.5
-    at_stop=d<.03 and abs(e)<=math.radians(1.5 if x[27]<.5 else 3.)
-    docking=at_stop and (last or x[27]<.5 and x[32]>.5)
+    docking=(last or x[27]<.5) and capture_geometry(d,e,x[27]<.5,x[32]>.5)
     if docking:
-        active=0.
-        brake=max(brake,max(abs(x[8:12]))*450/brake_rate)
+        active=0.;mode=old_mode;pivot=tuple(map(int,x[17:19]))
+        fast=slow=False
+        brake=max(abs(x[8:12]))*450/brake_rate
         # A certified stationary dwell implies that traction has stopped. P1
         # leaves the applied steering alone; P5 then runs the actual centre path.
         motion=(0.,0.,0.,0.,0.)
@@ -228,10 +203,14 @@ class PublicHorizon:
         cap=.08 if x[43+sector]<=0 else .22
         return cls(1,False,length,length/cap)
 
+    @property
+    def capture_m(self):
+        return P5_CONTROL_M if self.final else CAPTURE_M
+
     def remaining_m(self,x):
         # Reaching the capture disk completes the local leg. Its already known
         # suffix was present in the cost of *every* candidate from the root.
-        return max(0.,math.hypot(*goal(x)[:2])-.030)+self.tail_m
+        return max(0.,math.hypot(*goal(x)[:2])-self.capture_m)+self.tail_m
 
     def phi(self,x):
         return -self.remaining_m(x)/.22-abs(goal(x)[2])/.30
@@ -242,9 +221,6 @@ class PublicHorizon:
 def terminal_drive(x,opt,tau):
     """Integrate a physical control tick at a time in the published final leg."""
     gx,gy,start_err=goal(x)
-    dist=math.hypot(gx,gy)
-    rotation=ROUTE_FINAL_TURN_RAD
-    initial_fraction=terminal_fraction(dist,rotation)
     dx=dy=yaw=0.
     # Switching time is included in SMDP duration, not commanded displacement.
     left=min(opt.physical[1],max(0.,tau-opt.physical[3]-opt.physical[4]))
@@ -255,19 +231,7 @@ def terminal_drive(x,opt,tau):
     while left>1.e-9:
         dt=min(DT,left)
         bx,by=rotate(gx-dx,gy-dy,-yaw)
-        dist=math.hypot(bx,by)
-        err=wrap(start_err-yaw+rotation*(terminal_fraction(dist,rotation)-initial_fraction))
-        speed=min(.22,.85*dist)
-        wz=max(-.30,min(.30,1.6*err))
-        if opt.action==0:
-            vx,vy,wz=pursuit(bx,by,dist,speed,wz)
-        else:
-            vx,vy=(speed*bx/dist,speed*by/dist) if dist else (0.,0.)
-            if opt.action==1:
-                wz=0.
-            elif dist<.017:
-                vx=vy=0.
-                if abs(err)<=math.radians(1.5):wz=0.
+        vx,vy,wz=primitive_velocity(opt.action,1,bx,by,wrap(start_err-yaw),True,True)
         if caution:
             scale=min(1.,.08/max(1.e-12,math.hypot(vx,vy)),.12/max(1.e-12,abs(wz)))
             vx,vy,wz=vx*scale,vy*scale,wz*scale
@@ -298,7 +262,6 @@ def project(x,m,opt,tau):
     else:
         tx,ty=u*active,v*active
     dx,dy,err=goal(x)
-    initial_d=math.hypot(dx,dy)
     is_final=x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001
     if is_final and opt.action in (0,1,5) and not opt.terminal_exit:
         # Track the public ordinary command as the local error changes. In
@@ -306,9 +269,6 @@ def project(x,m,opt,tau):
         tx,ty,theta = terminal_drive(x,opt,tau)
     dx,dy=rotate(dx-tx,dy-ty,-theta)
     err=wrap(err-theta)
-    if is_final:
-        turn=ROUTE_FINAL_TURN_RAD
-        err=wrap(err+turn*(terminal_fraction(math.hypot(dx,dy),turn)-terminal_fraction(initial_d,turn)))
     if x[27]<.5:
         y[28:32]=(dx/6,dy/6,math.sin(err),math.cos(err))
     else:

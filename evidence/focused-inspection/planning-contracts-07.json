@@ -1,0 +1,137 @@
+{
+  "synthetic_model_actions": {
+    "B3": 0,
+    "B4": 5,
+    "B4-2": 5,
+    "M1": 0,
+    "M1-no-residual": 0
+  },
+  "command_parity_max_abs": 9.71445146547012e-17,
+  "checked_native_runtime": true,
+  "recovery": true,
+  "angle_limits": {
+    "independent_layouts": 256,
+    "options_checked": 1792,
+    "limit_rad": 1.7453292519943295,
+    "naive_float32_rad": 1.7453292608261108,
+    "naive_outside_rejected": true,
+    "normalized_endpoints_accepted": true
+  },
+  "predicted_entry_distances_m": [
+    0.6000000089406967,
+    0.48115476965904236,
+    0.3623095527291298,
+    0.24346433579921722
+  ],
+  "qa_sha256": "a0cd5d40261f5f772a08d5d6485bd389191048c4802190eb57c2a3c7f75f2f17",
+  "formal_b4": {
+    "model_sha256": "0095de8377e8417771c6dea7fc9b7d20d974d4e05be9acbf2d302ae769981ec0",
+    "fit_sha256": "f5cfed91a310483ccaed8b147f85aad45fd24c702b4938e298471f1f0f4e3d1e",
+    "registered_release_sha256": "e9dd6c6cde34366826ed98135080774a5121ab0ed94cb7cc139e3cb37c8b0d4a",
+    "source_sha256": {
+      "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+      "gate_b/planning/policy.py": "26abdf63b40f33973f71db1993ced4a7a48a95c4a5d7ed5b37fee109a003d3c1",
+      "gate_b/planning/model.py": "e7189d2036cbd5d58b24285cc71fc398e8c83d989036c773703c9642ef9f6b5e",
+      "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+      "gate_b/onboard_pose.py": "86749e128cd62b4892cd24a6dba514e4a758ad39d1b26ec61a333ff2e39fab67",
+      "gate_b/actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+      "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+      "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400"
+    },
+    "runtime_sha256": {
+      "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+      "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5"
+    },
+    "payload_sha256": {
+      "timing.json": "40b604ff43006ba7fa420f35cab53757c2cd77f3b7a8de9d60e91ee98f258bc8"
+    },
+    "physical_groups": {
+      "train": {
+        "episodes": 9,
+        "physical_steps": 887,
+        "fitted_rows": 887,
+        "sim_s": 1215.0
+      },
+      "validation": {
+        "episodes": 3,
+        "physical_steps": 302,
+        "fitted_rows": 302,
+        "sim_s": 404.99999999999994
+      }
+    },
+    "designs": [
+      {
+        "seed": 381001,
+        "episode": 0,
+        "reason": "timeout",
+        "trace_sha256": "4514b3962475996565be87859920602880730920de3170cb573e754d31771f8e"
+      },
+      {
+        "seed": 381002,
+        "episode": 1,
+        "reason": "timeout",
+        "trace_sha256": "b40217ca547a819d8fbb3778c187db9cd903baefc4a0fae32a73308ecbad8102"
+      },
+      {
+        "seed": 381003,
+        "episode": 2,
+        "reason": "timeout",
+        "trace_sha256": "b820c4a4ee38a92b5245db74a57b1cbf4b6e008657e8918f016b56a09580543f"
+      },
+      {
+        "seed": 381004,
+        "episode": 3,
+        "reason": "timeout",
+        "trace_sha256": "98f152a0a331a04052321e3e24deb1fa63dc71347e265b91b822c83d825104ce"
+      },
+      {
+        "seed": 381005,
+        "episode": 4,
+        "reason": "timeout",
+        "trace_sha256": "35eb920346fba1924b4ad6b09a560ab7bcab7327298ad7b5a2dee695ba271abc"
+      },
+      {
+        "seed": 381006,
+        "episode": 5,
+        "reason": "timeout",
+        "trace_sha256": "81cc7cabbd16278bc77b9200174882a0237bf9e4de261e8d92a6c726b6454252"
+      },
+      {
+        "seed": 381007,
+        "episode": 6,
+        "reason": "timeout",
+        "trace_sha256": "5af9088c21a3550e5b5a6265e1fe3536fdfd07c3b7e5dd2b22f86d6ad9651832"
+      },
+      {
+        "seed": 381008,
+        "episode": 7,
+        "reason": "timeout",
+        "trace_sha256": "3930f26fb11bd5d375286b18beb193988129c55f33c88954c593f4952f0709f2"
+      },
+      {
+        "seed": 381009,
+        "episode": 8,
+        "reason": "timeout",
+        "trace_sha256": "47ba5c12fdbab0d97af829b10f9a577c8e8bb0ffac469f47e4f317ef58cfb063"
+      },
+      {
+        "seed": 381010,
+        "episode": 9,
+        "reason": "timeout",
+        "trace_sha256": "f62203444ad1742f5714571779256be7ff23479d720de4fd9090d6624de89773"
+      },
+      {
+        "seed": 381011,
+        "episode": 10,
+        "reason": "timeout",
+        "trace_sha256": "fe1a5a28999608010c2ec38156cc641f2c215d33797d69a325ad0819a96d55c5"
+      },
+      {
+        "seed": 381012,
+        "episode": 11,
+        "reason": "timeout",
+        "trace_sha256": "dcb39783cd5a62fbb53a1d0a59867527ff2eaf3a051cd809482e0896427f10c0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "implementation_sha256": "a4a33e4b0c69d2944154f28c7c0ae40ffece63bb5d6abb7ab422dce7bde3ebbf",
+  "bounds": {
+    "support_s": 120.0,
+    "support_motion_m": 12.0,
+    "shell_obstacle_s": 25.0,
+    "shell_obstacle_motion_m": 2.0
+  },
+  "static_checks": {
+    "static_only_30s_3m": true,
+    "unchanged_shell_limit": true,
+    "new_drop_short_window_expired_still_veto": true,
+    "reobserved_ground_after_drop_recovers": true,
+    "old_obstacle_expires_without_resurrecting_support": true,
+    "shadow_postexpiry_revoked_until_reobserved": true,
+    "age_and_motion_at_boundary_inclusive": true,
+    "age_or_motion_beyond_boundary_unknown": true,
+    "unsupported_surface_revokes": true,
+    "stale_pose_stream_and_fresh_epoch_denied": true,
+    "pose_and_time_discontinuities_clear_static": true
+  },
+  "previous_checks": {
+    "known_positive": true,
+    "mirror": true,
+    "isolated_blocker_rejected": true,
+    "missing_wheel_rejected": true,
+    "missing_hull_rejected": true,
+    "stale_rejected": true,
+    "empty_cloud_no_refresh": true,
+    "missing_imu_no_refresh": true,
+    "stepped_decks_denied": [
+      -0.3,
+      -0.12,
+      0.12
+    ],
+    "frame_jump_invalidated": true,
+    "expired_support_with_fresh_scan_denied": true,
+    "fresh_disconnected_surface_revokes_old_support": true
+  },
+  "smoke02": [
+    {
+      "seed": 381001,
+      "source": "attempts/381001/attempt-01/engine-0-625f90fb5c11418ca764ee8401af3c11/public-missing-cells.jsonl",
+      "sha256": "c453cc36fa75a24d300e7f4dea14c6b41714d17c390675b14e83e60900674573",
+      "snapshots": 48,
+      "counts": {
+        "recorded_support_missing": 1100,
+        "within_static_age_and_path": 1100,
+        "no_logged_contradiction": 1100,
+        "recorded_missing_hull": 0
+      },
+      "max_positive_age_s": 42.440000000000005,
+      "max_positive_motion_m": 3.950654017078114
+    },
+    {
+      "seed": 381002,
+      "source": "attempts/381002/attempt-01/engine-1-cb531f7dba9948bc9982bbf583449c1f/public-missing-cells.jsonl",
+      "sha256": "458a301d83c90b6682e271fb578b3de1cc17920f67ac717994ea60d84fcfea11",
+      "snapshots": 39,
+      "counts": {
+        "recorded_support_missing": 864,
+        "within_static_age_and_path": 864,
+        "no_logged_contradiction": 864,
+        "recorded_missing_hull": 0
+      },
+      "max_positive_age_s": 38.36000000000001,
+      "max_positive_motion_m": 4.019397088348489
+    },
+    {
+      "seed": 381003,
+      "source": "attempts/381003/attempt-01/engine-2-ecf9c29cd3c34b7a8ba895d7dc8f5ebb/public-missing-cells.jsonl",
+      "sha256": "c35ace10576201179073f5ad03d969b5cca9b3d15fa38a0eab6846d153b57306",
+      "snapshots": 58,
+      "counts": {
+        "recorded_support_missing": 2508,
+        "within_static_age_and_path": 2508,
+        "no_logged_contradiction": 2508,
+        "recorded_missing_hull": 0
+      },
+      "max_positive_age_s": 59.85999999999999,
+      "max_positive_motion_m": 3.815743813306387
+    }
+  ],
+  "interpretation": "The recorded positive support, age, travelled distance and shadow attributes are actual public evidence. Old snapshots did not include every expired positive-obstacle/drop timestamp. This is a support eligibility calculation; it cannot certify how many revised full sweeps would run or the terminal outcomes."
+}

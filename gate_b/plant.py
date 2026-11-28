@@ -22,49 +22,33 @@ from gate_h16.units import H16Units, HIGH_GEAR
 from .actions import MODE, OMEGA_MAX, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
 from gate_scene.score import ClearanceTrace
 from .native_score import NativeScore
+from .terminal_score import within_truth_tolerance
 from .native import AllocationRejected, allocate
 from .reward import route_terms
 from .safety import SteeringSafety
-from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, SectorMap
-from .motion_guard import guarded_command, in_entry_corridor
-from .onboard_pose import RelativeHeading, captured_pose, patrol_reference
+from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
+from .motion_guard import ObstacleBypass, guarded_command, in_entry_corridor
+from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
 
 
 def primitives(a,p,pivot,units,gear=HIGH_GEAR):
     """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
-    d=math.hypot(gx,gy)
-    speed=min(.16 if phase==0 else .22,.85*d)
-    yaw=limit(1.6*err,.30)
-    f=l=w=bearing_stick_rad=0.
+    last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
+    valid=bool(phase or p["p1"][3])
+    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid)
     mode=MODE[a] or p["mode"]
-    if a==0:
-        # Rotation shim, then pure pursuit with a bounded curvature/approach speed.
-        bearing=math.atan2(gy,gx)
-        if d<.023:w=yaw
-        elif abs(bearing)>.48:w=limit(1.6*bearing,.30)
-        else:
-            curvature=2*math.sin(bearing)/max(.12,d)
-            f=min(speed,.30/max(.001,abs(curvature)))
-            w=limit(f*curvature,.30)
-    elif a==1:
-        bearing=math.atan2(gy,gx)
-        sign=1.
-        if abs(bearing)>math.pi/2:
-            bearing=wrap(bearing+math.pi)
-            sign=-1.
-        f=speed*sign
-        bearing_stick_rad=bearing
-    elif a in (2,3,4):w=yaw
-    elif a==5:
-        w=yaw
-        if d>0:f,l=gx*speed/d,gy*speed/d
-        if (phase==0 and d<.014) or (phase==1 and d<.017):
-            f=l=0.
-            if abs(err)<=math.radians(1.5):w=0.
-    if a==6:
+    if a==6 or (last or not phase) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
+        mode=p["mode"]
         pivot=p["pivot"]
+    bearing_stick_rad=0.
+    if mode==2 and (f or l):
+        bearing_stick_rad=math.atan2(l,f)
+        f,l=math.hypot(f,l),0.
+        if abs(bearing_stick_rad)>math.pi/2:
+            bearing_stick_rad=wrap(bearing_stick_rad+math.pi)
+            f=-f
     return units.encode(mode,pivot,forward_mps=f,left_mps=l,yaw_radps=w,
                         bearing_rad=bearing_stick_rad,gear=gear)
 
@@ -128,6 +112,8 @@ class Plant:
         self.heading=RelativeHeading()
         self.camera=TagCamera(seed)
         self.map=SectorMap()
+        self.obstacle_bypass=ObstacleBypass()
+        self.bypass_ticks=0
         self.missing_last=-math.inf
         if self.missing_trace is not None:self.map.enable_witness_trace()
         self.safety=SteeringSafety()
@@ -208,7 +194,9 @@ class Plant:
         turn=0.
         if 0<self.leg<4:
             nxt=points[self.leg+1]
-            turn=wrap(math.atan2(nxt[1]-goal[1],nxt[0]-goal[0])-self.patrol_heading)
+            previous=points[self.leg-1]
+            incoming=math.atan2(goal[1]-previous[1],goal[0]-previous[0])
+            turn=wrap(math.atan2(nxt[1]-goal[1],nxt[0]-goal[0])-incoming)
         selection=self.sim.control.selection
         mode=(selection[0] if selection else self.last_mode)
         pivot=(selection[1] if selection and selection[1] else (0,0))
@@ -232,15 +220,18 @@ class Plant:
         pub=self.public()
         remaining,h=route_terms(self.row.pose[:2],self.row.pose[5],self.points,self.leg,TAG_YAW,self.patrol_heading)
         options=pivot_options(pub,self.map,self.row.t,self.map_pose)
+        score=dict(remaining_m=remaining,heading_error_rad=h,min_clearance_m=minimum,
+                   p1_reached=at_p1,outcome=outcome)
+        if outcome is not None:
+            score["true_p5_mm"]=1000*math.dist(self.row.pose[:2],self.points[-1])
         return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
-                    score=dict(remaining_m=remaining,heading_error_rad=h,min_clearance_m=minimum,
-                               p1_reached=at_p1,outcome=outcome),
+                    score=score,
                     metrics={**self.safety.summary(),"raw_allocation_rejections":self.rejected_allocations,
                              "last_raw_rejection":self.last_rejected_allocation,"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
                              "native_scored_steps":self.native.steps,"native_four_wheel_steps":self.native.full,
                              "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
                              "public_caution_ticks":dict(self.caution_ticks),
-                             "public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
+                             "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
                              "fresh_imu_ticks":self.fresh_imu_ticks,"control_ticks":self.control_ticks,"p5_exit_in_progress":self.exiting,
                              "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
@@ -275,12 +266,24 @@ class Plant:
                                          dx=vx*horizon,dy=vy*horizon)
                     ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
                     cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
+                    bypass_cert = None
+                    if action==5 and p["phase"]==1:
+                        alternate=self.obstacle_bypass.select(self.row.t,self.leg,self.map_pose,p["lookahead"][:2],
+                            (vx,vy,wz),check,lambda dx,dy,angle: self.map.sweep(
+                                self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy),transit=self.leg<len(self.points)-1)
+                        if alternate is not None:
+                            dx,dy,bypass_cert=alternate
+                            cmd=self.units.encode(5,(0,0),forward_mps=dx,left_mps=dy,gear=cmd["gear"])
+                            guard="obstacle_bypass"
+                            self.bypass_ticks+=1
                     if self.public_guard_trace is not None:
                         actual_request = requested_motion(cmd, self.units)
                         self.public_guard_trace.writerow((self.row.t, self.leg, action, guard, check["reason"],
                             *self.map_pose, vx, vy, wz, *actual_request, check["support_required"],
                             check["unknown_support"], check["hull_required"], check["unknown_hull"],
-                            check["obstacle_cells"], check["drop_cells"], check["margin_m"]))
+                            check["obstacle_cells"], check["drop_cells"], check["margin_m"],
+                            None if bypass_cert is None else bypass_cert["margin_m"],
+                            *(self.obstacle_bypass.target or (None,None)),self.obstacle_bypass.side,self.obstacle_bypass.replans))
                     if (self.missing_trace is not None and self.leg in (3,4) and action not in (3,4)
                             and check["reason"] in ("unknown_support","unknown_hull")
                             and self.row.t-self.missing_last>=.5-1e-8
@@ -292,12 +295,13 @@ class Plant:
                             action=action,pose=self.map_pose,pivot=cmd["pivot"],angle_rad=angle,dx=vx*horizon,dy=vy*horizon,
                             reason=check["reason"],map_cell_m=self.map.cell,cloud_age_s=check["cloud_age_s"],
                             evidence_floor_s=check["evidence_floor_s"],max_age_s=MEMORY_MAX_S,max_motion_m=MEMORY_DISTANCE_M,
+                            static_support_max_age_s=STATIC_SUPPORT_MAX_S,static_support_max_motion_m=STATIC_SUPPORT_DISTANCE_M,
                             wheel_support=check["wheel_support"],missing_support=evidence["missing_support"],missing_hull=evidence["missing_hull"])
                         self.missing_trace.write(json.dumps(trace,allow_nan=False,separators=(",",":"))+"\n")
                         self.missing_trace.flush()
                     if guard.startswith("caution_"):
                         self.caution_ticks[guard]=1+self.caution_ticks.get(guard,0)
-                    elif guard!="clear":
+                    elif guard not in ("clear","obstacle_bypass"):
                         public_hold=True
                         self.public_guard_holds+=1
                         self.public_guard_reasons[guard]=1+self.public_guard_reasons.get(guard,0)
@@ -350,8 +354,8 @@ class Plant:
                         outcome="h16_fault"
                     else:
                         gx,gy=self.points[-1]
-                        centered=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03 and
-                                  abs(wrap(math.radians(self.angle)-row.pose[5]))<=math.radians(3))
+                        centered=within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
+                                                       math.radians(self.angle)-row.pose[5],p1=False)
                         outcome="success" if self.p1_true and self.true_dwell is not None and centered else "early_finish"
                     break
                 continue
@@ -359,13 +363,13 @@ class Plant:
             xy=math.hypot(self.nav.x-gx,self.nav.y-gy)
             yawgoal=TAG_YAW if self.leg==0 else self.patrol_heading
             yawerr=wrap(yawgoal-self.nav.yaw)
-            reached=xy<=.03 and abs(yawerr)<=math.radians(1.5 if self.leg==0 else 3.)
             if self.leg in (0,4):
-                if self.leg==0:reached=reached and row.t-self.nav.last_tag<=.22
+                reached=capture_geometry(xy,yawerr,self.leg==0,row.t-self.nav.last_tag<=.22)
                 held=reached and max(map(abs,row.rpm))<=.5
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
-                true_ok=(math.hypot(row.pose[0]-gx,row.pose[1]-gy)<=.03 and
-                         abs(wrap(yawgoal-row.pose[5]))<=math.radians(3) and max(map(abs,row.rpm))<=.5)
+                true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
+                                                yawgoal-row.pose[5],p1=self.leg==0)
+                         and max(map(abs,row.rpm))<=.5)
                 self.true_dwell=(self.true_dwell if self.true_dwell is not None else row.t) if true_ok else None
                 if self.dwell is not None and row.t-self.dwell>=.5-1e-8:
                     qualified=self.true_dwell is not None and row.t-self.true_dwell>=.5-1e-8
@@ -419,7 +423,7 @@ def serve(args):
             plant.public_guard_trace = csv.writer(file)
             plant.public_guard_trace.writerow(("sim_s", "leg", "action", "guard", "reason", "x", "y", "yaw",
                 "vx_request", "vy_request", "w_request", "vx_effective", "vy_effective", "w_effective",
-                "support_required", "support_missing", "hull_required", "hull_missing", "obstacles", "drops", "margin_m"))
+                "support_required", "support_missing", "hull_required", "hull_missing", "obstacles", "drops", "margin_m", "bypass_certified_margin_m","bypass_goal_x","bypass_goal_y","bypass_side","bypass_replans"))
         plant.archive=out
         plant.native=NativeScore(contact_file)
         stack.callback(plant.native.close)

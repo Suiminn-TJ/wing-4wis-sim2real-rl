@@ -1,27 +1,58 @@
 """Pose interpolation and mission headings from the public route and onboard odometry."""
 import math
 
-# The public five-point template's last segment is (+0.09,-4.87) - (+2.14,-0.15).
-# Its final inspection yaw is zero before rigid registration of the route.
-ROUTE_FINAL_TURN_RAD = -math.atan2(-4.72, -2.05)
+CAPTURE_M=.030
+P5_CONTROL_M=.008
+DOCK_RADIUS_M=.22      # one second at the public patrol speed cap
+RUN_IN_M=2*CAPTURE_M
+LINE_LATERAL_M=P5_CONTROL_M/2
+LINE_YAW=math.radians(1)
 
 
 def wrap(angle):
-    return math.atan2(math.sin(angle), math.cos(angle))
+    return math.atan2(math.sin(angle),math.cos(angle))
 
 
-def terminal_fraction(distance_m, turn_rad):
-    """Fraction of the final heading change scheduled at this remaining distance."""
-    speed, yaw_cap, yaw_gain = .22, .30, 1.6
-    tolerance = math.radians(3)
-    # Leave distance for proportional heading error to settle before the P5 disk.
-    settle = .03 + speed / yaw_gain * math.log(yaw_cap / (yaw_gain * tolerance))
-    # The maximum slope of u²(3−2u) is 1.5. Bound requested yaw rate at cruise.
-    span = 1.5 * abs(turn_rad) * speed / yaw_cap
-    if span <= 1e-12:
-        return 1.
-    u = min(1., max(0., (settle + span - distance_m) / span))
-    return u*u*(3.-2.*u)
+def capture_geometry(distance, yaw, ingress, tag_valid=True):
+    return (distance<=(CAPTURE_M if ingress else P5_CONTROL_M) and abs(yaw)<=math.radians(1.5 if ingress else 3.)
+            and (not ingress or tag_valid))
+
+
+def primitive_velocity(a,phase,dx,dy,err,last,tag_valid):
+    """Body twist at the selected reference point; consumes published geometry only."""
+    d=math.hypot(dx,dy)
+    if (last or not phase) and capture_geometry(d,err,not phase,tag_valid):
+        return 0.,0.,0.
+    speed=min(.22 if phase else .16,.85*d)
+    yaw=max(-.30,min(.30,1.6*err))
+    if a==6:
+        return 0.,0.,0.
+    if a in (2,3,4):
+        return 0.,0.,yaw
+    if a==0:
+        bearing=math.atan2(dy,dx)
+        if d<.023:
+            return 0.,0.,yaw
+        if abs(bearing)>.48:
+            return 0.,0.,max(-.30,min(.30,1.6*bearing))
+        curvature=2*math.sin(bearing)/max(.12,d)
+        vx=min(speed,.30/max(.001,abs(curvature)))
+        return vx,0.,max(-.30,min(.30,vx*curvature))
+    if a not in (1,5):
+        raise ValueError("unknown motion primitive")
+    if last and d<=DOCK_RADIUS_M:
+        # Hold a longitudinal reserve until the final run can be straight. The
+        # reserve is contained in the docking disk even on side-on arrivals.
+        if abs(dy)<=LINE_LATERAL_M and abs(err)<=LINE_YAW:
+            return max(-.22,min(.22,.85*dx)),0.,0.
+        reserve=min(RUN_IN_M,math.sqrt(max(0.,DOCK_RADIUS_M**2-dy*dy)))
+        dx-=math.copysign(reserve,dx)
+        d=math.hypot(dx,dy)
+        speed=min(.22,.85*d)
+    elif a==5 and d<(.014 if not phase else .017):
+        return 0.,0.,0. if abs(err)<=math.radians(1.5) else yaw
+    factor=speed/d if d else 0.
+    return dx*factor,dy*factor,yaw if a==5 else 0.
 
 
 def captured_pose(history, stamp):
@@ -40,15 +71,9 @@ def captured_pose(history, stamp):
 
 
 def patrol_reference(points,leg,xy,terminal_yaw):
-    if leg==0:
-        return math.radians(-30)
-    start,goal=points[leg-1],points[leg]
-    tangent=math.atan2(goal[1]-start[1],goal[0]-start[0])
-    if leg!=len(points)-1:
-        return tangent
-    # Leave P4 along the outgoing leg; blend into inspection heading on approach to P5.
-    turn = wrap(terminal_yaw-tangent)
-    return wrap(tangent+terminal_fraction(math.dist(xy,goal),turn)*turn)
+    # A scanner faces the registered inspection direction while the chassis
+    # translates along every patrol segment, including the reversal at P4.
+    return math.radians(-30) if leg==0 else wrap(terminal_yaw)
 
 
 class RelativeHeading:
