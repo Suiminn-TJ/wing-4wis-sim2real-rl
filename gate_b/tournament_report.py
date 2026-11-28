@@ -586,6 +586,43 @@ def teacher_development(root,official):
     return records,sources
 
 
+def first100_training_diagnostic(root, out):
+    """Include the verified training cohort when its signed evidence is present."""
+    path = root / "preflight/b5-first100-route-budget.json"
+    if not path.is_file():
+        return [], []
+    archive = PROJECT / "evidence/tournament/algorithms/b5-primary-7321-bc" / path.name
+    data = read(path)
+    if (digest_file(path) != digest_file(archive)
+            or data["run_registration"] != digest_file(root / "registration.json")
+            or data["teacher"] != digest_file(root / "teacher-release.json")):
+        raise ValueError("first-100 diagnostic differs from the archived training cohort")
+    for episode in data["episodes"]:
+        if digest_file(relative_file(root, episode["archive"])) != episode["archive_sha256"]:
+            raise ValueError(f"first-100 training receipt changed: {episode['episode']}")
+
+    stats = data["groups"]["all"]
+    waypoints = [stats["waypoint_true_xy"][f"P{i}"] for i in range(1, 6)]
+    independent = "、".join(str(p["any_true_xy_disk"]) for p in waypoints)
+    ordered = "、".join(str(p["ordered_true_xy_chain"]) for p in waypoints)
+    decisions = stats["total_decisions_by_executed_action"]
+    pivots = decisions.get("3", 0) + decisions.get("4", 0)
+    gap = stats["robust_gap_m"]
+    return [
+        "### B5 首批训练回合的路线与限速",
+        f"−30° 主路线、训练种子 7321 的 ID 0–99 包含 50 个示教和 50 个首轮 DAgger 回合。"
+        f"{stats['outcomes']['timeout']}/100 超时，{stats['final_observation_targets_p5']}/100 的最后公开目标为 P5。"
+        f"按 1 ms 车体中心真值独立计数，进入 P1 至 P5 的 30 mm 圆盘分别有 {independent} 回合。"
+        f"要求各圆盘按序命中时，分别为 {ordered}。截止时距 P5 的直线距离中位数为 {stats['native_final_p5_xy_dist_m']['median']:.3f} m。",
+        f"盲区限速及硬保持的时间中位数分别为 {stats['caution_s']['median']:.2f} s 和 {stats['hard_hold_s']['median']:.2f} s。"
+        f"扣除 A6 和 P1 驻留后，有完整扫掠证据的非零运动放行时长中位数至多 {stats['full_sweep_upper_s_excluding_a6_and_p1_dwell']['median']:.2f} s。"
+        f"该批共执行 {pivots} 次支点转。即使对进场平移也采用 0.22 m/s 上限，仍有 {stats['samples_nominal_cap_below_physical_lower_bound']}/100 个回合的名义命令距离"
+        f"小于依次经过各真实圆盘所需的车体中心路程下界，逐回合差额为 {gap['min']:.3f}–{gap['max']:.3f} m。"
+        f"这个比较使用该批训练轨迹实际触发的保护分支。跟踪、惯性和滑移会改变实走路程，留出结果按各方法另行统计。"
+        f"[逐回合轨迹与复算公式](<{os.path.relpath(path, out)}>)"
+    ], [path]
+
+
 def write_report(root):
     root=Path(root).resolve()
     verify_freeze(root)
@@ -615,6 +652,7 @@ def write_report(root):
         raise ValueError("revised teacher differs from its physical admission")
     qa,qa_sources=teacher_development(root,teacher_evidence)
     csv_file(out/"teacher-development.csv",list(qa[0]),qa)
+    cohort_text,cohort_sources=first100_training_diagnostic(root,out)
     deadline_proof=relative_file(root,"preflight/planning-near-deadline-limit.json")
     prior=read(PREVIOUS_RUN)
     if base["prior_training_receipt_sha256"]!=digest_file(PREVIOUS_RUN):
@@ -649,6 +687,7 @@ def write_report(root):
         table(["训练方法","变体","实际回合","仿真秒","决策次数","专家查询次数","实际执行专家动作次数"],train_rows),
         "[入选模型、原始权重及逐种子 ONNX 对照](模型与权重.md) · [全部候选、概率误差及 SHA-256](model-artifacts.csv)",
         "各种子明细包含实际回合、专家查询/执行及输入台账摘要。[训练预算明细](training-budget.csv) · [独立选型结果](../selection-results.json) · [模型冻结清单](../model-freeze.json) · [部署负测](../deployment/verified.json)",
+        *cohort_text,
         *training_attempt_index(root,out,cfg),
         *wall_report(root,out,cfg,base,b["business_rtf"]),
         "## 统计口径",
@@ -704,7 +743,7 @@ def write_report(root):
     inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,source_lock,env_lock,sim_lock,out/"model-artifacts.csv",out/"模型与权重.md",out/"training-attempts.csv",root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
             root/"heldout/ledger.jsonl",root/"heldout/partition.json",root/"registration.json",root/"selection-results.json",
             root/"model-freeze.json",root/"deployment/verified.json",boundary,root/"planning-models/fit.json",
-            deadline_proof,*qa_sources,out/"teacher-development.csv",out/"training-budget.csv",out/"wall-clock.json",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
+            deadline_proof,*qa_sources,*cohort_sources,out/"teacher-development.csv",out/"training-budget.csv",out/"wall-clock.json",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
     (out/"report-inputs.json").write_text(json.dumps({os.path.relpath(path,root):digest_file(path) for path in inputs},indent=2,ensure_ascii=False)+"\n")
     return dest
 

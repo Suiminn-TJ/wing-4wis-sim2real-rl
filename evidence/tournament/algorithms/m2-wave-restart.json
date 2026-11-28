@@ -1,0 +1,611 @@
+{
+  "schema": "m2-wave-restart-v1",
+  "scope": "synthetic CPU Gym, existing production trainer and registered three SB3 subprocesses; no Gazebo or hardware",
+  "date_utc": "2026-11-28T05:22:17.851257+00:00",
+  "training_seed": 7321,
+  "device": "cpu",
+  "variant": "primary",
+  "synthetic_quota_per_path": 7,
+  "setup": "One common synthetic B5 warmstart. Start every branch from the exact same bytes of M2 after three settled episodes and their first PPO update.",
+  "injection": "In an isolated training process use os._exit, without unwinding: immediately before calling ppo_fit for episodes 3,4,5; separately after checkpoint(6) returns following fsync/rename and before publication of progress.json.",
+  "behavior_archive_scope": "Inside each branch each journaled behavior SHA must equal its actual checkpoint zip. Independently serialized equivalent checkpoints can have different zip hashes; action/critic/Adam hashes are compared independently of archive metadata.",
+  "verified_against_uninterrupted": true,
+  "logical_assignment_budget": 7,
+  "formal_physical_episodes_added": 0,
+  "uninterrupted": {
+    "ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "episodes": 7,
+    "attempts": 7,
+    "terminals": [
+      "h16_fault",
+      "h16_fault",
+      "h16_fault",
+      "h16_fault",
+      "h16_fault",
+      "h16_fault",
+      "h16_fault"
+    ],
+    "action_counts": [
+      4,
+      5,
+      6,
+      4,
+      5,
+      6,
+      4
+    ],
+    "behavior": {
+      "0": {
+        "assignment_ids": [
+          0,
+          1,
+          2
+        ],
+        "checkpoint_zip_sha256": "ceedba9abc749ae14df3b120245c0959eba93d73612bb843cfb79ae719dce2a7"
+      },
+      "3": {
+        "assignment_ids": [
+          3,
+          4,
+          5
+        ],
+        "checkpoint_zip_sha256": "8461250536b490e948e5d95dc5f8514d0e6eeb6c04c87df50f4e2b091b57a912"
+      },
+      "6": {
+        "assignment_ids": [
+          6
+        ],
+        "checkpoint_zip_sha256": "1fa8876ce2e18d83220500434bc577494beaffea1b654c7b4c7e180a34adb281"
+      }
+    },
+    "trajectory_tensor_sha256": [
+      "ea6799b0f28fc2e9f23f59508f9399f46a9ef351e22b1845333166e377bcdb4e",
+      "93945b6771a373571a1d3767cb68fa5459c082a23a0097ea994a69a593464b02",
+      "5466a8773577b0426da6004f7c5efcee7abd7b3895dd5499d34fe7824434a7e7",
+      "c282448b07826a3e5e723d0532362e57e26ffd89d2094d4d79c347d81e5d09b3",
+      "b156a1e402d1ea155463457df07455c281465b3e9a8e8316ee3710f1fba2c8bd",
+      "34e0d13653b49945afbdf5200092eafe774e1d537fc95b1c83392150d45bac2f",
+      "b35853400074251f012e9dc026fe248ae1b4ce9b9cc5aac46731085de49d15be"
+    ],
+    "sampled_scene_seeds": [
+      920597787,
+      1211157985,
+      190033579,
+      978693967,
+      182471957,
+      1116166109,
+      1725367739
+    ],
+    "policy_seeds": [
+      1247721296,
+      1125261016,
+      271985657,
+      728752905,
+      972423414,
+      63949014,
+      1407102401
+    ],
+    "prefix": [
+      6,
+      6,
+      6,
+      3,
+      3,
+      3,
+      0
+    ],
+    "teacher_steps": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0
+    ],
+    "annealing": [
+      {
+        "after": 3,
+        "progress": 1.0,
+        "anchor_beta": 0.1,
+        "optimizer_rows": 9,
+        "excluded_prefix": 6,
+        "terminal_zero_bootstraps": 3
+      },
+      {
+        "after": 6,
+        "progress": 0.5,
+        "anchor_beta": 0.05,
+        "optimizer_rows": 9,
+        "excluded_prefix": 6,
+        "terminal_zero_bootstraps": 3
+      },
+      {
+        "after": 7,
+        "progress": 0.0,
+        "anchor_beta": 0.0,
+        "optimizer_rows": 4,
+        "excluded_prefix": 0,
+        "terminal_zero_bootstraps": 1
+      }
+    ],
+    "checkpoints": {
+      "3": {
+        "actor": "d39dc2f18cc8549687ec31c7691837ebd71446f04085dbccb1c16ec58ff59fc1",
+        "critic": "0a6322fb7dd4f7ab59466b6250eba9a274ed1019630222ce8850d8ec697ab5cf",
+        "adam": "4914db95b7f9b4aa0b7259a854be497f660928bf25f1ce62e7af7c1933ee57c3",
+        "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+        "all_policy": "a6d67ba0776559767a08b3b29edb9216f2704c59af7d567cc092e61e560ba790",
+        "num_timesteps": 15,
+        "num_updates": 4,
+        "adam_param_groups": 1,
+        "adam_initialized_parameters": 12
+      },
+      "6": {
+        "actor": "e1efeefe2edf333fa7d3e89cf59d13e7bab5413e9bda1711f5d7789653ddc49b",
+        "critic": "aa71a31cda13318672ee3ba47c862b52565224b15b9bd24e2aecaf06da54800e",
+        "adam": "d201121b466b34404edf4b8ccf12d6a0466f3936eea25c23f92af2582f8114e6",
+        "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+        "all_policy": "91ebe6b19077ea51957f02b813521cfd76b5e901fcfc14af23c6fa75d82c3211",
+        "num_timesteps": 30,
+        "num_updates": 8,
+        "adam_param_groups": 1,
+        "adam_initialized_parameters": 12
+      },
+      "7": {
+        "actor": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916",
+        "critic": "fc44314e4a91880ce83c43cf866dfe011126ede3e3e24c894364060830b84398",
+        "adam": "506c7b5cf0775a3c874512f7a4ab11de9c5860ae9e6529d3aea1d39208e4734e",
+        "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+        "all_policy": "eabe877bd6289e6b664f38dfa92e5ae84837ac2b564d3cdc5a18c5821f75e3c5",
+        "num_timesteps": 34,
+        "num_updates": 12,
+        "adam_param_groups": 1,
+        "adam_initialized_parameters": 12
+      }
+    },
+    "final_published": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916"
+  },
+  "windows": {
+    "before_update": {
+      "actual_process_exit": 86,
+      "progress_at_exit": 3,
+      "durable_episode_ids_at_exit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checkpoint6_visible_at_exit": false,
+      "pending_wave_collected_with_old_snapshot_sha": "8461250536b490e948e5d95dc5f8514d0e6eeb6c04c87df50f4e2b091b57a912",
+      "original_receipt_sha256": {
+        "0": "d23aa84baeecf3eb4cc6fcc84d76cf7b2be82d1061172e713b35cba0893f3a9e",
+        "1": "f173cfd2cdb391ff197337b172cdbfce9339d5fa75d66eb100ee1f58e7887d95",
+        "2": "6124d79cbf90e5c2dbee30fb9dd39a3da380e9cae3dc2cd7f9817d008c09fe2f",
+        "3": "c2040439f759b4d317f5227bbce7869bdf972e360ad2636daf3774cb529c4c17",
+        "4": "fa8b446bdeb37a906515bc9876c56e7b5bdfac33bc83c0c00208c6822ae468e4",
+        "5": "c9b056a22723364e82ef60d5581ff1f28073861ae9a3f25e38523c4b0c19ddc6"
+      },
+      "old_receipts_and_attempts_preserved": true,
+      "comparison_to_uninterrupted": {
+        "ids": true,
+        "terminals": true,
+        "action_counts": true,
+        "trajectory_tensor_sha256": true,
+        "sampled_scene_seeds": true,
+        "policy_seeds": true,
+        "teacher_steps": true,
+        "prefix": true,
+        "annealing": true,
+        "checkpoints": true,
+        "final_published": true
+      },
+      "orphan_zip_sha256": null,
+      "orphan_semantic_state": null,
+      "recomputed_orphan_state_equals_original": null,
+      "behavior_archives_byte_identical_to_independent_run": {
+        "0": true,
+        "3": true,
+        "6": false
+      },
+      "result": {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "episodes": 7,
+        "attempts": 7,
+        "terminals": [
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault"
+        ],
+        "action_counts": [
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4
+        ],
+        "behavior": {
+          "0": {
+            "assignment_ids": [
+              0,
+              1,
+              2
+            ],
+            "checkpoint_zip_sha256": "ceedba9abc749ae14df3b120245c0959eba93d73612bb843cfb79ae719dce2a7"
+          },
+          "3": {
+            "assignment_ids": [
+              3,
+              4,
+              5
+            ],
+            "checkpoint_zip_sha256": "8461250536b490e948e5d95dc5f8514d0e6eeb6c04c87df50f4e2b091b57a912"
+          },
+          "6": {
+            "assignment_ids": [
+              6
+            ],
+            "checkpoint_zip_sha256": "64b2cbd4b2478798595cce803dfa77556ec684b2b56472308dc6d1a4886c132d"
+          }
+        },
+        "trajectory_tensor_sha256": [
+          "ea6799b0f28fc2e9f23f59508f9399f46a9ef351e22b1845333166e377bcdb4e",
+          "93945b6771a373571a1d3767cb68fa5459c082a23a0097ea994a69a593464b02",
+          "5466a8773577b0426da6004f7c5efcee7abd7b3895dd5499d34fe7824434a7e7",
+          "c282448b07826a3e5e723d0532362e57e26ffd89d2094d4d79c347d81e5d09b3",
+          "b156a1e402d1ea155463457df07455c281465b3e9a8e8316ee3710f1fba2c8bd",
+          "34e0d13653b49945afbdf5200092eafe774e1d537fc95b1c83392150d45bac2f",
+          "b35853400074251f012e9dc026fe248ae1b4ce9b9cc5aac46731085de49d15be"
+        ],
+        "sampled_scene_seeds": [
+          920597787,
+          1211157985,
+          190033579,
+          978693967,
+          182471957,
+          1116166109,
+          1725367739
+        ],
+        "policy_seeds": [
+          1247721296,
+          1125261016,
+          271985657,
+          728752905,
+          972423414,
+          63949014,
+          1407102401
+        ],
+        "prefix": [
+          6,
+          6,
+          6,
+          3,
+          3,
+          3,
+          0
+        ],
+        "teacher_steps": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "annealing": [
+          {
+            "after": 3,
+            "progress": 1.0,
+            "anchor_beta": 0.1,
+            "optimizer_rows": 9,
+            "excluded_prefix": 6,
+            "terminal_zero_bootstraps": 3
+          },
+          {
+            "after": 6,
+            "progress": 0.5,
+            "anchor_beta": 0.05,
+            "optimizer_rows": 9,
+            "excluded_prefix": 6,
+            "terminal_zero_bootstraps": 3
+          },
+          {
+            "after": 7,
+            "progress": 0.0,
+            "anchor_beta": 0.0,
+            "optimizer_rows": 4,
+            "excluded_prefix": 0,
+            "terminal_zero_bootstraps": 1
+          }
+        ],
+        "checkpoints": {
+          "3": {
+            "actor": "d39dc2f18cc8549687ec31c7691837ebd71446f04085dbccb1c16ec58ff59fc1",
+            "critic": "0a6322fb7dd4f7ab59466b6250eba9a274ed1019630222ce8850d8ec697ab5cf",
+            "adam": "4914db95b7f9b4aa0b7259a854be497f660928bf25f1ce62e7af7c1933ee57c3",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "a6d67ba0776559767a08b3b29edb9216f2704c59af7d567cc092e61e560ba790",
+            "num_timesteps": 15,
+            "num_updates": 4,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          },
+          "6": {
+            "actor": "e1efeefe2edf333fa7d3e89cf59d13e7bab5413e9bda1711f5d7789653ddc49b",
+            "critic": "aa71a31cda13318672ee3ba47c862b52565224b15b9bd24e2aecaf06da54800e",
+            "adam": "d201121b466b34404edf4b8ccf12d6a0466f3936eea25c23f92af2582f8114e6",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "91ebe6b19077ea51957f02b813521cfd76b5e901fcfc14af23c6fa75d82c3211",
+            "num_timesteps": 30,
+            "num_updates": 8,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          },
+          "7": {
+            "actor": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916",
+            "critic": "fc44314e4a91880ce83c43cf866dfe011126ede3e3e24c894364060830b84398",
+            "adam": "506c7b5cf0775a3c874512f7a4ab11de9c5860ae9e6529d3aea1d39208e4734e",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "eabe877bd6289e6b664f38dfa92e5ae84837ac2b564d3cdc5a18c5821f75e3c5",
+            "num_timesteps": 34,
+            "num_updates": 12,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          }
+        },
+        "final_published": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916"
+      }
+    },
+    "after_checkpoint": {
+      "actual_process_exit": 87,
+      "progress_at_exit": 3,
+      "durable_episode_ids_at_exit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checkpoint6_visible_at_exit": true,
+      "pending_wave_collected_with_old_snapshot_sha": "8461250536b490e948e5d95dc5f8514d0e6eeb6c04c87df50f4e2b091b57a912",
+      "original_receipt_sha256": {
+        "0": "d23aa84baeecf3eb4cc6fcc84d76cf7b2be82d1061172e713b35cba0893f3a9e",
+        "1": "f173cfd2cdb391ff197337b172cdbfce9339d5fa75d66eb100ee1f58e7887d95",
+        "2": "6124d79cbf90e5c2dbee30fb9dd39a3da380e9cae3dc2cd7f9817d008c09fe2f",
+        "3": "c2040439f759b4d317f5227bbce7869bdf972e360ad2636daf3774cb529c4c17",
+        "4": "fa8b446bdeb37a906515bc9876c56e7b5bdfac33bc83c0c00208c6822ae468e4",
+        "5": "c9b056a22723364e82ef60d5581ff1f28073861ae9a3f25e38523c4b0c19ddc6"
+      },
+      "old_receipts_and_attempts_preserved": true,
+      "comparison_to_uninterrupted": {
+        "ids": true,
+        "terminals": true,
+        "action_counts": true,
+        "trajectory_tensor_sha256": true,
+        "sampled_scene_seeds": true,
+        "policy_seeds": true,
+        "teacher_steps": true,
+        "prefix": true,
+        "annealing": true,
+        "checkpoints": true,
+        "final_published": true
+      },
+      "orphan_zip_sha256": "8f50eceb5aece8cd43dd87c81b30b35d87e31d9139a6286ae21f307ac70a1e5d",
+      "orphan_semantic_state": {
+        "actor": "e1efeefe2edf333fa7d3e89cf59d13e7bab5413e9bda1711f5d7789653ddc49b",
+        "critic": "aa71a31cda13318672ee3ba47c862b52565224b15b9bd24e2aecaf06da54800e",
+        "adam": "d201121b466b34404edf4b8ccf12d6a0466f3936eea25c23f92af2582f8114e6",
+        "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+        "all_policy": "91ebe6b19077ea51957f02b813521cfd76b5e901fcfc14af23c6fa75d82c3211",
+        "num_timesteps": 30,
+        "num_updates": 8,
+        "adam_param_groups": 1,
+        "adam_initialized_parameters": 12
+      },
+      "recomputed_orphan_state_equals_original": true,
+      "behavior_archives_byte_identical_to_independent_run": {
+        "0": true,
+        "3": true,
+        "6": false
+      },
+      "result": {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "episodes": 7,
+        "attempts": 7,
+        "terminals": [
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault",
+          "h16_fault"
+        ],
+        "action_counts": [
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4
+        ],
+        "behavior": {
+          "0": {
+            "assignment_ids": [
+              0,
+              1,
+              2
+            ],
+            "checkpoint_zip_sha256": "ceedba9abc749ae14df3b120245c0959eba93d73612bb843cfb79ae719dce2a7"
+          },
+          "3": {
+            "assignment_ids": [
+              3,
+              4,
+              5
+            ],
+            "checkpoint_zip_sha256": "8461250536b490e948e5d95dc5f8514d0e6eeb6c04c87df50f4e2b091b57a912"
+          },
+          "6": {
+            "assignment_ids": [
+              6
+            ],
+            "checkpoint_zip_sha256": "12e837643d8b1af6feab367d96ff3a15c52be87445b1c0cd811c9ffeab8b6e8d"
+          }
+        },
+        "trajectory_tensor_sha256": [
+          "ea6799b0f28fc2e9f23f59508f9399f46a9ef351e22b1845333166e377bcdb4e",
+          "93945b6771a373571a1d3767cb68fa5459c082a23a0097ea994a69a593464b02",
+          "5466a8773577b0426da6004f7c5efcee7abd7b3895dd5499d34fe7824434a7e7",
+          "c282448b07826a3e5e723d0532362e57e26ffd89d2094d4d79c347d81e5d09b3",
+          "b156a1e402d1ea155463457df07455c281465b3e9a8e8316ee3710f1fba2c8bd",
+          "34e0d13653b49945afbdf5200092eafe774e1d537fc95b1c83392150d45bac2f",
+          "b35853400074251f012e9dc026fe248ae1b4ce9b9cc5aac46731085de49d15be"
+        ],
+        "sampled_scene_seeds": [
+          920597787,
+          1211157985,
+          190033579,
+          978693967,
+          182471957,
+          1116166109,
+          1725367739
+        ],
+        "policy_seeds": [
+          1247721296,
+          1125261016,
+          271985657,
+          728752905,
+          972423414,
+          63949014,
+          1407102401
+        ],
+        "prefix": [
+          6,
+          6,
+          6,
+          3,
+          3,
+          3,
+          0
+        ],
+        "teacher_steps": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "annealing": [
+          {
+            "after": 3,
+            "progress": 1.0,
+            "anchor_beta": 0.1,
+            "optimizer_rows": 9,
+            "excluded_prefix": 6,
+            "terminal_zero_bootstraps": 3
+          },
+          {
+            "after": 6,
+            "progress": 0.5,
+            "anchor_beta": 0.05,
+            "optimizer_rows": 9,
+            "excluded_prefix": 6,
+            "terminal_zero_bootstraps": 3
+          },
+          {
+            "after": 7,
+            "progress": 0.0,
+            "anchor_beta": 0.0,
+            "optimizer_rows": 4,
+            "excluded_prefix": 0,
+            "terminal_zero_bootstraps": 1
+          }
+        ],
+        "checkpoints": {
+          "3": {
+            "actor": "d39dc2f18cc8549687ec31c7691837ebd71446f04085dbccb1c16ec58ff59fc1",
+            "critic": "0a6322fb7dd4f7ab59466b6250eba9a274ed1019630222ce8850d8ec697ab5cf",
+            "adam": "4914db95b7f9b4aa0b7259a854be497f660928bf25f1ce62e7af7c1933ee57c3",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "a6d67ba0776559767a08b3b29edb9216f2704c59af7d567cc092e61e560ba790",
+            "num_timesteps": 15,
+            "num_updates": 4,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          },
+          "6": {
+            "actor": "e1efeefe2edf333fa7d3e89cf59d13e7bab5413e9bda1711f5d7789653ddc49b",
+            "critic": "aa71a31cda13318672ee3ba47c862b52565224b15b9bd24e2aecaf06da54800e",
+            "adam": "d201121b466b34404edf4b8ccf12d6a0466f3936eea25c23f92af2582f8114e6",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "91ebe6b19077ea51957f02b813521cfd76b5e901fcfc14af23c6fa75d82c3211",
+            "num_timesteps": 30,
+            "num_updates": 8,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          },
+          "7": {
+            "actor": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916",
+            "critic": "fc44314e4a91880ce83c43cf866dfe011126ede3e3e24c894364060830b84398",
+            "adam": "506c7b5cf0775a3c874512f7a4ab11de9c5860ae9e6529d3aea1d39208e4734e",
+            "anchor": "dd85a0840e7342f5616abc1b634800f619c8e9be92632796d80577d750cfdb66",
+            "all_policy": "eabe877bd6289e6b664f38dfa92e5ae84837ac2b564d3cdc5a18c5821f75e3c5",
+            "num_timesteps": 34,
+            "num_updates": 12,
+            "adam_param_groups": 1,
+            "adam_initialized_parameters": 12
+          }
+        },
+        "final_published": "590312fb628b5ca2c64d6c04b67e13afc6c328d06fc7293791a2f3a3ee542916"
+      }
+    }
+  },
+  "production_sources": {
+    "run.py": "23e58d37091518f67ba10a7a5f6173d5d4479ed873e882735853f7f195830b99",
+    "training_job.py": "97df4ccd7faa689ca4d760c37204b2fe7eafa1c50683fb1eb7e185c44db82177",
+    "registered_workers.py": "5018885f4bdc51d59a0f6d952fcff52e2f4e3de66d14e87d3948c4cf2ca1edd0",
+    "episode_store.py": "b63e433799d2606e7e2e35017e809e34424137ce12e1b61b891208ec439c6f4d",
+    "smdp_ppo.py": "9b5eb259a2b045d2491b86821b70b3fddc064295690d34e610bcbac2cb2e1e06",
+    "policy.py": "3c3c04bc2eaa235b4f8dbf46a1b44242f4df6971571953a434ed16b11a7bab40",
+    "registered_checks.py": "1a564e8226bf5cf82911de2f226a0f1d1621fab90d53da2ad60b04f49d79732f"
+  },
+  "temporary_fixture_cleaned": true
+}
