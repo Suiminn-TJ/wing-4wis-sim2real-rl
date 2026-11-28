@@ -1,0 +1,28 @@
+{
+  "source": "development only, real Gazebo Mode 5",
+  "route": -30,
+  "seed": 381101,
+  "generation": [
+    "e2d78a5df14f4f8fa91ac240dbcf9050",
+    3
+  ],
+  "trace": "steering.csv",
+  "replay": {
+    "control_intervals": 150,
+    "measured_s": 3.0,
+    "tracking_excess_s": 0.0,
+    "tracking_excess_s_wheel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 6.000000000002311,
+    "max_reference_jump_deg": 6.000000000002311,
+    "max_actual_jump_deg": 5.988944768905392,
+    "raw_comparable_intervals": 148,
+    "max_raw_request_jump_deg": 0.7082559864347777
+  },
+  "original_trace": "/home/wingrl/wing_tournament_runs/m2-5d324254/preflight/b2-tick-series/engine-0-272b1951e8324644af66d3237f71a586/steering.csv",
+  "sha256": "dc70d2a4dd4f5b8a3ce4146e44bb11b5f2cdcb5f080451cf43c3e91885121d98"
+}

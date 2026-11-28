@@ -1,0 +1,37 @@
+{
+  "source": "9f5ca4e tournament protocol, selection ruling",
+  "role": "selection only",
+  "route": -30,
+  "cases": [
+    {
+      "seed": 6011,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6013,
+      "layout": "diagonal"
+    },
+    {
+      "seed": 6017,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6029,
+      "layout": "diagonal"
+    },
+    {
+      "seed": 6037,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6043,
+      "layout": "diagonal"
+    }
+  ],
+  "order": [
+    "most successes",
+    "fewest collision plus off_wing",
+    "lowest mean all-attempt elapsed capped at 135 s for any failure",
+    "preregistered final checkpoint"
+  ]
+}

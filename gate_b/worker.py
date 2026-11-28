@@ -66,7 +66,8 @@ def guard(read_end, marker):
 class RemotePlant:
     requires_sweep_options=True
 
-    def __init__(self,slot,angle,run_root):
+    def __init__(self,slot,angle,run_root,*,steering_trace=False):
+        self.steering_trace=steering_trace
         if not 0<=slot<3:raise ValueError("slots are 0 to 2")
         self.slot=slot
         self.angle=angle
@@ -89,6 +90,8 @@ class RemotePlant:
         read_end,self.lifetime=os.pipe()
         cmd=[str(Path.home()/".local/bin/micromamba"),"run","-p",str(Path.home()/".local/wing-sim"),
              "bash","gate_a/run.sh","--domain",str(108+self.slot),"--angle",str(self.angle),"--out",str(self.out)]
+        if self.steering_trace:
+            cmd.append("--steering-trace")
         try:
             try:
                 self.guard=subprocess.Popen(
@@ -282,10 +285,10 @@ class RemotePlant:
         self._finish(True)
 
 
-def make_env(slot=0,angle=-30,seed=None,run_root=None,**kwargs):
+def make_env(slot=0,angle=-30,seed=None,run_root=None,*,steering_trace=False,**kwargs):
     from .env import GateBEnv
     root=Path(run_root or ROOT/"build/gate-b/workers")
-    return GateBEnv(RemotePlant(slot,angle,root),**kwargs)
+    return GateBEnv(RemotePlant(slot,angle,root,steering_trace=steering_trace),**kwargs)
 
 
 if __name__=="__main__":

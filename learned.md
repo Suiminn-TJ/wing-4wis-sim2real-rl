@@ -45,3 +45,8 @@
 
 - 同一套新插件上，0.5×、1× 和不限制实时率三档均测得已停换模当拍受理、20 ms 后收到反馈，运动换模 0.30 s，退出回正 1.02 s。15°/90°压力用例在回正期间超过 0.5 RPM，均触发保护中止；两次在同世界用独立维护客户端重新走上游手势、停稳及释放才可继续。暂停恢复和 reset 迟到帧拒绝通过。[三档实测及压力用例](evidence/tournament/upstream-5d324254/h16-real-02/results.json)
 - 经最终 worker 逐槽重验，90 仿真秒用了 49.921 墙钟秒，总 RTF 为 1.803×，最低可用内存 5.11 GiB。正式采集使用这套柔顺胎与服务版本。[三槽数据](evidence/tournament/upstream-5d324254/business-three-final/summary.json) · [新基线放行记录](evidence/tournament/upstream-5d324254/release.json)
+
+## 里程碑 2 开发标定与原始舵角证据
+
+- −30° 独立开发种子 381001–381012 完成 12 趟，每趟 135 仿真秒超时。9 趟用于拟合，3 趟用于验证。剔除硬上限截断的末决策后，B4 标定得到 878 个训练耗时标签和 299 个验证标签。验证平均绝对误差从先验的 0.1713 s 降至 0.1067 s。路线采集没有执行 A3/A4 或成功退出回正，退出耗时沿用独立 H16 实测。公开状态解码须先转为 float64 再乘机械角量程，避免四轮恰在 ±100° 时引入越限。[真实标定](evidence/tournament/algorithms/b4-fit.json) · [冻结规划器与边界验证](evidence/tournament/algorithms/planning-formal-b4.json)
+- SDK 拒绝某拍选角时，保留原始反馈、错误码和缺测状态，再消费服务端返回的真实停车或故障。不能用评分器异常替代业务终态。原始跳变只在相邻两拍均有有效选角时计入。B2 独立种子 381101 的前 3 s 共 150 个区间，148 对可比较，原始、下发和真实单拍峰值依次为 0.7083°、6.0000°、5.9889°。四轮任一轮超差累计 0 s。逐拍 CSV 可独立重算。[越限测试](evidence/tournament/algorithms/raw-rejection.json) · [实际舵角序列](evidence/tournament/algorithms/b2-tick-series/steering.csv)

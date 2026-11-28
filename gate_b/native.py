@@ -25,9 +25,17 @@ def allocator():
     return call,(ctypes.c_double*30)(*params)
 
 
+class AllocationRejected(ValueError):
+    """The frozen allocator returned an SDK error, so no raw target exists for this sample."""
+
+    def __init__(self, code):
+        super().__init__(f"frozen wheel allocator rejected motion ({code})")
+        self.code=code
+
+
 def allocate(motion, actual):
     call,params=allocator()
     angles,rpm=D4(),D4()
     rc=call(params,D5(*motion),D4(*actual),angles,rpm)
-    if rc:raise ValueError(f"frozen wheel allocator rejected motion ({rc})")
+    if rc:raise AllocationRejected(rc)
     return tuple(angles),tuple(rpm)

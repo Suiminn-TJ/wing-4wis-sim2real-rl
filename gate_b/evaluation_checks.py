@@ -21,7 +21,9 @@ def checks():
                          trace="fixture-only.json",reason="success",elapsed_s=t,min_clearance_m=.05,
                          mode_changes=1,extra_stops=0,tracking_excess_s=.02,
                          max_reference_jump_deg=.5,max_actual_jump_deg=.4,max_raw_request_jump_deg=None,
-                         raw_comparable_intervals=0,shield_interventions=0))
+                         raw_comparable_intervals=0,control_intervals=100,raw_pair_fraction=0.,
+                         four_wheel_contact_fraction=.98,public_guard_holds=0,public_caution_ticks=0,
+                         **{f"tracking_excess_{k}_s":.01 for k in ("fl","fr","rl","rr")},shield_interventions=0))
     a=evaluate(rows,config)
     b=evaluate(rows,config)
     assert a==b
@@ -33,6 +35,11 @@ def checks():
         if r["method"]=="B2":r.update(reason="collision",elapsed_s=.5)
     failed=evaluate(rows,config)["estimates"]["B2"]
     assert failed["capped_elapsed_s"]["point"]==135. and failed["success"]["point"]==0.
+    assert failed["successful_elapsed_s"]=={"point":None,"ci95":None,"defined_resamples":0}
+    assert failed["collision"]["point"]==1. and failed["h16_fault"]["point"]==0.
+    for strata in a["stratified_estimates"].values():
+        assert all(key in strata["M1"] for key in ("success","early_finish","h16_fault","p5_protected_abort","collision","off_wing","timeout"))
+        assert strata["M1 minus M2"]["capped_elapsed_s"]["ci95"]==[2.,2.]
     partial=evaluate(rows[:-1],config)
     assert not partial["coverage"]["complete"] and "estimates" not in partial
     with tempfile.TemporaryDirectory() as tmp:

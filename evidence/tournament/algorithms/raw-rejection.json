@@ -1,0 +1,59 @@
+{
+  "scope": "compiled native SDK and scoring with injected feedback; no extra Gazebo episode",
+  "motion": [
+    0.04,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "measured_rad": [
+    1.7453309973235815,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "return_code": 1,
+  "limits_boundary_return_code": 0,
+  "scoring": {
+    "control_intervals": 1,
+    "measured_s": 0.02,
+    "tracking_excess_s": 0.02,
+    "tracking_excess_s_wheel": [
+      0.02,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 0.0,
+    "max_reference_jump_deg": 0.0,
+    "max_actual_jump_deg": 100.0001,
+    "raw_comparable_intervals": 0,
+    "max_raw_request_jump_deg": null
+  },
+  "original_attempt": {
+    "stage": "development_calibration",
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      381001,
+      381002,
+      381003
+    ],
+    "sealed_episodes": 0,
+    "reason": "Instrument error on raw SDK allocator rejection before consuming native fault; sibling workers interrupted by supervisor",
+    "native_driver_message": "Simulation control stopped: Wheel 1: current angle outside limits or invalid",
+    "changed": "Record missing raw reference and original measured angles, then consume native feedback; do not clamp, synthesize or continue an invalid command.",
+    "logs": {
+      "commands/1795832309147547927-b4-calibration-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commands/1795832309147547927-b4-calibration-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commands/1795832309147547927-b4-calibration-2.log": "5353428452d1ff28b131d4470c875d84774e133d06071c3a19c691c177d9e634",
+      "calibration/engines/engine-0-ce0ee1ac37cb43dfb60b1289229fa062.log": "7605a3172e99d327d738f3be9320d3e6083485b79280a205b365eebb1cbff8ad",
+      "calibration/engines/engine-1-9ae9b35f40834e198652e98e7056101f.log": "d31335c64ed899cc601af58e3cf6812e93ace9f566590eddbe819929b38238e1",
+      "calibration/engines/engine-2-30db5d9aec1148a487c28c23e96c3bae.log": "404ca7c5a89c2d1a7c24dac1c97c76b6af83d18985cc661b76e8c28470ef959b"
+    }
+  }
+}

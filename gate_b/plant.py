@@ -22,7 +22,7 @@ from gate_h16.units import H16Units, HIGH_GEAR
 from .actions import MODE, OMEGA_MAX, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
 from gate_scene.score import ClearanceTrace
 from .native_score import NativeScore
-from .native import allocate
+from .native import AllocationRejected, allocate
 from .reward import route_terms
 from .safety import SteeringSafety
 from .scan import SectorMap
@@ -79,6 +79,7 @@ class Plant:
     def __init__(self,session,sensors,surface,angle):
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
         self.units=H16Units.from_session(session)
+        self.steering_trace=None
         self.has_row=False
         self.world_id=uuid.uuid4().hex
 
@@ -124,7 +125,11 @@ class Plant:
         self.camera=TagCamera(seed)
         self.map=SectorMap()
         self.safety=SteeringSafety()
+        self.rejected_allocations=0
+        self.last_rejected_allocation=None
         self.safety.update(self.row.t,self.row.angle_targets,self.row.angles)
+        if self.steering_trace:
+            self.steering_trace.record(self.row)
         self.leg=4 if local_exit or self.diag else 0
         self.last_mode=5
         self.switched=self.row.t
@@ -221,7 +226,8 @@ class Plant:
         return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
                     score=dict(remaining_m=remaining,heading_error_rad=h,min_clearance_m=minimum,
                                p1_reached=at_p1,outcome=outcome),
-                    metrics={**self.safety.summary(),"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
+                    metrics={**self.safety.summary(),"raw_allocation_rejections":self.rejected_allocations,
+                             "last_raw_rejection":self.last_rejected_allocation,"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
                              "native_scored_steps":self.native.steps,"native_four_wheel_steps":self.native.full,
                              "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
                              "public_caution_ticks":dict(self.caution_ticks),
@@ -274,9 +280,17 @@ class Plant:
             else:tick_option(self.sim,cmd)
             raw=None
             if self.sim.bus.kind=="V":
-                raw,_=allocate(self.sim.bus.args,actual)
+                try:
+                    raw,_=allocate(self.sim.bus.args,actual)
+                except AllocationRejected as exc:
+                    # No raw target exists. The next native feedback still determines the outcome.
+                    self.rejected_allocations+=1
+                    self.last_rejected_allocation=dict(t=self.row.t,code=exc.code,
+                        measured_rad=list(actual),motion=list(self.sim.bus.args))
             self.row=self.sim.read()
             self.safety.update(self.row.t,self.row.angle_targets,self.row.angles,raw)
+            if self.steering_trace:
+                self.steering_trace.record(self.row,raw)
             self.physics_steps+=len(self.row.contact_masks)
             self.full_steps+=sum(m==15 for m in self.row.contact_masks)
             self._observe()
@@ -343,6 +357,8 @@ class Plant:
                           else row.t-max(self.settled_from,begin),executing=selected)
             if event:
                 break
+        if self.steering_trace:
+            self.steering_trace.flush()
         packet=self.packet(outcome,accepted,minimum)
         packet["metrics"].update(option_active_s=active_s,option_end=outcome or event)
         return packet
@@ -360,6 +376,9 @@ def serve(args):
         stack.callback(sensors.close)
         session=stack.enter_context(Session(address))
         plant=Plant(session,sensors,surface,args.angle)
+        if args.steering_trace:
+            from .steering_trace import SteeringTrace
+            plant.steering_trace=SteeringTrace(stack.enter_context((out/"steering.csv").open("x",newline="")))
         plant.archive=out
         plant.native=NativeScore(contact_file)
         stack.callback(plant.native.close)
@@ -394,4 +413,5 @@ if __name__=="__main__":
     parser.add_argument("--out",required=True)
     parser.add_argument("--domain",type=int,required=True)
     parser.add_argument("--angle",type=int,choices=(-30,-40),required=True)
+    parser.add_argument("--steering-trace",action="store_true")
     serve(parser.parse_args())
