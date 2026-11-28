@@ -270,7 +270,7 @@ def model_index(root, out, seeds):
         link(r,"source_onnx","ONNX"),link(r,"frozen_manifest","manifest.json")+" "+link(r,"deployed_entry","部署文件"),
         f'{r["replay_identical_actions"]}/{r["replay_masks"]}' if r["kind"]=="onnx" else "—",
         f'{r["replay_max_abs_probability_error"]:.3g}' if r["kind"]=="onnx" else "—"] for r in selected]
-    (out/"模型与权重.md").write_text("# 模型与权重复核\n\nCSV 路径相对于运行根目录。每个候选均由原始训练发布物校验 SHA-256；CPU 重载原始 ZIP，并将全部 127 种非空掩码与发布 ONNX 逐项比较。概率容差为绝对 1×10⁻⁶、相对 3×10⁻⁶。"
+    (out/"模型与权重.md").write_text("# 模型与权重复核\n\nCSV 路径相对于运行根目录。模型文件以 SHA-256 绑定到选型候选与冻结部署。对于学习方法，CPU 重载原始 ZIP，并用全部 127 种非空掩码与发布 ONNX 逐项比较。概率容差为绝对 1×10⁻⁶、相对 3×10⁻⁶。"
         "表中列出入选模型；全部候选及用于预热的训练发布物见 [模型索引](model-artifacts.csv)。规划器使用 model.json 和其声明的标定表或 NumPy 权重；B1、B2 由冻结控制器执行动作 0、5。\n\n"+
         table(headings,display)+"\n")
     return rows
@@ -539,7 +539,7 @@ def write_report(root):
         "[各路线与初角的机械安全明细](分层终局与机械安全.md) · [逐情景 CSV](../heldout/per-scenario.csv) · [逐情景 JSON](../heldout/per-scenario.json) · [原始尝试台账](../heldout/ledger.jsonl) · [完整区间 JSON](../heldout/statistics.json) · [证据文件摘要](report-inputs.json)",
         "## 复现",
         f"[Python 环境锁](<{os.path.relpath(env_lock,out)}>) · [仿真环境锁](<{os.path.relpath(sim_lock,out)}>) · [执行源码锁](../execution-lock.json) · [模型与权重 SHA-256](model-artifacts.csv) · [逐种子模型下载与概率对照](模型与权重.md)",
-        "只复核模型时，在工程目录运行 "+chr(96)+"~/.local/wing-rl/bin/python -B -m gate_b.tournament_report --models-only --root "+str(root)+chr(96)+"。该命令重载源权重并重算 ONNX 对照。",
+        f"只复核模型时，在工程目录运行 `~/.local/wing-rl/bin/python -B -m gate_b.tournament_report --models-only --root {root}`。该命令重载源权重并重算 ONNX 对照。",
         "从工程目录执行以下命令。调度器会复核签署证据和模型，按运行目录中已结算的回合续跑。",
         "\x60\x60\x60bash\n~/.local/wing-rl/bin/python -B -m gate_b.tournament all --root "+str(root)+"\n\x60\x60\x60"]
     (out/"分层终局与机械安全.md").write_text("\n\n".join(extra)+"\n")
