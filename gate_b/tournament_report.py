@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 
 from .evaluation import COMPARISONS, METHODS, STATIC, WHEELS, coverage, identity
-from .tournament import B5_VARIANTS, M2_VARIANTS, PREVIOUS_RUN, PROTOCOL, RELEASE, digest_file
-from .tournament_selection import verify_freeze
+from .tournament import B5_VARIANTS, M2_VARIANTS, PREVIOUS_RUN, PROJECT, PROTOCOL, RELEASE, digest_file, verify_execution
+from .tournament_selection import candidates, verify_freeze
 from .tournament_progress import evaluation_progress,wall_clock
 
 
@@ -119,6 +119,161 @@ def relative_file(base,name):
     p.relative_to(base.resolve())
     if not p.is_file():raise ValueError(f"missing file {name}")
     return p
+
+
+def replay_actor(checkpoint, graph_path, seed, actor_sha, receipt):
+    import numpy as np
+    import onnx
+    import onnxruntime as ort
+    import torch
+    from .learning.policy import DeployActor
+    from .learning.smdp_ppo import TimedMaskablePPO
+    from .learning.training_job import state_sha
+
+    torch.set_num_threads(1)
+    model = TimedMaskablePPO.load(str(checkpoint), device="cpu")
+    if state_sha(model.policy.actor) != actor_sha:
+        raise ValueError(f"training actor tensor digest differs in {checkpoint}")
+    graph = onnx.load(graph_path)
+    onnx.checker.check_model(graph)
+    weights = [i.name for i in graph.graph.initializer]
+    if (not weights or weights != receipt["graph_initializers"]
+            or any("critic" in i.lower() or "anchor" in i.lower() for i in weights)):
+        raise ValueError(f"unexpected deployment graph weights in {graph_path}")
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = options.inter_op_num_threads = 1
+    session = ort.InferenceSession(str(graph_path), sess_options=options, providers=["CPUExecutionProvider"])
+    if ([i.name for i in session.get_inputs()] != ["public", "masks"]
+            or [o.name for o in session.get_outputs()] != ["probabilities", "action"]):
+        raise ValueError(f"public deployment ABI differs in {graph_path}")
+    public = np.random.default_rng(seed).uniform(-1, 1, (127, 100)).astype("float32")
+    masks = (np.arange(1, 128)[:, None] & (1 << np.arange(7))) != 0
+    with torch.no_grad():
+        ref, expected = DeployActor(model.policy.actor.cpu().eval())(torch.from_numpy(public),torch.from_numpy(masks))
+    probs, action = session.run(None, {"public":public, "masks":masks})
+    if probs.shape != (127, 7) or action.shape != (127,) or not np.isfinite(probs).all() or not np.isfinite(ref.numpy()).all():
+        raise ValueError(f"invalid output shape or probabilities in {graph_path}")
+    np.testing.assert_allclose(probs, ref.numpy(), atol=1e-6, rtol=3e-6)
+    np.testing.assert_array_equal(action, expected.numpy())
+    if np.count_nonzero(probs[~masks]) or not masks[np.arange(127), action].all():
+        raise ValueError(f"graph produced an illegal action or probability in {graph_path}")
+    return dict(replay_masks=len(masks), replay_identical_actions=int(np.sum(action == expected.numpy())),
+                replay_illegal_nonzero=int(np.count_nonzero(probs[~masks])),
+                replay_max_abs_probability_error=float(np.max(np.abs(probs - ref.numpy()))))
+
+
+def training_assets(root, seeds):
+    rows = {}
+    # Some stage aliases can refer to the same bytes. Reuse a replay only with identical inputs and receipt.
+    replayed = {}
+    for seed in seeds:
+        for group, variants in (("b5", B5_VARIANTS), ("m2", M2_VARIANTS)):
+            names = ("bc","dagger-round-3","dagger") if group == "b5" else ("m2-750","m2")
+            for variant in variants:
+                base = root/"learning"/group/variant/str(seed)
+                record = base/"training.json"
+                meta = read(record)
+                if ((meta["method"],meta["variant"],meta["seed"],meta["source"],meta["angle"]) != (group,variant,seed,"gazebo",-30)
+                        or set(meta["artifacts"]) != set(names)
+                        or digest_file(base/"episodes.jsonl") != meta["ledger_sha256"]
+                        or digest_file(base/"registration.json") != meta["registration_sha256"]):
+                    raise ValueError(f"unexpected training publication at {base}")
+                for name in names:
+                    art = meta["artifacts"][name]
+                    if art["zip"] != name+".zip" or art["onnx"] != name+".onnx":
+                        raise ValueError(f"unexpected publication filename at {base}/{name}")
+                    checkpoint = relative_file(base, art["zip"])
+                    graph = relative_file(base, art["onnx"])
+                    proof = art["onnx_parity"]
+                    if digest_file(checkpoint) != art["zip_sha256"] or digest_file(graph) != art["onnx_sha256"]:
+                        raise ValueError(f"publication hash differs at {graph}")
+                    if (proof["inputs"] != ["public","masks"] or proof["rows"] != 127 or proof["identical_actions"] != 127
+                            or proof["illegal_nonzero_probabilities"] != 0 or not 0 <= proof["max_abs_probability_error"] <= 4e-6):
+                        raise ValueError(f"incomplete export parity receipt at {graph}")
+                    key=(art["zip_sha256"], art["onnx_sha256"], art["actor_sha256"], seed, json.dumps(proof,sort_keys=True))
+                    if key not in replayed:
+                        replayed[key] = replay_actor(checkpoint, graph, seed, art["actor_sha256"], proof)
+                    rows[graph] = dict(method=group.upper(), variant=variant, train_seed=seed, checkpoint=name,
+                        kind="onnx", selection_role="training_publication_only", episodes=art["episodes"],
+                        training_record=record.relative_to(root),training_record_sha256=digest_file(record),
+                        source_model=checkpoint.relative_to(root),source_model_sha256=art["zip_sha256"],
+                        source_onnx=graph.relative_to(root),source_onnx_sha256=art["onnx_sha256"], actor_state_sha256=art["actor_sha256"],
+                        receipt_pointer="/artifacts/"+name+"/onnx_parity", recorded_masks=proof["rows"],
+                        recorded_identical_actions=proof["identical_actions"],recorded_illegal_nonzero=proof["illegal_nonzero_probabilities"],
+                        recorded_max_abs_probability_error=proof["max_abs_probability_error"], **replayed[key])
+    return rows
+
+
+def model_index(root, out, seeds):
+    from .tournament_eval.bundle import locate, verify
+    publications = training_assets(root, seeds)
+    selections = read(root/"selection-results.json")
+    decisions = {(d["method"], d["train_seed"]):d for d in selections}
+    frozen = read(root/"model-freeze.json")
+    keys = {(m,s) for m in METHODS for s in ([None] if m in STATIC else seeds)}
+    if (set(decisions) != keys or len(decisions) != len(selections)
+            or len(frozen["bundles"]) != len(keys) or {(r["method"],r["train_seed"]) for r in frozen["bundles"]} != keys
+            or frozen["selection_sha256"] != digest_file(root/"selection-results.json")):
+        raise ValueError("freeze and selection have different model allocations")
+    assigned = set()
+    rows = []
+    for freeze in frozen["bundles"]:
+        method, seed = freeze["method"], freeze["train_seed"]
+        decision = decisions[method, seed]
+        options = candidates(root, method, seed)
+        chosen = decision["selected"]
+        if chosen not in options or set(decision["scores"]) != set(options):
+            raise ValueError(f"unmatched selection labels for {method}/{seed}")
+        frozen_manifest = relative_file(root,freeze["path"])
+        if frozen_manifest != locate(root/"bundles", method, seed) or digest_file(frozen_manifest) != freeze["sha256"]:
+            raise ValueError(f"deployment manifest changed for {method}/{seed}")
+        frozen_spec = verify(frozen_manifest, method, seed)
+        for label, source in options.items():
+            manifest = locate(root/"candidates"/label, method, seed)
+            spec = verify(manifest, method, seed)
+            if source is not None and digest_file(source) != spec["files"][spec["entry"]]:
+                raise ValueError(f"selection candidate differs from the original {method}/{seed}/{label}")
+            if label == chosen and spec != frozen_spec:
+                raise ValueError(f"selected candidate differs from the frozen bundle {method}/{seed}/{label}")
+            if spec["kind"] == "onnx":
+                row = dict(publications[source])
+                assigned.add(source)
+            else:
+                row = dict(kind=spec["kind"], variant="fixed" if source is None else "planning",
+                    checkpoint=label, source_model=source.relative_to(root) if source else "", source_model_sha256=digest_file(source) if source else "",
+                    fixed_action={"B1":0,"B2":5}.get(method))
+                if spec["kind"] == "planning":
+                    payload={}
+                    for filename, expected in read(source)["files"].items():
+                        weight = relative_file(source.parent,filename)
+                        if digest_file(weight) != expected:
+                            raise ValueError(f"original planner payload differs at {weight}")
+                        payload[str(weight.relative_to(root))]=expected
+                    row["source_weights_sha256"] = json.dumps(payload,sort_keys=True)
+            row.update(method=method, train_seed=seed, candidate=label,
+                       selection_role="selected" if label == chosen else "evaluated_not_selected",
+                       candidate_manifest=manifest.relative_to(root),candidate_manifest_sha256=digest_file(manifest))
+            if label == chosen:
+                row.update(frozen_manifest=frozen_manifest.relative_to(root), frozen_manifest_sha256=freeze["sha256"])
+                if frozen_spec["entry"]:
+                    entry = relative_file(frozen_manifest.parent,frozen_spec["entry"])
+                    row.update(deployed_entry=entry.relative_to(root), deployed_entry_sha256=digest_file(entry))
+            rows.append(row)
+    rows.extend(publications[p] for p in sorted(set(publications)-assigned))
+    csv_file(out/"model-artifacts.csv",dict.fromkeys(k for r in rows for k in r),rows)
+    def link(row,key,label):
+        return f"[{label}](<{os.path.relpath(root/row[key],out)}>)" if row.get(key) else "—"
+    headings = ("方法","变体","种子","候选","训练回执","原始模型","发布 ONNX","冻结部署","相同动作 / 掩码","最大概率绝对差")
+    selected = [r for r in rows if r["selection_role"] == "selected"]
+    display = [[r["method"],r["variant"],r["train_seed"] if r["train_seed"] is not None else "固定",r["candidate"],
+        link(r,"training_record","training.json"),link(r,"source_model","ZIP" if r["kind"]=="onnx" else "model.json"),
+        link(r,"source_onnx","ONNX"),link(r,"frozen_manifest","manifest.json")+" "+link(r,"deployed_entry","部署文件"),
+        f'{r["replay_identical_actions"]}/{r["replay_masks"]}' if r["kind"]=="onnx" else "—",
+        f'{r["replay_max_abs_probability_error"]:.3g}' if r["kind"]=="onnx" else "—"] for r in selected]
+    (out/"模型与权重.md").write_text("# 模型与权重复核\n\nCSV 路径相对于运行根目录。每个候选均由原始训练发布物校验 SHA-256；CPU 重载原始 ZIP，并将全部 127 种非空掩码与发布 ONNX 逐项比较。概率容差为绝对 1×10⁻⁶、相对 3×10⁻⁶。"
+        "表中列出入选模型；全部候选及用于预热的训练发布物见 [模型索引](model-artifacts.csv)。规划器使用 model.json 和其声明的标定表或 NumPy 权重；B1、B2 由冻结控制器执行动作 0、5。\n\n"+
+        table(headings,display)+"\n")
+    return rows
 
 
 def verify_inputs(root,cfg,stats,rows):
@@ -279,12 +434,17 @@ def teacher_development(root,official):
 def write_report(root):
     root=Path(root).resolve()
     verify_freeze(root)
+    verify_execution(root)
     cfg=read(PROTOCOL)
     stats=read(root/"heldout/statistics.json");rows=read(root/"heldout/per-scenario.json")
     groups=budget(root)
     proof,boundary=verify_inputs(root,cfg,stats,rows)
     reps=stats["repeat_count"]
     out=root/"report";out.mkdir(exist_ok=True)
+    model_index(root,out,cfg["training"]["seeds"])
+    env_lock=PROJECT/"evidence/tournament/upstream-5d324254/p0/environment.lock"
+    sim_lock=PROJECT/"evidence/environment/sim-prefix-lock.tsv"
+    source_lock=root/"execution-lock.json"
     csv_file(out/"training-budget.csv",list(groups[0]),groups)
     csv_file(out/"physical-evidence.csv",list(proof[0]),proof)
     intervals=interval_csv(stats)
@@ -332,6 +492,7 @@ def write_report(root):
         "在距目标 3 m、剩余时间约 2.7–3.4 s 的合成诊断中，B4 可偏好很快结束的 A2，使不可避免的超时代价落在三个事件的搜索视野以外。环境仍按 135 s 截止、−20 和零自举结算。这个诊断界定了三步对照的适用条件，实际失败原因以各回合的决策与原生轨迹为准。[临近截止诊断]("+os.path.relpath(deadline_proof,out)+")",
         "训练、标定与选型只使用 −30° 路线；−40° 在候选冻结后用于独立迁移。摩擦、舵速和通信延迟在本次柔顺胎工况均采用名义值，训练期 Critic 另读真实净空。迁移结论限于本次机翼几何、两种初角和冻结物参。",
         table(["训练方法","变体","实际回合","仿真秒","决策次数","专家查询次数","实际执行专家动作次数"],train_rows),
+        "[入选模型、原始权重及逐种子 ONNX 对照](模型与权重.md) · [全部候选、概率误差及 SHA-256](model-artifacts.csv)",
         "各种子明细包含实际回合、专家查询/执行及输入台账摘要。[训练预算明细](training-budget.csv) · [独立选型结果](../selection-results.json) · [模型冻结清单](../model-freeze.json) · [部署负测](../deployment/verified.json)",
         *wall_report(root,out,cfg,base,b["business_rtf"]),
         "## 统计口径",
@@ -377,14 +538,34 @@ def write_report(root):
         table(("P5 自动退出情况","物理回合"),sorted(p5.items())),
         "[各路线与初角的机械安全明细](分层终局与机械安全.md) · [逐情景 CSV](../heldout/per-scenario.csv) · [逐情景 JSON](../heldout/per-scenario.json) · [原始尝试台账](../heldout/ledger.jsonl) · [完整区间 JSON](../heldout/statistics.json) · [证据文件摘要](report-inputs.json)",
         "## 复现",
+        f"[Python 环境锁](<{os.path.relpath(env_lock,out)}>) · [仿真环境锁](<{os.path.relpath(sim_lock,out)}>) · [执行源码锁](../execution-lock.json) · [模型与权重 SHA-256](model-artifacts.csv) · [逐种子模型下载与概率对照](模型与权重.md)",
+        "只复核模型时，在工程目录运行 "+chr(96)+"~/.local/wing-rl/bin/python -B -m gate_b.tournament_report --models-only --root "+str(root)+chr(96)+"。该命令重载源权重并重算 ONNX 对照。",
         "从工程目录执行以下命令。调度器会复核签署证据和模型，按运行目录中已结算的回合续跑。",
         "\x60\x60\x60bash\n~/.local/wing-rl/bin/python -B -m gate_b.tournament all --root "+str(root)+"\n\x60\x60\x60"]
     (out/"分层终局与机械安全.md").write_text("\n\n".join(extra)+"\n")
     dest=out/"里程碑2正式打擂验收报告.md"
     dest.write_text("\n\n".join(sections)+"\n")
-    inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
+    inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,source_lock,env_lock,sim_lock,out/"model-artifacts.csv",out/"模型与权重.md",root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
             root/"heldout/ledger.jsonl",root/"heldout/partition.json",root/"registration.json",root/"selection-results.json",
             root/"model-freeze.json",root/"deployment/verified.json",boundary,root/"planning-models/fit.json",
             deadline_proof,*qa_sources,out/"teacher-development.csv",out/"training-budget.csv",out/"wall-clock.json",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
     (out/"report-inputs.json").write_text(json.dumps({os.path.relpath(path,root):digest_file(path) for path in inputs},indent=2,ensure_ascii=False)+"\n")
     return dest
+
+
+if __name__ == "__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description="Reproduce the frozen model comparison or the complete report.")
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--models-only", action="store_true", help="Verify model publication and exports without opening evaluation results.")
+    args=parser.parse_args()
+    root=args.root.resolve()
+    if args.models_only:
+        verify_freeze(root)
+        verify_execution(root)
+        output=root/"report"
+        output.mkdir(exist_ok=True)
+        model_index(root,output,read(PROTOCOL)["training"]["seeds"])
+        print(output/"model-artifacts.csv")
+    else:
+        print(write_report(root))

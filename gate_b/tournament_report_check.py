@@ -31,6 +31,61 @@ def budget_fixture(root,cfg):
     return n
 
 
+def fixture_models(root, cfg):
+    import torch
+    from .learning.contracts import ClockFixture
+    from .learning.smdp_ppo import TimedMaskablePPO
+    from .learning.training_job import publish as publish_actor
+    from . import tournament_selection as selection
+    from .tournament_eval import bundle
+
+    torch.set_num_threads(1)
+    probe=root/"cpu-fixture-actors";probe.mkdir()
+    model=TimedMaskablePPO(env=ClockFixture(0),n_steps=4,batch_size=2,device="cpu",seed=123)
+    for seed in cfg["training"]["seeds"]:
+        sample=publish_actor(model,probe,f"seed-{seed}",seed)
+        for group,variants in (("b5",R.B5_VARIANTS),("m2",R.M2_VARIANTS)):
+            for variant in variants:
+                base=root/"learning"/group/variant/str(seed)
+                meta=R.read(base/"training.json")
+                save(base/"registration.json",dict(variant=variant,seed=seed))
+                meta["registration_sha256"]=R.digest_file(base/"registration.json")
+                meta["artifacts"]={}
+                for name in (("bc","dagger-round-3","dagger") if group=="b5" else ("m2-750","m2")):
+                    record=dict(sample,zip=name+".zip",onnx=name+".onnx",episodes=2)
+                    for suffix in ("zip","onnx"):
+                        os.link(probe/sample[suffix],base/record[suffix])
+                    meta["artifacts"][name]=record
+                save(base/"training.json",meta)
+    for method,slug in selection.BUNDLES.items():
+        for seed in [None] if method in R.STATIC else cfg["training"]["seeds"]:
+            base=root/"planning-models" if seed is None else root/"m1-models"/str(seed)
+            dest=base/slug/"model.json"
+            payload={}
+            if method!="B3":
+                save(dest.parent/"timing.json",{"test_only":True})
+                payload["timing.json"]=R.digest_file(dest.parent/"timing.json")
+            save(dest,dict(method=method,train_seed=seed,abi=bundle.ABI,files=payload,reporting_test_only=True))
+            fit=R.read(base/"fit.json")
+            fit.setdefault("model_sha256",{})[slug]=R.digest_file(dest)
+            fit["release_sha256"]=R.digest_file(selection.RELEASE)
+            save(base/"fit.json",fit)
+    records=[];decisions=[];digests={}
+    with patch.object(bundle,"PROTOCOL",root/"protocol.json"):
+        for method,seed,options in selection.outputs(root,cfg["training"]["seeds"]):
+            chosen="earlier" if "earlier" in options and seed==19 else "final"
+            for label,source in options.items():
+                bundle.publish(root/"candidates"/label,method,seed,source)
+            manifest=bundle.publish(root/"bundles",method,seed,options[chosen])
+            digest=R.digest_file(manifest)
+            digests[f"{method}/{seed or 'static'}"]=digest
+            records.append(dict(method=method,train_seed=seed,path=str(manifest.relative_to(root)),sha256=digest))
+            decisions.append(dict(method=method,train_seed=seed,scores={label:{} for label in options},selected=chosen))
+    save(root/"selection-results.json",decisions)
+    save(root/"model-freeze.json",dict(bundles=records,selection_sha256=R.digest_file(root/"selection-results.json")))
+    return digests
+
+
 def inputs(root):
     cfg=dict(training=dict(routes=[-30,-40],seeds=[19,43],held_out=[dict(seed=s,layout=l) for s,l in
              ((11,"parallel"),(12,"diagonal"),(13,"parallel"),(14,"diagonal"))],paired_resamples=40,
@@ -42,12 +97,7 @@ def inputs(root):
     save(root/"registration.json",dict(baseline="CPU fixture",training_seeds=cfg["training"]["seeds"],selection_scenarios=[{}]*6,
          b5_variants=R.B5_VARIANTS,m2_variants=R.M2_VARIANTS,calibration_seeds=[100,101,102]))
     save(root/"planning-models/fit.json",dict(episodes=[{},{}]))
-    bundles={f"{m}/{seed or 'static'}":f"test-{m}-{seed}" for m,s,a,l,c in allcases for seed in [s]}
-    frozen=[]
-    for m,train in sorted({r[:2] for r in allcases},key=str):
-        frozen.append(dict(method=m,train_seed=train,sha256=bundles[f"{m}/{train or 'static'}"]))
-    save(root/"model-freeze.json",dict(bundles=frozen))
-    save(root/"selection-results.json",[dict(scores={"final":{}}) for _ in frozen])
+    bundles=fixture_models(root,cfg)
     boundary=root/"deployment/probe/boundary.json";save(boundary,dict(passed=True,models_sha256=bundles))
     save(root/"deployment/verified.json",dict(path=str(boundary.relative_to(root)),sha256=R.digest_file(boundary)))
     held=root/"heldout";held.mkdir();save(held/"partition.json",{"fixture":True})
@@ -116,6 +166,55 @@ def wall_checks(root,cfg):
                 failed=train["failed_commands"],unknown=train["unknown_end_commands"])
 
 
+def model_index_checks(root, out, cfg):
+    import onnx
+    from onnx import numpy_helper
+    import numpy as np
+    with (out/"model-artifacts.csv").open() as fp:
+        index=list(csv.DictReader(fp))
+    selected=[r for r in index if r["selection_role"]=="selected"]
+    learned=[r for r in index if r["kind"]=="onnx"]
+    assert len(selected)==5+8*len(cfg["training"]["seeds"])
+    assert len(learned)==17*len(cfg["training"]["seeds"])
+    assert len([r for r in learned if r["selection_role"]=="training_publication_only"])==6*len(cfg["training"]["seeds"])
+    assert all(r["recorded_masks"]==r["replay_masks"]==r["replay_identical_actions"]=="127"
+               and r["recorded_illegal_nonzero"]==r["replay_illegal_nonzero"]=="0" for r in learned)
+    for r in selected:
+        for k in ("candidate_manifest","frozen_manifest","source_model","source_onnx","deployed_entry"):
+            if r[k]:assert not Path(r[k]).is_absolute() and R.digest_file(root/r[k])==r[k+"_sha256"]
+    assert {r["candidate"] for r in selected if r["method"]=="M2"}=={"earlier","final"}
+    assert all(r["fixed_action"] in ("0","5") and not r["source_onnx"] for r in selected if r["kind"]=="fixed")
+    assert all(r["source_weights_sha256"] and not r["source_onnx"] for r in selected if r["kind"]=="planning")
+    links=(out/"模型与权重.md").read_text()
+    assert "[ZIP](<../learning/" in links and "[部署文件](<../bundles/" in links
+    assert (out/"model-artifacts.csv").is_file()
+    seed=cfg["training"]["seeds"][0]
+    base=root/"learning/b5/primary"/str(seed)
+    record=base/"training.json";meta=R.read(record)
+    art=meta["artifacts"]["bc"]
+    before=record.read_bytes()
+    for field,bad in (("rows",126),("identical_actions",126),("illegal_nonzero_probabilities",1)):
+        broken=R.read(record);broken["artifacts"]["bc"]["onnx_parity"][field]=bad;save(record,broken)
+        try:R.training_assets(root,[seed])
+        except ValueError:pass
+        else:raise AssertionError("accepted illegal 127-mask export receipt")
+        record.write_bytes(before)
+    broken=R.read(record);broken["artifacts"]["bc"]["zip_sha256"]="bad";save(record,broken)
+    try:R.training_assets(root,[seed])
+    except ValueError:pass
+    else:raise AssertionError("accepted mismatched source ZIP hash")
+    record.write_bytes(before)
+    graph=onnx.load(base/art["onnx"])
+    weight=next(w for w in graph.graph.initializer if len(w.dims)==2)
+    weight.CopyFrom(numpy_helper.from_array(np.zeros_like(numpy_helper.to_array(weight)),name=weight.name))
+    changed=root/"cpu-fixture-actors/different.onnx";onnx.save(graph,changed)
+    try:R.replay_actor(base/art["zip"],changed,seed,art["actor_sha256"],art["onnx_parity"])
+    except AssertionError:pass
+    else:raise AssertionError("accepted ONNX probabilities from different weights")
+    return dict(artifacts=len(index),selected=len(selected),published_actors=len(learned),mask_cases_per_actor=127,
+                synthetic_changed_weights_rejected=True,partial_receipts_rejected=True,zip_hash_mismatch_rejected=True)
+
+
 def checks():
     with TemporaryDirectory(prefix="wing-report-fixture-") as tmp:
         root=Path(tmp);cfg,rows=inputs(root)
@@ -123,7 +222,6 @@ def checks():
         reg=root/"registration.json"
         save(reg,{**json.loads(reg.read_bytes()),"prior_training_receipt_sha256":R.digest_file(R.PREVIOUS_RUN)})
         teacher=root/"planning-models/b4/model.json"
-        teacher.parent.mkdir(exist_ok=True);save(teacher,{"source":"test"})
         source=R.digest_file(teacher)
         for i in (1,2):
             proof_dir=root/"preflight"/f"teacher-r2-{i:02}"
@@ -136,10 +234,14 @@ def checks():
         save(root/"preflight/planning-near-deadline-limit.json",{"synthetic":True})
         save(root/"teacher-release.json",dict(qa_path=str(proof_dir.relative_to(root)),qa_sha256=R.digest_file(proof_dir/"summary.json"),
                                                teacher_sha256=source))
-        with patch.object(R,"PROTOCOL",root/"protocol.json"),patch.object(R,"RELEASE",root/"release.json"),patch.object(R,"verify_freeze",return_value=None):
+        from .tournament_eval import bundle
+        from .tournament import verify_execution
+        verify_execution(root,freeze=True)
+        with patch.object(bundle,"PROTOCOL",root/"protocol.json"),patch.object(R,"PROTOCOL",root/"protocol.json"),patch.object(R,"RELEASE",root/"release.json"),patch.object(R,"verify_freeze",return_value=None):
             dest=R.write_report(root)
+            models=model_index_checks(root,dest.parent,cfg)
             text=dest.read_text();extra=(dest.parent/"分层终局与机械安全.md").read_text()
-            assert all(x in text for x in ("P5 保护中止","区间含零","−","原生取证","预算","教师开发共 6 个","2.7–3.4 s","实际墙钟"))
+            assert all(x in text for x in ("P5 保护中止","区间含零","−","原生取证","预算","教师开发共 6 个","2.7–3.4 s","实际墙钟","environment.lock","sim-prefix-lock.tsv","execution-lock.json","model-artifacts.csv"))
             assert len(list(csv.DictReader((dest.parent/"teacher-development.csv").read_text().splitlines())))==6
             assert all(x in extra for x in ("左前","右前","左后","右后","无可比拍","无样本（0/40）","支承","下发峰值 °"))
             with (dest.parent/"paired-intervals.csv").open() as f:
@@ -166,7 +268,7 @@ def checks():
             try:R.show(cell,reps=40)
             except ValueError:pass
             else:raise AssertionError("invalid interval accepted")
-    return dict(wall_union_fixture=wall,scope="CPU-only temporary bookkeeping and chart fixture. No real held-out file, fitted actor or simulator opened.",
+    return dict(wall_union_fixture=wall,model_index=models,scope="CPU-only temporary models, bookkeeping and charts. No production weights, physical held-out files or simulator opened.",
                 configurations=len(METHODS),fixture_scenario_rows=len(rows),paired_comparisons=len(COMPARISONS),
                 table_interval_rows=len(intervals),fixture_resamples=40,validated=["all four layout-route cells","13 methods",
                 "four separate wheel exposure fields","B2 raw/reference/actual trace SHA","missing CI and conditional finite draw count",
