@@ -1,0 +1,163 @@
+{
+  "scope": "Independent rescore of existing development records",
+  "review": "/home/wingrl/wing_tournament_runs/m2-focus-dev/three-seeds-02-p5-truth50-v1",
+  "physical_runs_added": 0,
+  "training_episodes_added": 0,
+  "sha256": {
+    "score.json": "1099a60fee1bb0ced0f047bf695b1b05ef4bbd03d3b601768298cb89ad7271e2",
+    "registration.json": "fda150be2f84a495f78cdefc1872fb3f38a4d48029e37b79a7b4bb41570bea63",
+    "score-policy.json": "de3ba4eca5f428ee259e51a8d8f113dd8497d3edfa7919bc844e4c2db6fbba48",
+    "source-lock.json": "acfc6f51f3b0baad7d62ed660d98d20b03e7c481c50e5e57e7ed251c24a8f316"
+  },
+  "historical_score_sha256": "0e8602d67e281a62b0aceb88217e4fddcd2515a8116ea510871c349974648364",
+  "passed": true,
+  "boundary_checks": {
+    "p1_30mm_at_3_deg": true,
+    "p1_36mm_refused": true,
+    "p5_50mm_at_3_deg": true,
+    "p5_above_50mm_refused": true,
+    "p5_heading_above_3_deg_refused": true
+  },
+  "negative_checks": {
+    "widened_p1": "score policy mismatch",
+    "tampered_native": "hash mismatch: attempts/381002/attempt-01/engine-1-c2fb412f5d5b4b1384a2df48716cad01/contacts.csv.gz"
+  },
+  "cases": [
+    {
+      "seed": 381001,
+      "layout": "parallel",
+      "elapsed_s": 86.1,
+      "original_outcome": "success",
+      "outcome": "success",
+      "qualified": true,
+      "true_p5_mm": 22.068545681636973,
+      "final_true_yaw_error_deg": 0.6042840103807009,
+      "p5_exit": "centered_and_released",
+      "native_dwell_audit": {
+        "world_generation": [
+          "f938c583b7ff44419cd82c338e80e534",
+          3
+        ],
+        "native_episode_frames": 86100,
+        "control_interval_ms": 20,
+        "native_interval_ms": 1,
+        "p1_dwell_ms": [
+          15801,
+          16301
+        ],
+        "p1_frames": 501,
+        "p1_max_m": 0.027638137004489666,
+        "p1_max_yaw_deg": 0.35328781610994864,
+        "p5_superset_ms": [
+          90521,
+          92521
+        ],
+        "p5_frames": 2001,
+        "p5_max_m": 0.022091484047823504,
+        "p5_max_yaw_deg": 0.6043235444685664,
+        "public_capture_runs_ms": [
+          [
+            90521,
+            90941
+          ],
+          [
+            90981,
+            92521
+          ]
+        ],
+        "rpm_evidence": "Sealed H16 exit follows the public <=0.5 RPM / 0.5 s dwell in original/plant.py. Individual control-tick RPM samples were not archived. The complete native P5 interval from first admissible public position through handoff covers that dwell.",
+        "h16_centered": true,
+        "h16_phase": "idle",
+        "owner_present": false
+      }
+    },
+    {
+      "seed": 381002,
+      "layout": "diagonal",
+      "elapsed_s": 91.42,
+      "original_outcome": "early_finish",
+      "outcome": "success",
+      "qualified": true,
+      "true_p5_mm": 36.3481637623256,
+      "final_true_yaw_error_deg": 0.08000349504861039,
+      "p5_exit": "centered_and_released",
+      "native_dwell_audit": {
+        "world_generation": [
+          "1a7a260a4517488990401b17380a9022",
+          3
+        ],
+        "native_episode_frames": 91420,
+        "control_interval_ms": 20,
+        "native_interval_ms": 1,
+        "p1_dwell_ms": [
+          12621,
+          13121
+        ],
+        "p1_frames": 501,
+        "p1_max_m": 0.025034902095229707,
+        "p1_max_yaw_deg": 0.26362844697890603,
+        "p5_superset_ms": [
+          93401,
+          94941
+        ],
+        "p5_frames": 1541,
+        "p5_max_m": 0.0363481637623256,
+        "p5_max_yaw_deg": 0.08007224998402171,
+        "public_capture_runs_ms": [
+          [
+            93401,
+            94361
+          ]
+        ],
+        "rpm_evidence": "Sealed H16 exit follows the public <=0.5 RPM / 0.5 s dwell in original/plant.py. Individual control-tick RPM samples were not archived. The complete native P5 interval from first admissible public position through handoff covers that dwell.",
+        "h16_centered": true,
+        "h16_phase": "idle",
+        "owner_present": false
+      }
+    },
+    {
+      "seed": 381003,
+      "layout": "parallel",
+      "elapsed_s": 91.08,
+      "original_outcome": "success",
+      "outcome": "success",
+      "qualified": true,
+      "true_p5_mm": 14.185188196717428,
+      "final_true_yaw_error_deg": 0.3804860540848131,
+      "p5_exit": "centered_and_released",
+      "native_dwell_audit": {
+        "world_generation": [
+          "968f25f5cde5407d8f4b2b2cfdce9f5d",
+          3
+        ],
+        "native_episode_frames": 91080,
+        "control_interval_ms": 20,
+        "native_interval_ms": 1,
+        "p1_dwell_ms": [
+          12861,
+          13361
+        ],
+        "p1_frames": 501,
+        "p1_max_m": 0.025333429127199488,
+        "p1_max_yaw_deg": 0.042879336230895244,
+        "p5_superset_ms": [
+          92781,
+          94321
+        ],
+        "p5_frames": 1541,
+        "p5_max_m": 0.014185188196717428,
+        "p5_max_yaw_deg": 0.380646482267448,
+        "public_capture_runs_ms": [
+          [
+            92781,
+            94321
+          ]
+        ],
+        "rpm_evidence": "Sealed H16 exit follows the public <=0.5 RPM / 0.5 s dwell in original/plant.py. Individual control-tick RPM samples were not archived. The complete native P5 interval from first admissible public position through handoff covers that dwell.",
+        "h16_centered": true,
+        "h16_phase": "idle",
+        "owner_present": false
+      }
+    }
+  ]
+}
