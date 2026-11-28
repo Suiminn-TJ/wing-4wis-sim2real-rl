@@ -1,0 +1,30 @@
+{
+  "scope": "real first frozen B5-BC artifact, seven synthetic queries in its deployment mount, no held-out outcomes",
+  "original": "27be055f7ee6580f63eafbc23b9775bb7226d37f63c848488326cf79815e0f63",
+  "seed": 7321,
+  "method": "B5-BC",
+  "manifest_sha256": "d8fdd4c6bda5ade7f0db334450f03d1c7af2fae0824d92f28b285a9fb0b7e4b9",
+  "hard_onehot_actions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "denied": {
+    "critic": true,
+    "score": true,
+    "odom": true,
+    "dynamic_tf": true,
+    "leaf_score": true,
+    "seed": true,
+    "layout": true,
+    "route_angle": true,
+    "empty_mask": true
+  },
+  "readonly": true,
+  "private_path_visible": false,
+  "source_sha256": "c6c3c717ff3e22bcfe76bf87f849f67711d65cd3ab9f7948f79cce321c2d099b"
+}
