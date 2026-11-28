@@ -17,6 +17,52 @@ def save(path,obj):
     path.write_text(json.dumps(obj,allow_nan=False)+"\n")
 
 
+def fixture_learning_attempts(base,method,variant,train):
+    rows=[]
+    for eid in range(2):
+        spec=dict(id=eid,train_seed=train,scene_seed=1000+eid,slot=eid,stage="test",layout="parallel")
+        folder=base/"episodes"/f"{eid:05d}"
+        preceding=method=="b5" and variant=="primary" and train==19 and eid==0
+        selected="attempt-0002" if preceding else "attempt-0001"
+        physical=base/"engines"/f"fixture-{eid}"/"terminal-1.json"
+        reason="timeout" if preceding else "success"
+        seconds=135. if preceding else .6
+        save(physical,dict(seed=1000+eid,slot=eid,generation=["fixture",1],options={"layout":"parallel"},start_s=0.,terminal_s=seconds,outcome=reason))
+        save(folder/selected/"reset.json",dict(assignment=spec,generation=["fixture",1],terminal_path=str(physical)))
+        err=dict(kind="EOFError",detail="deliberate CPU fixture",assignment=spec)
+        if preceding:save(folder/"attempt-0001"/"error.json",err)
+        if method=="m2" and variant=="primary" and train==43 and eid==1:save(folder/selected/"error.json",err)
+        row=dict(assignment=spec,attempt=selected,native_terminal=str(physical),reason=reason,
+                 source="gazebo",native_sha256=R.digest_file(physical),steps=3,sim_s=seconds,teacher_steps=1)
+        save(folder/"episode.json",row);rows.append(row)
+    return rows
+
+
+def fixture_m1_attempts(root,seed):
+    base=root/"m1-data"/str(seed)
+    layout="parallel";scene=1111;eid=0
+    archive=base/"episodes"/"0000.npz"
+    archive.parent.mkdir(parents=True)
+    native=base/"engines"/"one"/"terminal-1.json"
+    save(native,dict(seed=scene,slot=0,generation=["fixture",1],options={"layout":layout},start_s=1.,terminal_s=1.5,outcome="success"))
+    import numpy as np
+    np.savez(archive,meta=json.dumps(dict(physical_source="Gazebo GateBEnv full route",episode=eid,native_sha256=R.digest_file(native),sim_s=.5)))
+    events=[];common=dict(episode=eid,seed=scene,train_seed=seed,slot=0,layout=layout)
+    ids=["original","retry"] if seed==19 else ["original"]
+    for i,uid in enumerate(ids):
+        attempt=base/"attempts"/"0000"/uid;attempt.mkdir(parents=True)
+        events.append(dict(state="started",attempt=uid,wall=100.+i,**common))
+        if i<len(ids)-1:
+            events.append(dict(state="infrastructure_error",attempt=uid,episode=eid,error="reset failed",wall=100.25))
+        else:
+            save(attempt/"reset.json",dict(seed=scene,episode=eid,generation=["fixture",1],engine="engines/one"))
+            events.append(dict(state="sealed",attempt=uid,episode=eid,native_trace=str(native.relative_to(base)),
+                               native_sha256=R.digest_file(native),artifact="episodes/0000.npz",sha256=R.digest_file(archive)))
+    (base/"attempts.jsonl").write_text("".join(json.dumps(e)+"\n" for e in events))
+    return dict(episode=eid,seed=scene,layout=layout,steps=3,sim_s=.5,wall_s=1.,expert_calls=2,sha256=R.digest_file(archive),
+                reason="success",native_sha256=R.digest_file(native))
+
+
 def budget_fixture(root,cfg):
     n=0
     for train in cfg["training"]["seeds"]:
@@ -24,10 +70,10 @@ def budget_fixture(root,cfg):
             for v in variants:
                 base=root/"learning"/method/v/str(train)
                 file=base/"episodes.jsonl";base.mkdir(parents=True)
-                rows=[dict(assignment={"id":e},source="gazebo",native_sha256="fixture-only",steps=3,sim_s=.6,teacher_steps=1) for e in range(2)]
+                rows=fixture_learning_attempts(base,method,v,train)
                 file.write_text("".join(json.dumps(r)+"\n" for r in rows))
                 save(base/"training.json",dict(seed=train,method=method,variant=v,source="gazebo",angle=-30,ledger_sha256=R.digest_file(file)));n+=2
-        save(root/"m1-models"/str(train)/"fit.json",dict(kind="m1",train_seed=train,episodes=[dict(episode=0,steps=3,sim_s=.5,expert_calls=2)]));n+=1
+        save(root/"m1-models"/str(train)/"fit.json",dict(kind="m1",train_seed=train,episodes=[fixture_m1_attempts(root,train)]));n+=1
     return n
 
 
@@ -160,7 +206,7 @@ def wall_checks(root,cfg):
         progress=P.snapshot(root,now_ns=14*10**9)
         assert progress["eval_receipts_read"]=="none" and not progress["evaluation"]
         b5=progress["training"]["B5"]
-        assert b5["sealed"]==4 and b5["effective_sim_s"]==2.4 and b5["wall_s"]==8.
+        assert b5["sealed"]==4 and round(b5["effective_sim_s"],6)==136.8 and b5["wall_s"]==8.
         assert progress["training"]["M2"]["eta_basis"]=="unmeasured"
     return dict(closed_union_s=train["closed_union_s"],provisional_union_s=train["observed_union_s"],
                 failed=train["failed_commands"],unknown=train["unknown_end_commands"])
@@ -215,6 +261,34 @@ def model_index_checks(root, out, cfg):
                 synthetic_changed_weights_rejected=True,partial_receipts_rejected=True,zip_hash_mismatch_rejected=True)
 
 
+def attempt_checks(root,out,cfg):
+    with (out/"training-attempts.csv").open() as stream:rows=list(csv.DictReader(stream))
+    included=[r for r in rows if r["counts_training_episode"]=="True"]
+    assert len(included)==cfg["training_episode_budget"]==30
+    assert len(rows)==32 and len([r for r in rows if r["same_assignment_replay"]=="True"])==2
+    b5=[r for r in rows if r["method"]=="B5" and r["variant"]=="primary" and r["train_seed"]=="19" and r["episode"]=="0"]
+    assert len(b5)==2 and [r["scene_seed"] for r in b5]==["1000","1000"]
+    assert b5[0]["state"]=="infrastructure_no_terminal" and b5[0]["terminal_sim_s"]=="" and not b5[0]["native_terminal"] and not b5[0]["sealed_receipt"]
+    assert b5[1]["state"]=="sealed_terminal" and b5[1]["terminal_outcome"]=="timeout" and float(b5[1]["terminal_sim_s"])==135.
+    post=[r for r in rows if r["state"]=="sealed_terminal_with_error"]
+    assert len(post)==1 and post[0]["method"]=="M2" and post[0]["counts_training_episode"]=="True"
+    m1=[r for r in rows if r["method"]=="M1" and r["same_assignment_replay"]=="True"]
+    assert len(m1)==1 and m1[0]["audit_lines"]=="3,4" and m1[0]["terminal_outcome"]=="success"
+    assert float(next(r for r in rows if r["method"]=="M1" and r["error_record"])["start_to_last_error_wall_s"])==.25
+    for r in rows:
+        for name,sha in (("audit_path","audit_sha256"),("error_record","error_record_sha256"),("native_terminal","native_sha256"),
+                         ("sealed_receipt","sealed_receipt_sha256"),("reset_record","reset_sha256")):
+            if r[name]:assert R.digest_file(root/r[name])==r[sha]
+    first=root/b5[0]["error_record"];data=first.read_bytes();error=R.read(first)
+    error["assignment"]["scene_seed"]+=1;save(first,error)
+    try:list(R.learning_attempts(root,root/"learning/b5/primary/19","B5","primary",19))
+    except ValueError:pass
+    else:raise AssertionError("accepted different seed for the unsealed attempt")
+    first.write_bytes(data)
+    return dict(total_attempts=len(rows),sealed_training=len(included),same_assignment_replays=2,broker_error_on_sealed=1,
+                missing_duration_preserved=True,m1_audit_lines_hashed=True,changed_replay_seed_rejected=True)
+
+
 def checks():
     with TemporaryDirectory(prefix="wing-report-fixture-") as tmp:
         root=Path(tmp);cfg,rows=inputs(root)
@@ -239,6 +313,7 @@ def checks():
         verify_execution(root,freeze=True)
         with patch.object(bundle,"PROTOCOL",root/"protocol.json"),patch.object(R,"PROTOCOL",root/"protocol.json"),patch.object(R,"RELEASE",root/"release.json"),patch.object(R,"verify_freeze",return_value=None):
             dest=R.write_report(root)
+            att=attempt_checks(root,dest.parent,cfg)
             models=model_index_checks(root,dest.parent,cfg)
             text=dest.read_text();extra=(dest.parent/"分层终局与机械安全.md").read_text()
             assert all(x in text for x in ("P5 保护中止","区间含零","−","原生取证","预算","教师开发共 6 个","2.7–3.4 s","实际墙钟","environment.lock","sim-prefix-lock.tsv","execution-lock.json","model-artifacts.csv"))
@@ -268,7 +343,7 @@ def checks():
             try:R.show(cell,reps=40)
             except ValueError:pass
             else:raise AssertionError("invalid interval accepted")
-    return dict(wall_union_fixture=wall,model_index=models,scope="CPU-only temporary models, bookkeeping and charts. No production weights, physical held-out files or simulator opened.",
+    return dict(wall_union_fixture=wall,model_index=models,training_attempt_index=att,scope="CPU-only temporary models, bookkeeping and charts. No production weights, physical held-out files or simulator opened.",
                 configurations=len(METHODS),fixture_scenario_rows=len(rows),paired_comparisons=len(COMPARISONS),
                 table_interval_rows=len(intervals),fixture_resamples=40,validated=["all four layout-route cells","13 methods",
                 "four separate wheel exposure fields","B2 raw/reference/actual trace SHA","missing CI and conditional finite draw count",

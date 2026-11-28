@@ -204,6 +204,161 @@ def training_assets(root, seeds):
     return rows
 
 
+def attempt_terminal(root, base, name, expected_sha, seed, layout, generation, slot):
+    """Old native receipts use absolute out paths. Rebase their engines/ subtree when moving a run."""
+    p=Path(name)
+    if p.is_absolute():
+        suffix=base.relative_to(root).parts+("engines",)
+        matches=[i for i in range(len(p.parts)) if p.parts[i:i+len(suffix)]==suffix]
+        if len(matches)!=1:raise ValueError(f"native receipt outside training slot: {name}")
+        p=Path(*p.parts[matches[0]+len(suffix)-1:])
+    target=relative_file(base,p)
+    native=read(target)
+    digest=digest_file(target)
+    if ((expected_sha and expected_sha!=digest) or native["seed"]!=seed or native["options"]["layout"]!=layout
+            or native["slot"]!=slot or (generation is not None and native["generation"]!=generation)):
+        raise ValueError(f"wrong native terminal for registered training attempt: {target}")
+    duration=native["terminal_s"]-native["start_s"]
+    if not math.isfinite(duration) or duration<=0:raise ValueError(f"invalid native duration: {target}")
+    return dict(native_terminal=str(target.relative_to(root)),native_sha256=digest,
+                terminal_outcome=native["outcome"],terminal_sim_s=duration)
+
+
+def learning_attempts(root, base, method, variant, train_seed):
+    ledger=base/"episodes.jsonl"
+    for text in ledger.read_text().splitlines():
+        final=json.loads(text)
+        spec=final["assignment"]
+        episode=spec["id"]
+        folder=base/"episodes"/f"{episode:05d}"
+        file=folder/"episode.json"
+        if read(file)!=final or spec["train_seed"]!=train_seed:
+            raise ValueError(f"training receipt differs from durable ledger: {file}")
+        duration=final["sim_s"]
+        selected=final["attempt"]
+        dirs=sorted(d for d in folder.glob("attempt-*") if d.is_dir())
+        if not dirs or dirs[-1].name!=selected or [d.name for d in dirs]!=[f"attempt-{n:04d}" for n in range(1,len(dirs)+1)]:
+            raise ValueError(f"missing or out-of-order attempt directory: {folder}")
+        for number,attempt in enumerate(dirs,1):
+            error=attempt/"error.json";reset=attempt/"reset.json"
+            settled=attempt.name==selected
+            r=dict(method=method,variant=variant,train_seed=train_seed,stage=spec["stage"],scene_seed=spec["scene_seed"],
+                   layout=spec["layout"],slot=spec["slot"],episode=episode,attempt_id=attempt.name,
+                   attempt_number=number,same_assignment_replay=number>1,counts_training_episode=settled,
+                   attempt_dir=str(attempt.relative_to(root)),assignment_final_attempt=selected,
+                   assignment_final_receipt=str(file.relative_to(root)),assignment_final_receipt_sha256=digest_file(file))
+            header=read(reset) if reset.exists() else {}
+            if settled and not header:raise ValueError(f"sealed training attempt is missing its reset record: {reset}")
+            if header:
+                if header["assignment"]!=spec:raise ValueError(f"wrong assignment in {reset}")
+                r.update(reset_record=str(reset.relative_to(root)),reset_sha256=digest_file(reset))
+            if error.exists():
+                event=read(error)
+                if event["assignment"]!=spec:raise ValueError(f"replay changed registered training assignment: {error}")
+                r.update(error_kind=event["kind"],error_detail=event["detail"],
+                         error_record=str(error.relative_to(root)),error_record_sha256=digest_file(error))
+            terminal=final["native_terminal"] if settled else header.get("terminal_path")
+            if terminal:
+                try:
+                    native=attempt_terminal(root,base,terminal,final["native_sha256"] if settled else None,
+                                            spec["scene_seed"],spec["layout"],header.get("generation"),spec["slot"])
+                except FileNotFoundError:
+                    if settled:raise
+                else:r.update(native)
+            if settled:
+                r.update(sealed_receipt=r["assignment_final_receipt"],sealed_receipt_sha256=r["assignment_final_receipt_sha256"])
+                if r.get("terminal_outcome")!=final["reason"] or abs(r["terminal_sim_s"]-duration)>1e-6:
+                    raise ValueError(f"registered training outcome disagrees with native receipt: {file}")
+                state="sealed_terminal_with_error" if error.exists() else "sealed_terminal"
+            elif r.get("native_terminal"):state="native_terminal_without_training_seal"
+            elif error.exists():state="infrastructure_no_terminal"
+            else:state="unfinished_no_terminal"
+            yield dict(r,state=state)
+
+
+def planner_attempts(root,train_seed):
+    base=root/"m1-data"/str(train_seed)
+    file=base/"attempts.jsonl";audit={}
+    for line_no,text in enumerate(file.read_text().splitlines(),1):
+        e=json.loads(text);audit.setdefault((e["episode"],e["attempt"]),[]).append((line_no,e))
+    audit_sha=digest_file(file)
+    fit=root/"m1-models"/str(train_seed)/"fit.json"
+    episodes={e["episode"]:e for e in read(fit)["episodes"]}
+    if {episode for episode,_ in audit}!=set(episodes):
+        raise ValueError(f"planner attempt allocation differs from fit at {file}")
+    counts=Counter();settled=Counter()
+    for (eid,uid),events in audit.items():
+        start=events[0][1];fr=episodes[eid]
+        if (start["state"]!="started" or start["seed"]!=fr["seed"] or start["layout"]!=fr["layout"]
+                or start["train_seed"]!=train_seed or sum(e["state"]=="started" for _,e in events)!=1):
+            raise ValueError(f"unmatched planner attempt start: {uid}")
+        counts[eid]+=1
+        attempt=base/"attempts"/f"{eid:04d}"/uid
+        if Path(uid).name!=uid or not attempt.is_dir():raise ValueError(f"missing planner attempt {uid}")
+        r=dict(method="M1",variant="shared",train_seed=train_seed,stage="m1",scene_seed=fr["seed"],layout=fr["layout"],
+                slot=start["slot"],episode=eid,attempt_id=uid,attempt_number=counts[eid],same_assignment_replay=counts[eid]>1,
+                attempt_dir=str(attempt.relative_to(root)),audit_path=str(file.relative_to(root)),audit_sha256=audit_sha,
+                audit_lines=",".join(str(n) for n,_ in events))
+        errors=[(n,e) for n,e in events if e["state"] in ("infrastructure_error","interrupted")]
+        if errors:
+            r.update(error_kind="; ".join(e["state"] for _,e in errors),error_detail="; ".join(e["error"] for _,e in errors),
+                     error_record=str(file.relative_to(root)),error_record_sha256=audit_sha,error_lines=",".join(str(n) for n,_ in errors))
+            if start.get("wall") is not None and errors[-1][1].get("wall") is not None:
+                r["start_to_last_error_wall_s"]=errors[-1][1]["wall"]-start["wall"]
+        terminals=[e for _,e in events if e["state"] in ("sealed","sealed_terminal_missing_public_transition")]
+        reset=attempt/"reset.json"
+        if reset.exists():
+            header=read(reset)
+            if header["seed"]!=fr["seed"] or header["episode"]!=eid:raise ValueError(f"mismatched M1 reset: {reset}")
+            r.update(reset_record=str(reset.relative_to(root)),reset_sha256=digest_file(reset))
+        terminal=terminals[-1] if terminals else None
+        if terminal:
+            r.update(attempt_terminal(root,base,terminal["native_trace"],terminal["native_sha256"],fr["seed"],fr["layout"],
+                                      terminal.get("generation"),start["slot"]))
+        elif reset.exists():
+            target=Path(header["engine"])/f'terminal-{int(header["generation"][1])}.json'
+            if (base/target).exists():r.update(attempt_terminal(root,base,target,None,fr["seed"],fr["layout"],header["generation"],start["slot"]))
+        is_final=bool(r.get("native_sha256") and r["native_sha256"]==fr["native_sha256"])
+        if is_final:
+            artifact=relative_file(base,f"episodes/{eid:04d}.npz")
+            if (digest_file(artifact)!=fr["sha256"] or r["terminal_outcome"]!=fr["reason"]
+                    or abs(fr["sim_s"]-r["terminal_sim_s"])>1e-6):
+                raise ValueError(f"fitted training trajectory differs from terminal {artifact}")
+            settled[eid]+=1
+            r.update(sealed_receipt=str(artifact.relative_to(root)),sealed_receipt_sha256=fr["sha256"],collection_wall_s=fr.get("wall_s"))
+            state="sealed_terminal_with_error" if errors else "sealed_terminal"
+        elif r.get("native_terminal"):state="native_terminal_without_training_seal"
+        elif errors:state="interrupted_no_terminal" if errors[-1][1]["state"]=="interrupted" else "infrastructure_no_terminal"
+        else:state="unfinished_no_terminal"
+        yield dict(r,state=state,counts_training_episode=is_final)
+    if settled!=Counter({eid:1 for eid in episodes}):raise ValueError(f"M1 seal identity missing or duplicated: {file}")
+
+
+def training_attempt_index(root,out,cfg):
+    rows=[]
+    for seed in cfg["training"]["seeds"]:
+        for method,variants in (("B5",B5_VARIANTS),("M2",M2_VARIANTS)):
+            for variant in variants:
+                rows.extend(learning_attempts(root,root/"learning"/method.lower()/variant/str(seed),method,variant,seed))
+        rows.extend(planner_attempts(root,seed))
+    if sum(row["counts_training_episode"] for row in rows)!=cfg["training_episode_budget"]:
+        raise ValueError("training attempt index does not reconcile to sealed training budget")
+    columns=list(dict.fromkeys(k for row in rows for k in row))
+    for field in ("terminal_sim_s","collection_wall_s","start_to_last_error_wall_s","error_record_sha256"):
+        if field not in columns:columns.append(field)
+    csv_file(out/"training-attempts.csv",columns,rows)
+    summary=[]
+    for m in ("B5","M1","M2"):
+        part=[row for row in rows if row["method"]==m]
+        states=Counter(row["state"] for row in part)
+        summary.append([m,len(part),sum(r["same_assignment_replay"] for r in part),sum(r["counts_training_episode"] for r in part),
+                        states["sealed_terminal_with_error"],states["infrastructure_no_terminal"],states["interrupted_no_terminal"]+
+                        states["unfinished_no_terminal"],states["native_terminal_without_training_seal"],sum(r.get("terminal_sim_s") is None for r in part)])
+    return ["## 训练尝试与同种子重放",
+        table(("方法","全部尝试","同分配重放","计入预算的终局","有错误回执且已封存","基础设施错误无终局","中断或未完成无终局","有原生终局但未入训练","终局时长缺测"),summary),
+        "每个训练分配按场景种子、初角、训练种子与回合号核对。原生终局和训练回执均已封存时，即使通信也报错，该业务终局仍计一次。无原生终局的尝试保留错误和重放关系，时长留空。M1 留存 attempts.jsonl 的行号及摘要，B5、M2 保留逐次 error.json。各路径相对于运行根目录。[训练尝试、错误及原生终局索引](training-attempts.csv)"]
+
+
 def model_index(root, out, seeds):
     from .tournament_eval.bundle import locate, verify
     publications = training_assets(root, seeds)
@@ -494,6 +649,7 @@ def write_report(root):
         table(["训练方法","变体","实际回合","仿真秒","决策次数","专家查询次数","实际执行专家动作次数"],train_rows),
         "[入选模型、原始权重及逐种子 ONNX 对照](模型与权重.md) · [全部候选、概率误差及 SHA-256](model-artifacts.csv)",
         "各种子明细包含实际回合、专家查询/执行及输入台账摘要。[训练预算明细](training-budget.csv) · [独立选型结果](../selection-results.json) · [模型冻结清单](../model-freeze.json) · [部署负测](../deployment/verified.json)",
+        *training_attempt_index(root,out,cfg),
         *wall_report(root,out,cfg,base,b["business_rtf"]),
         "## 统计口径",
         f"每种方法的完赛、超时、碰撞、落翼、H16 故障和提前完成按互斥的真实终局计数。P5 保护中止是可与终局重叠的独立标志，分母为全部物理尝试。成功用时只覆盖完赛回合；全尝试用时将业务失败记为 135 s。其余有效连续量使用 rliable IQM。",
@@ -545,7 +701,7 @@ def write_report(root):
     (out/"分层终局与机械安全.md").write_text("\n\n".join(extra)+"\n")
     dest=out/"里程碑2正式打擂验收报告.md"
     dest.write_text("\n\n".join(sections)+"\n")
-    inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,source_lock,env_lock,sim_lock,out/"model-artifacts.csv",out/"模型与权重.md",root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
+    inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,source_lock,env_lock,sim_lock,out/"model-artifacts.csv",out/"模型与权重.md",out/"training-attempts.csv",root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
             root/"heldout/ledger.jsonl",root/"heldout/partition.json",root/"registration.json",root/"selection-results.json",
             root/"model-freeze.json",root/"deployment/verified.json",boundary,root/"planning-models/fit.json",
             deadline_proof,*qa_sources,out/"teacher-development.csv",out/"training-budget.csv",out/"wall-clock.json",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
