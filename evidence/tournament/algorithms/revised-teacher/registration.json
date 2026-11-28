@@ -1,0 +1,85 @@
+{
+  "baseline": "9f5ca4e",
+  "release_sha256": "e9dd6c6cde34366826ed98135080774a5121ab0ed94cb7cc139e3cb37c8b0d4a",
+  "protocol_sha256": "e0734c53dbbdd06ae4346d79ee8906c482435b24db654bb0d96b7c18cafa6e97",
+  "training_route": -30,
+  "transfer_only": -40,
+  "maximum_worlds": 3,
+  "training_seeds": [
+    7321,
+    9413,
+    11897,
+    14327,
+    17909
+  ],
+  "teacher_revision": 2,
+  "prior_training_receipt_sha256": "771e9a6032ba21a1cc7555bced0c413019ab070b25fa3bbde4f888b9e42e7f1c",
+  "prior_three_timeouts_separate": true,
+  "calibration_seeds": [
+    381001,
+    381002,
+    381003,
+    381004,
+    381005,
+    381006,
+    381007,
+    381008,
+    381009,
+    381010,
+    381011,
+    381012
+  ],
+  "b4_validation_ids": [
+    3,
+    7,
+    11
+  ],
+  "selection_scenarios": [
+    {
+      "seed": 6011,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6013,
+      "layout": "diagonal"
+    },
+    {
+      "seed": 6017,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6029,
+      "layout": "diagonal"
+    },
+    {
+      "seed": 6037,
+      "layout": "parallel"
+    },
+    {
+      "seed": 6043,
+      "layout": "diagonal"
+    }
+  ],
+  "b5_variants": [
+    "primary",
+    "no-steering",
+    "no-mask"
+  ],
+  "m2_variants": [
+    "primary",
+    "no-steering",
+    "no-mask",
+    "no-warmstart"
+  ],
+  "train_episodes_per_seed": 5000,
+  "total_training_episodes": 25000,
+  "official_evaluation_episodes": 2880,
+  "checkpoint_selection": [
+    "higher success rate",
+    "lower collision+fall rate",
+    "lower 135s-capped mean time",
+    "final checkpoint on tie"
+  ],
+  "training_initializations_are_paired": true,
+  "physical_holdouts_open_after_all_models_frozen": true
+}

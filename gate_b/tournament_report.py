@@ -7,8 +7,9 @@ import json
 from pathlib import Path
 
 from .evaluation import COMPARISONS, METHODS, STATIC, WHEELS, coverage, identity
-from .tournament import B5_VARIANTS, M2_VARIANTS, PROTOCOL, RELEASE, digest_file
+from .tournament import B5_VARIANTS, M2_VARIANTS, PREVIOUS_RUN, PROTOCOL, RELEASE, digest_file
 from .tournament_selection import verify_freeze
+from .tournament_progress import evaluation_progress,wall_clock
 
 
 def read(path):
@@ -213,6 +214,68 @@ def interval_csv(stats):
     return output
 
 
+def wall_report(root,out,cfg,reg,baseline):
+    wall=wall_clock(root)
+    groups=evaluation_progress(root,reg,cfg["training"],wall,baseline)
+    old=None
+    if reg.get("prior_three_timeouts_separate"):
+        old=read(PREVIOUS_RUN)
+        if digest_file(PREVIOUS_RUN)!=reg["prior_training_receipt_sha256"]:raise ValueError("previous revision evidence differs")
+        original=Path(old["original_run"])
+        previous_commands=wall_clock(original)["method_commands"].get("B5") if original.is_dir() else None
+        old=dict(episodes=old["registered_episode_count"],sim_s=old["total_sim_s"],
+                 outcomes=dict(Counter(r["reason"] for r in old["rows"])),replacement_budget=old["training_budget_in_replacement"],
+                 source=os.path.relpath(PREVIOUS_RUN,root),sha256=digest_file(PREVIOUS_RUN),command_wall=previous_commands)
+    wall.update(evaluation_by_method=groups,previous_revision=old)
+    (out/"wall-clock.json").write_text(json.dumps(wall,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
+    cpu=lambda g: "未登记" if not g["completed_commands"]+g["failed_commands"] else f"{g['closed_union_s']/3600:,.3f}"
+    labels={"calibration":"B4 标定与拟合","training":"训练与训练期拟合","selection":"候选选型","heldout":"正式留出","other":"其他已登记命令"}
+    sections=["## 实际墙钟与调度覆盖",
+        "每个调度命令按开始时刻及单调钟实测时长还原区间。并发槽、嵌套或相互重叠的时间只计一次。失败和重启的已结束命令都纳入时长；仅有启动证明、尚无结束证明的命令列入缺段。",
+        table(("阶段","成功命令","失败命令","活动命令","结束未知","已闭合并集 h"),
+              [[labels[k],v["completed_commands"],v["failed_commands"],v["active_commands"],v["unknown_end_commands"],cpu(v)]
+               for k,v in wall["stages"].items()]+[["全部已登记命令",*(wall["command_totals"][k] for k in
+                      ("completed_commands","failed_commands","active_commands","unknown_end_commands")),cpu(wall["command_totals"])]]),
+        "训练命令通常同时覆盖采集、GPU 更新、拟合和快照。跨版本复用的标定不会给本版本增加采集墙钟。命令之外的等待、独立 QA、数据归档和报告生成没有统一起止记录。各阶段小时数以本表的覆盖范围为准。"]
+    if wall["method_commands"]:
+        sections+=[table(("训练或标定任务","成功命令","失败命令","未知结束","命令并集 h"),[
+             [m,g["completed_commands"],g["failed_commands"],g["unknown_end_commands"],cpu(g)] for m,g in sorted(wall["method_commands"].items())])]
+    # Evaluation workers interleave models. These measured case spans include post-run native scoring.
+    sections+=[table(("方法","选型回合窗口 h","选型覆盖","选型基础设施失败","留出回合窗口 h","留出覆盖","留出基础设施失败"),
+              [[m,*[v for stage in ("selection","heldout") for g in [groups[f"{stage}/{m}"]]
+                    for v in ((f"{g['episode_window_union_s']/3600:,.3f}" if g["covered_case_windows"] else "未登记"),
+                              f"{g['covered_case_windows']}/{g['sealed']}",g["infra_attempts"])]] for m in METHODS]),
+        "每法回合墙钟取 case_wall_start_ns 至 case_wall_end_ns 的时间并集，包含原生复评分；如恢复后才封存，回合跨度也包含中间停顿。方法间可能同时占用不同槽，因此不能把各方法行相加。基础设施失败的已结束调度时间进入阶段总计；没有回合终点的尝试没有可归属的回合时长。[逐次命令、结束状态与并集](wall-clock.json)"]
+    if old:
+        duration="缺少该版调度收尾" if old["command_wall"] is None else f"该版 B5 命令的已闭合并集为 {old['command_wall']['closed_union_s']:.1f} s，未知结束 {old['command_wall']['unknown_end_commands']} 次"
+        sections.append(f"旧教师版本墙钟另列。{duration}。")
+    return sections
+
+
+def teacher_development(root,official):
+    records=[];sources=[]
+    for summary in sorted((root/"preflight").glob("teacher-r2-*/summary.json")):
+        data=read(summary);signed=summary.resolve()==official.resolve()
+        registrations=read(root/"registration.json")["calibration_seeds"][:3]
+        if len(data["cases"])!=len(registrations) or {c["seed"] for c in data["cases"]}!=set(registrations):
+            raise ValueError("teacher QA does not cover its registered development cases")
+        if signed and data["model_sha256"]!=read(root/"teacher-release.json")["teacher_sha256"]:
+            raise ValueError("signed QA model identity differs from teacher release")
+        for case in data["cases"]:
+            trace=relative_file(summary.parent,case["physical_trace"])
+            if digest_file(trace)!=case["physical_trace_sha256"] or not 0<case["sim_s"]<=135.000001:
+                raise ValueError("teacher development physical receipt mismatch")
+            records.append(dict(candidate=summary.parent.name,final_signed=signed,teacher_sha256=data["model_sha256"],
+                                seed=case["seed"],layout=case["layout"],reason=case["outcome"],
+                                sim_s=case["sim_s"],decisions=case["decisions"],
+                                source=str(trace.relative_to(root)),sha256=case["physical_trace_sha256"]))
+        sources.append(summary)
+    if official.resolve() not in {p.resolve() for p in sources}:
+        raise ValueError("signed QA missing from all teacher development attempts")
+    if len({r["source"] for r in records})!=len(records):raise ValueError("duplicate teacher-development trace")
+    return records,sources
+
+
 def write_report(root):
     root=Path(root).resolve()
     verify_freeze(root)
@@ -231,6 +294,16 @@ def write_report(root):
     b=read(RELEASE)
     infra=sum(stats["coverage"]["infra_attempts"].values())
     base=read(root/"registration.json")
+    teacher_release=read(root/"teacher-release.json")
+    teacher_evidence=root/teacher_release["qa_path"]/"summary.json"
+    if digest_file(teacher_evidence)!=teacher_release["qa_sha256"] or teacher_release["teacher_sha256"]!=digest_file(root/"planning-models/b4/model.json"):
+        raise ValueError("revised teacher differs from its physical admission")
+    qa,qa_sources=teacher_development(root,teacher_evidence)
+    csv_file(out/"teacher-development.csv",list(qa[0]),qa)
+    deadline_proof=relative_file(root,"preflight/planning-near-deadline-limit.json")
+    prior=read(PREVIOUS_RUN)
+    if base["prior_training_receipt_sha256"]!=digest_file(PREVIOUS_RUN):
+        raise ValueError("old teacher accounting receipt changed")
     scenarios=cfg["training"]["held_out"]
     seeds=cfg["training"]["seeds"]
     choices=read(root/"selection-results.json")
@@ -244,13 +317,23 @@ def write_report(root):
                 for method,variant in dict.fromkeys((g["method"],g["variant"]) for g in groups)]
     train_rows.append(["合计","",sum(g["episodes"] for g in groups),f"{sum(g['sim_s'] for g in groups):,.1f}",
                        sum(g["steps"] for g in groups),sum(g["expert_calls"] for g in groups),sum(g["expert_actions"] for g in groups)])
-    sections=["# 门禁 B 联合验收报告",
+    sections=["# 里程碑 2 正式打擂验收报告",
         f"已完成 {len(METHODS)} 个方法配置、{len(rows):,} 个配对物理回合，正式留出使用 45 份冻结发布物。签署底座为 {base['baseline']}，SDK 为 {b['sdk_release'][:8]}。三槽底座 RTF 实测为 {b['business_rtf']:.3f}×。",
         "![两条路线的完赛率和全尝试用时](paired-results.png)",
         "## 采集与训练预算",
         f"训练均在 −30° 进行。{len(seeds)} 个初始化共采集 {sum(g['episodes'] for g in groups):,} 个物理训练回合。B4 的 {len(cal['episodes'])} 个标定回合单列；六个固定选型情景累计运行 {selected} 个候选回合。B5-BC 复用已采示范，M1 耗时代理消融复用同一个训练集。正式留出覆盖 {len(scenarios)} 组场景种子及其登记初角，在两条路线上重复。留出另记录 {infra} 次基础设施失败，逐次保留原始记录。",
+        f"冻结教师修正前另有 {len(prior['rows'])} 趟真实 B5 示教，均于 135 s 超时，合计 {prior['total_sim_s']:.0f} 仿真秒。每个旧回合的终态、轨迹和教师哈希单列保存。加上这三趟，训练采集实际共 {sum(g['episodes'] for g in groups)+len(prior['rows']):,} 趟。[旧教师回合账本]("+os.path.relpath(PREVIOUS_RUN,out)+")",
+        f"教师开发共 {len(qa)} 个物理回合、{sum(r['sim_s'] for r in qa):,.1f} 仿真秒、{sum(r['decisions'] for r in qa):,} 次决策。每个候选在同一开发情景上的独立复跑均计入研发成本。最终签署回合见下表。[全部教师开发回合与原生轨迹](teacher-development.csv) · [教师签署凭据](../teacher-release.json)",
+        table(("教师候选","签署","开发回合","有效仿真秒","物理终局"),
+              [[k,"是" if part[0]["final_signed"] else "否",len(part),f"{sum(r['sim_s'] for r in part):.2f}",
+                "、".join(f"{name} {n}" for name,n in sorted(Counter(r["reason"] for r in part).items()))]
+               for k in dict.fromkeys(r["candidate"] for r in qa) for part in [[r for r in qa if r["candidate"]==k]]]),
+        "B4 从公开观测及安全掩码出发，以标定的换模、动作与回正耗时作三事件、宽度 3 的束搜索；B4-2 保持相同束宽、代价和叶节点估计，只将深度减为两个事件。M1 在同一公开信息及冻结 SDK 轮分配器上枚举两个事件，用已拟合的价值函数评分叶节点，用短时残差修正耗时；M1-no-residual 使用同一训练数据与价值函数。",
+        "在距目标 3 m、剩余时间约 2.7–3.4 s 的合成诊断中，B4 可偏好很快结束的 A2，使不可避免的超时代价落在三个事件的搜索视野以外。环境仍按 135 s 截止、−20 和零自举结算。这个诊断界定了三步对照的适用条件，实际失败原因以各回合的决策与原生轨迹为准。[临近截止诊断]("+os.path.relpath(deadline_proof,out)+")",
+        "训练、标定与选型只使用 −30° 路线；−40° 在候选冻结后用于独立迁移。摩擦、舵速和通信延迟在本次柔顺胎工况均采用名义值，训练期 Critic 另读真实净空。迁移结论限于本次机翼几何、两种初角和冻结物参。",
         table(["训练方法","变体","实际回合","仿真秒","决策次数","专家查询次数","实际执行专家动作次数"],train_rows),
         "各种子明细包含实际回合、专家查询/执行及输入台账摘要。[训练预算明细](training-budget.csv) · [独立选型结果](../selection-results.json) · [模型冻结清单](../model-freeze.json) · [部署负测](../deployment/verified.json)",
+        *wall_report(root,out,cfg,base,b["business_rtf"]),
         "## 统计口径",
         f"每种方法的完赛、超时、碰撞、落翼、H16 故障和提前完成按互斥的真实终局计数。P5 保护中止是可与终局重叠的独立标志，分母为全部物理尝试。成功用时只覆盖完赛回合；全尝试用时将业务失败记为 135 s。其余有效连续量使用 rliable IQM。",
         f"共 {reps:,} 次配对 bootstrap，随机种子 {stats['bootstrap_seed']}。每次先抽训练初始化，再按登记初角在各层内抽场景种子。抽样索引在各方法及两条路线间共享。静态方法每组场景只计一次。区间采用 2.5% 和 97.5% 分位数；条件指标出现缺测时，单元格给出有定义的重采样数。表中的 95% 区间为逐项区间，未校正多重比较。[各估计及有效重复数](paired-intervals.csv)",
@@ -299,9 +382,9 @@ def write_report(root):
     (out/"分层终局与机械安全.md").write_text("\n\n".join(extra)+"\n")
     dest=out/"里程碑2正式打擂验收报告.md"
     dest.write_text("\n\n".join(sections)+"\n")
-    inputs=[PROTOCOL,RELEASE,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
+    inputs=[PROTOCOL,RELEASE,PREVIOUS_RUN,root/"teacher-release.json",teacher_evidence,root/"heldout/statistics.json",root/"heldout/per-scenario.csv",root/"heldout/per-scenario.json",
             root/"heldout/ledger.jsonl",root/"heldout/partition.json",root/"registration.json",root/"selection-results.json",
             root/"model-freeze.json",root/"deployment/verified.json",boundary,root/"planning-models/fit.json",
-            out/"training-budget.csv",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
+            deadline_proof,*qa_sources,out/"teacher-development.csv",out/"training-budget.csv",out/"wall-clock.json",out/"physical-evidence.csv",out/"paired-intervals.csv",out/"分层终局与机械安全.md",out/"paired-results.png",dest]
     (out/"report-inputs.json").write_text(json.dumps({os.path.relpath(path,root):digest_file(path) for path in inputs},indent=2,ensure_ascii=False)+"\n")
     return dest

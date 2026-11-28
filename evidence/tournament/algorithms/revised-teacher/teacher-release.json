@@ -1,0 +1,7 @@
+{
+  "teacher_sha256": "7fa9398841253841cabce26b45789ec13c382d45063f44f0674f47ac1b04af9c",
+  "corrected_fit_sha256": "50b4a4c7cf722b717abe4db826d22fa774210c34453c9a3c87e70615f13049c2",
+  "qa_path": "preflight/teacher-r2-02",
+  "qa_sha256": "d256b0be66ef701b275a39223496c1e9ad1e61543486f639143eefff11257834",
+  "prior_three_timeouts_sha256": "771e9a6032ba21a1cc7555bced0c413019ab070b25fa3bbde4f888b9e42e7f1c"
+}

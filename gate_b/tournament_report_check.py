@@ -2,11 +2,13 @@
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from . import tournament_report as R
+from . import tournament_progress as P
 from .evaluation import METHODS,WHEELS,COMPARISONS,expected,evaluate
 
 
@@ -22,7 +24,7 @@ def budget_fixture(root,cfg):
             for v in variants:
                 base=root/"learning"/method/v/str(train)
                 file=base/"episodes.jsonl";base.mkdir(parents=True)
-                rows=[dict(assignment={"id":e},source="gazebo",steps=3,sim_s=.6,teacher_steps=1) for e in range(2)]
+                rows=[dict(assignment={"id":e},source="gazebo",native_sha256="fixture-only",steps=3,sim_s=.6,teacher_steps=1) for e in range(2)]
                 file.write_text("".join(json.dumps(r)+"\n" for r in rows))
                 save(base/"training.json",dict(seed=train,method=method,variant=v,source="gazebo",angle=-30,ledger_sha256=R.digest_file(file)));n+=2
         save(root/"m1-models"/str(train)/"fit.json",dict(kind="m1",train_seed=train,episodes=[dict(episode=0,steps=3,sim_s=.5,expert_calls=2)]));n+=1
@@ -37,7 +39,8 @@ def inputs(root):
     cfg["training_episode_budget"]=budget_fixture(root,cfg)
     allcases=sorted(expected(cfg),key=str);cfg["official_test_episodes"]=len(allcases)
     save(root/"protocol.json",cfg);save(root/"release.json",dict(sdk_release="fixture-only",business_rtf=1.79))
-    save(root/"registration.json",dict(baseline="CPU fixture",selection_scenarios=[{}]*6))
+    save(root/"registration.json",dict(baseline="CPU fixture",training_seeds=cfg["training"]["seeds"],selection_scenarios=[{}]*6,
+         b5_variants=R.B5_VARIANTS,m2_variants=R.M2_VARIANTS,calibration_seeds=[100,101,102]))
     save(root/"planning-models/fit.json",dict(episodes=[{},{}]))
     bundles={f"{m}/{seed or 'static'}":f"test-{m}-{seed}" for m,s,a,l,c in allcases for seed in [s]}
     frozen=[]
@@ -55,6 +58,7 @@ def inputs(root):
         success=m not in ("B2","M2-no-warmup") and seed!=13
         r=dict(method=m,train_seed=train,route_angle=a,layout=l,seed=seed,source="gazebo",trace=base+"episode.json",
             reason="success" if success else "h16_fault",elapsed_s=3. if success else 2.,generation=["fixture",serial],
+            case_wall_start_ns=(1000+serial%3)*10**9,case_wall_end_ns=(1010+serial%3)*10**9,
             native_proof=base+"native-window.json",manifest_sha256=bundles[f"{m}/{train or 'static'}"],
             min_clearance_m=.04,tracking_excess_s=.02,control_intervals=150 if success else 100,
             **{f"tracking_excess_{w}_s":.02 if w=="rl" else 0. for w in WHEELS},raw_comparable_intervals=0,
@@ -77,13 +81,66 @@ def inputs(root):
     return cfg,rows
 
 
+def wall_checks(root,cfg):
+    folder=root/"commands";folder.mkdir()
+    def command(label,begin,end=None,codes=(0,),**extra):
+        ns=begin*10**9
+        base=dict(label=label,start_ns=ns,command_arguments=[["one"] for _ in codes])
+        save(folder/f"{ns}-{label}.started.json",dict(**base,**extra))
+        if end is not None:
+            save(folder/f"{ns}-{label}.json",dict(**base,wall_s=end-begin,exit_codes=codes))
+    command("b5-primary-19",1,7,(0,0,0))
+    command("m1-19",4,9)
+    command("b5-primary-19",11,13,(1,))
+    command("m2-no-mask-19",8,boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+            supervisor_pid=os.getpid(),supervisor_start_ticks=int(Path("/proc/self/stat").read_text().rsplit(")",1)[1].split()[19]))
+    command("fit-m1-43",10,supervisor_pid=os.getpid(),supervisor_start_ticks=-1,boot_id="retired")
+    for slot in range(3):(folder/f"25000000000-b4-calibration-{slot}.log").touch()
+    command("validation-final",26,30);command("heldout",31,35)
+    wall=P.wall_clock(root,now_ns=14*10**9)
+    train=wall["stages"]["training"]
+    assert train["closed_union_s"]==10 and train["observed_union_s"]==13 and train["unknown_end_commands"]==1
+    assert train["active_commands"]==1 and train["failed_commands"]==1
+    assert wall["stages"]["calibration"]["unknown_end_commands"]==1
+    group=P.evaluation_progress(root,R.read(root/"registration.json"),cfg["training"],wall,1.803)
+    b2=group["heldout/B2"]
+    assert b2["episode_window_union_s"]<=12 and b2["covered_case_windows"]==b2["sealed"]
+    # Exercise the read-only snapshot, excluding all evaluation ledgers by default.
+    with patch.object(P,"PROTOCOL",root/"protocol.json"),patch.object(P,"RELEASE",root/"release.json"):
+        progress=P.snapshot(root,now_ns=14*10**9)
+        assert progress["eval_receipts_read"]=="none" and not progress["evaluation"]
+        b5=progress["training"]["B5"]
+        assert b5["sealed"]==4 and b5["effective_sim_s"]==2.4 and b5["wall_s"]==8.
+        assert progress["training"]["M2"]["eta_basis"]=="unmeasured"
+    return dict(closed_union_s=train["closed_union_s"],provisional_union_s=train["observed_union_s"],
+                failed=train["failed_commands"],unknown=train["unknown_end_commands"])
+
+
 def checks():
     with TemporaryDirectory(prefix="wing-report-fixture-") as tmp:
         root=Path(tmp);cfg,rows=inputs(root)
+        wall=wall_checks(root,cfg)
+        reg=root/"registration.json"
+        save(reg,{**json.loads(reg.read_bytes()),"prior_training_receipt_sha256":R.digest_file(R.PREVIOUS_RUN)})
+        teacher=root/"planning-models/b4/model.json"
+        teacher.parent.mkdir(exist_ok=True);save(teacher,{"source":"test"})
+        source=R.digest_file(teacher)
+        for i in (1,2):
+            proof_dir=root/"preflight"/f"teacher-r2-{i:02}"
+            cases=[]
+            for c in range(3):
+                ep=proof_dir/f"case-{c}.json";save(ep,{"fixture":True})
+                cases.append(dict(physical_trace=ep.name,physical_trace_sha256=R.digest_file(ep),seed=100+c,
+                                  layout="parallel" if c%2 else "diagonal",sim_s=3.+c,decisions=4,outcome="h16_fault"))
+            save(proof_dir/"summary.json",dict(cases=cases,model_sha256=source if i==2 else "fixture-prior"))
+        save(root/"preflight/planning-near-deadline-limit.json",{"synthetic":True})
+        save(root/"teacher-release.json",dict(qa_path=str(proof_dir.relative_to(root)),qa_sha256=R.digest_file(proof_dir/"summary.json"),
+                                               teacher_sha256=source))
         with patch.object(R,"PROTOCOL",root/"protocol.json"),patch.object(R,"RELEASE",root/"release.json"),patch.object(R,"verify_freeze",return_value=None):
             dest=R.write_report(root)
             text=dest.read_text();extra=(dest.parent/"分层终局与机械安全.md").read_text()
-            assert all(x in text for x in ("P5 保护中止","区间含零","−","原生取证","预算"))
+            assert all(x in text for x in ("P5 保护中止","区间含零","−","原生取证","预算","教师开发共 6 个","2.7–3.4 s","实际墙钟"))
+            assert len(list(csv.DictReader((dest.parent/"teacher-development.csv").read_text().splitlines())))==6
             assert all(x in extra for x in ("左前","右前","左后","右后","无可比拍","无样本（0/40）","支承","下发峰值 °"))
             with (dest.parent/"paired-intervals.csv").open() as f:
                 intervals=list(csv.DictReader(f))
@@ -109,7 +166,7 @@ def checks():
             try:R.show(cell,reps=40)
             except ValueError:pass
             else:raise AssertionError("invalid interval accepted")
-    return dict(scope="CPU-only temporary bookkeeping and chart fixture. No real held-out file, fitted actor or simulator opened.",
+    return dict(wall_union_fixture=wall,scope="CPU-only temporary bookkeeping and chart fixture. No real held-out file, fitted actor or simulator opened.",
                 configurations=len(METHODS),fixture_scenario_rows=len(rows),paired_comparisons=len(COMPARISONS),
                 table_interval_rows=len(intervals),fixture_resamples=40,validated=["all four layout-route cells","13 methods",
                 "four separate wheel exposure fields","B2 raw/reference/actual trace SHA","missing CI and conditional finite draw count",
