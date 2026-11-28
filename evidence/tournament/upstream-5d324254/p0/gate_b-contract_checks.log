@@ -1,0 +1,50 @@
+{
+  "kind": "analytic, protocol-fixture and replay checks; no Gate B Gazebo measurement",
+  "math": {
+    "rotation_total_with_two_second_switch_s": 5.0,
+    "rotation_active_s": 3.000000000000002,
+    "rotation_limit_checked_actions": [
+      2,
+      3,
+      4
+    ],
+    "rotation_limit_checked_signs": [
+      -1,
+      1
+    ],
+    "raw_unwrapped_jump_deg": 180.0,
+    "raw_comparable_intervals": 1,
+    "gae_max_absolute_error": 4.440892098500626e-16,
+    "p1_boundary_max_potential_jump": 0.0,
+    "terminal_pbrs_telescope_error": 0.0
+  },
+  "schema": {
+    "frame": 52,
+    "actor": 100,
+    "critic": 4,
+    "history": 3,
+    "mask_at_closed_sectors": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false
+    ],
+    "timeout_terminal_bonus": -20.0,
+    "reset_stale_cases_rejected": 6,
+    "no_mask_shield_intervention": true
+  },
+  "fixture_subproc": {
+    "workers": 3,
+    "mode": "forkserver",
+    "mask_shape": [
+      3,
+      7
+    ],
+    "callback": "MaskableEvalCallback",
+    "episodes": 3,
+    "optimizer_updates": 0
+  }
+}

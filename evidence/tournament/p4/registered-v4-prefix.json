@@ -1,0 +1,33 @@
+{
+  "rule": "heading_conditioned (common across fixtures/layouts/actions)",
+  "heading_threshold_deg": 30,
+  "small_heading": "P3 minus 0.20m inbound, straight drive with approaching speed capped at .22m/s, 1.8 times public distance, hold below .014m and heading <1.5° for real native stop",
+  "large_heading": "P3 minus .50m inbound and .24m to the right; H16 center spin to public registration heading and stop upstream then same straight approach",
+  "max_fixture_registration_error_m": 0.03,
+  "max_fixture_yaw_error_deg": 3,
+  "cloud_min_range_m": 0.9,
+  "actions": [
+    [
+      "nominal",
+      "parallel",
+      3
+    ],
+    [
+      "nominal",
+      "diagonal",
+      3
+    ],
+    [
+      "danger",
+      "diagonal",
+      4
+    ]
+  ],
+  "manifest_sha256": {
+    "gate_b/p4_smoke.py": "2dfa9464990a597f8133077f5ba7f639310d4c0309387b15c78ccfa014f92cc4",
+    "gate_b/p4_scoring.py": "5993bcfedec2d52c86bcc1bd0faac27d471257572ae671ab1f4fa678d65756fc",
+    "gate_b/scan.py": "572402b289d349ced22d21fb37672bd91fb1362f839a0fc348b9ba9a147a0cf4",
+    "gate_b/actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "gate_b/onboard_pose.py": "71504948b5fede25694ece54d74ca8ed610b35ddb4f3b470aabdf2b507297770"
+  }
+}

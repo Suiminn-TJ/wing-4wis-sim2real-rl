@@ -1,0 +1,48 @@
+[INFO] [launch]: All log files can be found below /home/wingrl/wing_tournament/evidence/tournament/p4/fullrays-nominal-p-a3-05/roslog/2026-11-28-09-12-49-185419-LAPTOP-OK3SVJ07-3467
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [3501]
+[INFO] [robot_state_publisher-2]: process started with pid [3505]
+[INFO] [static_transform_publisher-3]: process started with pid [3507]
+[INFO] [spawn_entity.py-4]: process started with pid [3509]
+[robot_state_publisher-2] [WARN] [1795828369.434668000] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795828369.435466193] [robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795828369.435744570] [robot1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795828369.435925241] [robot1.robot_state_publisher]: got segment fl_steer_link
+[robot_state_publisher-2] [INFO] [1795828369.436081048] [robot1.robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1795828369.436231491] [robot1.robot_state_publisher]: got segment fr_steer_link
+[static_transform_publisher-3] [INFO] [1795828369.436241652] [world_to_robot1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'world' to 'robot1/odom'
+[robot_state_publisher-2] [INFO] [1795828369.436607813] [robot1.robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1795828369.436642042] [robot1.robot_state_publisher]: got segment imu_link1
+[robot_state_publisher-2] [INFO] [1795828369.436646754] [robot1.robot_state_publisher]: got segment rl_steer_link
+[robot_state_publisher-2] [INFO] [1795828369.436650514] [robot1.robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1795828369.436654013] [robot1.robot_state_publisher]: got segment rr_steer_link
+[robot_state_publisher-2] [INFO] [1795828369.436657312] [robot1.robot_state_publisher]: got segment rr_wheel_link
+[robot_state_publisher-2] [INFO] [1795828369.436661272] [robot1.robot_state_publisher]: got segment velodyne_base_link
+[spawn_entity.py-4] [INFO] [1795828369.667620753] [spawn_robot1]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795828369.668070266] [spawn_robot1]: Loading entity published on topic /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795828369.670638810] [spawn_robot1]: Waiting for entity xml on /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795828369.682086569] [spawn_robot1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795828369.682346337] [spawn_robot1]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795828370.437104468] [spawn_robot1]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795828370.617046387] [gate_private.gate_private_state]: Publishing states of gazebo models at [/gate_private/model_states]
+[gzserver-1] [INFO] [1795828370.617510162] [gate_private.gate_private_state]: Publishing states of gazebo links at [/gate_private/link_states]
+[spawn_entity.py-4] [INFO] [1795828374.605934108] [spawn_robot1]: Spawn status: SpawnEntity: Successfully spawned entity [robot1]
+[gzserver-1] [INFO] [1795828374.611988152] [robot1.chassis_lidar_ros]: Velodyne laser plugin missing <min_intensity>, defaults to no clipping
+[gzserver-1] [INFO] [1795828374.612676661] [robot1.chassis_lidar_ros]: Velodyne laser plugin ready
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 3509]
+[gzserver-1] [INFO] [1795828374.798843309] [robot1.wing_nav_chassis]: Four-steer simulation: gate/private -> /robot1/odom; truth odometry, no hardware SDK
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[static_transform_publisher-3] [INFO] [1795828387.547268879] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795828387.547866347] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795828387.550615237] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [static_transform_publisher-3]: process has died [pid 3507, exit code -2, cmd '/home/wingrl/.local/wing-sim/lib/tf2_ros/static_transform_publisher --frame-id world --child-frame-id robot1/odom --ros-args -r __node:=world_to_robot1_odom --params-file /tmp/launch_params_50amuuk9'].
+[gzserver-1] terminate called after throwing an instance of 'boost::wrapexcept<boost::thread_resource_error>'
+[gzserver-1]   what():  boost thread: trying joining itself: Resource deadlock avoided [generic:35]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 3505]
+[ERROR] [gzserver-1]: process has died [pid 3501, exit code -6, cmd 'gzserver /home/wingrl/wing_tournament/build/gate-scene/gate-minus30.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so'].

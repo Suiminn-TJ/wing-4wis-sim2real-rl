@@ -1,0 +1,13 @@
+{
+  "phase": "hard_limit",
+  "scheduled_actions_by_tick_and_slot": [
+    [
+      0,
+      1,
+      5
+    ]
+  ],
+  "requested_sim_seconds_per_worker": 6.0,
+  "measurement": "common release to last terminal and native SB3 autoreset",
+  "completed_slots": "park after verified terminal"
+}

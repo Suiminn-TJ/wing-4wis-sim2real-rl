@@ -147,13 +147,13 @@ def main():
     started=time.monotonic()
     vec=None
     events=[]
-    profile_file=ROOT/"evidence/gate-b/physics/frozen-profiles.json"
-    spring=json.loads(profile_file.read_text())["profiles"]["spring-4800"]
-    os.environ.update(spring["env"])
+    from .tournament_profile import MANIFEST, apply_profile, digest, profile
+    definition=profile()
+    apply_profile(definition,os.environ)
     os.environ["WING_B_CONTRACT_OWNER"]=str(dest)
-    summary={"source":"real Gazebo on frozen spring-4800 diagnostic; no optimizer or formal evaluation",
-             "profile":"spring-4800","physics_parameters":spring["env"],
-             "profile_index_sha256":hashlib.sha256(profile_file.read_bytes()).hexdigest(),
+    summary={"source":"real three-slot tournament physics benchmark; no optimizer or formal evaluation",
+             "profile":definition["profile"],"physics_parameters":definition["environment"],
+             "manifest_sha256":digest(MANIFEST.read_bytes()),
              "passed":False,"duration_per_worker_s":args.limit}
     with Resources() as res:
         try:
@@ -287,8 +287,9 @@ def main():
             selected=[action if masks[i,action] else 2 for i,action in enumerate(requested)]
             _,_,_,info=vec.step(selected)
             summary["p4_sensor_diagnostic"]=[
-                {"slot":i,"requested":a,"applied":selected[i],"pivot_legal":bool(masks[i,a]),
+                {"slot":i,"requested":a,"applied":selected[i],"requested_legal":bool(masks[i,a]),
                  "public_sectors_m":p["public"]["sectors"],"mask":masks[i].tolist(),
+                 "public_pivot_options":p.get("pivot_options"),
                  "scorer_only_clearance_m":p["critic"][3],"reset":reset_audit(p),
                  "measured_option_s":info[i]["tau_s"],"outcome":info[i]["reason"]}
                 for i,(a,p) in enumerate(zip(requested,packets))]
@@ -315,11 +316,24 @@ def main():
                     for row in res.samples:f.write(json.dumps(row)+"\n")
                 if summary["max_simultaneous_gzservers"]!=3 or summary["min_available_gib"]<2.:
                     summary["passed"]=False
+            attestations={}
+            for engine in sorted(p for p in dest.glob("engine-*") if p.is_dir()):
+                manifest=engine/"physics-attestation.json"
+                record=json.loads(manifest.read_text()) if manifest.exists() else {}
+                attestations[engine.name]={"validated":record.get("validated",False),
+                    "domain":record.get("domain"),"compiled_sdf_sha256":record.get("compiled_sdf_sha256")}
+            summary["world_attestations"]=attestations
+            if ({r["domain"] for r in attestations.values()}!={108,109,110}
+                    or not all(r["validated"] and r["compiled_sdf_sha256"]==definition["compiled_sdf_sha256"]
+                               for r in attestations.values())):
+                summary["passed"]=False
             with (dest/"transitions.jsonl").open("w") as f:
                 for row in events:f.write(json.dumps(row,allow_nan=False)+"\n")
             (dest/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
             archive_contacts(dest)
     print(json.dumps({k:v for k,v in summary.items() if k not in ("throughput","warmup_hard_limit","initial_resets","throughput_resets")}))
+    if not summary["passed"]:
+        raise SystemExit(2)
 
 if __name__=="__main__":
     main()

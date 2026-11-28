@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /home/wingrl/wing_tournament/evidence/tournament/p4/collect-nominal-parallel/roslog/2026-11-28-09-04-26-930269-LAPTOP-OK3SVJ07-888
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [921]
+[INFO] [robot_state_publisher-2]: process started with pid [923]
+[INFO] [static_transform_publisher-3]: process started with pid [925]
+[INFO] [spawn_entity.py-4]: process started with pid [927]
+[static_transform_publisher-3] [INFO] [1795827867.122598493] [world_to_robot1_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'world' to 'robot1/odom'
+[robot_state_publisher-2] [WARN] [1795827867.125020144] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795827867.125079711] [robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795827867.125108498] [robot1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795827867.125112811] [robot1.robot_state_publisher]: got segment fl_steer_link
+[robot_state_publisher-2] [INFO] [1795827867.125116244] [robot1.robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1795827867.125119709] [robot1.robot_state_publisher]: got segment fr_steer_link
+[robot_state_publisher-2] [INFO] [1795827867.125123009] [robot1.robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1795827867.125126361] [robot1.robot_state_publisher]: got segment imu_link1
+[robot_state_publisher-2] [INFO] [1795827867.125129591] [robot1.robot_state_publisher]: got segment rl_steer_link
+[robot_state_publisher-2] [INFO] [1795827867.125133024] [robot1.robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1795827867.125136202] [robot1.robot_state_publisher]: got segment rr_steer_link
+[robot_state_publisher-2] [INFO] [1795827867.125139534] [robot1.robot_state_publisher]: got segment rr_wheel_link
+[robot_state_publisher-2] [INFO] [1795827867.125142722] [robot1.robot_state_publisher]: got segment velodyne_base_link
+[spawn_entity.py-4] [INFO] [1795827867.358898105] [spawn_robot1]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795827867.359493280] [spawn_robot1]: Loading entity published on topic /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795827867.362137723] [spawn_robot1]: Waiting for entity xml on /robot1/robot_description
+[spawn_entity.py-4] [INFO] [1795827867.373397029] [spawn_robot1]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795827867.373664626] [spawn_robot1]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795827868.127729865] [spawn_robot1]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795827868.302806621] [gate_private.gate_private_state]: Publishing states of gazebo models at [/gate_private/model_states]
+[gzserver-1] [INFO] [1795827868.303290209] [gate_private.gate_private_state]: Publishing states of gazebo links at [/gate_private/link_states]
+[spawn_entity.py-4] [INFO] [1795827872.341313024] [spawn_robot1]: Spawn status: SpawnEntity: Successfully spawned entity [robot1]
+[gzserver-1] [INFO] [1795827872.346962418] [robot1.chassis_lidar_ros]: Velodyne laser plugin missing <min_intensity>, defaults to no clipping
+[gzserver-1] [INFO] [1795827872.348278652] [robot1.chassis_lidar_ros]: Velodyne laser plugin ready
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 927]
+[gzserver-1] [INFO] [1795827872.523955638] [robot1.wing_nav_chassis]: Four-steer simulation: gate/private -> /robot1/odom; truth odometry, no hardware SDK
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[static_transform_publisher-3] [INFO] [1795827882.064565910] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795827882.064857372] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1795827882.067317447] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795827882.068802482] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 925]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 923]
+[INFO] [gzserver-1]: process has finished cleanly [pid 921]

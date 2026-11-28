@@ -1,0 +1,39 @@
+{
+  "seed": 202,
+  "fixture": "nominal",
+  "layout": "parallel",
+  "action": "4",
+  "start": [
+    -38.5782661944416,
+    -91.56659150789386,
+    -0.5854666214626858
+  ],
+  "target": [
+    -37.21793032464094,
+    -92.46850746123495,
+    -0.5854666214626858
+  ],
+  "outgoing_rad": -2.5041350262486626,
+  "domain": 111,
+  "ingress": "crossview",
+  "observation_stations": [
+    [
+      -38.328593187129634,
+      -91.97209230646183,
+      -0.5854666214626858
+    ],
+    [
+      -37.92419789511801,
+      -91.76028001267593,
+      -0.5854666214626858
+    ]
+  ],
+  "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+  "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z",
+  "source_sha256": {
+    "p4_smoke.py": "de6453a11bc21f5108a071abef09ea0ae8b3c6b30eb8b372b56f2d46e054456d",
+    "scan.py": "4c2864ff6cb862e8d7ffaa360a2810b89efeda1ea910737e9da562de90377603",
+    "actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "onboard_pose.py": "71504948b5fede25694ece54d74ca8ed610b35ddb4f3b470aabdf2b507297770"
+  }
+}

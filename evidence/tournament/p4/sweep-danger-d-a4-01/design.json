@@ -1,0 +1,20 @@
+{
+  "seed": 202,
+  "fixture": "danger",
+  "layout": "diagonal",
+  "action": "4",
+  "start": [
+    -38.32822989632705,
+    -91.73236801293956,
+    -0.5854666214626858
+  ],
+  "target": [
+    -37.04793032464094,
+    -92.79850746123495,
+    0.9853297053322108
+  ],
+  "outgoing_rad": -2.5041350262486626,
+  "domain": 112,
+  "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+  "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z"
+}

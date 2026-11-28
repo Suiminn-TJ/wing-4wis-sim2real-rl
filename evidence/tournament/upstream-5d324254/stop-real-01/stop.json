@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "checks": {
+    "accepted_and_service_revoked": true,
+    "physical_revoked": true,
+    "observed_braking": true,
+    "one_stop_edge": true,
+    "same_physical_generation": true,
+    "new_stationary_feedback": true,
+    "h16_confirmed": true
+  },
+  "original_owner": 12884901889,
+  "stop_operation": 12884901891,
+  "initial_rpm": [
+    4.9795187539118,
+    5.0248359826082,
+    4.9819439093134,
+    5.0111615225297
+  ],
+  "service_time": 3.481,
+  "operation_completed_at": 3.721,
+  "physical_stationary_since": 3.521,
+  "h16_confirmed_at": 3.781,
+  "frames": [
+    {
+      "t": 3.501,
+      "seq": 50,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        1.4059189537335,
+        1.4279647708258,
+        1.3963138895742,
+        1.4260855486732
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.521,
+      "seq": 51,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0085941713939601,
+        -0.0025306066413621,
+        -0.018383627177376,
+        0.0045857977528499
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.541,
+      "seq": 52,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0093557478842023,
+        -0.0072591472466315,
+        -0.012074626436223,
+        -0.0025617975715303
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.561,
+      "seq": 53,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0090084754812969,
+        -0.010369468070358,
+        -0.0095334608842704,
+        -0.0058811416523694
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.581,
+      "seq": 54,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0090820398430005,
+        -0.012128091041098,
+        -0.0089615010851113,
+        -0.0064402790687115
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.601,
+      "seq": 55,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0094167664424316,
+        -0.013025399123353,
+        -0.0091345969280708,
+        -0.0081848286411518
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.621,
+      "seq": 56,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0097630174947929,
+        -0.014007873950358,
+        -0.0094694506312268,
+        -0.0085117524102196
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.641,
+      "seq": 57,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0099157939650138,
+        -0.013643162835453,
+        -0.0096304296411307,
+        -0.0066940182485936
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.661,
+      "seq": 58,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.0098815810814057,
+        -0.013097316051931,
+        -0.0096200054015133,
+        -0.0077997801270175
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.681,
+      "seq": 59,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.010000376578513,
+        -0.012953650566177,
+        -0.0097645529678499,
+        -0.0085468417923365
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.701,
+      "seq": 60,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": false,
+      "rpm": [
+        -0.010195622361824,
+        -0.012921162336258,
+        -0.0099837365494593,
+        -0.0090517211140447
+      ],
+      "phase": "stop",
+      "progress": 2
+    },
+    {
+      "t": 3.721,
+      "seq": 61,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": true,
+      "rpm": [
+        -0.010408190480838,
+        -0.012876669895818,
+        -0.01021736990369,
+        -0.009409578151606
+      ],
+      "phase": "stop",
+      "progress": 3
+    },
+    {
+      "t": 3.741,
+      "seq": 62,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": true,
+      "rpm": [
+        -0.010609750083437,
+        -0.012816533990963,
+        -0.010437323501606,
+        -0.0096743665963902
+      ],
+      "phase": "stop",
+      "progress": 3
+    },
+    {
+      "t": 3.761,
+      "seq": 63,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": true,
+      "rpm": [
+        -0.010785781575884,
+        -0.012738705536915,
+        -0.010629312713867,
+        -0.0098719522982594
+      ],
+      "phase": "stop",
+      "progress": 3
+    },
+    {
+      "t": 3.781,
+      "seq": 64,
+      "owner": 0,
+      "operation": 12884901891,
+      "stopped": true,
+      "rpm": [
+        -0.010935181114611,
+        -0.0126534834993,
+        -0.010792681553903,
+        -0.010022748960751
+      ],
+      "phase": "idle",
+      "progress": 3
+    }
+  ],
+  "events": [
+    {
+      "t": 3.481,
+      "command": "stop",
+      "op": 12884901891,
+      "session": 0,
+      "prior_session": 12884901889,
+      "issuer": "wing-gate-3-3c37d43ca60443dab4e48bd99c35d83a"
+    },
+    {
+      "t": 3.481,
+      "old": "drive",
+      "phase": "stop",
+      "status": "\u7b49\u5f85 stop \u505c\u7a33\u786e\u8ba4",
+      "selection": [
+        1,
+        null
+      ]
+    },
+    {
+      "t": 3.721,
+      "completed": "S",
+      "op": 12884901891,
+      "session": 0
+    },
+    {
+      "t": 3.761,
+      "old": "stop",
+      "phase": "idle",
+      "status": "\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002 \u8bf7\u56de\u4e2d\u5e76\u91cd\u65b0\u62e8 SW1 \u63a5\u7ba1\u3002",
+      "selection": [
+        1,
+        null
+      ]
+    }
+  ]
+}

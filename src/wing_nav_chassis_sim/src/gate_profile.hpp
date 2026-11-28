@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gate_socket.hpp"
+#include "gate_interlock.hpp"
 #include "chassis_sim_control.hpp"
 #include <gazebo/physics/Contact.hh>
 #include <gazebo/physics/ContactManager.hh>
@@ -28,6 +29,7 @@ public:
   void invalidate() {
     ++generation_;
     tick_ = owner_ = operation_ = 0;
+    brake_ = {};
     stationary_since_ = -1;
     discrete_ = false;
     z_active_ = false;
@@ -49,13 +51,29 @@ public:
     if (contact_masks_.size() >= 100) contact_masks_.clear();
     contact_masks_.push_back(digits[mask]);
   }
-  void tick(double now, const Values &angles, const Values &rpm, bool faulted, ChassisSimControl &control) {
+  void tick(double now, const Values &angles, const Values &rpm, bool &faulted, ChassisSimControl &control) {
     did_reset_ = false;
     ++tick_;
     const bool still = std::all_of(rpm.begin(),rpm.end(),[](double v){ return std::isfinite(v) && std::abs(v)<=0.5; });
     if (!still) stationary_since_ = -1;
     else if (stationary_since_ < 0) stationary_since_ = now;
-    const bool stopped = stationary_since_ >= 0 && now-stationary_since_ >= 0.2-1e-9;
+    bool stopped = stationary_since_ >= 0 && now-stationary_since_ >= 0.2-1e-9;
+    unsigned wheel_fault_mask = 0;
+    for (std::size_t i = 0; i < angles.size(); ++i) {
+      if (!std::isfinite(angles[i]) || std::abs(angles[i]) > 1.7453292521 + 1e-6) wheel_fault_mask |= 1u << i;
+      if (!std::isfinite(rpm[i])) wheel_fault_mask |= 1u << (4+i);
+    }
+    const auto &drives = control.targets().motor_rpm;
+    const bool zero_written = faulted || discrete_ ||
+        std::all_of(drives.begin(), drives.end(), [](double v){return v == 0.;});
+    if (brake_.active()) {
+      stopped = brake_.observe(now, still, zero_written, wheel_fault_mask == 0);
+      if (brake_.kind() == 'X' && stopped) {
+        faulted = false;
+        control.reset(angles);
+        brake_.finish();
+      }
+    }
     if (!socket_.connected()) {
       contact_masks_.clear();
       return;
@@ -73,9 +91,13 @@ public:
     out << ' ' << z_active_;
     for (double v : control.targets().motor_rpm) out << ' ' << (discrete_ ? 0. : v);
     for (double v : (discrete_ ? goal_ : control.targets().angle_rad)) out << ' ' << v;
+    out << ' ' << wheel_fault_mask;
     contact_masks_.clear();
     std::string response;
     if (!socket_.exchange(out.str(), response)) {
+      // A lost wire while leased is a hard control-loss stop, independently of
+      // any stale V frame the disconnected client might later try to replay.
+      if (owner_) faulted = true;
       socket_.disconnect(); invalidate(); control.reset(angles); return;
     }
     std::istringstream in(response);
@@ -93,9 +115,41 @@ public:
       return;
     }
     if (kind != 'Z') z_active_ = false;
-    if (kind == 'C' && !owner_ && (owner >> 32) == generation_ && still) owner_ = owner;
-    if (kind == 'R' && owner_ && owner == owner_) owner_ = 0;
-    if (kind == 'B' && !owner_ && stopped) {
+    if (kind == 'S' || kind == 'L' || kind == 'R') {
+      // Requested/global stop has no owner prerequisite. A release may only
+      // cancel its own owner (or a claim which never reached the plant).
+      if (kind == 'R' && ((owner >> 32) != generation_ || !owner || (owner_ && owner != owner_))) return;
+      if (!brake_.begin(kind, generation_, operation)) return;
+      operation_ = operation;
+      owner_ = 0;
+      discrete_ = false;
+      desired_ = {};
+      stationary_since_ = -1;
+      if (kind == 'L') faulted = true;
+      if (faulted) control.reset(angles);
+      else control.begin_measured_halt(angles, rpm);
+      return;
+    }
+    if (kind == 'C') {
+      if (!owner_ && brake_.can_claim(generation_, owner) && still && (!faulted || stopped)) {
+        brake_.finish();
+        owner_ = owner;
+      }
+      return;
+    }
+    if (kind == 'X') {
+      // The upstream H16 has already validated its maintenance gesture. Physics
+      // independently proves ownership, zero traction, health and a new dwell.
+      if (!faulted || !owner_ || owner != owner_ || !stopped || !zero_written || wheel_fault_mask ||
+          !brake_.begin(kind, generation_, operation)) return;
+      operation_ = operation;
+      desired_ = {};
+      discrete_ = false;
+      stationary_since_ = -1;
+      control.reset(angles);
+      return;
+    }
+    if (kind == 'B' && !owner_ && !faulted && stopped) {
       double x,y,z,yaw;
       Values init{};
       if (!(in >> x >> y >> z >> yaw) || !std::isfinite(x) || !std::isfinite(y)
@@ -110,15 +164,22 @@ public:
       did_reset_ = true;
       return;
     }
-    if (kind == 'F' && !owner_ && stopped) {
+    if (kind == 'F' && !owner_ && !faulted && stopped) {
+      brake_.finish();
       Values target{};
       if (read_angles(in,target)) { goal_ = target; discrete_ = true; desired_ = {}; }
       return;
     }
-    if (!owner_ || owner != owner_ || faulted) {
+    if (brake_.active() || !owner_ || owner != owner_ || faulted) {
       if (discrete_) control.reset(angles);
       discrete_ = false;
       desired_ = {};
+      return;
+    }
+    if ((kind == 'V' || kind == 'H' || kind == 'Z') &&
+        (!brake_.after_last_stop(generation_, operation) || operation < operation_)) {
+      desired_ = {};
+      discrete_ = false;
       return;
     }
     if (kind == 'V') {
@@ -162,6 +223,7 @@ private:
     return true;
   }
   GateSocket socket_;
+  GateInterlock brake_;
   gazebo::physics::ModelPtr model_, surface_;
   gazebo::physics::LinkPtr base_;
   Joints steering_, wheels_;

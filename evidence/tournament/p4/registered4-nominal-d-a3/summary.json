@@ -1,0 +1,1003 @@
+{
+  "design": {
+    "seed": 202,
+    "fixture": "nominal",
+    "layout": "diagonal",
+    "action": "3",
+    "start": [
+      -38.32822989632705,
+      -91.73236801293956,
+      -0.5854666214626858
+    ],
+    "target": [
+      -37.21793032464094,
+      -92.46850746123495,
+      -0.5854666214626858
+    ],
+    "outgoing_rad": -2.5041350262486626,
+    "domain": 112,
+    "ingress": "heading_conditioned",
+    "selected_ingress": "direct_fast",
+    "observation_stations": [],
+    "seed_scope": "registered scenario identifier; simulator launch does not explicitly seed the LiDAR noise generator",
+    "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+    "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z",
+    "source_sha256": {
+      "p4_smoke.py": "2dfa9464990a597f8133077f5ba7f639310d4c0309387b15c78ccfa014f92cc4",
+      "scan.py": "2564e7fd9d5ca5735d31b6187fac67945c64e92f78cd4f35e219a4dd29fca7bd",
+      "actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+      "onboard_pose.py": "71504948b5fede25694ece54d74ca8ed610b35ddb4f3b470aabdf2b507297770"
+    }
+  },
+  "initial": {
+    "sim_t": 12.921,
+    "angles": [
+      -1.5707903352758,
+      1.5707957471063,
+      1.5707996533875,
+      -1.5707960418701
+    ],
+    "stopped": true,
+    "ready": {
+      "generation": 3,
+      "reset_stamp": 12.461,
+      "ready_stamp": 12.841,
+      "cloud_stamp": 12.816,
+      "finite_xyz": 9696,
+      "imu_stamp": 12.839,
+      "joint_stamp": 12.821,
+      "joint_names": [
+        "fl_steer_joint",
+        "fl_wheel_joint",
+        "fr_steer_joint",
+        "fr_wheel_joint",
+        "rl_steer_joint",
+        "rl_wheel_joint",
+        "rr_steer_joint",
+        "rr_wheel_joint"
+      ],
+      "joint_count": 8
+    },
+    "world_pose": [
+      -38.328204489999,
+      -91.732365830427,
+      4.2086846156513,
+      -0.040243606127771,
+      -0.072755063116094,
+      -0.58538326319124
+    ]
+  },
+  "arrival": {
+    "t": 20.301,
+    "angles": [
+      0.0081490436468952,
+      0.0080248448876326,
+      -0.0067204817956092,
+      -0.0066503938460993
+    ],
+    "rpm": [
+      -0.00045053661622756,
+      -0.01103706744081,
+      -0.0028991208648739,
+      -0.0027818915757674
+    ],
+    "stopped": true,
+    "public_pose": [
+      -37.228970364211044,
+      -92.4611887148095,
+      -0.5861118300606787
+    ],
+    "scorer_pose": [
+      -37.230394405084,
+      -92.466432217979,
+      4.26456031002,
+      0.0072247999783584,
+      -0.0097029049024672,
+      -0.58538430937091
+    ],
+    "public_turn_rad": -1.918023196187984,
+    "generation": 3,
+    "clouds": 74,
+    "aligned": 73,
+    "xy_error_m": 0.012635661275232492,
+    "yaw_error_deg": 0.004716135461645829,
+    "scorer_clearance": {
+      "edge_m": 1.5470779566255028,
+      "obstacle_m": 0.06365261460588509,
+      "min_m": 0.06365261460588509
+    },
+    "fixture_in_tolerance": true
+  },
+  "turn_decisions": [
+    {
+      "begin": 20.301,
+      "public_yaw": -0.5861118300606787,
+      "target_error": -1.918023196187984,
+      "choices": {
+        "3": {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "authorized": true,
+          "margin_m": 0.013710237499367627,
+          "detail": {
+            "authorized": true,
+            "observable": true,
+            "reason": "observed_sweep",
+            "covered_fraction": 1.0,
+            "support_known": 120,
+            "support_required": 120,
+            "hull_known": 175,
+            "hull_required": 175,
+            "unknown_support": 0,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "min_obstacle_m": 0.013710237499367627,
+            "margin_m": 0.013710237499367627,
+            "uncertainty_m": 0.024,
+            "cloud_age_s": 0.08699999999999974,
+            "sampling_inflation_m": 0.0098281483505287,
+            "sample_poses": 26,
+            "wheel_support": {
+              "FL": {
+                "required": 53,
+                "known": 53,
+                "below": 0
+              },
+              "FR": {
+                "required": 46,
+                "known": 46,
+                "below": 0
+              },
+              "RL": {
+                "required": 33,
+                "known": 33,
+                "below": 0
+              },
+              "RR": {
+                "required": 0,
+                "known": 0,
+                "below": 0
+              }
+            }
+          },
+          "candidates": [
+            {
+              "pivot": [
+                -1,
+                -1
+              ],
+              "authorized": true,
+              "observable": true,
+              "reason": "observed_sweep",
+              "covered_fraction": 1.0,
+              "support_known": 120,
+              "support_required": 120,
+              "hull_known": 175,
+              "hull_required": 175,
+              "unknown_support": 0,
+              "unknown_hull": 0,
+              "obstacle_cells": 0,
+              "drop_cells": 0,
+              "min_obstacle_m": 0.013710237499367627,
+              "margin_m": 0.013710237499367627,
+              "uncertainty_m": 0.024,
+              "cloud_age_s": 0.08699999999999974,
+              "sampling_inflation_m": 0.0098281483505287,
+              "sample_poses": 26,
+              "wheel_support": {
+                "FL": {
+                  "required": 53,
+                  "known": 53,
+                  "below": 0
+                },
+                "FR": {
+                  "required": 46,
+                  "known": 46,
+                  "below": 0
+                },
+                "RL": {
+                  "required": 33,
+                  "known": 33,
+                  "below": 0
+                },
+                "RR": {
+                  "required": 0,
+                  "known": 0,
+                  "below": 0
+                }
+              }
+            },
+            {
+              "pivot": [
+                -1,
+                0
+              ],
+              "authorized": false,
+              "observable": false,
+              "reason": "unknown_support",
+              "covered_fraction": 0.9833887043189369,
+              "support_known": 123,
+              "support_required": 128,
+              "hull_known": 173,
+              "hull_required": 173,
+              "unknown_support": 5,
+              "unknown_hull": 0,
+              "obstacle_cells": 0,
+              "drop_cells": 0,
+              "min_obstacle_m": 0.014780899058171282,
+              "margin_m": -1.0,
+              "uncertainty_m": 0.024,
+              "cloud_age_s": 0.08699999999999974,
+              "sampling_inflation_m": 0.009793114305976283,
+              "sample_poses": 23,
+              "wheel_support": {
+                "FL": {
+                  "required": 50,
+                  "known": 50,
+                  "below": 0
+                },
+                "FR": {
+                  "required": 50,
+                  "known": 50,
+                  "below": 0
+                },
+                "RL": {
+                  "required": 23,
+                  "known": 23,
+                  "below": 0
+                },
+                "RR": {
+                  "required": 22,
+                  "known": 17,
+                  "below": 0
+                }
+              },
+              "missing_support": [
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.42
+                  ],
+                  "body_xy": [
+                    -0.31522450224916326,
+                    -0.1598493935288809
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.38
+                  ],
+                  "body_xy": [
+                    -0.3373495417288968,
+                    -0.126525488775375
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3594745812086225,
+                    -0.09320158402188099
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3261506764551226,
+                    -0.07107654454215136
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.3482757159348561,
+                    -0.03775263978864549
+                  ],
+                  "age_s": null
+                }
+              ],
+              "missing_hull": [],
+              "blocked_4mm_xy": []
+            }
+          ]
+        },
+        "4": {
+          "pivot": [
+            -1,
+            0
+          ],
+          "authorized": false,
+          "margin_m": -1.0,
+          "detail": {
+            "authorized": false,
+            "observable": false,
+            "reason": "unknown_support",
+            "covered_fraction": 0.9833887043189369,
+            "support_known": 123,
+            "support_required": 128,
+            "hull_known": 173,
+            "hull_required": 173,
+            "unknown_support": 5,
+            "unknown_hull": 0,
+            "obstacle_cells": 0,
+            "drop_cells": 0,
+            "min_obstacle_m": 0.014780899058171282,
+            "margin_m": -1.0,
+            "uncertainty_m": 0.024,
+            "cloud_age_s": 0.08699999999999974,
+            "sampling_inflation_m": 0.009793114305976283,
+            "sample_poses": 23,
+            "wheel_support": {
+              "FL": {
+                "required": 50,
+                "known": 50,
+                "below": 0
+              },
+              "FR": {
+                "required": 50,
+                "known": 50,
+                "below": 0
+              },
+              "RL": {
+                "required": 23,
+                "known": 23,
+                "below": 0
+              },
+              "RR": {
+                "required": 22,
+                "known": 17,
+                "below": 0
+              }
+            }
+          },
+          "candidates": [
+            {
+              "pivot": [
+                -1,
+                1
+              ],
+              "authorized": false,
+              "observable": false,
+              "reason": "unknown_support",
+              "covered_fraction": 0.9313725490196079,
+              "support_known": 105,
+              "support_required": 126,
+              "hull_known": 180,
+              "hull_required": 180,
+              "unknown_support": 21,
+              "unknown_hull": 0,
+              "obstacle_cells": 0,
+              "drop_cells": 0,
+              "min_obstacle_m": 0.014775463123655599,
+              "margin_m": -1.0,
+              "uncertainty_m": 0.024,
+              "cloud_age_s": 0.08699999999999974,
+              "sampling_inflation_m": 0.0098281483505287,
+              "sample_poses": 26,
+              "wheel_support": {
+                "FL": {
+                  "required": 45,
+                  "known": 45,
+                  "below": 0
+                },
+                "FR": {
+                  "required": 57,
+                  "known": 57,
+                  "below": 0
+                },
+                "RL": {
+                  "required": 0,
+                  "known": 0,
+                  "below": 0
+                },
+                "RR": {
+                  "required": 37,
+                  "known": 16,
+                  "below": 0
+                }
+              },
+              "missing_support": [
+                {
+                  "odom_xy": [
+                    -37.660000000000004,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.4482474301953619,
+                    -0.10412775822783829
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.660000000000004,
+                    -92.26
+                  ],
+                  "body_xy": [
+                    -0.4703724696750876,
+                    -0.07080385347434426
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.42
+                  ],
+                  "body_xy": [
+                    -0.3485484070026632,
+                    -0.18197443300861052
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.38
+                  ],
+                  "body_xy": [
+                    -0.37067344648239675,
+                    -0.14865052825510466
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.39279848596212247,
+                    -0.11532662350161062
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.414923525441856,
+                    -0.08200271874810475
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.26
+                  ],
+                  "body_xy": [
+                    -0.43704856492158173,
+                    -0.048678813994610715
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.62,
+                    -92.22
+                  ],
+                  "body_xy": [
+                    -0.45917360440131527,
+                    -0.01535490924110483
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.42
+                  ],
+                  "body_xy": [
+                    -0.31522450224916326,
+                    -0.1598493935288809
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.38
+                  ],
+                  "body_xy": [
+                    -0.3373495417288968,
+                    -0.126525488775375
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3594745812086225,
+                    -0.09320158402188099
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.38159962068835607,
+                    -0.05987767926837512
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.26
+                  ],
+                  "body_xy": [
+                    -0.4037246601680818,
+                    -0.026553774514881084
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.22
+                  ],
+                  "body_xy": [
+                    -0.4258496996478153,
+                    0.0067701302386248
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.18
+                  ],
+                  "body_xy": [
+                    -0.44797473912754104,
+                    0.04009403499211883
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3261506764551226,
+                    -0.07107654454215136
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.3482757159348561,
+                    -0.03775263978864549
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.26
+                  ],
+                  "body_xy": [
+                    -0.37040075541458184,
+                    -0.004428735035151454
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.22
+                  ],
+                  "body_xy": [
+                    -0.3925257948943154,
+                    0.02889516971835443
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.5,
+                    -92.26
+                  ],
+                  "body_xy": [
+                    -0.33707685066108184,
+                    0.017696304444578176
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.5,
+                    -92.22
+                  ],
+                  "body_xy": [
+                    -0.3592018901408154,
+                    0.05102020919808406
+                  ],
+                  "age_s": null
+                }
+              ],
+              "missing_hull": [],
+              "blocked_4mm_xy": []
+            },
+            {
+              "pivot": [
+                -1,
+                0
+              ],
+              "authorized": false,
+              "observable": false,
+              "reason": "unknown_support",
+              "covered_fraction": 0.9833887043189369,
+              "support_known": 123,
+              "support_required": 128,
+              "hull_known": 173,
+              "hull_required": 173,
+              "unknown_support": 5,
+              "unknown_hull": 0,
+              "obstacle_cells": 0,
+              "drop_cells": 0,
+              "min_obstacle_m": 0.014780899058171282,
+              "margin_m": -1.0,
+              "uncertainty_m": 0.024,
+              "cloud_age_s": 0.08699999999999974,
+              "sampling_inflation_m": 0.009793114305976283,
+              "sample_poses": 23,
+              "wheel_support": {
+                "FL": {
+                  "required": 50,
+                  "known": 50,
+                  "below": 0
+                },
+                "FR": {
+                  "required": 50,
+                  "known": 50,
+                  "below": 0
+                },
+                "RL": {
+                  "required": 23,
+                  "known": 23,
+                  "below": 0
+                },
+                "RR": {
+                  "required": 22,
+                  "known": 17,
+                  "below": 0
+                }
+              },
+              "missing_support": [
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.42
+                  ],
+                  "body_xy": [
+                    -0.31522450224916326,
+                    -0.1598493935288809
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.38
+                  ],
+                  "body_xy": [
+                    -0.3373495417288968,
+                    -0.126525488775375
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.58,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3594745812086225,
+                    -0.09320158402188099
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.34
+                  ],
+                  "body_xy": [
+                    -0.3261506764551226,
+                    -0.07107654454215136
+                  ],
+                  "age_s": null
+                },
+                {
+                  "odom_xy": [
+                    -37.54,
+                    -92.3
+                  ],
+                  "body_xy": [
+                    -0.3482757159348561,
+                    -0.03775263978864549
+                  ],
+                  "age_s": null
+                }
+              ],
+              "missing_hull": [],
+              "blocked_4mm_xy": []
+            }
+          ]
+        }
+      },
+      "requested": 3,
+      "requested_pivot": [
+        -1,
+        -1
+      ],
+      "public_sectors_m": [
+        0.30343145750507616,
+        0.0,
+        1.3034314575050763,
+        0.1034314575050762,
+        0.0,
+        0.023431457505076192,
+        0.3434314575050762,
+        0.2234314575050762
+      ],
+      "authorized": true,
+      "active_s": 1.6400000000000006,
+      "active_drive_ticks": 82,
+      "active_measured_motion_ticks": 38,
+      "peak_active_wheel_rpm": 24.664256314046,
+      "peak_active_gyro_rad_s": 0.3064234204230998,
+      "end": 22.221,
+      "yaw_change_rad": -0.17131130446811038,
+      "end_error_rad": -1.7467118917198734,
+      "denial": {
+        "authorized": false,
+        "observable": false,
+        "reason": "unknown_support",
+        "covered_fraction": 0.9948979591836735,
+        "support_known": 75,
+        "support_required": 76,
+        "hull_known": 120,
+        "hull_required": 120,
+        "unknown_support": 1,
+        "unknown_hull": 0,
+        "obstacle_cells": 0,
+        "drop_cells": 0,
+        "min_obstacle_m": 0.036591284814125505,
+        "margin_m": -1.0,
+        "uncertainty_m": 0.024,
+        "cloud_age_s": 0.007999999999999119,
+        "sampling_inflation_m": 0.009282140108832658,
+        "sample_poses": 13,
+        "wheel_support": {
+          "FL": {
+            "required": 29,
+            "known": 29,
+            "below": 0
+          },
+          "FR": {
+            "required": 27,
+            "known": 27,
+            "below": 0
+          },
+          "RL": {
+            "required": 20,
+            "known": 19,
+            "below": 0
+          },
+          "RR": {
+            "required": 0,
+            "known": 0,
+            "below": 0
+          }
+        },
+        "blocked_4mm_xy": [],
+        "missing_support": [
+          {
+            "odom_xy": [
+              -37.300000000000004,
+              -92.34
+            ],
+            "body_xy": [
+              -0.1622116070566494,
+              0.07103369565431097
+            ],
+            "age_s": 8.009
+          }
+        ],
+        "missing_hull": []
+      }
+    }
+  ],
+  "verified_stop_after_revocation": true,
+  "turn_status": "revoked_in_motion",
+  "status": "finished",
+  "clouds": 97,
+  "aligned": 96,
+  "native_steps": 9659,
+  "four_wheel_steps": 9325,
+  "native_clearance": {
+    "post_min_m": 0.06047552297033354,
+    "post_min_location": {
+      "sim_t": 21.771,
+      "x": -37.22889007,
+      "y": -92.47613759
+    },
+    "edge_min_bracket_m": [
+      1.2598707730961602,
+      1.2613303384906793
+    ],
+    "edge_sample_min_location": {
+      "sim_t": 13.04,
+      "x": -38.32806142,
+      "y": -91.73408229
+    },
+    "edge_samples": 484,
+    "max_interpolated_pose_bound_m": 0.006465962824507148
+  },
+  "safety": {
+    "control_intervals": 483,
+    "measured_s": 9.66,
+    "tracking_excess_s": 0.0,
+    "tracking_excess_s_wheel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 6.000000000002311,
+    "max_reference_jump_deg": 6.000000000002311,
+    "max_actual_jump_deg": 5.985488945960747,
+    "raw_comparable_intervals": 0,
+    "max_raw_request_jump_deg": null
+  },
+  "physical_contact": false,
+  "scorer_candidate_geometry": {
+    "definition": "true start pose, fixed initial roll/pitch, in-plane rigid vehicle arc, 0.25 degree max grid; game scores come from native physics",
+    "first_3_active_seconds": {
+      "arc_rad": -0.9,
+      "samples": 208,
+      "actions": {
+        "2": [
+          {
+            "pivot": [
+              0,
+              0
+            ],
+            "min_post_m": 0.06161116875397979,
+            "min_edge_m": 1.5470779566255028,
+            "first_nonpositive_at_deg": null
+          }
+        ],
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "min_post_m": 0.06186539016745371,
+            "min_edge_m": 1.4331645240473896,
+            "first_nonpositive_at_deg": null
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.544971691353346,
+            "first_nonpositive_at_deg": null
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.5470779566255028,
+            "first_nonpositive_at_deg": null
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.544971691353346,
+            "first_nonpositive_at_deg": null
+          }
+        ]
+      }
+    },
+    "full_heading_change": {
+      "arc_rad": -1.9187507168777524,
+      "samples": 441,
+      "actions": {
+        "2": [
+          {
+            "pivot": [
+              0,
+              0
+            ],
+            "min_post_m": 0.06096570453001049,
+            "min_edge_m": 1.5437103300954467,
+            "first_nonpositive_at_deg": null
+          }
+        ],
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "min_post_m": 0.0618650478068056,
+            "min_edge_m": 1.413198234380083,
+            "first_nonpositive_at_deg": null
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.5449717836461827,
+            "first_nonpositive_at_deg": null
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.5470779566255028,
+            "first_nonpositive_at_deg": null
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "min_post_m": 0.06365261460588509,
+            "min_edge_m": 1.5449717836461827,
+            "first_nonpositive_at_deg": null
+          }
+        ]
+      }
+    }
+  },
+  "wall_s": 19.146918500999845
+}

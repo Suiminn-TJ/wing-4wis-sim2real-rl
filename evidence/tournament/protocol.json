@@ -1,0 +1,228 @@
+{
+  "base": "dd0eac23412fccf4a512883781f66938f69687c6",
+  "training": {
+    "seeds": [
+      7321,
+      9413,
+      11897,
+      14327,
+      17909
+    ],
+    "demonstrations": 50,
+    "dagger_rounds": 4,
+    "dagger_episodes_per_round": 50,
+    "m1_episodes": 250,
+    "m2_episodes": 1000,
+    "selection_seeds": [
+      6011,
+      6013,
+      6017,
+      6029,
+      6037,
+      6043
+    ],
+    "routes": [
+      -30,
+      -40
+    ],
+    "held_out": [
+      {
+        "seed": 87001,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87002,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87003,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87004,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87005,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87006,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87007,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87008,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87009,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87010,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87011,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87012,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87013,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87014,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87015,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87016,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87017,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87018,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87019,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87020,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87021,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87022,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87023,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87024,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87025,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87026,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87027,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87028,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87029,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87030,
+        "layout": "diagonal"
+      },
+      {
+        "seed": 87031,
+        "layout": "parallel"
+      },
+      {
+        "seed": 87032,
+        "layout": "diagonal"
+      }
+    ],
+    "paired_resamples": 10000,
+    "bootstrap_seed": 33149
+  },
+  "smdp": {
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "dt_ref_s": 1,
+    "full_deadline_s": 135,
+    "diagnostic_deadline_s": 35,
+    "soft_clearance_m": 0.05,
+    "soft_weight": 1000
+  },
+  "training_route": -30,
+  "transfer_route": -40,
+  "official_test_episodes": 2880,
+  "training_episode_budget": 25000,
+  "calibration_fixture": {
+    "p4_seed": 202,
+    "initial_steer_layouts": [
+      "parallel",
+      "diagonal"
+    ],
+    "obstacle": "same original fixed column",
+    "contrast_world_offset_m": [
+      0.17,
+      -0.33
+    ],
+    "contrast_body_yaw_offset_deg": 90,
+    "sensor_publication_min_m": 0.9,
+    "forbidden_sources": [
+      "CAD",
+      "private odometry",
+      "truth_tf",
+      "score",
+      "entity state"
+    ],
+    "required_negatives": [
+      "cold",
+      "expired",
+      "no returns"
+    ],
+    "contrast_requires": {
+      "A3": "blocked",
+      "A4": "released and executed"
+    },
+    "original_requires": "column evidenced in approach scan and safe legal pivot on both physical approaches"
+  },
+  "model": "rubber-4050",
+  "frozen_profile_sha256": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+  "previous_p4_ranking": "historical negative retained, user waives ranking from release",
+  "long_training_requires": "bound attested tire and successful P4 perception smoke prior local commit",
+  "ordinary_motion_protection": {
+    "source": "approved entry clarification",
+    "ordinary_actions": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "strict_pivots": [
+      3,
+      4
+    ],
+    "original_start_and_135s_clock": true,
+    "entry_half_width_m": 0.2,
+    "entry_end_margin_m": 0.03,
+    "unknown_linear_cap_m_s": 0.08,
+    "unknown_yaw_cap_rad_s": 0.12,
+    "decision": "Fresh scans required. Measured obstacle or drop always vetoes. Unknown sectors stay unknown. On the registered public entry corridor, incomplete angular or support coverage permits capped ordinary motion. Outside it, partial observed support or hull permits capped motion; an entirely unobserved direction holds."
+  }
+}

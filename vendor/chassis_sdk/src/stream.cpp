@@ -158,17 +158,22 @@ StreamStepResult next_stream_step(const Motion &previous, const Motion &desired,
     }
     if (!aligned || longest_travel > angle_step) {
       const double fraction = longest_travel > angle_step ? angle_step / longest_travel : 1.;
+      StreamStep step{from, targets, 0};
       for (std::size_t i = 0; i < 4; ++i) {
         // 接近跟随上限时只走实测轮角腾出的余量，避免跨线后整拍停住。
         const double lead = last.angle_rad[i] - actual[i];
         const double margin = config.tracking_error_limit_rad;
-        targets.angle_rad[i] += std::clamp(remaining[i] * fraction,
-            std::min(0., -margin - lead), std::max(0., margin - lead));
-        if (std::abs(targets.angle_rad[i] - last.angle_rad[i]) > angle_step) {
-          targets.angle_rad[i] = std::nextafter(targets.angle_rad[i], last.angle_rad[i]);
-        }
+        const double advance = remaining[i] * fraction;
+        const double lower = std::min(0., -margin - lead), upper = std::max(0., margin - lead);
+        const double error = goal.value->angle_rad[i] - actual[i];
+        if (goal.value->motor_rpm[i] != 0 && std::abs(error) > margin)
+          step.steering_intent[i] = {error > 0 ? 1 : -1, error > 0 ? advance >= upper : advance <= lower};
+        auto &angle = step.targets.angle_rad[i];
+        angle += std::clamp(advance, lower, upper);
+        if (std::abs(angle - last.angle_rad[i]) > angle_step)
+          angle = std::nextafter(angle, last.angle_rad[i]);
       }
-      return {{}, StreamStep{from, targets, 0}};
+      return {{}, step};
     }
     const double goal_peak = peak_rpm(*goal.value);
     if (goal_peak > rpm_step) {

@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "h16_fault": true,
+    "p5_precedence": true,
+    "normal_timeout": true,
+    "timeout_while_centering": true,
+    "normal_collision": true,
+    "no_recovery_after_live_step": true,
+    "no_recovery_before_first_episode": true,
+    "edited_terminal": true,
+    "wrong_new_profile": true,
+    "legacy_release_after_terminal": true
+  },
+  "worker_sha256": "ab4a1a5a2ba0951776536344196778bd04ee86a53480fc70c2edcbe2b6e44602",
+  "scope": "No ROS, Gazebo or hardware process; injected RPC and simulated attestation"
+}

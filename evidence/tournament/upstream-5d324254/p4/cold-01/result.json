@@ -1,0 +1,202 @@
+{
+  "case": "cold placement at P4; no ingress or previous-world memory",
+  "domain": 110,
+  "scan_sha256": "2564e7fd9d5ca5735d31b6187fac67945c64e92f78cd4f35e219a4dd29fca7bd",
+  "actor_dim": 100,
+  "eval_critic": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ready": {
+    "generation": [
+      "c526a04dc4a74565ad6a155bf303a497",
+      3
+    ],
+    "source_generation": [
+      "c526a04dc4a74565ad6a155bf303a497",
+      3
+    ],
+    "after_t": 3.721,
+    "finite_xyz": 9646,
+    "cloud_t": 3.901,
+    "imu_t": 3.899,
+    "joint_t": [
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002,
+      3.8810000000000002
+    ]
+  },
+  "heading_request_deg": -110.12453530625832,
+  "mask": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+  ],
+  "sectors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "choices": {
+    "3": {
+      "pivot": [
+        -1,
+        -1
+      ],
+      "authorized": false,
+      "margin_m": -1.0,
+      "detail": {
+        "authorized": false,
+        "observable": false,
+        "reason": "stale_cloud",
+        "covered_fraction": 0.0,
+        "support_known": 0,
+        "support_required": 0,
+        "hull_known": 0,
+        "hull_required": 0,
+        "unknown_support": 0,
+        "unknown_hull": 0,
+        "obstacle_cells": 0,
+        "drop_cells": 0,
+        "min_obstacle_m": null,
+        "margin_m": -1.0,
+        "uncertainty_m": 0.024,
+        "cloud_age_s": null
+      },
+      "candidates": [
+        {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "authorized": false,
+          "observable": false,
+          "reason": "stale_cloud",
+          "covered_fraction": 0.0,
+          "support_known": 0,
+          "support_required": 0,
+          "hull_known": 0,
+          "hull_required": 0,
+          "unknown_support": 0,
+          "unknown_hull": 0,
+          "obstacle_cells": 0,
+          "drop_cells": 0,
+          "min_obstacle_m": null,
+          "margin_m": -1.0,
+          "uncertainty_m": 0.024,
+          "cloud_age_s": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "authorized": false,
+          "observable": false,
+          "reason": "stale_cloud",
+          "covered_fraction": 0.0,
+          "support_known": 0,
+          "support_required": 0,
+          "hull_known": 0,
+          "hull_required": 0,
+          "unknown_support": 0,
+          "unknown_hull": 0,
+          "obstacle_cells": 0,
+          "drop_cells": 0,
+          "min_obstacle_m": null,
+          "margin_m": -1.0,
+          "uncertainty_m": 0.024,
+          "cloud_age_s": null
+        }
+      ]
+    },
+    "4": {
+      "pivot": [
+        -1,
+        1
+      ],
+      "authorized": false,
+      "margin_m": -1.0,
+      "detail": {
+        "authorized": false,
+        "observable": false,
+        "reason": "stale_cloud",
+        "covered_fraction": 0.0,
+        "support_known": 0,
+        "support_required": 0,
+        "hull_known": 0,
+        "hull_required": 0,
+        "unknown_support": 0,
+        "unknown_hull": 0,
+        "obstacle_cells": 0,
+        "drop_cells": 0,
+        "min_obstacle_m": null,
+        "margin_m": -1.0,
+        "uncertainty_m": 0.024,
+        "cloud_age_s": null
+      },
+      "candidates": [
+        {
+          "pivot": [
+            -1,
+            1
+          ],
+          "authorized": false,
+          "observable": false,
+          "reason": "stale_cloud",
+          "covered_fraction": 0.0,
+          "support_known": 0,
+          "support_required": 0,
+          "hull_known": 0,
+          "hull_required": 0,
+          "unknown_support": 0,
+          "unknown_hull": 0,
+          "obstacle_cells": 0,
+          "drop_cells": 0,
+          "min_obstacle_m": null,
+          "margin_m": -1.0,
+          "uncertainty_m": 0.024,
+          "cloud_age_s": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "authorized": false,
+          "observable": false,
+          "reason": "stale_cloud",
+          "covered_fraction": 0.0,
+          "support_known": 0,
+          "support_required": 0,
+          "hull_known": 0,
+          "hull_required": 0,
+          "unknown_support": 0,
+          "unknown_hull": 0,
+          "obstacle_cells": 0,
+          "drop_cells": 0,
+          "min_obstacle_m": null,
+          "margin_m": -1.0,
+          "uncertainty_m": 0.024,
+          "cloud_age_s": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1679 @@
+[
+  {
+    "case": "collect-nominal-diagonal",
+    "arrived": true,
+    "fixture": "nominal",
+    "layout": "diagonal",
+    "scorer_only": true,
+    "xy_error_m": 0.013496873429712519,
+    "yaw_error_deg": 0.046393839566314814,
+    "within_registered_pose": true,
+    "actual_initial_steer_rad": [
+      -1.5707903247297,
+      1.5707957412065,
+      1.5707996705842,
+      -1.5707960564718
+    ],
+    "actual_arrival_steer_rad": [
+      0.0043280709369342,
+      0.0042847814798561,
+      -0.003902246768833,
+      -0.0038750908157468
+    ],
+    "private_column_return_audit": {
+      "counted_frames": 45,
+      "hits": 8462,
+      "last_observation_age_s": 4.535,
+      "frames": [
+        {
+          "t": 2.101,
+          "hits": 123,
+          "min_range_m": 1.6340792179107666,
+          "column_z_min_m": 0.05075241584777057,
+          "column_z_max_m": 0.40017419259906273
+        },
+        {
+          "t": 2.201,
+          "hits": 119,
+          "min_range_m": 1.6417404413223267,
+          "column_z_min_m": 0.05118316476309914,
+          "column_z_max_m": 0.4003372803742318
+        },
+        {
+          "t": 2.308,
+          "hits": 122,
+          "min_range_m": 1.6354589462280273,
+          "column_z_min_m": 0.05224743684510802,
+          "column_z_max_m": 0.4004265272717209
+        },
+        {
+          "t": 2.406,
+          "hits": 122,
+          "min_range_m": 1.6354104280471802,
+          "column_z_min_m": 0.05192462076667592,
+          "column_z_max_m": 0.3990319980050021
+        },
+        {
+          "t": 2.509,
+          "hits": 123,
+          "min_range_m": 1.6330337524414062,
+          "column_z_min_m": 0.051971781654818194,
+          "column_z_max_m": 0.4003832589524521
+        },
+        {
+          "t": 2.603,
+          "hits": 123,
+          "min_range_m": 1.6230592727661133,
+          "column_z_min_m": 0.041232941107804066,
+          "column_z_max_m": 0.3860534475752324
+        },
+        {
+          "t": 2.706,
+          "hits": 125,
+          "min_range_m": 1.6027708053588867,
+          "column_z_min_m": 0.04089563535034646,
+          "column_z_max_m": 0.39134674792071333
+        },
+        {
+          "t": 2.8040000000000003,
+          "hits": 125,
+          "min_range_m": 1.5774016380310059,
+          "column_z_min_m": 0.04350001419331395,
+          "column_z_max_m": 0.38871839443155043
+        },
+        {
+          "t": 2.901,
+          "hits": 126,
+          "min_range_m": 1.5646684169769287,
+          "column_z_min_m": 0.04252641709723726,
+          "column_z_max_m": 0.3901346858803647
+        },
+        {
+          "t": 3.004,
+          "hits": 138,
+          "min_range_m": 1.538832187652588,
+          "column_z_min_m": 0.04240315952905682,
+          "column_z_max_m": 0.3949244714648117
+        },
+        {
+          "t": 3.102,
+          "hits": 139,
+          "min_range_m": 1.5204328298568726,
+          "column_z_min_m": 0.04065898666298651,
+          "column_z_max_m": 0.3920627895946742
+        },
+        {
+          "t": 3.201,
+          "hits": 139,
+          "min_range_m": 1.4906359910964966,
+          "column_z_min_m": 0.04246356503435589,
+          "column_z_max_m": 0.3887939519213477
+        },
+        {
+          "t": 3.301,
+          "hits": 144,
+          "min_range_m": 1.4700419902801514,
+          "column_z_min_m": 0.04165607515483227,
+          "column_z_max_m": 0.38601280855968056
+        },
+        {
+          "t": 3.4050000000000002,
+          "hits": 154,
+          "min_range_m": 1.4504224061965942,
+          "column_z_min_m": 0.04555258402124096,
+          "column_z_max_m": 0.39997161022147054
+        },
+        {
+          "t": 3.501,
+          "hits": 158,
+          "min_range_m": 1.4341580867767334,
+          "column_z_min_m": 0.047095581373896245,
+          "column_z_max_m": 0.40134871098858316
+        },
+        {
+          "t": 3.6020000000000003,
+          "hits": 154,
+          "min_range_m": 1.4098310470581055,
+          "column_z_min_m": 0.048151979051819005,
+          "column_z_max_m": 0.38749619806215474
+        },
+        {
+          "t": 3.7030000000000003,
+          "hits": 166,
+          "min_range_m": 1.3819984197616577,
+          "column_z_min_m": 0.04003153572133478,
+          "column_z_max_m": 0.3948351870408908
+        },
+        {
+          "t": 3.805,
+          "hits": 174,
+          "min_range_m": 1.359091877937317,
+          "column_z_min_m": 0.04004969829620908,
+          "column_z_max_m": 0.39983692441430474
+        },
+        {
+          "t": 3.903,
+          "hits": 174,
+          "min_range_m": 1.334786057472229,
+          "column_z_min_m": 0.0411677654950946,
+          "column_z_max_m": 0.3984711586905254
+        },
+        {
+          "t": 4.001,
+          "hits": 178,
+          "min_range_m": 1.315882921218872,
+          "column_z_min_m": 0.04085600299413361,
+          "column_z_max_m": 0.39518439759701707
+        },
+        {
+          "t": 4.101,
+          "hits": 187,
+          "min_range_m": 1.2991806268692017,
+          "column_z_min_m": 0.040205932852914295,
+          "column_z_max_m": 0.39107069026067
+        },
+        {
+          "t": 4.206,
+          "hits": 192,
+          "min_range_m": 1.2767316102981567,
+          "column_z_min_m": 0.04315594357942043,
+          "column_z_max_m": 0.39264678185031254
+        },
+        {
+          "t": 4.305,
+          "hits": 194,
+          "min_range_m": 1.2523659467697144,
+          "column_z_min_m": 0.040563410965577695,
+          "column_z_max_m": 0.3913742811158043
+        },
+        {
+          "t": 4.402,
+          "hits": 208,
+          "min_range_m": 1.236446738243103,
+          "column_z_min_m": 0.04551376845506372,
+          "column_z_max_m": 0.39980923432722015
+        },
+        {
+          "t": 4.504,
+          "hits": 214,
+          "min_range_m": 1.2088168859481812,
+          "column_z_min_m": 0.04285287201646515,
+          "column_z_max_m": 0.3950243452155604
+        },
+        {
+          "t": 4.606,
+          "hits": 213,
+          "min_range_m": 1.1912530660629272,
+          "column_z_min_m": 0.04576000952247128,
+          "column_z_max_m": 0.39967219742072047
+        },
+        {
+          "t": 4.704,
+          "hits": 229,
+          "min_range_m": 1.1667895317077637,
+          "column_z_min_m": 0.04127592436637695,
+          "column_z_max_m": 0.39720413691465506
+        },
+        {
+          "t": 4.803,
+          "hits": 231,
+          "min_range_m": 1.1431835889816284,
+          "column_z_min_m": 0.04295092417589519,
+          "column_z_max_m": 0.3960082293297411
+        },
+        {
+          "t": 4.905,
+          "hits": 249,
+          "min_range_m": 1.1267461776733398,
+          "column_z_min_m": 0.04049745584991449,
+          "column_z_max_m": 0.3953346848349515
+        },
+        {
+          "t": 5.003,
+          "hits": 251,
+          "min_range_m": 1.1036065816879272,
+          "column_z_min_m": 0.044552501915367415,
+          "column_z_max_m": 0.3995889885989268
+        },
+        {
+          "t": 5.107,
+          "hits": 263,
+          "min_range_m": 1.0766793489456177,
+          "column_z_min_m": 0.04054218695139333,
+          "column_z_max_m": 0.4008761011451005
+        },
+        {
+          "t": 5.215,
+          "hits": 276,
+          "min_range_m": 1.0570815801620483,
+          "column_z_min_m": 0.04172734263294853,
+          "column_z_max_m": 0.39778846973066084
+        },
+        {
+          "t": 5.303,
+          "hits": 278,
+          "min_range_m": 1.034462809562683,
+          "column_z_min_m": 0.042970280759131896,
+          "column_z_max_m": 0.3980174351709538
+        },
+        {
+          "t": 5.4030000000000005,
+          "hits": 297,
+          "min_range_m": 1.0138732194900513,
+          "column_z_min_m": 0.040436549264631694,
+          "column_z_max_m": 0.3983885734473924
+        },
+        {
+          "t": 5.503,
+          "hits": 300,
+          "min_range_m": 0.9931095242500305,
+          "column_z_min_m": 0.04080433189517052,
+          "column_z_max_m": 0.4005104570903715
+        },
+        {
+          "t": 5.605,
+          "hits": 320,
+          "min_range_m": 0.9742754101753235,
+          "column_z_min_m": 0.0411084034339515,
+          "column_z_max_m": 0.4013636122057429
+        },
+        {
+          "t": 5.704,
+          "hits": 324,
+          "min_range_m": 0.958854615688324,
+          "column_z_min_m": 0.04368813461621457,
+          "column_z_max_m": 0.4015732435051982
+        },
+        {
+          "t": 5.803,
+          "hits": 347,
+          "min_range_m": 0.9281824231147766,
+          "column_z_min_m": 0.04006401243298807,
+          "column_z_max_m": 0.3985637626980605
+        },
+        {
+          "t": 5.902,
+          "hits": 354,
+          "min_range_m": 0.9061110615730286,
+          "column_z_min_m": 0.04043740242999139,
+          "column_z_max_m": 0.3970292532376236
+        },
+        {
+          "t": 6.004,
+          "hits": 361,
+          "min_range_m": 0.9000352621078491,
+          "column_z_min_m": 0.04002429976521871,
+          "column_z_max_m": 0.3976576682542756
+        },
+        {
+          "t": 6.103,
+          "hits": 170,
+          "min_range_m": 0.9009725451469421,
+          "column_z_min_m": 0.04155440827200696,
+          "column_z_max_m": 0.40125690283166726
+        },
+        {
+          "t": 6.205,
+          "hits": 98,
+          "min_range_m": 0.9010134339332581,
+          "column_z_min_m": 0.04284755050873379,
+          "column_z_max_m": 0.4022660612957045
+        },
+        {
+          "t": 6.303,
+          "hits": 55,
+          "min_range_m": 0.9020334482192993,
+          "column_z_min_m": 0.04059490923431408,
+          "column_z_max_m": 0.39834700147851976
+        },
+        {
+          "t": 6.406,
+          "hits": 23,
+          "min_range_m": 0.9008026123046875,
+          "column_z_min_m": 0.04245570800162923,
+          "column_z_max_m": 0.3985455043553525
+        },
+        {
+          "t": 6.506,
+          "hits": 2,
+          "min_range_m": 0.9161489605903625,
+          "column_z_min_m": 0.04081207641552265,
+          "column_z_max_m": 0.053516499076871504
+        }
+      ],
+      "definition": "offline cylindrical side +/-24 mm, 40 mm above base to 24 mm above top; aligned to scorer pose; excluded from onboard decisions"
+    },
+    "initial_turn_error_deg": -109.8852080397684,
+    "modelled_candidates": {
+      "2": [
+        {
+          "pivot": [
+            0,
+            0
+          ],
+          "min_post_m": 0.06256785617380647,
+          "min_edge_m": 1.5470963134197908,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "3": [
+        {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "min_post_m": 0.06282190079229938,
+          "min_edge_m": 1.4331905498526911,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "min_post_m": 0.06449581162071061,
+          "min_edge_m": 1.5450574718519245,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "4": [
+        {
+          "pivot": [
+            -1,
+            1
+          ],
+          "min_post_m": 0.06449581162071061,
+          "min_edge_m": 1.5470963134197908,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "min_post_m": 0.06449581162071061,
+          "min_edge_m": 1.5450574718519245,
+          "first_nonpositive_at_deg": null
+        }
+      ]
+    },
+    "basis": "Original CAD, observed arrival pose and fixed initial roll/pitch. Ideal candidate arc only; realized motion scored from native ODE separately."
+  },
+  {
+    "case": "collect-danger-parallel",
+    "arrived": true,
+    "fixture": "danger",
+    "layout": "parallel",
+    "scorer_only": true,
+    "xy_error_m": 0.02180907774940143,
+    "yaw_error_deg": 0.8424022928446925,
+    "within_registered_pose": true,
+    "actual_initial_steer_rad": [
+      1.5707983284433,
+      1.5707957201215,
+      1.5707996511457,
+      1.5707972518028
+    ],
+    "actual_arrival_steer_rad": [
+      -1.6922525076889,
+      -1.6821080557144,
+      -1.6905210301078,
+      -1.6804760378059
+    ],
+    "private_column_return_audit": {
+      "counted_frames": 53,
+      "hits": 9425,
+      "last_observation_age_s": 5.948,
+      "frames": [
+        {
+          "t": 2.211,
+          "hits": 121,
+          "min_range_m": 1.6356942653656006,
+          "column_z_min_m": 0.04981728982915623,
+          "column_z_max_m": 0.3990210754042556
+        },
+        {
+          "t": 2.314,
+          "hits": 120,
+          "min_range_m": 1.6427767276763916,
+          "column_z_min_m": 0.050392855448004426,
+          "column_z_max_m": 0.4003002902770296
+        },
+        {
+          "t": 2.409,
+          "hits": 120,
+          "min_range_m": 1.6364507675170898,
+          "column_z_min_m": 0.04978978207862195,
+          "column_z_max_m": 0.399956962101796
+        },
+        {
+          "t": 2.512,
+          "hits": 119,
+          "min_range_m": 1.6430552005767822,
+          "column_z_min_m": 0.04959288134789919,
+          "column_z_max_m": 0.39983769967817473
+        },
+        {
+          "t": 2.617,
+          "hits": 119,
+          "min_range_m": 1.6334047317504883,
+          "column_z_min_m": 0.04921493448136527,
+          "column_z_max_m": 0.3985139517587646
+        },
+        {
+          "t": 2.712,
+          "hits": 119,
+          "min_range_m": 1.631678819656372,
+          "column_z_min_m": 0.049636185817328204,
+          "column_z_max_m": 0.39910435405339584
+        },
+        {
+          "t": 2.813,
+          "hits": 116,
+          "min_range_m": 1.634199857711792,
+          "column_z_min_m": 0.049301157903917314,
+          "column_z_max_m": 0.3989165308477336
+        },
+        {
+          "t": 2.917,
+          "hits": 118,
+          "min_range_m": 1.6385469436645508,
+          "column_z_min_m": 0.04799078499771614,
+          "column_z_max_m": 0.40058919485012456
+        },
+        {
+          "t": 3.014,
+          "hits": 115,
+          "min_range_m": 1.635689377784729,
+          "column_z_min_m": 0.04659605783145704,
+          "column_z_max_m": 0.3991013904867353
+        },
+        {
+          "t": 3.112,
+          "hits": 117,
+          "min_range_m": 1.6354175806045532,
+          "column_z_min_m": 0.04687911503877018,
+          "column_z_max_m": 0.4001210101794257
+        },
+        {
+          "t": 3.212,
+          "hits": 118,
+          "min_range_m": 1.6382787227630615,
+          "column_z_min_m": 0.05358883655476365,
+          "column_z_max_m": 0.39885866407243853
+        },
+        {
+          "t": 3.314,
+          "hits": 121,
+          "min_range_m": 1.636010766029358,
+          "column_z_min_m": 0.05253991009442327,
+          "column_z_max_m": 0.3990164080075971
+        },
+        {
+          "t": 3.4130000000000003,
+          "hits": 121,
+          "min_range_m": 1.620006799697876,
+          "column_z_min_m": 0.04090894849850635,
+          "column_z_max_m": 0.4006213381560695
+        },
+        {
+          "t": 3.509,
+          "hits": 123,
+          "min_range_m": 1.6048009395599365,
+          "column_z_min_m": 0.043015354839996967,
+          "column_z_max_m": 0.38712303182937724
+        },
+        {
+          "t": 3.6109999999999998,
+          "hits": 129,
+          "min_range_m": 1.5838241577148438,
+          "column_z_min_m": 0.042056668080761916,
+          "column_z_max_m": 0.39988002250622845
+        },
+        {
+          "t": 3.7110000000000003,
+          "hits": 133,
+          "min_range_m": 1.5641956329345703,
+          "column_z_min_m": 0.042344074344951466,
+          "column_z_max_m": 0.39746221337925736
+        },
+        {
+          "t": 3.807,
+          "hits": 138,
+          "min_range_m": 1.5419901609420776,
+          "column_z_min_m": 0.04235299342014898,
+          "column_z_max_m": 0.3989386271147417
+        },
+        {
+          "t": 3.9130000000000003,
+          "hits": 140,
+          "min_range_m": 1.5182218551635742,
+          "column_z_min_m": 0.04018277158413586,
+          "column_z_max_m": 0.3951711645925462
+        },
+        {
+          "t": 4.013,
+          "hits": 144,
+          "min_range_m": 1.4962358474731445,
+          "column_z_min_m": 0.0423736447701355,
+          "column_z_max_m": 0.394235997933567
+        },
+        {
+          "t": 4.111,
+          "hits": 148,
+          "min_range_m": 1.4791691303253174,
+          "column_z_min_m": 0.048975775082556794,
+          "column_z_max_m": 0.3939451033339534
+        },
+        {
+          "t": 4.218,
+          "hits": 150,
+          "min_range_m": 1.4562146663665771,
+          "column_z_min_m": 0.05321687761324956,
+          "column_z_max_m": 0.3980456700197532
+        },
+        {
+          "t": 4.32,
+          "hits": 154,
+          "min_range_m": 1.4299819469451904,
+          "column_z_min_m": 0.040649142619047396,
+          "column_z_max_m": 0.39877889261645993
+        },
+        {
+          "t": 4.415,
+          "hits": 159,
+          "min_range_m": 1.4114623069763184,
+          "column_z_min_m": 0.04083011817870563,
+          "column_z_max_m": 0.39686843375611947
+        },
+        {
+          "t": 4.509,
+          "hits": 162,
+          "min_range_m": 1.3866419792175293,
+          "column_z_min_m": 0.04032384216379015,
+          "column_z_max_m": 0.4000015208263754
+        },
+        {
+          "t": 4.607,
+          "hits": 165,
+          "min_range_m": 1.3702130317687988,
+          "column_z_min_m": 0.047289705456012854,
+          "column_z_max_m": 0.3972023206201971
+        },
+        {
+          "t": 4.711,
+          "hits": 177,
+          "min_range_m": 1.3496639728546143,
+          "column_z_min_m": 0.04066630138920502,
+          "column_z_max_m": 0.39573293205512083
+        },
+        {
+          "t": 4.811,
+          "hits": 186,
+          "min_range_m": 1.3312064409255981,
+          "column_z_min_m": 0.040707634910096324,
+          "column_z_max_m": 0.39688257922620096
+        },
+        {
+          "t": 4.91,
+          "hits": 183,
+          "min_range_m": 1.304332971572876,
+          "column_z_min_m": 0.04081485253850836,
+          "column_z_max_m": 0.39951141298181625
+        },
+        {
+          "t": 5.012,
+          "hits": 186,
+          "min_range_m": 1.2887859344482422,
+          "column_z_min_m": 0.040823043650537905,
+          "column_z_max_m": 0.3916784731447249
+        },
+        {
+          "t": 5.11,
+          "hits": 192,
+          "min_range_m": 1.2636913061141968,
+          "column_z_min_m": 0.04440997702124516,
+          "column_z_max_m": 0.3925142457569031
+        },
+        {
+          "t": 5.21,
+          "hits": 199,
+          "min_range_m": 1.2500700950622559,
+          "column_z_min_m": 0.04721366275548089,
+          "column_z_max_m": 0.4005171960119256
+        },
+        {
+          "t": 5.314,
+          "hits": 209,
+          "min_range_m": 1.2207826375961304,
+          "column_z_min_m": 0.040689973205057406,
+          "column_z_max_m": 0.39924184834364684
+        },
+        {
+          "t": 5.414,
+          "hits": 218,
+          "min_range_m": 1.2046271562576294,
+          "column_z_min_m": 0.0401022108351512,
+          "column_z_max_m": 0.3990889183306008
+        },
+        {
+          "t": 5.515,
+          "hits": 224,
+          "min_range_m": 1.1846734285354614,
+          "column_z_min_m": 0.04082543983322573,
+          "column_z_max_m": 0.4008094326381286
+        },
+        {
+          "t": 5.612,
+          "hits": 229,
+          "min_range_m": 1.1661362648010254,
+          "column_z_min_m": 0.042752877070904916,
+          "column_z_max_m": 0.40041473122638926
+        },
+        {
+          "t": 5.711,
+          "hits": 235,
+          "min_range_m": 1.1487332582473755,
+          "column_z_min_m": 0.04286173641122204,
+          "column_z_max_m": 0.3964146507488273
+        },
+        {
+          "t": 5.811,
+          "hits": 242,
+          "min_range_m": 1.1170562505722046,
+          "column_z_min_m": 0.04093061037866352,
+          "column_z_max_m": 0.3950133142206367
+        },
+        {
+          "t": 5.911,
+          "hits": 253,
+          "min_range_m": 1.0955240726470947,
+          "column_z_min_m": 0.042080003381347986,
+          "column_z_max_m": 0.3983444686539208
+        },
+        {
+          "t": 6.012,
+          "hits": 260,
+          "min_range_m": 1.0738520622253418,
+          "column_z_min_m": 0.040529059801094114,
+          "column_z_max_m": 0.39998562298345686
+        },
+        {
+          "t": 6.111,
+          "hits": 269,
+          "min_range_m": 1.0534037351608276,
+          "column_z_min_m": 0.040161817770727026,
+          "column_z_max_m": 0.3978610488967931
+        },
+        {
+          "t": 6.209,
+          "hits": 279,
+          "min_range_m": 1.0361406803131104,
+          "column_z_min_m": 0.04152054102009206,
+          "column_z_max_m": 0.39865469642523266
+        },
+        {
+          "t": 6.311,
+          "hits": 282,
+          "min_range_m": 1.0152339935302734,
+          "column_z_min_m": 0.04125095406584389,
+          "column_z_max_m": 0.4000028702164684
+        },
+        {
+          "t": 6.416,
+          "hits": 290,
+          "min_range_m": 0.9955130815505981,
+          "column_z_min_m": 0.04351724650222888,
+          "column_z_max_m": 0.39770644704807534
+        },
+        {
+          "t": 6.51,
+          "hits": 299,
+          "min_range_m": 0.9799488186836243,
+          "column_z_min_m": 0.04446630150702191,
+          "column_z_max_m": 0.39709088025568207
+        },
+        {
+          "t": 6.61,
+          "hits": 292,
+          "min_range_m": 0.9571014046669006,
+          "column_z_min_m": 0.06520533725037136,
+          "column_z_max_m": 0.3977844712065606
+        },
+        {
+          "t": 6.712,
+          "hits": 317,
+          "min_range_m": 0.9351319670677185,
+          "column_z_min_m": 0.046152019142366996,
+          "column_z_max_m": 0.4004104115553817
+        },
+        {
+          "t": 6.806,
+          "hits": 334,
+          "min_range_m": 0.9087176322937012,
+          "column_z_min_m": 0.048392464046482786,
+          "column_z_max_m": 0.4003802395878875
+        },
+        {
+          "t": 6.912,
+          "hits": 337,
+          "min_range_m": 0.9002764821052551,
+          "column_z_min_m": 0.04053717319415551,
+          "column_z_max_m": 0.3966684646391636
+        },
+        {
+          "t": 7.008,
+          "hits": 236,
+          "min_range_m": 0.9010103940963745,
+          "column_z_min_m": 0.04016864778237217,
+          "column_z_max_m": 0.3955766668830032
+        },
+        {
+          "t": 7.11,
+          "hits": 121,
+          "min_range_m": 0.9001348614692688,
+          "column_z_min_m": 0.040053245086891565,
+          "column_z_max_m": 0.39763931251951856
+        },
+        {
+          "t": 7.211,
+          "hits": 72,
+          "min_range_m": 0.9003273844718933,
+          "column_z_min_m": 0.04348942914514353,
+          "column_z_max_m": 0.3941656618850118
+        },
+        {
+          "t": 7.31,
+          "hits": 11,
+          "min_range_m": 0.9022617936134338,
+          "column_z_min_m": 0.05123387770152732,
+          "column_z_max_m": 0.38777668378241703
+        },
+        {
+          "t": 7.413,
+          "hits": 4,
+          "min_range_m": 0.9086231589317322,
+          "column_z_min_m": 0.04780097247023285,
+          "column_z_max_m": 0.09583478741389317
+        }
+      ],
+      "definition": "offline cylindrical side +/-24 mm, 40 mm above base to 24 mm above top; aligned to scorer pose; excluded from onboard decisions"
+    },
+    "initial_turn_error_deg": 159.22599582782064,
+    "modelled_candidates": {
+      "2": [
+        {
+          "pivot": [
+            0,
+            0
+          ],
+          "min_post_m": 0.01457462954534594,
+          "min_edge_m": 1.1832576057507527,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "3": [
+        {
+          "pivot": [
+            1,
+            1
+          ],
+          "min_post_m": -0.11106210113689292,
+          "min_edge_m": 1.1639415856076627,
+          "first_nonpositive_at_deg": 16.441397599406233
+        },
+        {
+          "pivot": [
+            1,
+            0
+          ],
+          "min_post_m": -0.053325788748985845,
+          "min_edge_m": 1.119478141108752,
+          "first_nonpositive_at_deg": 27.40232933234372
+        }
+      ],
+      "4": [
+        {
+          "pivot": [
+            1,
+            -1
+          ],
+          "min_post_m": 0.04509266099778256,
+          "min_edge_m": 1.0459149620805357,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            1,
+            0
+          ],
+          "min_post_m": -0.053325788748985845,
+          "min_edge_m": 1.119478141108752,
+          "first_nonpositive_at_deg": 27.40232933234372
+        }
+      ]
+    },
+    "basis": "Original CAD, observed arrival pose and fixed initial roll/pitch. Ideal candidate arc only; realized motion scored from native ODE separately."
+  },
+  {
+    "case": "collect-nominal-parallel",
+    "arrived": true,
+    "fixture": "nominal",
+    "layout": "parallel",
+    "scorer_only": true,
+    "xy_error_m": 0.015207569227501331,
+    "yaw_error_deg": 0.0033022365201263713,
+    "within_registered_pose": true,
+    "actual_initial_steer_rad": [
+      1.5707983264795,
+      1.5707957228126,
+      1.5707996480479,
+      1.5707972657492
+    ],
+    "actual_arrival_steer_rad": [
+      0.0018316740950217,
+      0.0018277711878625,
+      -0.0014529606077192,
+      -0.0014513043238322
+    ],
+    "private_column_return_audit": {
+      "counted_frames": 44,
+      "hits": 8286,
+      "last_observation_age_s": 4.540000000000001,
+      "frames": [
+        {
+          "t": 5.4350000000000005,
+          "hits": 118,
+          "min_range_m": 1.6352951526641846,
+          "column_z_min_m": 0.048739905665399874,
+          "column_z_max_m": 0.40068979472685484
+        },
+        {
+          "t": 5.535,
+          "hits": 121,
+          "min_range_m": 1.6398475170135498,
+          "column_z_min_m": 0.05274592509665865,
+          "column_z_max_m": 0.4017939226005849
+        },
+        {
+          "t": 5.6370000000000005,
+          "hits": 118,
+          "min_range_m": 1.6344293355941772,
+          "column_z_min_m": 0.0499870368895321,
+          "column_z_max_m": 0.3991607959609942
+        },
+        {
+          "t": 5.734,
+          "hits": 117,
+          "min_range_m": 1.635360598564148,
+          "column_z_min_m": 0.0503806851090669,
+          "column_z_max_m": 0.3988667190204698
+        },
+        {
+          "t": 5.84,
+          "hits": 120,
+          "min_range_m": 1.6229851245880127,
+          "column_z_min_m": 0.053292874733210205,
+          "column_z_max_m": 0.3992616370681672
+        },
+        {
+          "t": 5.933,
+          "hits": 130,
+          "min_range_m": 1.61588716506958,
+          "column_z_min_m": 0.04041777834873539,
+          "column_z_max_m": 0.4023799058597186
+        },
+        {
+          "t": 6.034,
+          "hits": 126,
+          "min_range_m": 1.5824754238128662,
+          "column_z_min_m": 0.04412538440569236,
+          "column_z_max_m": 0.39052749114470675
+        },
+        {
+          "t": 6.136,
+          "hits": 126,
+          "min_range_m": 1.5635859966278076,
+          "column_z_min_m": 0.04320055345324203,
+          "column_z_max_m": 0.39052299417853753
+        },
+        {
+          "t": 6.235,
+          "hits": 135,
+          "min_range_m": 1.549651861190796,
+          "column_z_min_m": 0.04411058300431314,
+          "column_z_max_m": 0.3970367267975945
+        },
+        {
+          "t": 6.335,
+          "hits": 139,
+          "min_range_m": 1.5203956365585327,
+          "column_z_min_m": 0.042439707061585175,
+          "column_z_max_m": 0.3927630382288534
+        },
+        {
+          "t": 6.439,
+          "hits": 143,
+          "min_range_m": 1.4968249797821045,
+          "column_z_min_m": 0.04019488339853883,
+          "column_z_max_m": 0.3939232822927279
+        },
+        {
+          "t": 6.533,
+          "hits": 151,
+          "min_range_m": 1.473320484161377,
+          "column_z_min_m": 0.04009771216261182,
+          "column_z_max_m": 0.3914924366730306
+        },
+        {
+          "t": 6.636,
+          "hits": 153,
+          "min_range_m": 1.4554688930511475,
+          "column_z_min_m": 0.042544186150613506,
+          "column_z_max_m": 0.3997115052269251
+        },
+        {
+          "t": 6.741,
+          "hits": 153,
+          "min_range_m": 1.4271924495697021,
+          "column_z_min_m": 0.04249079699674674,
+          "column_z_max_m": 0.4006233424624366
+        },
+        {
+          "t": 6.839,
+          "hits": 151,
+          "min_range_m": 1.4144350290298462,
+          "column_z_min_m": 0.049352239566809786,
+          "column_z_max_m": 0.40106275349319187
+        },
+        {
+          "t": 6.936,
+          "hits": 163,
+          "min_range_m": 1.3886350393295288,
+          "column_z_min_m": 0.040501671848194754,
+          "column_z_max_m": 0.3901220687202427
+        },
+        {
+          "t": 7.034,
+          "hits": 165,
+          "min_range_m": 1.3726515769958496,
+          "column_z_min_m": 0.04168157716368803,
+          "column_z_max_m": 0.3901389001106539
+        },
+        {
+          "t": 7.134,
+          "hits": 181,
+          "min_range_m": 1.3473050594329834,
+          "column_z_min_m": 0.04245895390648613,
+          "column_z_max_m": 0.39794256578087417
+        },
+        {
+          "t": 7.236,
+          "hits": 188,
+          "min_range_m": 1.317038893699646,
+          "column_z_min_m": 0.04026770284969139,
+          "column_z_max_m": 0.3988007742914892
+        },
+        {
+          "t": 7.335,
+          "hits": 182,
+          "min_range_m": 1.2975369691848755,
+          "column_z_min_m": 0.04068004498275091,
+          "column_z_max_m": 0.3990370324114627
+        },
+        {
+          "t": 7.436,
+          "hits": 187,
+          "min_range_m": 1.2805087566375732,
+          "column_z_min_m": 0.04139812655278341,
+          "column_z_max_m": 0.3970020756543988
+        },
+        {
+          "t": 7.537,
+          "hits": 192,
+          "min_range_m": 1.2586089372634888,
+          "column_z_min_m": 0.04580040158247023,
+          "column_z_max_m": 0.39743757018848314
+        },
+        {
+          "t": 7.635,
+          "hits": 197,
+          "min_range_m": 1.234405517578125,
+          "column_z_min_m": 0.04834042809656669,
+          "column_z_max_m": 0.40019325466057243
+        },
+        {
+          "t": 7.7330000000000005,
+          "hits": 211,
+          "min_range_m": 1.215158462524414,
+          "column_z_min_m": 0.04082023703146831,
+          "column_z_max_m": 0.39716768144494097
+        },
+        {
+          "t": 7.841,
+          "hits": 221,
+          "min_range_m": 1.1924043893814087,
+          "column_z_min_m": 0.043885839602580745,
+          "column_z_max_m": 0.39430194185585066
+        },
+        {
+          "t": 7.937,
+          "hits": 224,
+          "min_range_m": 1.1742055416107178,
+          "column_z_min_m": 0.04014719844569825,
+          "column_z_max_m": 0.4020561736054935
+        },
+        {
+          "t": 8.041,
+          "hits": 230,
+          "min_range_m": 1.1516296863555908,
+          "column_z_min_m": 0.04205119677529723,
+          "column_z_max_m": 0.39648523799879776
+        },
+        {
+          "t": 8.14,
+          "hits": 234,
+          "min_range_m": 1.1304515600204468,
+          "column_z_min_m": 0.044767349483064045,
+          "column_z_max_m": 0.3985561736725787
+        },
+        {
+          "t": 8.241,
+          "hits": 247,
+          "min_range_m": 1.1076124906539917,
+          "column_z_min_m": 0.04016764613871171,
+          "column_z_max_m": 0.39467393962664854
+        },
+        {
+          "t": 8.34,
+          "hits": 262,
+          "min_range_m": 1.0816757678985596,
+          "column_z_min_m": 0.04208567345285985,
+          "column_z_max_m": 0.39930045481196785
+        },
+        {
+          "t": 8.439,
+          "hits": 273,
+          "min_range_m": 1.0675268173217773,
+          "column_z_min_m": 0.041038475998835366,
+          "column_z_max_m": 0.3988041476114761
+        },
+        {
+          "t": 8.539,
+          "hits": 283,
+          "min_range_m": 1.0405328273773193,
+          "column_z_min_m": 0.04000398023721896,
+          "column_z_max_m": 0.40133015282230033
+        },
+        {
+          "t": 8.639,
+          "hits": 280,
+          "min_range_m": 1.0209927558898926,
+          "column_z_min_m": 0.04289276532638553,
+          "column_z_max_m": 0.39842951606095234
+        },
+        {
+          "t": 8.741,
+          "hits": 299,
+          "min_range_m": 0.9968068599700928,
+          "column_z_min_m": 0.04071095122229007,
+          "column_z_max_m": 0.3922419497831946
+        },
+        {
+          "t": 8.84,
+          "hits": 312,
+          "min_range_m": 0.9754694700241089,
+          "column_z_min_m": 0.040464506422075885,
+          "column_z_max_m": 0.4021911302938319
+        },
+        {
+          "t": 8.941,
+          "hits": 340,
+          "min_range_m": 0.9611128568649292,
+          "column_z_min_m": 0.042492057667456784,
+          "column_z_max_m": 0.40044408762448835
+        },
+        {
+          "t": 9.039,
+          "hits": 330,
+          "min_range_m": 0.9343385100364685,
+          "column_z_min_m": 0.04220737024911614,
+          "column_z_max_m": 0.40037215855907426
+        },
+        {
+          "t": 9.137,
+          "hits": 351,
+          "min_range_m": 0.9150511026382446,
+          "column_z_min_m": 0.041688031906710776,
+          "column_z_max_m": 0.4001120638973923
+        },
+        {
+          "t": 9.241,
+          "hits": 345,
+          "min_range_m": 0.9008539319038391,
+          "column_z_min_m": 0.04292329958491781,
+          "column_z_max_m": 0.40250620577814544
+        },
+        {
+          "t": 9.34,
+          "hits": 201,
+          "min_range_m": 0.9000513553619385,
+          "column_z_min_m": 0.044462398717716844,
+          "column_z_max_m": 0.39901139920517803
+        },
+        {
+          "t": 9.44,
+          "hits": 107,
+          "min_range_m": 0.9007207155227661,
+          "column_z_min_m": 0.04238603090460202,
+          "column_z_max_m": 0.3954143050940715
+        },
+        {
+          "t": 9.541,
+          "hits": 45,
+          "min_range_m": 0.9002050161361694,
+          "column_z_min_m": 0.04049931061540413,
+          "column_z_max_m": 0.3975422694868751
+        },
+        {
+          "t": 9.641,
+          "hits": 25,
+          "min_range_m": 0.9001510739326477,
+          "column_z_min_m": 0.0439522143520632,
+          "column_z_max_m": 0.39514852368689724
+        },
+        {
+          "t": 9.741,
+          "hits": 10,
+          "min_range_m": 0.9006716012954712,
+          "column_z_min_m": 0.04283825808770381,
+          "column_z_max_m": 0.3928359648737505
+        }
+      ],
+      "definition": "offline cylindrical side +/-24 mm, 40 mm above base to 24 mm above top; aligned to scorer pose; excluded from onboard decisions"
+    },
+    "initial_turn_error_deg": -109.93490411585485,
+    "modelled_candidates": {
+      "2": [
+        {
+          "pivot": [
+            0,
+            0
+          ],
+          "min_post_m": 0.06158372935773809,
+          "min_edge_m": 1.5533023194748952,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "3": [
+        {
+          "pivot": [
+            -1,
+            -1
+          ],
+          "min_post_m": 0.06181231866322248,
+          "min_edge_m": 1.439276281890436,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "min_post_m": 0.06448463794579021,
+          "min_edge_m": 1.5510996951569067,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "4": [
+        {
+          "pivot": [
+            -1,
+            1
+          ],
+          "min_post_m": 0.06448463794579021,
+          "min_edge_m": 1.5533023194748952,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            -1,
+            0
+          ],
+          "min_post_m": 0.06448463794579021,
+          "min_edge_m": 1.5510996951569067,
+          "first_nonpositive_at_deg": null
+        }
+      ]
+    },
+    "basis": "Original CAD, observed arrival pose and fixed initial roll/pitch. Ideal candidate arc only; realized motion scored from native ODE separately."
+  },
+  {
+    "case": "collect-danger-diagonal",
+    "arrived": true,
+    "fixture": "danger",
+    "layout": "diagonal",
+    "scorer_only": true,
+    "xy_error_m": 0.017829047132367052,
+    "yaw_error_deg": 0.7658329986342718,
+    "within_registered_pose": true,
+    "actual_initial_steer_rad": [
+      -1.5707903275839,
+      1.5707957399915,
+      1.5707996970221,
+      -1.5707960645745
+    ],
+    "actual_arrival_steer_rad": [
+      -1.6914993832234,
+      -1.6830400563975,
+      -1.690040629986,
+      -1.6816846805078
+    ],
+    "private_column_return_audit": {
+      "counted_frames": 49,
+      "hits": 9015,
+      "last_observation_age_s": 5.997999999999999,
+      "frames": [
+        {
+          "t": 3.601,
+          "hits": 123,
+          "min_range_m": 1.6318186521530151,
+          "column_z_min_m": 0.05107292332987967,
+          "column_z_max_m": 0.3998194103145316
+        },
+        {
+          "t": 3.701,
+          "hits": 123,
+          "min_range_m": 1.64093017578125,
+          "column_z_min_m": 0.050656353038878166,
+          "column_z_max_m": 0.3996169914313459
+        },
+        {
+          "t": 3.802,
+          "hits": 123,
+          "min_range_m": 1.634352445602417,
+          "column_z_min_m": 0.05133356050559801,
+          "column_z_max_m": 0.3995332047062483
+        },
+        {
+          "t": 3.902,
+          "hits": 122,
+          "min_range_m": 1.6295740604400635,
+          "column_z_min_m": 0.051527972885250684,
+          "column_z_max_m": 0.39828085192843155
+        },
+        {
+          "t": 4.001,
+          "hits": 121,
+          "min_range_m": 1.6425225734710693,
+          "column_z_min_m": 0.053117641459049736,
+          "column_z_max_m": 0.3984240453667782
+        },
+        {
+          "t": 4.101,
+          "hits": 123,
+          "min_range_m": 1.634426236152649,
+          "column_z_min_m": 0.052116468060215304,
+          "column_z_max_m": 0.3989933206420835
+        },
+        {
+          "t": 4.202,
+          "hits": 122,
+          "min_range_m": 1.632374882698059,
+          "column_z_min_m": 0.05088745158310726,
+          "column_z_max_m": 0.3993288783425948
+        },
+        {
+          "t": 4.308,
+          "hits": 117,
+          "min_range_m": 1.6276135444641113,
+          "column_z_min_m": 0.051462055882752544,
+          "column_z_max_m": 0.39762151582573324
+        },
+        {
+          "t": 4.4030000000000005,
+          "hits": 118,
+          "min_range_m": 1.6245484352111816,
+          "column_z_min_m": 0.05539286574045743,
+          "column_z_max_m": 0.39967501620071477
+        },
+        {
+          "t": 4.502,
+          "hits": 123,
+          "min_range_m": 1.6067299842834473,
+          "column_z_min_m": 0.041130908913954656,
+          "column_z_max_m": 0.3995348786481676
+        },
+        {
+          "t": 4.602,
+          "hits": 124,
+          "min_range_m": 1.5825128555297852,
+          "column_z_min_m": 0.04003520261658089,
+          "column_z_max_m": 0.38934986798117066
+        },
+        {
+          "t": 4.704,
+          "hits": 133,
+          "min_range_m": 1.5654642581939697,
+          "column_z_min_m": 0.04035580908441894,
+          "column_z_max_m": 0.39854942478865585
+        },
+        {
+          "t": 4.806,
+          "hits": 137,
+          "min_range_m": 1.547552227973938,
+          "column_z_min_m": 0.04107325378419535,
+          "column_z_max_m": 0.3966567620968533
+        },
+        {
+          "t": 4.913,
+          "hits": 139,
+          "min_range_m": 1.5228073596954346,
+          "column_z_min_m": 0.0429953887465917,
+          "column_z_max_m": 0.39679968234824425
+        },
+        {
+          "t": 5.002,
+          "hits": 143,
+          "min_range_m": 1.4989852905273438,
+          "column_z_min_m": 0.041292980743621754,
+          "column_z_max_m": 0.3923823259233492
+        },
+        {
+          "t": 5.111,
+          "hits": 148,
+          "min_range_m": 1.4847745895385742,
+          "column_z_min_m": 0.04730338382441435,
+          "column_z_max_m": 0.399398907316602
+        },
+        {
+          "t": 5.205,
+          "hits": 149,
+          "min_range_m": 1.4528372287750244,
+          "column_z_min_m": 0.05424696460042444,
+          "column_z_max_m": 0.3971131363941174
+        },
+        {
+          "t": 5.302,
+          "hits": 151,
+          "min_range_m": 1.4414111375808716,
+          "column_z_min_m": 0.04054429814556748,
+          "column_z_max_m": 0.39972804798701667
+        },
+        {
+          "t": 5.404,
+          "hits": 154,
+          "min_range_m": 1.415239930152893,
+          "column_z_min_m": 0.042501946248915345,
+          "column_z_max_m": 0.3964575915887725
+        },
+        {
+          "t": 5.501,
+          "hits": 160,
+          "min_range_m": 1.39503812789917,
+          "column_z_min_m": 0.04039381963708788,
+          "column_z_max_m": 0.38690982110527017
+        },
+        {
+          "t": 5.604,
+          "hits": 164,
+          "min_range_m": 1.3767294883728027,
+          "column_z_min_m": 0.05359661395515225,
+          "column_z_max_m": 0.39859372251933145
+        },
+        {
+          "t": 5.703,
+          "hits": 172,
+          "min_range_m": 1.3567404747009277,
+          "column_z_min_m": 0.04090583769810863,
+          "column_z_max_m": 0.39506255001952706
+        },
+        {
+          "t": 5.801,
+          "hits": 186,
+          "min_range_m": 1.3345855474472046,
+          "column_z_min_m": 0.04011643650648278,
+          "column_z_max_m": 0.3987858059456242
+        },
+        {
+          "t": 5.906,
+          "hits": 184,
+          "min_range_m": 1.3070549964904785,
+          "column_z_min_m": 0.04024297361242635,
+          "column_z_max_m": 0.3995107349551894
+        },
+        {
+          "t": 6.002,
+          "hits": 184,
+          "min_range_m": 1.2937676906585693,
+          "column_z_min_m": 0.04441948125720252,
+          "column_z_max_m": 0.3929655144964226
+        },
+        {
+          "t": 6.105,
+          "hits": 192,
+          "min_range_m": 1.2735848426818848,
+          "column_z_min_m": 0.04276979963809513,
+          "column_z_max_m": 0.3932750664744171
+        },
+        {
+          "t": 6.206,
+          "hits": 198,
+          "min_range_m": 1.2518322467803955,
+          "column_z_min_m": 0.045051041813020554,
+          "column_z_max_m": 0.40067897722565426
+        },
+        {
+          "t": 6.302,
+          "hits": 208,
+          "min_range_m": 1.2254539728164673,
+          "column_z_min_m": 0.04053033571224063,
+          "column_z_max_m": 0.40006964442206705
+        },
+        {
+          "t": 6.4030000000000005,
+          "hits": 217,
+          "min_range_m": 1.2102532386779785,
+          "column_z_min_m": 0.040668647058386576,
+          "column_z_max_m": 0.3989874770783839
+        },
+        {
+          "t": 6.502,
+          "hits": 220,
+          "min_range_m": 1.1820366382598877,
+          "column_z_min_m": 0.04328846317944812,
+          "column_z_max_m": 0.3994529973179404
+        },
+        {
+          "t": 6.602,
+          "hits": 226,
+          "min_range_m": 1.167458415031433,
+          "column_z_min_m": 0.04288670803025685,
+          "column_z_max_m": 0.4000377555592678
+        },
+        {
+          "t": 6.703,
+          "hits": 233,
+          "min_range_m": 1.1478222608566284,
+          "column_z_min_m": 0.04389418505517817,
+          "column_z_max_m": 0.39880569207841265
+        },
+        {
+          "t": 6.808,
+          "hits": 241,
+          "min_range_m": 1.1257710456848145,
+          "column_z_min_m": 0.04478402355860034,
+          "column_z_max_m": 0.39799627139596616
+        },
+        {
+          "t": 6.905,
+          "hits": 252,
+          "min_range_m": 1.1045750379562378,
+          "column_z_min_m": 0.04092207951303806,
+          "column_z_max_m": 0.3999400749187565
+        },
+        {
+          "t": 7.007,
+          "hits": 258,
+          "min_range_m": 1.0834909677505493,
+          "column_z_min_m": 0.041391737166084575,
+          "column_z_max_m": 0.3983389142384066
+        },
+        {
+          "t": 7.102,
+          "hits": 266,
+          "min_range_m": 1.058705449104309,
+          "column_z_min_m": 0.040411409007366395,
+          "column_z_max_m": 0.39797747919499216
+        },
+        {
+          "t": 7.203,
+          "hits": 280,
+          "min_range_m": 1.0443278551101685,
+          "column_z_min_m": 0.040351248469251644,
+          "column_z_max_m": 0.3972370036032542
+        },
+        {
+          "t": 7.301,
+          "hits": 274,
+          "min_range_m": 1.0238269567489624,
+          "column_z_min_m": 0.04226380999405066,
+          "column_z_max_m": 0.4000262342408325
+        },
+        {
+          "t": 7.401,
+          "hits": 293,
+          "min_range_m": 0.995995819568634,
+          "column_z_min_m": 0.041716921338054824,
+          "column_z_max_m": 0.398395783671619
+        },
+        {
+          "t": 7.503,
+          "hits": 300,
+          "min_range_m": 0.9854232668876648,
+          "column_z_min_m": 0.04459863683066079,
+          "column_z_max_m": 0.40063432107153485
+        },
+        {
+          "t": 7.606,
+          "hits": 294,
+          "min_range_m": 0.9606902599334717,
+          "column_z_min_m": 0.04686918117079486,
+          "column_z_max_m": 0.39862357760846656
+        },
+        {
+          "t": 7.703,
+          "hits": 315,
+          "min_range_m": 0.9438374042510986,
+          "column_z_min_m": 0.047281919049741106,
+          "column_z_max_m": 0.39744439727364433
+        },
+        {
+          "t": 7.804,
+          "hits": 325,
+          "min_range_m": 0.9113664031028748,
+          "column_z_min_m": 0.04703014237696923,
+          "column_z_max_m": 0.3999302734806669
+        },
+        {
+          "t": 7.908,
+          "hits": 335,
+          "min_range_m": 0.9032935500144958,
+          "column_z_min_m": 0.04206909270061843,
+          "column_z_max_m": 0.3981984351330885
+        },
+        {
+          "t": 8.004,
+          "hits": 279,
+          "min_range_m": 0.9003393650054932,
+          "column_z_min_m": 0.04040880773446798,
+          "column_z_max_m": 0.4009824503951789
+        },
+        {
+          "t": 8.109,
+          "hits": 139,
+          "min_range_m": 0.9004040956497192,
+          "column_z_min_m": 0.04041095117475013,
+          "column_z_max_m": 0.3968201838149126
+        },
+        {
+          "t": 8.206,
+          "hits": 88,
+          "min_range_m": 0.9001178741455078,
+          "column_z_min_m": 0.04057268953990523,
+          "column_z_max_m": 0.399420706201397
+        },
+        {
+          "t": 8.304,
+          "hits": 25,
+          "min_range_m": 0.9017542600631714,
+          "column_z_min_m": 0.048008662569518634,
+          "column_z_max_m": 0.38882133763758464
+        },
+        {
+          "t": 8.403,
+          "hits": 14,
+          "min_range_m": 0.9008753299713135,
+          "column_z_min_m": 0.04835926325706286,
+          "column_z_max_m": 0.3866092040336362
+        }
+      ],
+      "definition": "offline cylindrical side +/-24 mm, 40 mm above base to 24 mm above top; aligned to scorer pose; excluded from onboard decisions"
+    },
+    "initial_turn_error_deg": 159.30256512203104,
+    "modelled_candidates": {
+      "2": [
+        {
+          "pivot": [
+            0,
+            0
+          ],
+          "min_post_m": 0.01943710194645154,
+          "min_edge_m": 1.1799041342792618,
+          "first_nonpositive_at_deg": null
+        }
+      ],
+      "3": [
+        {
+          "pivot": [
+            1,
+            1
+          ],
+          "min_post_m": -0.10790364614731318,
+          "min_edge_m": 1.1604893444579583,
+          "first_nonpositive_at_deg": 17.437845938764188
+        },
+        {
+          "pivot": [
+            1,
+            0
+          ],
+          "min_post_m": -0.04877473290966823,
+          "min_edge_m": 1.1157291750292615,
+          "first_nonpositive_at_deg": 29.146113926220135
+        }
+      ],
+      "4": [
+        {
+          "pivot": [
+            1,
+            -1
+          ],
+          "min_post_m": 0.050577432055274485,
+          "min_edge_m": 1.042114657913301,
+          "first_nonpositive_at_deg": null
+        },
+        {
+          "pivot": [
+            1,
+            0
+          ],
+          "min_post_m": -0.04877473290966823,
+          "min_edge_m": 1.1157291750292615,
+          "first_nonpositive_at_deg": 29.146113926220135
+        }
+      ]
+    },
+    "basis": "Original CAD, observed arrival pose and fixed initial roll/pitch. Ideal candidate arc only; realized motion scored from native ODE separately."
+  }
+]

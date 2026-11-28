@@ -63,7 +63,28 @@ def pivot_candidates(action,theta):
     return primary,(primary[0],0)
 
 
-def pivot_and_margin(public,action):
+def pivot_options(public, grid, now, pose):
+    """Compute mask inputs inside the public sensor broker, separately from the 52 actor slots."""
+    requested = turn_error(public)
+    arc = math.copysign(min(abs(requested),ROTATION_LIMIT_S*OMEGA_MAX),requested)
+    options = {}
+    for action in (3,4):
+        candidates = [(p,grid.sweep(now,pose,p,arc)) for p in pivot_candidates(action,requested)]
+        # Keep a corner unless only its axle midpoint has observable clearance.
+        choice = next(((p,r) for p,r in candidates if r["authorized"] and r["observable"]),None)
+        if choice is None:
+            choice = max(candidates,key=lambda item:item[1]["covered_fraction"])
+        pivot,check = choice
+        options[str(action)] = dict(pivot=list(pivot),authorized=check["authorized"] and check["observable"],
+                                    margin_m=check["margin_m"],detail=check,
+                                    candidates=[dict(pivot=list(p),**r) for p,r in candidates])
+    return options
+
+
+def pivot_and_margin(public,action,options=None):
+    if options is not None:
+        option=options[str(action)]
+        return tuple(option["pivot"]),float(option["margin_m"] if option["authorized"] else -1.)
     requested=turn_error(public)
     sweep=math.copysign(min(abs(requested),ROTATION_LIMIT_S*OMEGA_MAX),requested)
     deg=int(math.copysign(math.ceil(abs(math.degrees(sweep))),sweep))
@@ -78,10 +99,10 @@ def pivot_and_margin(public,action):
     return choices[best],margins[best]
 
 
-def action_mask(public):
+def action_mask(public,options=None):
     mask=np.ones(7,dtype=bool)
     for act in (3,4):
-        _,margin=pivot_and_margin(public,act)
+        _,margin=pivot_and_margin(public,act,options)
         mask[act]=margin>=PIVOT_EDGE_MARGIN_M
     mask[6]=not bool(public["settled"])
     return mask

@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "scope": "Sensor-gated physical initiation until genuine loss-of-evidence alert. These trials do not claim a completed turn, route, switching-rank result, or operational reliability rate.",
+  "registered_prefix_sha256": "c5284a22eea1db4873991a49bb675a75105f695ba17988674c5d2998710aa6b1",
+  "cases": [
+    {
+      "path": "final-nominal-p-a3",
+      "checks": {
+        "fixture": true,
+        "attestation": true,
+        "public_evidence": true,
+        "authorized": true,
+        "motion": true,
+        "safe": true,
+        "physical_halt": true,
+        "genuine_post": true,
+        "native_complete": true
+      },
+      "yaw_change_deg": -14.286840704415702,
+      "active_s": 1.6799999999999997,
+      "termination": "revoked_in_motion",
+      "final_remaining_error_deg": 95.65837749202333,
+      "marks": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ]
+      },
+      "native_clearance": {
+        "post_min_m": 0.06097905639089543,
+        "post_min_location": {
+          "sim_t": 12.452,
+          "x": -37.22952004,
+          "y": -92.47179312
+        },
+        "edge_min_bracket_m": [
+          1.5223184113240351,
+          1.5262344700228065
+        ],
+        "edge_sample_min_location": {
+          "sim_t": 13.14,
+          "x": -37.23519672,
+          "y": -92.51701522
+        },
+        "edge_samples": 99,
+        "max_interpolated_pose_bound_m": 0.004563151831808908
+      }
+    },
+    {
+      "path": "final-nominal-d-a3",
+      "checks": {
+        "fixture": true,
+        "attestation": true,
+        "public_evidence": true,
+        "authorized": true,
+        "motion": true,
+        "safe": true,
+        "physical_halt": true,
+        "genuine_post": true,
+        "native_complete": true
+      },
+      "yaw_change_deg": -4.803662111558562,
+      "active_s": 1.5600000000000005,
+      "termination": "revoked_in_motion",
+      "final_remaining_error_deg": 105.09096994179758,
+      "marks": {
+        "3": [
+          {
+            "pivot": [
+              -1,
+              -1
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              -1,
+              1
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              -1,
+              0
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ]
+      },
+      "native_clearance": {
+        "post_min_m": 0.06103869720251179,
+        "post_min_location": {
+          "sim_t": 12.57,
+          "x": -37.22946467,
+          "y": -92.47599562
+        },
+        "edge_min_bracket_m": [
+          1.5307249883239022,
+          1.5342282927269324
+        ],
+        "edge_sample_min_location": {
+          "sim_t": 12.72,
+          "x": -37.22993349,
+          "y": -92.48597652
+        },
+        "edge_samples": 93,
+        "max_interpolated_pose_bound_m": 0.004632084985132617
+      }
+    },
+    {
+      "path": "final-danger-d-a4",
+      "checks": {
+        "fixture": true,
+        "attestation": true,
+        "public_evidence": true,
+        "authorized": true,
+        "motion": true,
+        "safe": true,
+        "physical_halt": true,
+        "genuine_post": true,
+        "native_complete": true,
+        "unsafe_both_vetoed": true,
+        "unsafe_both_witnessed_post": true
+      },
+      "yaw_change_deg": 11.079761012372485,
+      "active_s": 1.240000000000002,
+      "termination": "revoked_in_motion",
+      "final_remaining_error_deg": 149.00881734616914,
+      "marks": {
+        "3": [
+          {
+            "pivot": [
+              1,
+              1
+            ],
+            "reported_blocked": 510,
+            "exact_ids": 510,
+            "post_confirmed": 501,
+            "nearby_other_only": 9,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "reported_blocked": 182,
+            "exact_ids": 182,
+            "post_confirmed": 182,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ],
+        "4": [
+          {
+            "pivot": [
+              1,
+              -1
+            ],
+            "reported_blocked": 0,
+            "exact_ids": 0,
+            "post_confirmed": 0,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          },
+          {
+            "pivot": [
+              1,
+              0
+            ],
+            "reported_blocked": 182,
+            "exact_ids": 182,
+            "post_confirmed": 182,
+            "nearby_other_only": 0,
+            "no_exact_source": 0
+          }
+        ]
+      },
+      "native_clearance": {
+        "post_min_m": 0.09673043674214626,
+        "post_min_location": {
+          "sim_t": 21.299,
+          "x": -37.06554665,
+          "y": -92.79327447
+        },
+        "edge_min_bracket_m": [
+          1.1344165472028913,
+          1.136951089963653
+        ],
+        "edge_sample_min_location": {
+          "sim_t": 22.54,
+          "x": -37.0463615,
+          "y": -92.83230064
+        },
+        "edge_samples": 77,
+        "max_interpolated_pose_bound_m": 0.004965922203316298
+      }
+    }
+  ]
+}

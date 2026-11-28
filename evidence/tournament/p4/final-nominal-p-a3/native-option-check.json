@@ -1,0 +1,40 @@
+{
+  "source": "native Gazebo 1ms contacts.csv.gz; initial world pose matched at feedback timestamp",
+  "case": "final-nominal-p-a3",
+  "windows": [
+    {
+      "authorized": true,
+      "begin_s": 11.181000000000001,
+      "end_s": 13.141,
+      "steps": 1960,
+      "four_wheel_steps": 1960,
+      "post_contact_steps": 0,
+      "body_wing_steps": 0,
+      "full_contact_rate": 1.0,
+      "clearance": {
+        "post_min_m": 0.06097905639089543,
+        "post_min_location": {
+          "sim_t": 12.452,
+          "x": -37.22952004,
+          "y": -92.47179312
+        },
+        "edge_min_bracket_m": [
+          1.5223184113240351,
+          1.5262344700228065
+        ],
+        "edge_sample_min_location": {
+          "sim_t": 13.14,
+          "x": -37.23519672,
+          "y": -92.51701522
+        },
+        "edge_samples": 99,
+        "max_interpolated_pose_bound_m": 0.004563151831808908
+      },
+      "realized_yaw_deg": -14.286840704415702,
+      "realized_planar_displacement_m": 0.05699244354731296,
+      "active_s": 1.6799999999999997,
+      "peak_measured_wheel_rpm": 24.768655657742,
+      "motion_ticks": 50
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "phase": "throughput",
+  "scheduled_actions_by_tick_and_slot": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      1,
+      5,
+      0
+    ],
+    [
+      5,
+      0,
+      1
+    ]
+  ],
+  "requested_sim_seconds_per_worker": 30.0,
+  "measurement": "common release to last terminal and native SB3 autoreset",
+  "completed_slots": "remain in synchronous VecEnv.step"
+}

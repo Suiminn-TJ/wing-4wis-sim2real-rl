@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "scan.py": "2564e7fd9d5ca5735d31b6187fac67945c64e92f78cd4f35e219a4dd29fca7bd",
+    "actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "onboard_pose.py": "71504948b5fede25694ece54d74ca8ed610b35ddb4f3b470aabdf2b507297770",
+    "env.py": "68853dbdab8cddb2dfd2ac0c3610501cb34cc4528d0f892399e5d2fb9e4955e7",
+    "plant.py": "516a7836050046c8eb36e08af8c350e536aa16327aca38706d892f9c1e568df2",
+    "p4_smoke.py": "c604dde30fe4bcb71d963507ed6b466fcc09f4c2aea1d7d817dc1fbd90010f69",
+    "p4_scoring.py": "5993bcfedec2d52c86bcc1bd0faac27d471257572ae671ab1f4fa678d65756fc"
+  },
+  "physics_manifest_sha256": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+  "protocol_sha256": "e0734c53dbbdd06ae4346d79ee8906c482435b24db654bb0d96b7c18cafa6e97",
+  "negative_evidence_sha256": "ed80817a7698c5396ca8a20c811c1cda7868709241a7bf0b063b441bcb340516",
+  "cold_evidence_sha256": "957bf046692fd2344d748aa4318d6c98acf28eaf8f314c51cec780de9ccf1930",
+  "raw_no_return_and_expiry": true,
+  "cold_p4": true,
+  "cases": [
+    {
+      "run": "evidence/tournament/upstream-5d324254/p4/nominal-p-a3-02",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "ingress": "heading_conditioned",
+      "action": 3,
+      "checks": {
+        "completed_record": true,
+        "source_matches": true,
+        "same_physics": true,
+        "p4_pose": true,
+        "simulated_ingress": true,
+        "real_column_detected": true,
+        "public_finite_sectors": true,
+        "publicly_authorized": true,
+        "scorer_safe_at_arrival": true,
+        "executed_visible_rotation": true,
+        "contact_free": true,
+        "outgoing_not_incoming": true
+      },
+      "passed": true,
+      "yaw_change_deg": [
+        -14.248820949912089
+      ],
+      "scored_signed_yaw_deg": [
+        14.269105346180783
+      ],
+      "active_s": [
+        1.6800000000000033
+      ],
+      "turn_status": "revoked_in_motion",
+      "p4_column_cells": 17,
+      "xy_error_m": 0.015297303847804474,
+      "summary_sha256": "c71f5c90ad844316304fda31ad4cd1a9d4eb158d16de89a14c2497b104ff0165",
+      "positive_return_audit_sha256": "9757fca17170def75eba1779d9ac0219cdb153c24bfdb6723e4d0955124ebbd3"
+    },
+    {
+      "run": "evidence/tournament/upstream-5d324254/p4/nominal-d-a3-01",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "ingress": "heading_conditioned",
+      "action": 3,
+      "checks": {
+        "completed_record": true,
+        "source_matches": true,
+        "same_physics": true,
+        "p4_pose": true,
+        "simulated_ingress": true,
+        "real_column_detected": true,
+        "public_finite_sectors": true,
+        "publicly_authorized": true,
+        "scorer_safe_at_arrival": true,
+        "executed_visible_rotation": true,
+        "contact_free": true,
+        "outgoing_not_incoming": true
+      },
+      "passed": true,
+      "yaw_change_deg": [
+        -9.781403219024659
+      ],
+      "scored_signed_yaw_deg": [
+        9.807487237070392
+      ],
+      "active_s": [
+        1.6399999999999988
+      ],
+      "turn_status": "revoked_in_motion",
+      "p4_column_cells": 16,
+      "xy_error_m": 0.013811605995721673,
+      "summary_sha256": "f52d7a52a1ea0195e36a54e40eeecd6f63e81460b487f44d40c321809f0622fb",
+      "positive_return_audit_sha256": "e6492f7ee129d511c92e93c5807739ac21a733b49ad8d3660a3a128cec4b96bd"
+    },
+    {
+      "run": "evidence/tournament/upstream-5d324254/p4/danger-d-a4-02",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "ingress": "heading_conditioned",
+      "action": 4,
+      "checks": {
+        "completed_record": true,
+        "source_matches": true,
+        "same_physics": true,
+        "p4_pose": true,
+        "simulated_ingress": true,
+        "real_column_detected": true,
+        "public_finite_sectors": true,
+        "publicly_authorized": true,
+        "scorer_safe_at_arrival": true,
+        "executed_visible_rotation": true,
+        "contact_free": true,
+        "correct_side": true,
+        "dangerous_alternatives": true
+      },
+      "passed": true,
+      "yaw_change_deg": [
+        11.806030831813779
+      ],
+      "scored_signed_yaw_deg": [
+        11.791564428537328
+      ],
+      "active_s": [
+        1.0600000000000023
+      ],
+      "turn_status": "revoked_in_motion",
+      "p4_column_cells": 17,
+      "xy_error_m": 0.019565932171737906,
+      "summary_sha256": "8e73aeff50f5b87a90f5645ef385f93ebcada73a5fdb5a4676a23097641e903e",
+      "positive_return_audit_sha256": "907c094a40ba63f1bea5e87b7921ee78a158b8bd722e2f1edc6f893cf5c7d704"
+    }
+  ],
+  "rotation_evidence": "Signed onboard yaw change above the 3-degree event tolerance while the requested H16 mode actually executed. Full completion and protective stops recorded separately."
+}

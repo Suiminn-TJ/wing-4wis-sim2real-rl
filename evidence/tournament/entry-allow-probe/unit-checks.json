@@ -1,0 +1,62 @@
+{
+  "cold_in_registered_corridor": {
+    "label": "caution_entry",
+    "speed_mps": 0.08,
+    "yaw_rad_s": 0.0768,
+    "map_outcome": false
+  },
+  "unknown_outside_corridor": {
+    "label": "unobserved_direction",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "partial_outside_corridor": {
+    "label": "caution_partial_observation",
+    "speed_mps": 0.08,
+    "yaw_rad_s": 0.0768,
+    "map_outcome": false
+  },
+  "measured_post_veto": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "measured_drop_veto": {
+    "label": "below_surface",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "conflicting_authorization_still_vetoed": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": true
+  },
+  "obstacle_before_drop": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "stale_scan_veto": {
+    "label": "stale_cloud",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "unknown_pivot_3": {
+    "label": "unknown_support",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "unknown_pivot_4": {
+    "label": "unknown_support",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  }
+}

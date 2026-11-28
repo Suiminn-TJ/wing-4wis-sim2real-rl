@@ -1,0 +1,28 @@
+{
+  "seed": 202,
+  "fixture": "danger",
+  "layout": "diagonal",
+  "action": "4",
+  "start": [
+    -38.71088739847817,
+    -91.7666205463855,
+    -0.5854666214626858
+  ],
+  "target": [
+    -37.04793032464094,
+    -92.79850746123495,
+    0.9853297053322108
+  ],
+  "outgoing_rad": -2.5041350262486626,
+  "domain": 112,
+  "ingress": "oblique",
+  "observation_stations": [],
+  "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+  "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z",
+  "source_sha256": {
+    "p4_smoke.py": "42a1a82f7c5eb65c93171de7562fe5c7b972361da3d4fe79ca226172dd75703c",
+    "scan.py": "572402b289d349ced22d21fb37672bd91fb1362f839a0fc348b9ba9a147a0cf4",
+    "actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224",
+    "onboard_pose.py": "71504948b5fede25694ece54d74ca8ed610b35ddb4f3b470aabdf2b507297770"
+  }
+}

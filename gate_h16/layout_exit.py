@@ -86,7 +86,7 @@ def lateral(run, label, angle_deg):
     run.stage="pure_left"
     row=start
     while displacement(row)[1]<.10 and row.t-start.t<5.:
-        row=run.advance(mode=5,left=.04)
+        row=run.advance(**run.units.encode(5,left_mps=.1008))
         if s.control.phase!="drive" or row.fault:
             raise RuntimeError(("H16 stream interrupted",s.control.status))
         if first_drive is None and max(map(abs,row.rpm))>.5:

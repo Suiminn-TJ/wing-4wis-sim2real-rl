@@ -16,6 +16,7 @@ from bench.scene.prepare import write_xml
 from gate_a.run import world
 from gate_a.ros_sensors import Sensors
 from gate_h16.session import Session
+from gate_h16.units import H16Units
 from gate_scene.geometry import WingSurface
 
 WHEELS=("fl","fr","rl","rr")
@@ -46,6 +47,7 @@ def place(sim,row,pose):
 
 def measure(sim,surface):
     row=sim.read()
+    units=H16Units.from_session(sim)
     windows=[]
     # A distant patch of the same world's z=0 ground plane, outside the aircraft.
     # The last two held still windows use the P2 area and the independently surveyed
@@ -71,10 +73,10 @@ def measure(sim,surface):
             raise RuntimeError("Calibration motion could not claim H16")
         start=row.t
         vx,vy=body_command
-        row=advance(sim,row,4.,mode=5,forward=vx/2.52,left=vy/2.52)
+        row=advance(sim,row,4.,**units.encode(5,forward_mps=vx,left_mps=vy))
         if name=="cross_slope":
             vx,vy=.06,.08
-        row=advance(sim,row,2.,mode=5,forward=vx/2.52,left=vy/2.52)
+        row=advance(sim,row,2.,**units.encode(5,forward_mps=vx,left_mps=vy))
         windows.append(dict(name=name,start=start,end=row.t))
         row=advance(sim,row,.08,mode=5)
     sim.tick(switch="stop")

@@ -1,0 +1,75 @@
+{
+  "profile": "rubber-4050",
+  "domain": 112,
+  "manifest_sha256": "a83207c1183b2e665ca14d63c065ade2f15ea72543349f0d3bb6b640cf988eb6",
+  "validated": true,
+  "topic": "/robot1/robot_description",
+  "source": "live spawn description expanded by gz sdf -p",
+  "world_sha256": "7031ad240b579e486e55bb21ea7ec8e874cfde69117d2ec956072268d4aa4cd4",
+  "solver": "ode",
+  "step_s": 0.001,
+  "collision_mesh_sha256": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+  "publishers": [
+    "/robot1/robot_state_publisher"
+  ],
+  "urdf_sha256": "590e0cab386e91a44a448575bcbf60f345306e0b34c0afae3cea0496a1d4e358",
+  "server_pid": 3469,
+  "engine_process": 3464,
+  "wheels": {
+    "fl": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "fr": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "rl": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "rr": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    }
+  },
+  "springs": [],
+  "mass_kg": 16.11,
+  "compiled_sdf_sha256": "74c77f82e11a13b96e45cafa49e9efba1a89524591fca70a7a9558791f4cb9dc"
+}

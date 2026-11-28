@@ -1,0 +1,12 @@
+{
+  "arrival_incoming_deg": -33.54476645559528,
+  "accepted_outgoing_deg": -143.47636833493,
+  "requested_turn_deg": -109.9316018793347,
+  "p5_terminal_deg": -29.999999999999993,
+  "interpolated_xy_heading": [
+    0.01,
+    0.02,
+    3.141592653589793
+  ],
+  "out_of_window_rejected": true
+}

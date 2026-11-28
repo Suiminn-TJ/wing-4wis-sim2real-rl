@@ -1,0 +1,16 @@
+-- The CXX compiler identification is GNU 15.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/wingrl/.local/wing-sim/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /home/wingrl/.local/wing-sim/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'gazebo'
+--   Found gazebo, version 11.15.1
+-- Configuring done (3.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/wingrl/wing_tournament/build/gate-scene
+[ 50%] Building CXX object CMakeFiles/gate_scene_contacts.dir/contacts.cpp.o
+[100%] Linking CXX shared library libgate_scene_contacts.so
+[100%] Built target gate_scene_contacts
+build/gate-scene/gate-minus30.world

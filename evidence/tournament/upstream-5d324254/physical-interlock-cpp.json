@@ -1,0 +1,40 @@
+{
+  "scope": "C++ logic and actual release SDK, deterministic 20ms samples, no Gazebo or CAN",
+  "compiler": "c++ (conda-forge gcc 15.3.0-7) 15.3.0",
+  "source_sha256": "e06909d32308156b1149329958d3de9b170201329a1cbb9e5cc1becce55353dd",
+  "result": {
+    "stalled_s": 1.26,
+    "first_lead_clamp_s": 0.24,
+    "jitter_fault_s": 1.26,
+    "no_progress_after_clamp_s": 1.02,
+    "progress_reversal_withdrawal_duplicate_feedback_passive_wheel": true,
+    "measured_soft_halt_first_rpm": 32.4,
+    "new_stop_200ms": true,
+    "stale_ticket_refused": true,
+    "maintenance_new_dwell": true
+  },
+  "command": [
+    "/home/wingrl/.local/bin/micromamba",
+    "run",
+    "-p",
+    "/home/wingrl/.local/wing-sim",
+    "c++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Ivendor/chassis_sdk/include",
+    "-Isrc/wing_nav_chassis_sim/src",
+    "src/wing_nav_chassis_sim/test/release_interlock.cpp",
+    "vendor/chassis_sdk/src/stream.cpp",
+    "vendor/chassis_sdk/src/kinematics.cpp",
+    "-o",
+    "build/physics-check/release-interlock"
+  ],
+  "inputs": {
+    "src/wing_nav_chassis_sim/src/chassis_sim_control.hpp": "64e23a5e20e337234231670834db540c92d04ece1725637a140ded6cf5e90354",
+    "src/wing_nav_chassis_sim/src/gate_interlock.hpp": "3ee96dc6abb4f192153f2cc4c4419420a6e92b39ebd8fef61a6f153a87a6d600",
+    "vendor/chassis_sdk/src/stream.cpp": "9e40b2df12285073178b21999e25d2d5927f79a058c3d06b5992785da0252c3b",
+    "vendor/chassis_sdk/src/kinematics.cpp": "1edb801128ecf4a5df135deff3fe479f2e85e92da170adaf196ce6c557486bab"
+  }
+}

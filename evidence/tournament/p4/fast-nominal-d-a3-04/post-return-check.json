@@ -1,0 +1,170 @@
+{
+  "snapshot_s": 11.181,
+  "cell_m": 0.04,
+  "fresh_positive_cells": 18,
+  "witnessed_cells": 18,
+  "post_confirmed_cells": 14,
+  "only_nearby_other_cells": 3,
+  "count": {
+    "post": 120,
+    "nearby_other": 8,
+    "remote": 1
+  },
+  "post_centre": [
+    -36.728095878030075,
+    -92.45577109937491,
+    4.2180614135907
+  ],
+  "radius_m": 0.12,
+  "height_m": 0.4,
+  "tolerance_m": 0.024,
+  "min_side_contact_height_m": 0.03,
+  "nearby_radius_m": 0.8,
+  "method": "Latest actual positive return per retained odometry cell; original sensor XYZ transformed by the independent 1 ms native pose at acquisition. Near-wing ambiguous base hits excluded from post side.",
+  "cells": [
+    {
+      "ix": -1036,
+      "iy": -2313,
+      "last_t": 4.121,
+      "post": 0,
+      "nearby_other": 0,
+      "remote": 1
+    },
+    {
+      "ix": -922,
+      "iy": -2309,
+      "last_t": 5.821,
+      "post": 0,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -920,
+      "iy": -2315,
+      "last_t": 7.621,
+      "post": 1,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -922,
+      "iy": -2311,
+      "last_t": 7.721,
+      "post": 26,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2311,
+      "last_t": 7.721,
+      "post": 34,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -922,
+      "iy": -2310,
+      "last_t": 7.721,
+      "post": 5,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -922,
+      "iy": -2312,
+      "last_t": 7.821,
+      "post": 9,
+      "nearby_other": 2,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2312,
+      "last_t": 7.821,
+      "post": 9,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2310,
+      "last_t": 7.821,
+      "post": 12,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -920,
+      "iy": -2310,
+      "last_t": 7.821,
+      "post": 0,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2309,
+      "last_t": 7.821,
+      "post": 10,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -922,
+      "iy": -2313,
+      "last_t": 7.921,
+      "post": 0,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -920,
+      "iy": -2314,
+      "last_t": 8.021,
+      "post": 2,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2313,
+      "last_t": 8.021,
+      "post": 1,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -920,
+      "iy": -2309,
+      "last_t": 8.021,
+      "post": 3,
+      "nearby_other": 1,
+      "remote": 0
+    },
+    {
+      "ix": -921,
+      "iy": -2314,
+      "last_t": 8.122,
+      "post": 2,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -919,
+      "iy": -2309,
+      "last_t": 8.221,
+      "post": 3,
+      "nearby_other": 0,
+      "remote": 0
+    },
+    {
+      "ix": -918,
+      "iy": -2309,
+      "last_t": 8.221,
+      "post": 3,
+      "nearby_other": 0,
+      "remote": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 202,
+  "fixture": "nominal",
+  "layout": "parallel",
+  "action": "collect",
+  "start": [
+    -38.32822989632705,
+    -91.73236801293956,
+    -0.5854666214626858
+  ],
+  "target": [
+    -37.21793032464094,
+    -92.46850746123495,
+    -0.5854666214626858
+  ],
+  "outgoing_rad": -2.5041350262486626,
+  "domain": 111,
+  "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+  "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z"
+}

@@ -1,0 +1,17 @@
+{
+  "binary_sha256": {
+    "build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so": "a3bbb4d76ff63d3d3235baa0dccf133b846dcd658624048db4f2a20fd1a61c4e",
+    "build/gate-scene/libgate_scene_contacts.so": "a87e5bc3ced4f8c7c2fdab1ed516ce54b5e543881be9de4f8a12dab385813978",
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660"
+  },
+  "source_sha256": {
+    "src/wing_nav_chassis_sim/src/chassis_sim_control.hpp": "64e23a5e20e337234231670834db540c92d04ece1725637a140ded6cf5e90354",
+    "src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp": "cdd2e4b2e4669bee6aafc734bdf4d8f21d24f21ffd50f86e4f860cb1209d8b16",
+    "src/wing_nav_chassis_sim/src/gate_interlock.hpp": "3ee96dc6abb4f192153f2cc4c4419420a6e92b39ebd8fef61a6f153a87a6d600",
+    "src/wing_nav_chassis_sim/src/gate_profile.hpp": "487c72a02747e738f4ae72e8d1dfce9c1e0deee33b4e5d591e9a98631921ffa4",
+    "src/wing_nav_chassis_sim/src/gate_socket.hpp": "0cb2ba111af5f94795a51448fcb94649219e113fc3177559f1cdf2bae99eebf7",
+    "gate_scene/contacts.cpp": "172880603e9021042d907bf6d493c13232513267d4f0f6f8221c53071a8a861d"
+  },
+  "vendor_lock": "78d8ac818f24513edc3860e85c9b25614203939d9a28381f60f0861bd769914f",
+  "runtime_manifest": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c"
+}

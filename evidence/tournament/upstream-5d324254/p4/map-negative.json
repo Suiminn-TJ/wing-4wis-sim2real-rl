@@ -1,0 +1,39 @@
+{
+  "synthetic_checks": {
+    "known_positive": true,
+    "mirror": true,
+    "isolated_blocker_rejected": true,
+    "missing_wheel_rejected": true,
+    "missing_hull_rejected": true,
+    "stale_rejected": true,
+    "empty_cloud_no_refresh": true,
+    "missing_imu_no_refresh": true,
+    "stepped_decks_denied": [
+      -0.3,
+      -0.12,
+      0.12
+    ],
+    "frame_jump_invalidated": true,
+    "expired_support_with_fresh_scan_denied": true,
+    "fresh_disconnected_surface_revokes_old_support": true
+  },
+  "source_sha256": {
+    "scan_checks.py": "f301e216b395ef3a2076dc94c5d37b451ab355f7611e28684e1f162c517e4408",
+    "scan.py": "2564e7fd9d5ca5735d31b6187fac67945c64e92f78cd4f35e219a4dd29fca7bd",
+    "actions.py": "69b66d2db3e8f2b19c8159261f7f112bff1bf0ea09b90bfbf07ad765a9068224"
+  },
+  "public_inputs": [
+    "lidar xyz",
+    "capture-time wheel odometry x/y/yaw",
+    "capture-time IMU roll/pitch",
+    "task target heading"
+  ],
+  "settings": {
+    "cell_m": 0.04,
+    "ttl_s": 8.0,
+    "latest_scan_max_age_s": 0.25,
+    "pad_m": 0.024,
+    "obstacle_voxel_m": 0.004
+  },
+  "runs": {}
+}

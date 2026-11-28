@@ -1,0 +1,1091 @@
+{
+  "clock_matrix": [
+    {
+      "pacing_rate": 0.5,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.2400000000000002,
+      "exit_peak_wheel_rpm": 0.15762045085395,
+      "actual_rtf": 0.4999889740857397,
+      "sim_s": 5.4,
+      "wall_s": 10.800238164999996,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.020000000000000462,
+      "moving_switch_s": 0.2999999999999998,
+      "exit_s": 1.0200000000000005,
+      "center_operation_s": 0.4400000000000004,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.4098430504324677,
+      "center_peak_sampled_joint_rate_radps": 0.13506322012503,
+      "exit_initial_angles_rad": [
+        0.0087221760717506,
+        0.0087240742282582,
+        0.0087217024387307,
+        0.0087297999905624
+      ],
+      "moving_initial": {
+        "t": 7.141,
+        "rpm": [
+          7.5058129613898,
+          7.5021982189222,
+          7.5062915953238,
+          7.4983622843141
+        ],
+        "angles": [
+          0.0087249802523326,
+          0.0087251826059198,
+          0.0087244184162678,
+          0.0087288321606271
+        ]
+      },
+      "exit_final_angles_rad": [
+        8.9246913152152e-05,
+        -8.0793309853888e-05,
+        3.3310916769835e-05,
+        3.5387138001219e-05
+      ],
+      "events": [
+        {
+          "t": 7.141,
+          "command": "halt",
+          "op": 8589934595,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.141,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 7.381,
+          "completed": "H",
+          "op": 8589934595,
+          "session": 8589934593
+        },
+        {
+          "t": 7.421,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 7.441,
+          "command": "halt",
+          "op": 8589934596,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.441,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 7.661,
+          "completed": "H",
+          "op": 8589934596,
+          "session": 8589934593
+        },
+        {
+          "t": 7.701,
+          "command": "set_steering",
+          "op": 8589934597,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.701,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 8.141,
+          "completed": "Z",
+          "op": 8589934597,
+          "session": 8589934593
+        },
+        {
+          "t": 8.181,
+          "command": "release",
+          "op": 8589934598,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 8.181,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 8.401,
+          "completed": "R",
+          "op": 8589934598,
+          "session": 8589934593
+        },
+        {
+          "t": 8.441,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "pacing_rate": 1.0,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.2400000000000002,
+      "exit_peak_wheel_rpm": 0.15847401398689,
+      "actual_rtf": 0.9956058528224713,
+      "sim_s": 5.4,
+      "wall_s": 5.42383312100003,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.02000000000000135,
+      "moving_switch_s": 0.3000000000000007,
+      "exit_s": 1.0199999999999996,
+      "center_operation_s": 0.4399999999999995,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.40983353676039175,
+      "center_peak_sampled_joint_rate_radps": 0.13507498317419,
+      "exit_initial_angles_rad": [
+        0.0087221327735172,
+        0.0087240404315789,
+        0.0087215779911967,
+        0.0087298048033713
+      ],
+      "moving_initial": {
+        "t": 12.921,
+        "rpm": [
+          7.5057950518574,
+          7.5023429532594,
+          7.5062605714277,
+          7.4983483520883
+        ],
+        "angles": [
+          0.0087249600619606,
+          0.0087251617216157,
+          0.0087243502533472,
+          0.0087288198364703
+        ]
+      },
+      "exit_final_angles_rad": [
+        9.0029106593725e-05,
+        -8.1530471711666e-05,
+        3.5762171803455e-05,
+        3.7434052240215e-05
+      ],
+      "events": [
+        {
+          "t": 12.921,
+          "command": "halt",
+          "op": 12884901891,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 12.921,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 13.161,
+          "completed": "H",
+          "op": 12884901891,
+          "session": 12884901889
+        },
+        {
+          "t": 13.201,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.221,
+          "command": "halt",
+          "op": 12884901892,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.221,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.441,
+          "completed": "H",
+          "op": 12884901892,
+          "session": 12884901889
+        },
+        {
+          "t": 13.481,
+          "command": "set_steering",
+          "op": 12884901893,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.481,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.921,
+          "completed": "Z",
+          "op": 12884901893,
+          "session": 12884901889
+        },
+        {
+          "t": 13.961,
+          "command": "release",
+          "op": 12884901894,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.961,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 14.181,
+          "completed": "R",
+          "op": 12884901894,
+          "session": 12884901889
+        },
+        {
+          "t": 14.221,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "pacing_rate": 0.0,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.240000000000002,
+      "exit_peak_wheel_rpm": 0.15833469432137,
+      "actual_rtf": 1.24869729884685,
+      "sim_s": 5.42,
+      "wall_s": 4.340523523999991,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.020000000000003126,
+      "moving_switch_s": 0.3000000000000007,
+      "exit_s": 1.0199999999999996,
+      "center_operation_s": 0.4400000000000013,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.40983493393574477,
+      "center_peak_sampled_joint_rate_radps": 0.13507437443358,
+      "exit_initial_angles_rad": [
+        0.0087221417314272,
+        0.0087240570252627,
+        0.0087215952283088,
+        0.0087298062852943
+      ],
+      "moving_initial": {
+        "t": 18.721,
+        "rpm": [
+          7.5058005178161,
+          7.5023079013992,
+          7.5062686252495,
+          7.4983594986092
+        ],
+        "angles": [
+          0.008724964367441,
+          0.0087251762146892,
+          0.0087243601304401,
+          0.0087288235281076
+        ]
+      },
+      "exit_final_angles_rad": [
+        8.9956883670972e-05,
+        -8.1388405832605e-05,
+        3.5477214131774e-05,
+        3.7206351266583e-05
+      ],
+      "events": [
+        {
+          "t": 18.721,
+          "command": "halt",
+          "op": 17179869187,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 18.721,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 18.961,
+          "completed": "H",
+          "op": 17179869187,
+          "session": 17179869185
+        },
+        {
+          "t": 19.001,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.021,
+          "command": "halt",
+          "op": 17179869188,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.021,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.241,
+          "completed": "H",
+          "op": 17179869188,
+          "session": 17179869185
+        },
+        {
+          "t": 19.281,
+          "command": "set_steering",
+          "op": 17179869189,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.281,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.721,
+          "completed": "Z",
+          "op": 17179869189,
+          "session": 17179869185
+        },
+        {
+          "t": 19.761,
+          "command": "release",
+          "op": 17179869190,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.761,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.981,
+          "completed": "R",
+          "op": 17179869190,
+          "session": 17179869185
+        },
+        {
+          "t": 20.021,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "rates": [
+    {
+      "pacing_rate": 0.5,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.2400000000000002,
+      "exit_peak_wheel_rpm": 0.15762045085395,
+      "actual_rtf": 0.4999889740857397,
+      "sim_s": 5.4,
+      "wall_s": 10.800238164999996,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.020000000000000462,
+      "moving_switch_s": 0.2999999999999998,
+      "exit_s": 1.0200000000000005,
+      "center_operation_s": 0.4400000000000004,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.4098430504324677,
+      "center_peak_sampled_joint_rate_radps": 0.13506322012503,
+      "exit_initial_angles_rad": [
+        0.0087221760717506,
+        0.0087240742282582,
+        0.0087217024387307,
+        0.0087297999905624
+      ],
+      "moving_initial": {
+        "t": 7.141,
+        "rpm": [
+          7.5058129613898,
+          7.5021982189222,
+          7.5062915953238,
+          7.4983622843141
+        ],
+        "angles": [
+          0.0087249802523326,
+          0.0087251826059198,
+          0.0087244184162678,
+          0.0087288321606271
+        ]
+      },
+      "exit_final_angles_rad": [
+        8.9246913152152e-05,
+        -8.0793309853888e-05,
+        3.3310916769835e-05,
+        3.5387138001219e-05
+      ],
+      "events": [
+        {
+          "t": 7.141,
+          "command": "halt",
+          "op": 8589934595,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.141,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 7.381,
+          "completed": "H",
+          "op": 8589934595,
+          "session": 8589934593
+        },
+        {
+          "t": 7.421,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 7.441,
+          "command": "halt",
+          "op": 8589934596,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.441,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 7.661,
+          "completed": "H",
+          "op": 8589934596,
+          "session": 8589934593
+        },
+        {
+          "t": 7.701,
+          "command": "set_steering",
+          "op": 8589934597,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 7.701,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 8.141,
+          "completed": "Z",
+          "op": 8589934597,
+          "session": 8589934593
+        },
+        {
+          "t": 8.181,
+          "command": "release",
+          "op": 8589934598,
+          "session": 8589934593,
+          "prior_session": 8589934593,
+          "issuer": "wing-gate-2-ec6b90da9b5b48a4a1d45775fffc130d"
+        },
+        {
+          "t": 8.181,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 8.401,
+          "completed": "R",
+          "op": 8589934598,
+          "session": 8589934593
+        },
+        {
+          "t": 8.441,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "pacing_rate": 1.0,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.2400000000000002,
+      "exit_peak_wheel_rpm": 0.15847401398689,
+      "actual_rtf": 0.9956058528224713,
+      "sim_s": 5.4,
+      "wall_s": 5.42383312100003,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.02000000000000135,
+      "moving_switch_s": 0.3000000000000007,
+      "exit_s": 1.0199999999999996,
+      "center_operation_s": 0.4399999999999995,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.40983353676039175,
+      "center_peak_sampled_joint_rate_radps": 0.13507498317419,
+      "exit_initial_angles_rad": [
+        0.0087221327735172,
+        0.0087240404315789,
+        0.0087215779911967,
+        0.0087298048033713
+      ],
+      "moving_initial": {
+        "t": 12.921,
+        "rpm": [
+          7.5057950518574,
+          7.5023429532594,
+          7.5062605714277,
+          7.4983483520883
+        ],
+        "angles": [
+          0.0087249600619606,
+          0.0087251617216157,
+          0.0087243502533472,
+          0.0087288198364703
+        ]
+      },
+      "exit_final_angles_rad": [
+        9.0029106593725e-05,
+        -8.1530471711666e-05,
+        3.5762171803455e-05,
+        3.7434052240215e-05
+      ],
+      "events": [
+        {
+          "t": 12.921,
+          "command": "halt",
+          "op": 12884901891,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 12.921,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 13.161,
+          "completed": "H",
+          "op": 12884901891,
+          "session": 12884901889
+        },
+        {
+          "t": 13.201,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.221,
+          "command": "halt",
+          "op": 12884901892,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.221,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.441,
+          "completed": "H",
+          "op": 12884901892,
+          "session": 12884901889
+        },
+        {
+          "t": 13.481,
+          "command": "set_steering",
+          "op": 12884901893,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.481,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 13.921,
+          "completed": "Z",
+          "op": 12884901893,
+          "session": 12884901889
+        },
+        {
+          "t": 13.961,
+          "command": "release",
+          "op": 12884901894,
+          "session": 12884901889,
+          "prior_session": 12884901889,
+          "issuer": "wing-gate-3-bc887c8778534ecf9b8076d0d6dc5763"
+        },
+        {
+          "t": 13.961,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 14.181,
+          "completed": "R",
+          "op": 12884901894,
+          "session": 12884901889
+        },
+        {
+          "t": 14.221,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "pacing_rate": 0.0,
+      "native_update_rate": 0,
+      "initial_deg": 0.5,
+      "completed": true,
+      "validated": true,
+      "precenter_wait_s": 0.240000000000002,
+      "exit_peak_wheel_rpm": 0.15833469432137,
+      "actual_rtf": 1.24869729884685,
+      "sim_s": 5.42,
+      "wall_s": 4.340523523999991,
+      "fast_switch_s": 0.0,
+      "fast_next_feedback_s": 0.020000000000003126,
+      "moving_switch_s": 0.3000000000000007,
+      "exit_s": 1.0199999999999996,
+      "center_operation_s": 0.4400000000000013,
+      "center_command_cap_radps": 0.5,
+      "center_peak_20ms_difference_radps": 0.40983493393574477,
+      "center_peak_sampled_joint_rate_radps": 0.13507437443358,
+      "exit_initial_angles_rad": [
+        0.0087221417314272,
+        0.0087240570252627,
+        0.0087215952283088,
+        0.0087298062852943
+      ],
+      "moving_initial": {
+        "t": 18.721,
+        "rpm": [
+          7.5058005178161,
+          7.5023079013992,
+          7.5062686252495,
+          7.4983594986092
+        ],
+        "angles": [
+          0.008724964367441,
+          0.0087251762146892,
+          0.0087243601304401,
+          0.0087288235281076
+        ]
+      },
+      "exit_final_angles_rad": [
+        8.9956883670972e-05,
+        -8.1388405832605e-05,
+        3.5477214131774e-05,
+        3.7206351266583e-05
+      ],
+      "events": [
+        {
+          "t": 18.721,
+          "command": "halt",
+          "op": 17179869187,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 18.721,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            5,
+            null
+          ]
+        },
+        {
+          "t": 18.961,
+          "completed": "H",
+          "op": 17179869187,
+          "session": 17179869185
+        },
+        {
+          "t": 19.001,
+          "old": "halt",
+          "phase": "drive",
+          "status": "新模式已就绪",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.021,
+          "command": "halt",
+          "op": 17179869188,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.021,
+          "old": "drive",
+          "phase": "halt",
+          "status": "等待 halt 停稳确认",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.241,
+          "completed": "H",
+          "op": 17179869188,
+          "session": 17179869185
+        },
+        {
+          "t": 19.281,
+          "command": "set_steering",
+          "op": 17179869189,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.281,
+          "old": "halt",
+          "phase": "set_steering",
+          "status": "退出中，等待四轮回到标定零位",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.721,
+          "completed": "Z",
+          "op": 17179869189,
+          "session": 17179869185
+        },
+        {
+          "t": 19.761,
+          "command": "release",
+          "op": 17179869190,
+          "session": 17179869185,
+          "prior_session": 17179869185,
+          "issuer": "wing-gate-4-c6c668e16ff747f29f0ec73e62636a64"
+        },
+        {
+          "t": 19.761,
+          "old": "set_steering",
+          "phase": "release",
+          "status": "等待 release 停稳确认 四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "t": 19.981,
+          "completed": "R",
+          "op": 17179869190,
+          "session": 17179869185
+        },
+        {
+          "t": 20.021,
+          "old": "release",
+          "phase": "idle",
+          "status": "会话已结束。四轮回正已确认。",
+          "selection": [
+            4,
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "cpu_ray": {
+    "frames": 229,
+    "valid_frames": 229,
+    "min_valid_xyz": 10226
+  }
+}

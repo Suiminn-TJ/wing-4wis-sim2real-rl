@@ -1,0 +1,24 @@
+{
+  "packages": {
+    "stable-baselines3": "2.8.0",
+    "sb3-contrib": "2.8.0",
+    "torch": "2.7.1+cu118",
+    "gymnasium": "0.29.1",
+    "onnxruntime": "1.23.2",
+    "rliable": "1.2.0"
+  },
+  "imitation_removed": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch_cuda": "11.8",
+  "cuda_matmul": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "pip_check": "No broken requirements found."
+}

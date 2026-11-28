@@ -1,0 +1,98 @@
+{
+  "cold_in_registered_corridor": {
+    "label": "caution_entry",
+    "speed_mps": 0.08000000000000002,
+    "yaw_rad_s": 0.0768,
+    "map_outcome": false
+  },
+  "unknown_outside_corridor": {
+    "label": "unobserved_direction",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "partial_outside_corridor": {
+    "label": "caution_partial_observation",
+    "speed_mps": 0.08000000000000002,
+    "yaw_rad_s": 0.0768,
+    "map_outcome": false
+  },
+  "measured_post_veto": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "measured_drop_veto": {
+    "label": "below_surface",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "conflicting_authorization_still_vetoed": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": true
+  },
+  "obstacle_before_drop": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "archived_public_obstacle_[1, 1]": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false,
+    "original_scan": "evidence/tournament/p4/final-danger-d-a4",
+    "confirmed_post_voxels": 501,
+    "publicly_blocking_voxels": 510
+  },
+  "archived_public_obstacle_[1, 0]": {
+    "label": "obstacle",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false,
+    "original_scan": "evidence/tournament/p4/final-danger-d-a4",
+    "confirmed_post_voxels": 182,
+    "publicly_blocking_voxels": 182
+  },
+  "controlled_step_scan_evidence": {
+    "known_positive": true,
+    "mirror": true,
+    "isolated_blocker_rejected": true,
+    "missing_wheel_rejected": true,
+    "missing_hull_rejected": true,
+    "stale_rejected": true,
+    "empty_cloud_no_refresh": true,
+    "missing_imu_no_refresh": true,
+    "stepped_decks_denied": [
+      -0.3,
+      -0.12,
+      0.12
+    ],
+    "frame_jump_invalidated": true,
+    "expired_support_with_fresh_scan_denied": true,
+    "fresh_disconnected_surface_revokes_old_support": true
+  },
+  "stale_scan_veto": {
+    "label": "stale_cloud",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "unknown_pivot_3": {
+    "label": "unknown_support",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  },
+  "unknown_pivot_4": {
+    "label": "unknown_support",
+    "speed_mps": 0.0,
+    "yaw_rad_s": 0.0,
+    "map_outcome": false
+  }
+}

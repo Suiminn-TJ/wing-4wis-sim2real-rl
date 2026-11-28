@@ -9,6 +9,8 @@ import time
 import threading
 
 from .session import Session
+from .transport import transport_client
+from .units import H16Units
 
 SPAWN = (-42.49,-94.54,4.255,0.4)
 
@@ -53,6 +55,7 @@ class Run:
     def __init__(self, sim, out, warm_hold_s=0.):
         self.warm_hold_s=warm_hold_s
         self.sim = sim
+        self.units = H16Units.from_session(sim)
         self.trace = (out/"samples.jsonl").open("x", encoding="utf-8")
         self.group = "setup"
         self.stage = "setup"
@@ -121,8 +124,8 @@ class Run:
             raise RuntimeError("fast branch improperly queued HALT")
 
         self.stage = "translate"
-        self.until(lambda r: min(map(abs,r.rpm))>5, mode=5,
-                   forward=.04*math.cos(math.radians(angle_deg)),left=.04*math.sin(math.radians(angle_deg)))
+        self.until(lambda r: min(map(abs,r.rpm))>5, **self.units.encode(5,forward_mps=.1008*math.cos(math.radians(angle_deg)),
+                                        left_mps=.1008*math.sin(math.radians(angle_deg))))
         moving_initial = dict(t=s.row.t,rpm=s.row.rpm,angles=s.row.angles)
         self.stage = "switch_while_moving"
         self.advance(mode=4,pivot=(1,1))
@@ -175,13 +178,104 @@ class Run:
                     center_peak_sampled_joint_rate_radps=peak_sampled_rate,exit_initial_angles_rad=exit_angles,
                     moving_initial=moving_initial,exit_final_angles_rad=s.row.angles,events=events)
 
+    def recover_exit_latch(self, records):
+        """Run an independent upstream maintenance handset on the same faulted plant."""
+        s = self.sim
+        if not s.row.fault:
+            return
+        bus, gen = s.bus, s.generation
+        old_client, old_control = s.client, s.control
+        loss_op = s.row.operation
+        record = dict(group=self.group, generation=gen, loss_ticket=loss_op, started=s.row.t,
+                      initial_device_faults=s.row.wheel_fault_mask, passed=False)
+        records.append(record)
+        event_offset = len(s.events)
+        self.pacing = None
+        self.stage = "maintenance"
+        if (s.row.wheel_fault_mask or s.row.owner or bus.owner or bus.releasing or not s.row.stopped
+                or not old_control.exiting or old_control.phase != "idle" or old_client.session
+                or not any(e.get("completed") == "L" and e["op"] == loss_op for e in s.events)):
+            record["error"] = "unresolved physical, device, or ownership fault"
+            raise RuntimeError(record)
+
+        def advance(switches):
+            s.maintenance_tick(switches)
+            row = self.read()
+            if row.generation != gen or row.wheel_fault_mask or s.control.reset_manual:
+                raise RuntimeError(("maintenance inhibited", row.generation, row.wheel_fault_mask, s.control.status))
+            return row
+
+        try:
+            # A handset that has exited cannot enter maintenance. Replace only the
+            # input client; the service, world, operation ledger and fault stay live.
+            s.client = transport_client(s.module, bus, owner=bus.name+"-maintenance")
+            s.control = s.controller_type(s.client, *s.tuning)
+            # Two observed handset positions produce the upstream physical SW1 edge.
+            s.last_switch = None
+            self.advance(switch="control")
+            advance((0, 0))
+            stops = [e for e in s.events[event_offset:] if e.get("command") == "stop"]
+            if len(stops) != 1:
+                raise RuntimeError("maintenance SW1 STOP receipt missing")
+            stop_op = record["stop_ticket"] = stops[0]["op"]
+            deadline = s.row.t+3.
+            while (bus.results[stop_op][0] != 3 or s.control.phase != "idle"
+                   or s.control.reset_gesture != "armed"):
+                if s.row.t > deadline or not s.row.fault:
+                    raise RuntimeError(("maintenance STOP/arm", s.control.status))
+                advance((0, 0))
+            record["hold_start"] = s.row.t
+            while s.control.reset_gesture != "return":
+                if s.row.t-record["hold_start"] > 3.:
+                    raise RuntimeError(("maintenance hold", s.control.status))
+                advance((1, -1))
+            record["hold_end"] = s.row.t
+            deadline = s.row.t+4.
+            x_op = quiet = None
+            peak_rpm = 0.
+            while True:
+                row = advance((0, 0))
+                if s.bus.kind == "X" and x_op is None:
+                    x_op = record["reset_ticket"] = s.bus.op
+                if x_op and row.operation == x_op:
+                    max_rpm = max(map(abs, row.rpm))
+                    peak_rpm = max(peak_rpm, max_rpm)
+                    quiet = (row.t if quiet is None else quiet) if max_rpm <= .5 else None
+                    if bus.results[x_op][0]==3 and "reset_completed" not in record:
+                        if quiet is None or row.t-quiet < .2-1e-8 or row.fault or not row.stopped:
+                            raise RuntimeError("RESET completion without new 200 ms physical wheel feedback")
+                        record.update(reset_completed=row.t, quiet_since=quiet, quiet_s=row.t-quiet,
+                                      peak_reset_rpm=peak_rpm)
+                if ("reset_completed" in record and not row.owner and not bus.owner and not row.fault
+                        and not bus.releasing and not s.client.session and s.control.phase=="idle"):
+                    break
+                if row.t > deadline:
+                    raise RuntimeError(("maintenance reset/release", s.control.status, s.events[-5:]))
+            record["released"] = s.row.t
+            while s.row.t-record["released"] < 10.:
+                row = advance((0, 0))
+                if row.fault or not row.stopped or row.owner or bus.owner:
+                    raise RuntimeError("fault, motion, or ownership change during 10 s post-reset watch")
+            events = s.events[event_offset:]
+            commands = [e["command"] for e in events if "command" in e]
+            if commands != ["stop","claim","reset_fault","release"]:
+                raise RuntimeError(("unexpected maintenance command order", commands))
+            record.update(passed=True, watched_until=s.row.t)
+        except Exception as exc:
+            record["error"] = str(exc)
+            raise
+        finally:
+            record["events"] = s.events[event_offset:]
+            s.client, s.control = old_client, old_control
+            s.last_switch = ("stop", s.row.t)
+
     def check_pivot(self):
         s = self.sim
         self.group = "pivot"
         self.precondition(0)
         self.advance(mode=4,pivot=(1,1))
         self.stage = "pivot"
-        self.until(lambda r: min(abs(r.rpm[i]) for i in (1,2,3))>2,mode=4,pivot=(1,1),turn=1)
+        self.until(lambda r: min(abs(r.rpm[i]) for i in (1,2,3))>2,**self.units.encode(4,(1,1),yaw_radps=.30))
         a=s.row.t
         samples=[]
         targets=[]
@@ -195,7 +289,7 @@ class Run:
             samples.append(s.row.rpm)
             targets.append(s.row.drive_targets)
             anchors.append(pivot_xy(s.row))
-            self.advance(mode=4,pivot=(1,1),turn=1)
+            self.advance(**self.units.encode(4,(1,1),yaw_radps=.30))
         return dict(wheel_order=["FL","FR","RL","RR"],pivot_wheel="FL",rpm=samples,targets_rpm=targets,
                     commanded_pivot_peak_rpm=max(abs(v[0]) for v in targets),
                     max_pivot_xy_displacement_m=max(math.dist(anchors[0],pt) for pt in anchors),
@@ -224,7 +318,7 @@ class Run:
                 if time.monotonic()>until: raise TimeoutError(key)
                 rclpy.spin_once(node,timeout_sec=.005)
                 if allowed_running and s.pending:
-                    s.tick(mode=4,pivot=(1,1),turn=.2)
+                    s.tick(**self.units.encode(4,(1,1),yaw_radps=.06))
                 if not s.pending and select.select([s.socket],[],[],0)[0]:
                     self.read()
             fut.result()
@@ -273,14 +367,21 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("socket");ap.add_argument("output",type=Path)
     ap.add_argument("--clock-repeat",action="store_true")
+    ap.add_argument("--stress-only", type=float, choices=(15.,90.))
     args=ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     cloud=CloudObserver()
     with Session(args.socket) as sim:
         run=Run(sim,args.output,warm_hold_s=4. if args.clock_repeat else 0.)
-        results={}
+        results={"maintenance": [], "stress": []}
         try:
             run.read()
+            if args.stress_only is not None:
+                trial = run.measure(0., args.stress_only)
+                results["stress"].append(trial)
+                run.recover_exit_latch(results["maintenance"])
+                results["isolated_stress_only"] = args.stress_only
+                return
             matrix=results["clock_matrix"]=[]
             rows=[]
             # Predeclared fallbacks. Keep all outcomes and measure every configured rate.
@@ -289,13 +390,16 @@ def main():
                 for rate in (.5,1.,0.):
                     trial=run.measure(rate,angle_deg)
                     matrix.append(trial); row_group.append(trial)
+                    run.recover_exit_latch(results["maintenance"])
                     print(json.dumps({k:v for k,v in trial.items() if k!="events"},ensure_ascii=False),flush=True)
                 if all(r["completed"] and r["validated"] for r in row_group):
                     rows=row_group
                     break
             results["rates"]=rows
             # Independent high-angle trials on the corrected physical operation order.
-            results["stress"]=[run.measure(0.,angle) for angle in (15.,90.)]
+            for angle in (15.,90.):
+                results["stress"].append(run.measure(0., angle))
+                run.recover_exit_latch(results["maintenance"])
             results["pivot"]=run.check_pivot()
             results["interruptions"]=run.interruptions()
             spreads={key:max(r[key] for r in rows)-min(r[key] for r in rows)

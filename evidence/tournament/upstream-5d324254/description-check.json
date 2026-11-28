@@ -1,0 +1,8 @@
+{
+  "attempt1": "live publisher rejected the offline URDF hash before physics admission",
+  "initial_expected": "fb24c54a4587b0dca398be9759ede0dfda6c8b405b82222aab283e66bad11a4e",
+  "old_live_sha256": "590e0cab386e91a44a448575bcbf60f345306e0b34c0afae3cea0496a1d4e358",
+  "expected_new_sha256": "b417738058361ec555cbb66a407ef96b8e42bdc6f9be2df42ffb000cd13e434d",
+  "allowed_change": "single max_yaw_radps element 0.3 -> 3.141592653589793 in the previously archived actual publisher payload; identical installed source path and bytes elsewhere",
+  "sdf_sha256": "6720adf0fa77048128df65ba96d6417772d5011ec09e990f0ff98987384776b7"
+}

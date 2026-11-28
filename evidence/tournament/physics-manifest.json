@@ -1,0 +1,65 @@
+{
+  "profile": "rubber-4050",
+  "baseline_commit": "dd0eac23412fccf4a512883781f66938f69687c6",
+  "environment": {
+    "WING_TIRE_KP": "4050",
+    "WING_TIRE_KD": "550",
+    "WING_TIRE_SUSPENSION": "0",
+    "WING_SUSPENSION_K": "5600",
+    "WING_SUSPENSION_D": "90",
+    "WING_SUSPENSION_REF": "-0.0044"
+  },
+  "wheels": [
+    "fl",
+    "fr",
+    "rl",
+    "rr"
+  ],
+  "wheel_radius_m": 0.0535,
+  "wheel_contact_ode": {
+    "kp": 4050,
+    "kd": 550,
+    "max_vel": 0.1,
+    "min_depth": 0.0001
+  },
+  "wheel_friction": {
+    "mu": 1,
+    "mu2": 1
+  },
+  "suspension_joints": 0,
+  "model_mass_kg": 16.11,
+  "physics_step_s": 0.001,
+  "world_physics": "ode",
+  "compiled_sdf_sha256": "6720adf0fa77048128df65ba96d6417772d5011ec09e990f0ff98987384776b7",
+  "inputs": {
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5",
+    "src/wing_nav_chassis_sim/urdf/chassis.urdf.xacro": "6d4518b64d17f8eff6e12675e183962517e573e4864b1fee87902841927c8113",
+    "assets/scene/airplane_formation_control/worlds/c919_single.stl": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+    "evidence/gate-b/physics/frozen-profiles.json": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+    "evidence/gate-b/physics/rubber-4050/calibration.json": "c017eb6d7a45de4659ac548d4c311a80658f9d9236c138d3467a51887fe0c407",
+    "vendor/chassis_sdk/include/chassis_sdk/config.hpp": "e51e90e3be684972dfa60595bd44c55e5eb6f86334b5bf0714b6134a0f61ce28",
+    "vendor/chassis_sdk/include/chassis_sdk/kinematics.hpp": "a3683eb281f41f2795a3e3fe6e11a216d0d44c7c23c4a918356643a38d6e5ec6",
+    "vendor/chassis_sdk/include/chassis_sdk/stream.hpp": "892e89bb57eb8aa9cc567ad546b71cb77ef2c2c3e0f37f2340a0c339ab0b63e0",
+    "vendor/chassis_sdk/include/chassis_sdk/types.hpp": "a05f383f36e3590d1da4aa89384d0441e61695d905a94e4026b0c4c26b1e0be3",
+    "vendor/chassis_sdk/src/kinematics.cpp": "1edb801128ecf4a5df135deff3fe479f2e85e92da170adaf196ce6c557486bab",
+    "vendor/chassis_sdk/src/stream.cpp": "9e40b2df12285073178b21999e25d2d5927f79a058c3d06b5992785da0252c3b",
+    "vendor/h16/chassis_tools/__init__.py": "a27b76f017fdfd38563343b81613b05f6b93f7a31c29c5e099d1dccdb269fb85",
+    "vendor/h16/chassis_tools/client.py": "ce40bd6517f559640fd72c7771d7611c28acf523b608dc7bfa9d0da2a3d60b36",
+    "vendor/h16/chassis_tools/h16/__init__.py": "3c290cb3c5c8e1d6f66c382d80fd3dcfface614b21a197251cd77245c5db8aac",
+    "vendor/h16/chassis_tools/h16/control.py": "87734ed42a63dc5c8589b9771a3457a359b11f9eb5539e465d696291ab06fbcb",
+    "vendor/h16/chassis_tools/h16/input.py": "2b93ff903b50d5c8a127e5ec0d9837429b375c8b14587b8ae86b4395a1943762",
+    "vendor/h16/chassis_tools/stream.py": "675bc7e62cd9db585be1384e47c62135173d9d71708886353ade8c9a9ba8aab9",
+    "vendor/h16/msg/DriveFeedback.msg": "ff809ee74842b0eb9cd191f6b4af17b4b2571ccaadef6de2809b1910dc80fe84",
+    "vendor/h16/msg/State.msg": "16e0b0aeab81a42170085a5cd3e4b0f0d490708d2e5df422aaa4c8feef7c6a08",
+    "vendor/h16/msg/SteeringFeedback.msg": "9069324958c6501affaffc642c35c8b7bae581810e6f98220e79512d729b6a8e",
+    "vendor/h16/srv/Command.srv": "54afcca241102c1ae5b98136793f3660ec88befe87fbb0b20e216aa11e6f5051",
+    "vendor/h16/srv/GetOperation.srv": "5f0f366d50771d24e5558d9108964abcd20e1062b129cd5edfbdf22121e20c30"
+  },
+  "sdk_release": "5d3242541cac39ce410e35aa6b33d4d0bdba015d",
+  "urdf_sha256": "b417738058361ec555cbb66a407ef96b8e42bdc6f9be2df42ffb000cd13e434d",
+  "runtime_artifacts": {
+    "build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so": "a3bbb4d76ff63d3d3235baa0dccf133b846dcd658624048db4f2a20fd1a61c4e",
+    "build/gate-scene/libgate_scene_contacts.so": "a87e5bc3ced4f8c7c2fdab1ed516ce54b5e543881be9de4f8a12dab385813978",
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660"
+  }
+}

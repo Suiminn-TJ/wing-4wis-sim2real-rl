@@ -1,7 +1,7 @@
 # 日常驾驶调参入口。速度是车体中心上限；四轮组合运动还受 drive.max_motor_rpm 限制。
 operator:
   max_linear_mps: 2.52  # 车体平移，m/s
-  max_yaw_radps: 0.30  # 车体偏航，rad/s。正常舵轮转速见 stream.steering_rate_rpm，指令保险见 steering.max_output_rpm。
+  max_yaw_radps: 3.141592653589793  # H16 高档车体偏航上限，180°/s。正常舵轮转速见 stream.steering_rate_rpm，指令保险见 steering.max_output_rpm。
 # 加速和停车松杆减速见下方 stream.drive_acceleration_rpmps / drive_deceleration_rpmps。
 mode: measured
 auto_park: false

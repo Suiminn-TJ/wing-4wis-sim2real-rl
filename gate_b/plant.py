@@ -10,30 +10,34 @@ import sys
 import time
 import uuid
 
-from gate_a.run import world, dump
+from gate_a.run import dump
+from .tournament_profile import profiled_world as world
 from gate_a.mission import PreviousReleaseTimeout, reset_and_claim, tick_option
 from gate_a.policy import Navigation, turn2, wrap, limit
 from gate_a.ros_sensors import Sensors
 from gate_scene.geometry import WingSurface, entry, route, TAG, TAG_YAW
 from gate_scene.camera import TagCamera
 from gate_h16.session import Session
-from .actions import MODE, stop_event
+from gate_h16.units import H16Units, HIGH_GEAR
+from .actions import MODE, OMEGA_MAX, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
 from gate_scene.score import ClearanceTrace
 from .native_score import NativeScore
 from .native import allocate
 from .reward import route_terms
 from .safety import SteeringSafety
 from .scan import SectorMap
+from .motion_guard import guarded_command, in_entry_corridor
+from .onboard_pose import captured_pose, patrol_reference
 
 
-def primitives(a,p,pivot):
+def primitives(a,p,pivot,units,gear=HIGH_GEAR):
     """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     d=math.hypot(gx,gy)
     speed=min(.16 if phase==0 else .22,.85*d)
     yaw=limit(1.6*err,.30)
-    f=l=w=0.
+    f=l=w=bearing_stick_rad=0.
     mode=MODE[a] or p["mode"]
     if a==0:
         # Rotation shim, then pure pursuit with a bounded curvature/approach speed.
@@ -51,7 +55,7 @@ def primitives(a,p,pivot):
             bearing=wrap(bearing+math.pi)
             sign=-1.
         f=speed*sign
-        w=.30*bearing/(math.pi/2)
+        bearing_stick_rad=bearing
     elif a in (2,3,4):w=yaw
     elif a==5:
         w=yaw
@@ -61,12 +65,20 @@ def primitives(a,p,pivot):
             if abs(err)<=math.radians(1.5):w=0.
     if a==6:
         pivot=p["pivot"]
-    return dict(mode=mode,pivot=pivot,forward=f/2.52,left=l/2.52,turn=w/.30)
+    return units.encode(mode,pivot,forward_mps=f,left_mps=l,yaw_radps=w,
+                        bearing_rad=bearing_stick_rad,gear=gear)
+
+
+def requested_motion(command,units):
+    """Reference-point velocity after all frozen H16 mappings, including Mode 2."""
+    return units.reference(command)[:3]
+
 
 
 class Plant:
     def __init__(self,session,sensors,surface,angle):
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
+        self.units=H16Units.from_session(session)
         self.has_row=False
         self.world_id=uuid.uuid4().hex
 
@@ -108,11 +120,12 @@ class Plant:
                   tag=list(TAG),prior=[start[0]+prior.uniform(-.012,.012),start[1]+prior.uniform(-.012,.012),
                                       start[2]+prior.uniform(-math.radians(1),math.radians(1))])
         self.nav=Navigation(spec)
+        self.local_odom=Navigation(spec)
         self.camera=TagCamera(seed)
         self.map=SectorMap()
         self.safety=SteeringSafety()
         self.safety.update(self.row.t,self.row.angle_targets,self.row.angles)
-        self.leg=4 if local_exit else (3 if self.diag else 0)
+        self.leg=4 if local_exit or self.diag else 0
         self.last_mode=5
         self.switched=self.row.t
         self.settled_from=self.row.t
@@ -120,6 +133,8 @@ class Plant:
         self.p1_true=local_exit  # isolated P5 fixture supplies the completed prior-stage flag
         self.exiting=False
         self.modes=self.extra_stops=self.public_guard_holds=0
+        self.public_guard_reasons={}
+        self.caution_ticks={}
         self.last_selection=(5,(0,0))
         self.was_moving=False
         self.full_steps=self.physics_steps=0
@@ -152,12 +167,16 @@ class Plant:
         snapshot=dict(t=row.t,angles=row.angles,rpm=row.rpm,gyro=gyro,
                       tag_samples=self.camera.tick(row.t,row.pose,self.surface,self.angle))
         self.nav.estimate(snapshot)
-        pose=(self.nav.x,self.nav.y,self.nav.yaw)
+        self.local_odom.estimate({**snapshot,"tag_samples":[]})
+        self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
+        self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
         stamp,cloud=self.sensors.scan(row.t)
-        if cloud is not None:
-            pose_capture=min(self.nav.history,key=lambda h:abs(h[0]-stamp))[1:]
-            self.map.observe(stamp,cloud[1],pose_capture)
-        self.xy=pose
+        if cloud is not None and cloud[1] is not None and stamp>self.map.last:
+            capture=captured_pose(self.local_odom.history,stamp)
+            imu_stamp,imu=self.sensors.inertial(stamp)
+            if capture is not None and imu is not None and 0.<=stamp-imu_stamp<=.025:
+                _,pitch,roll=imu
+                self.map.observe(stamp,cloud[1],capture,attitude=(roll,pitch))
         self.clearances=self.surface.clearance(row.pose[0],row.pose[1],row.pose[5],self.angle,*row.pose[3:5])
         self.clearance=self.clearances["min_m"]
         self.min_clr=min(self.min_clr,self.clearance)
@@ -171,10 +190,7 @@ class Plant:
         goal=points[self.leg]
         near=body(goal)
         following=body(points[min(4,self.leg+1)])
-        self.patrol_heading=math.radians(self.angle)
-        if 0<self.leg<4:
-            previous=points[self.leg-1]
-            self.patrol_heading=math.atan2(goal[1]-previous[1],goal[0]-previous[0])
+        self.patrol_heading=patrol_reference(points,self.leg,(x,y),math.radians(self.angle))
         turn=0.
         if 0<self.leg<4:
             nxt=points[self.leg+1]
@@ -196,18 +212,20 @@ class Plant:
              twist=[vx,vy,imu[0] if imu else 0.],attitude=list(imu[1:]) if imu else [0.,0.],
              phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),age<=.22,age],
              lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
-             corner_rad=turn,sectors=self.map.distances(row.t,self.xy))
+             corner_rad=turn,sectors=self.map.distances(row.t,self.map_pose))
 
     def packet(self,outcome,at_p1,minimum):
         pub=self.public()
         remaining,h=route_terms(self.row.pose[:2],self.row.pose[5],self.points,self.leg,TAG_YAW,self.patrol_heading)
-        return dict(public=pub,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
+        options=pivot_options(pub,self.map,self.row.t,self.map_pose)
+        return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
                     score=dict(remaining_m=remaining,heading_error_rad=h,min_clearance_m=minimum,
                                p1_reached=at_p1,outcome=outcome),
                     metrics={**self.safety.summary(),"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
                              "native_scored_steps":self.native.steps,"native_four_wheel_steps":self.native.full,
                              "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
-                             "public_guard_holds":self.public_guard_holds,"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
+                             "public_caution_ticks":dict(self.caution_ticks),
+                             "public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
                              "fresh_imu_ticks":self.fresh_imu_ticks,"control_ticks":self.control_ticks,"p5_exit_in_progress":self.exiting,
                              "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
@@ -225,17 +243,29 @@ class Plant:
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public()
-            cmd=primitives(action,p,pivot)
+            cmd=primitives(action,p,pivot,self.units)
             public_hold=False
-            if action==5 and not self.exiting and self.dwell is None:
-                direction=round(math.atan2(cmd["left"],cmd["forward"])/(math.pi/4))%8
-                translating=math.hypot(cmd["forward"],cmd["left"])>1e-9
-                unknown=(translating and p["sectors"][direction]<=0) or (
-                    abs(cmd["turn"])>1e-9 and min(p["sectors"])<=0)
-                if self.map.obstacle_margin<=0 or unknown:
-                    public_hold=True
-                    self.public_guard_holds+=1
-                    cmd=dict(mode=5,pivot=(0,0),forward=0.,left=0.,turn=0.)
+            if action!=6 and not self.exiting and self.dwell is None:
+                vx,vy,wz=requested_motion(cmd,self.units)
+                if abs(vx)+abs(vy)+abs(wz)>1e-9:
+                    # Test measured obstacles and dropouts in the proposed body-and-wheel sweep.
+                    # The 0.30 s stopping horizon includes the measured moving-mode transition.
+                    horizon=.30
+                    angle=wz*horizon
+                    if action in (3,4):
+                        err=turn_error(p)
+                        remaining=max(0.,ROTATION_LIMIT_S-active_s)
+                        angle=math.copysign(min(abs(err),OMEGA_MAX*remaining),err)
+                    check=self.map.sweep(self.row.t,self.map_pose,cmd["pivot"],angle,
+                                         dx=vx*horizon,dy=vy*horizon)
+                    ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
+                    cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
+                    if guard.startswith("caution_"):
+                        self.caution_ticks[guard]=1+self.caution_ticks.get(guard,0)
+                    elif guard!="clear":
+                        public_hold=True
+                        self.public_guard_holds+=1
+                        self.public_guard_reasons[guard]=1+self.public_guard_reasons.get(guard,0)
             # Deterministic standstill and finite dwell once the public endpoint is inside tolerance.
             if self.dwell is not None or self.exiting:
                 cmd=dict(mode=p["mode"],pivot=p["pivot"],forward=0.,left=0.,turn=0.)
@@ -308,10 +338,8 @@ class Plant:
                 self.leg+=1
             if self.exiting:continue
             corner=(0<old_leg<4 and prior["corner_m"]>.25>=p["corner_m"] and abs(p["corner_rad"])>.25)
-            active_sector=round(math.atan2(cmd["left"],cmd["forward"])/(math.pi/4))%8
-            lost_support=prior["sectors"][active_sector]>0 and p["sectors"][active_sector]<=0
             event=stop_event(action,active_s,error_rad=yawerr,waypoint=self.leg!=old_leg,corner=corner,
-                          alert=public_hold or self.map.obstacle_margin<.05 or lost_support,p1_qualified=accepted,settled_duration_s=0. if self.settled_from is None
+                          alert=public_hold,p1_qualified=accepted,settled_duration_s=0. if self.settled_from is None
                           else row.t-max(self.settled_from,begin),executing=selected)
             if event:
                 break

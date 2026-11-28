@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from gate_a.run import world
+from gate_b.tournament_profile import profiled_world as world
 from .deployment import JailedActor
 
 
@@ -49,7 +49,8 @@ def main():
                 actor_ready["net"]==neg["network_namespace"]!=pos["network_namespace"] and
                 actor_ready["ipc"]==neg["ipc_namespace"]!=pos["ipc_namespace"] and
                 all("error" in v for v in invalid.values()) and "error" in empty and one=={"action":1} and two=={"action":6})
-            report=dict(passed=bool(ok),domain=args.domain,simulation=runtime,model_sha256=hashlib.sha256(graph.read_bytes()).hexdigest(),
+            report=dict(passed=bool(ok),domain=args.domain,simulation=runtime,physics_attestation=json.loads((record/"physics-attestation.json").read_text()),
+                        model_sha256=hashlib.sha256(graph.read_bytes()).hexdigest(),
                         private_positive=pos,policy_negative=neg,resident_actor=actor_ready,
                         rejected_extra_inputs=invalid,rejected_empty_mask=empty,single_legal_actions=[one,two])
     args.out.parent.mkdir(parents=True,exist_ok=True)

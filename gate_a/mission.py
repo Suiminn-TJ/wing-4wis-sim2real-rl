@@ -7,6 +7,7 @@ import random
 from pathlib import Path
 import time
 
+from gate_h16.units import H16Units, HIGH_GEAR
 from gate_scene.camera import TagCamera
 from gate_scene.geometry import TAG, TAG_YAW, route, entry
 from .policy import wrap
@@ -122,10 +123,11 @@ def reset_and_claim(sim,surface,start,angles,mode,sensors,rolling=False,claim_lo
     row=wait_after_reset(sim,row,sensors,mode)
     row=claim_after_reset(sim,row,sensors,mode,claim_log)
     if rolling:
+        preroll=H16Units.from_session(sim).encode(mode,forward_mps=.06)
         for _ in range(240):
             if ((row.pose[0]-start[0])*math.cos(yaw)+(row.pose[1]-start[1])*math.sin(yaw))>=-.0005:
                 break
-            sim.tick(mode=mode,forward=.06/2.52)
+            sim.tick(**preroll)
             row=sim.read()
         else: raise RuntimeError("preroll failed to cross the frozen decision plane")
     return row
@@ -149,12 +151,13 @@ def tick_option(sim, action):
     pivot=tuple(action["pivot"])
     selected=(mode,pivot if mode==4 else None)
     moving=sim.control.phase=="drive" and sim.control.selection==selected
-    sim.tick(mode=mode,pivot=pivot,forward=action["forward"] if moving else 0.,
+    sim.tick(mode=mode,pivot=pivot,gear=action.get("gear",HIGH_GEAR),forward=action["forward"] if moving else 0.,
              left=action["left"] if moving else 0.,turn=action["turn"] if moving else 0.)
 
 
 def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg):
     wall_begin=time.monotonic()
+    units=H16Units.from_session(sim)
     start,spec=spec_for(design,kind,method,deg)
     angles=list(map(math.radians,design["steer_deg"][condition]))
     # Both candidates share the same pre-existing selection and idle stream.
@@ -256,7 +259,9 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
                 break
             if time.monotonic()>deadline: raise TimeoutError("wall watchdog during trajectory")
             if row.t-t0>=limit_s: break
-            tick_option(sim,action)
+            stick=units.encode(action["mode"],action["pivot"],forward_mps=action["forward_mps"],
+                              left_mps=action["left_mps"],yaw_radps=action["yaw_radps"])
+            tick_option(sim,stick)
             row=sim.read()
     if previous_stage is not None and phase_start<row.t:
         windows.append(dict(label=previous_stage,start_t=phase_start,end_t=row.t))

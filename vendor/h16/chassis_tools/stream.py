@@ -9,6 +9,7 @@ class VelocityStream:
         self.client = client
         self.change_period = change_period
         self.last_target = None
+        self.next_change_at = None
         self.pending = None
         self.query = None
         self.latest = 0
@@ -59,11 +60,14 @@ class VelocityStream:
             self.queried = now
         # 连续拨杆时按输入端节拍发送最新目标，保持同一目标时只需定期续发。
         target = tuple(velocity), tuple(reference)
-        interval = self.change_period if target != self.last_target else 0.1
-        if self.pending is None and now - self.sent >= min(interval, self.client.lease / 4):
+        changed = target != self.last_target
+        interval = self.change_period if changed else 0.1
+        send_at = self.sent + min(interval, self.client.lease / 4)
+        self.next_change_at = send_at if changed and now < send_at else None
+        if self.pending is None and now >= send_at:
             vx_mps, vy_mps, yaw_rate_radps = velocity
             self.pending = self.client.send("set_velocity", vx_mps=vx_mps,
                                             vy_mps=vy_mps, yaw_rate_radps=yaw_rate_radps,
                                             reference_x_m=reference[0], reference_y_m=reference[1])
-            self.sent = now
+            self.sent = time.monotonic()
             self.last_target = target

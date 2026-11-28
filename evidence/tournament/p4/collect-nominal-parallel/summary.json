@@ -1,0 +1,143 @@
+{
+  "design": {
+    "seed": 202,
+    "fixture": "nominal",
+    "layout": "parallel",
+    "action": "collect",
+    "start": [
+      -38.32822989632705,
+      -91.73236801293956,
+      -0.5854666214626858
+    ],
+    "target": [
+      -37.21793032464094,
+      -92.46850746123495,
+      -0.5854666214626858
+    ],
+    "outgoing_rad": -2.5041350262486626,
+    "domain": 111,
+    "source": "direct physical ingress with wheel/IMU-only continuous odometry; native CAD independently scored",
+    "cloud_format": "ordered NPY arrays; original received XYZ cropped to +/-4m XY and +/-1m Z"
+  },
+  "initial": {
+    "sim_t": 5.341,
+    "angles": [
+      1.5707983264795,
+      1.5707957228126,
+      1.5707996480479,
+      1.5707972657492
+    ],
+    "stopped": true,
+    "ready": {
+      "generation": 3,
+      "reset_stamp": 5.001,
+      "ready_stamp": 5.261,
+      "cloud_stamp": 5.237,
+      "finite_xyz": 9698,
+      "imu_stamp": 5.257,
+      "joint_stamp": 5.241,
+      "joint_names": [
+        "fl_steer_joint",
+        "fl_wheel_joint",
+        "fr_steer_joint",
+        "fr_wheel_joint",
+        "rl_steer_joint",
+        "rl_wheel_joint",
+        "rr_steer_joint",
+        "rr_wheel_joint"
+      ],
+      "joint_count": 8
+    },
+    "world_pose": [
+      -38.328225433247,
+      -91.732381234076,
+      4.2086847293104,
+      -0.040249560460758,
+      -0.072747958445532,
+      -0.58528824972443
+    ]
+  },
+  "arrival": {
+    "t": 14.281,
+    "angles": [
+      0.0018316740950217,
+      0.0018277711878625,
+      -0.0014529606077192,
+      -0.0014513043238322
+    ],
+    "rpm": [
+      0.0023577022734078,
+      0.0011124852266449,
+      0.0010104536337385,
+      0.0012647594564402
+    ],
+    "stopped": true,
+    "public_pose": [
+      -37.22949945829647,
+      -92.4608390316568,
+      -0.585526691161954
+    ],
+    "scorer_pose": [
+      -37.230350342613,
+      -92.459731738166,
+      4.2645700104602,
+      0.0052420733894289,
+      -0.0085610280234039,
+      -0.58540898656273
+    ],
+    "public_turn_rad": -1.9186083350867085,
+    "generation": 3,
+    "clouds": 91,
+    "aligned": 90,
+    "xy_error_m": 0.015207569227501331,
+    "yaw_error_deg": 0.0033022365201263713,
+    "scorer_clearance": {
+      "edge_m": 1.5533023194748952,
+      "obstacle_m": 0.06448463794579021,
+      "min_m": 0.06448463794579021
+    },
+    "fixture_in_tolerance": true
+  },
+  "status": "collected",
+  "clouds": 91,
+  "aligned": 90,
+  "native_steps": 8939,
+  "four_wheel_steps": 8603,
+  "native_clearance": {
+    "post_min_m": 0.06448423604971162,
+    "post_min_location": {
+      "sim_t": 14.064,
+      "x": -37.23034731,
+      "y": -92.45973173
+    },
+    "edge_min_bracket_m": [
+      1.2599169939183583,
+      1.2613876881539188
+    ],
+    "edge_sample_min_location": {
+      "sim_t": 5.36,
+      "x": -38.32822534,
+      "y": -91.73223478
+    },
+    "edge_samples": 448,
+    "max_interpolated_pose_bound_m": 0.0062911518280602905
+  },
+  "safety": {
+    "control_intervals": 447,
+    "measured_s": 8.94,
+    "tracking_excess_s": 0.0,
+    "tracking_excess_s_wheel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 6.000000000002311,
+    "max_reference_jump_deg": 6.000000000002311,
+    "max_actual_jump_deg": 5.993327422895325,
+    "raw_comparable_intervals": 0,
+    "max_raw_request_jump_deg": null
+  },
+  "physical_contact": false,
+  "wall_s": 15.761169119999977
+}

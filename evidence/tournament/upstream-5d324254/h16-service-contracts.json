@@ -1,0 +1,53 @@
+{
+  "scope": "actual generated ROS IDL and frozen H16, virtual clock and explicit measured-data fixture",
+  "stop": {
+    "cross_owner_stop_accepted": true,
+    "no_owner_stop_accepted": true,
+    "old_session_velocity_denied": true,
+    "halt_retains_owner": true,
+    "prestop_or_republished_samples_rejected": true,
+    "new_quiet_window_s": 0.2,
+    "stop_edge_count": 1,
+    "terminal_progress": 3
+  },
+  "late_claim": {
+    "late_grant_not_adopted": true,
+    "replacement_owner_preserved": true,
+    "strict_ttl_boundary": true,
+    "unreturned_receipt_removed": true
+  },
+  "epoch": {
+    "lease_expiration_is_control_lost": true,
+    "retired_endpoint_inert": true,
+    "past_call_invalidated": true,
+    "rewind_rejects_old_unowned_stop": true,
+    "previous_epoch_operation_unknown": true,
+    "previous_epoch_feedback_rejected": true
+  },
+  "maintenance": {
+    "valid_gesture_sent_one_reset": true,
+    "physical_reset_sample_restarted_stop_window": true,
+    "post_reset_released": true,
+    "refault_within_10s_requires_manual": true,
+    "device_alarm_inhibits_recovery": true,
+    "device_fault_separate_from_global_latch": true
+  },
+  "session": {
+    "real_seqpacket": true,
+    "automatic_stop_edge": true,
+    "held_switch_single_ticket": true,
+    "native_36_field_device_mask": true,
+    "maintenance_input_only_via_separate_method": true,
+    "old_generation_feedback_rejected": true
+  },
+  "frozen_sha256": {
+    "chassis_tools/client.py": "ce40bd6517f559640fd72c7771d7611c28acf523b608dc7bfa9d0da2a3d60b36",
+    "chassis_tools/stream.py": "675bc7e62cd9db585be1384e47c62135173d9d71708886353ade8c9a9ba8aab9",
+    "chassis_tools/h16/control.py": "87734ed42a63dc5c8589b9771a3457a359b11f9eb5539e465d696291ab06fbcb",
+    "chassis_tools/h16/input.py": "2b93ff903b50d5c8a127e5ec0d9837429b375c8b14587b8ae86b4395a1943762",
+    "msg/State.msg": "16e0b0aeab81a42170085a5cd3e4b0f0d490708d2e5df422aaa4c8feef7c6a08",
+    "srv/Command.srv": "54afcca241102c1ae5b98136793f3660ec88befe87fbb0b20e216aa11e6f5051",
+    "srv/GetOperation.srv": "5f0f366d50771d24e5558d9108964abcd20e1062b129cd5edfbdf22121e20c30"
+  },
+  "command_request_type": "chassis_ros.srv._command.Command_Request"
+}

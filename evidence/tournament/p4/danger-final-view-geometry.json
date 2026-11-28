@@ -1,0 +1,115 @@
+[
+  {
+    "source": "fullrays-danger-p-a4-05",
+    "public_inputs": [
+      "design.outgoing_rad",
+      "onboard.pose/t",
+      "cloud-index",
+      "clouds.npy"
+    ],
+    "scan_code_sha256": "572402b289d349ced22d21fb37672bd91fb1362f839a0fc348b9ba9a147a0cf4",
+    "scans": 97,
+    "fresh_scans": 80,
+    "t": 13.481,
+    "angle": 0.9,
+    "pivot": [
+      1,
+      -1
+    ],
+    "guard": {
+      "authorized": true,
+      "observable": true,
+      "reason": "observed_sweep",
+      "covered_fraction": 1.0,
+      "support_known": 130,
+      "support_required": 130,
+      "hull_known": 171,
+      "hull_required": 171,
+      "unknown_support": 0,
+      "unknown_hull": 0,
+      "obstacle_cells": 0,
+      "drop_cells": 0,
+      "min_obstacle_m": 0.019440645928375622,
+      "margin_m": 0.019440645928375622,
+      "uncertainty_m": 0.024,
+      "cloud_age_s": 0.0649999999999995,
+      "sampling_inflation_m": 0.0098281483505287,
+      "sample_poses": 26,
+      "wheel_support": {
+        "FL": {
+          "required": 37,
+          "known": 37,
+          "below": 0
+        },
+        "FR": {
+          "required": 0,
+          "known": 0,
+          "below": 0
+        },
+        "RL": {
+          "required": 58,
+          "known": 58,
+          "below": 0
+        },
+        "RR": {
+          "required": 47,
+          "known": 47,
+          "below": 0
+        }
+      },
+      "blocked_4mm_xy": []
+    },
+    "no_refresh_sensitivity_columns": [
+      "delay_s",
+      "unknown_support",
+      "unknown_hull"
+    ],
+    "fixed_pose_no_new_evidence": [
+      [
+        0.2,
+        0,
+        0
+      ],
+      [
+        0.5,
+        2,
+        0
+      ],
+      [
+        1.0,
+        6,
+        0
+      ],
+      [
+        1.5,
+        19,
+        0
+      ],
+      [
+        2.0,
+        33,
+        0
+      ],
+      [
+        3.0,
+        58,
+        0
+      ]
+    ],
+    "candidate_view_geometry": {
+      "endangered_cells": 58,
+      "forward_left_centroid": [
+        -0.061328121834260486,
+        0.06693196201455368
+      ],
+      "candidate_scan_position_body_deg": -70,
+      "distance": {
+        "min": 0.8563677130332138,
+        "median": 0.9979627088893418,
+        "above_0.95m": 43
+      }
+    },
+    "missing_support_causes": {},
+    "missing_cells": []
+  }
+]

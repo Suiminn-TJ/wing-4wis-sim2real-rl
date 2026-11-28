@@ -98,6 +98,20 @@ def execute_line(client, line, prepared_id=0):
     return client.execute(parse_command(line, prepared_id))
 
 
+def feedback_age_limit(snapshot, since=0.0):
+    """按接收和发布时间取较保守的轮样本年龄上限。"""
+    state, received = snapshot
+    if state is None:
+        return -1.0
+    now = time.monotonic()
+    elapsed = now - received
+    stamp = state.published_at.sec + state.published_at.nanosec / 1e9
+    published_age = time.time() - stamp
+    if elapsed < 0 or published_age < -0.1 or received < since:
+        return -1.0
+    return min(0.5, now - since) - max(elapsed, published_age)
+
+
 def make_client(args, node_prefix="chassis_client"):
     from rclpy.node import Node
     from chassis_ros.srv import Command, GetOperation
@@ -154,28 +168,32 @@ def make_client(args, node_prefix="chassis_client"):
             self.release_request = None
             self.lease = 1.0
             self.state = None
-            self.received = 0.0
+            self.received = self.fault_changed_at = 0.0
+            self.claim_expires_ns = 0
             self.subscription = self.create_subscription(State, "/chassis/state", self.feedback, 10)
 
         def feedback(self, state):
             with self.lock:
-                self.state, self.received = state, time.monotonic()
+                now = time.monotonic()
+                if state.fault and (self.state is None or not self.state.fault or
+                                    self.state.fault_message != state.fault_message or
+                                    any(w.fault for w in state.drive_channels) or
+                                    any(w.fault for w in state.steering_by_id)):
+                    self.fault_changed_at = now
+                self.state, self.received = state, now
 
         def snapshot(self):
             with self.lock:
                 return self.state, self.received
 
-        def fresh_state(self):
-            state, received = self.snapshot()
-            if state is None or time.monotonic() - received > 0.5:
-                raise TimeoutError("SDK state publication is stale")
-            stamp = state.published_at.sec + state.published_at.nanosec / 1e9
-            if not -0.1 <= time.time() - stamp <= 0.5:
-                raise TimeoutError("SDK state timestamp is stale or clocks differ")
-            return state
+        def fresh_state(self, snapshot=None):
+            snapshot = self.snapshot() if snapshot is None else snapshot
+            if feedback_age_limit(snapshot) < 0:
+                raise TimeoutError("SDK state publication is stale or clocks differ")
+            return snapshot[0]
 
-        def checked_state(self, allow_fault=False):
-            state = self.fresh_state()
+        def checked_state(self, allow_fault=False, *, snapshot=None):
+            state = self.fresh_state(snapshot)
             if state.owner != self.owner or state.session_id != self.session:
                 raise RuntimeError("Control ownership lost")
             if state.fault and not allow_fault:
@@ -188,7 +206,7 @@ def make_client(args, node_prefix="chassis_client"):
                 state, received = self.snapshot()
                 if state and received >= self.claimed_at and state.owner == self.owner and state.session_id == self.session:
                     try:
-                        return self.checked_state(allow_fault=True)
+                        return self.checked_state(allow_fault=True, snapshot=(state, received))
                     except TimeoutError:
                         pass
                 time.sleep(0.02)
@@ -201,7 +219,7 @@ def make_client(args, node_prefix="chassis_client"):
             return self.query.call_async(request)
 
         # 填写 ROS 请求。参数名与 srv 一致；未知参数名会被 Python 拒绝。
-        def send(self, command, *, operation_id=0,
+        def send(self, command, *, operation_id=0, revoke_session=None,
                  vx_mps=0.0, vy_mps=0.0, yaw_rate_radps=0.0,
                  reference_x_m=0.0, reference_y_m=0.0,
                  steering_angles_rad=(0.0, 0.0, 0.0, 0.0),
@@ -209,15 +227,19 @@ def make_client(args, node_prefix="chassis_client"):
                  motor_id=0, motor_rpm=0.0, absolute_deg=0.0, delta_deg=0.0,
                  path_clear=False, forward_aligned=False,
                  controllers=(), channels=(), drive_rpms=(), wheels_lifted=False):
+            if revoke_session is not None and (command != "release" or not revoke_session):
+                raise ValueError("迟到授权只能按原会话交权")
             with self.lock:
                 self.sequence += 1
                 request = Command.Request()
                 request.owner = self.owner
-                request.session_id = self.session
+                request.session_id = self.session if revoke_session is None else revoke_session
                 request.request_id = self.sequence
                 stamp = time.time_ns()
                 request.issued_at.sec, request.issued_at.nanosec = divmod(stamp, 10**9)
                 request.ttl_ms = 1000
+                if command in ("claim", "claim_boot"):
+                    self.claim_expires_ns = stamp + request.ttl_ms * 1_000_000
                 request.command = commands[command]
                 request.operation_id = operation_id
                 request.vx_mps = vx_mps
@@ -239,7 +261,7 @@ def make_client(args, node_prefix="chassis_client"):
                 request.drive_rpms = list(drive_rpms)
                 request.wheels_lifted = wheels_lifted
                 future = self.control.call_async(request)
-                if command in ("stop", "release", "control_lost"):
+                if revoke_session is None and command in ("stop", "release", "control_lost"):
                     self.release_request = command, future
                 return future
 
@@ -371,16 +393,12 @@ def make_client(args, node_prefix="chassis_client"):
                 self.lose("Operation deadline exceeded")
             raise TimeoutError("Operation did not complete; inspect actual stopped feedback")
 
-        def stopped_feedback(self, since):
-            state, received = self.snapshot()
-            if state is None or received < since:
-                return False
-            elapsed = time.monotonic() - received
-            stamp = state.published_at.sec + state.published_at.nanosec / 1e9
-            if not 0 <= elapsed <= 0.5 or not -0.1 <= time.time() - stamp <= 0.5:
-                return False
-            return state.stopped and bool(state.drive_channels) and all(
-                wheel.valid and 0 <= wheel.age_s and wheel.age_s + elapsed <= 0.5 and
+        def stopped_feedback(self, since, snapshot=None):
+            snapshot = self.snapshot() if snapshot is None else snapshot
+            state = snapshot[0]
+            max_age = feedback_age_limit(snapshot, since)
+            return state is not None and state.stopped and bool(state.drive_channels) and all(
+                wheel.valid and 0 <= wheel.age_s <= max_age and
                 math.isfinite(wheel.motor_rpm) and abs(wheel.motor_rpm) <= 0.5
                 for wheel in state.drive_channels)
 

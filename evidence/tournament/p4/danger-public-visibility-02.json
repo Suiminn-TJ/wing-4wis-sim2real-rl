@@ -1,0 +1,1120 @@
+[
+  {
+    "source": "sweep-danger-p-a4-02",
+    "public_inputs": [
+      "design.outgoing_rad",
+      "onboard.pose/t",
+      "cloud-index",
+      "clouds.npy"
+    ],
+    "scan_code_sha256": "35b2dd5b28dbe46f697b914cbffa24373e99a0b19d7cef0a3b5cb070194f34be",
+    "scans": 112,
+    "fresh_scans": 80,
+    "t": 14.781,
+    "angle": 0.9,
+    "pivot": [
+      1,
+      -1
+    ],
+    "guard": {
+      "authorized": false,
+      "observable": false,
+      "reason": "unknown_support",
+      "covered_fraction": 0.9335548172757475,
+      "support_known": 110,
+      "support_required": 130,
+      "hull_known": 171,
+      "hull_required": 171,
+      "unknown_support": 20,
+      "unknown_hull": 0,
+      "obstacle_cells": 0,
+      "drop_cells": 0,
+      "min_obstacle_m": 0.018633891153866555,
+      "margin_m": -1.0,
+      "uncertainty_m": 0.024,
+      "cloud_age_s": 0.0470000000000006,
+      "sampling_inflation_m": 0.0098281483505287,
+      "sample_poses": 26,
+      "wheel_support": {
+        "FL": {
+          "required": 37,
+          "known": 17,
+          "below": 0
+        },
+        "FR": {
+          "required": 0,
+          "known": 0,
+          "below": 0
+        },
+        "RL": {
+          "required": 58,
+          "known": 58,
+          "below": 0
+        },
+        "RR": {
+          "required": 47,
+          "known": 47,
+          "below": 0
+        }
+      }
+    },
+    "missing_support_causes": {
+      "past_support_only": 20
+    },
+    "missing_cells": [
+      {
+        "odom_xy": [
+          -37.18,
+          -92.74
+        ],
+        "body_xy": [
+          -0.025845991561566452,
+          0.12870350264204802
+        ],
+        "grid_age_s": 8.75,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.031210764977163123,
+        "nearest_fresh_support_m": 0.031210764977163123,
+        "nearest_all_support_m": 0.010229844885497469,
+        "nominal_tangent_visibility_fresh": {
+          "return_over_12cm_farther": 6,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.18,
+          -92.7
+        ],
+        "body_xy": [
+          0.007486619993912175,
+          0.15081542266024037
+        ],
+        "grid_age_s": 9.146,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.07033408189828033,
+        "nearest_fresh_support_m": 0.07033408189828033,
+        "nearest_all_support_m": 0.012650994251047919,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 1,
+          "return_over_12cm_farther": 4,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.18,
+          -92.66
+        ],
+        "body_xy": [
+          0.04081923154940266,
+          0.17292734267844057
+        ],
+        "grid_age_s": 9.25,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 2,
+        "support_hits_in_cell_all_scans": 2,
+        "nearest_fresh_return_m": 0.11008930148970036,
+        "nearest_fresh_support_m": 0.11008930148970036,
+        "nearest_all_support_m": 0.008665752696608537,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 2,
+          "return_over_12cm_farther": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 72
+        }
+      },
+      {
+        "odom_xy": [
+          -37.18,
+          -92.62
+        ],
+        "body_xy": [
+          0.07415184310488128,
+          0.19503926269663294
+        ],
+        "grid_age_s": 8.549,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.14716074357128103,
+        "nearest_fresh_support_m": 0.14716074357128103,
+        "nearest_all_support_m": 0.007356293655346485,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 74
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.74
+        ],
+        "body_xy": [
+          -0.0037340715433701807,
+          0.09537089108656346
+        ],
+        "grid_age_s": 8.652000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 9,
+        "support_hits_in_cell_all_scans": 9,
+        "nearest_fresh_return_m": 0.027027951930363687,
+        "nearest_fresh_support_m": 0.027027951930363687,
+        "nearest_all_support_m": 0.006019630278295549,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 1,
+          "return_over_12cm_farther": 5,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 69
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.7
+        ],
+        "body_xy": [
+          0.029598540012108446,
+          0.11748281110475581
+        ],
+        "grid_age_s": 8.652000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 8,
+        "support_hits_in_cell_all_scans": 8,
+        "nearest_fresh_return_m": 0.0577409089348629,
+        "nearest_fresh_support_m": 0.0577409089348629,
+        "nearest_all_support_m": 0.008877407124221805,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 2,
+          "return_over_12cm_farther": 3,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.66
+        ],
+        "body_xy": [
+          0.06293115156759893,
+          0.139594731122956
+        ],
+        "grid_age_s": 9.048,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.09290140513929897,
+        "nearest_fresh_support_m": 0.09290140513929897,
+        "nearest_all_support_m": 0.004863570887989844,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "return_over_12cm_farther": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.62
+        ],
+        "body_xy": [
+          0.09626376312307755,
+          0.16170665114114838
+        ],
+        "grid_age_s": 8.45,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.1273077980764936,
+        "nearest_fresh_support_m": 0.1273077980764936,
+        "nearest_all_support_m": 0.00829294332726401,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 72
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.58
+        ],
+        "body_xy": [
+          0.12959637467856802,
+          0.18381857115934858
+        ],
+        "grid_age_s": 8.348,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.12857464244322087,
+        "nearest_fresh_support_m": 0.12857464244322087,
+        "nearest_all_support_m": 0.00953620315619063,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 73
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.54
+        ],
+        "body_xy": [
+          0.16292898623404667,
+          0.20593049117754095
+        ],
+        "grid_age_s": 8.251000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.11159103570045581,
+        "nearest_fresh_support_m": 0.11159103570045581,
+        "nearest_all_support_m": 0.01052094830823048,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 74
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.7
+        ],
+        "body_xy": [
+          0.05171046003030473,
+          0.08415019954927126
+        ],
+        "grid_age_s": 8.652000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 7,
+        "support_hits_in_cell_all_scans": 7,
+        "nearest_fresh_return_m": 0.04405647909848756,
+        "nearest_fresh_support_m": 0.04405647909848756,
+        "nearest_all_support_m": 0.008123179230220854,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "return_over_12cm_farther": 3,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 68
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.66
+        ],
+        "body_xy": [
+          0.08504307158579522,
+          0.10626211956747147
+        ],
+        "grid_age_s": 8.652000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 9,
+        "support_hits_in_cell_all_scans": 9,
+        "nearest_fresh_return_m": 0.07197715210402539,
+        "nearest_fresh_support_m": 0.07197715210402539,
+        "nearest_all_support_m": 0.0054487825430519525,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "return_over_12cm_farther": 1,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 69
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.62
+        ],
+        "body_xy": [
+          0.11837568314127384,
+          0.12837403958566382
+        ],
+        "grid_age_s": 8.348,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 11,
+        "support_hits_in_cell_all_scans": 11,
+        "nearest_fresh_return_m": 0.09782380085424434,
+        "nearest_fresh_support_m": 0.09782380085424434,
+        "nearest_all_support_m": 0.0011214287148554533,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.58
+        ],
+        "body_xy": [
+          0.1517082946967643,
+          0.15048595960386404
+        ],
+        "grid_age_s": 8.348,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 7,
+        "support_hits_in_cell_all_scans": 7,
+        "nearest_fresh_return_m": 0.09775080290276023,
+        "nearest_fresh_support_m": 0.09775080290276023,
+        "nearest_all_support_m": 0.006947088740951806,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 5,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.7
+        ],
+        "body_xy": [
+          0.073822380048501,
+          0.05081758799378671
+        ],
+        "grid_age_s": 8.45,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 10,
+        "support_hits_in_cell_all_scans": 10,
+        "nearest_fresh_return_m": 0.023540293093448933,
+        "nearest_fresh_support_m": 0.023540293093448933,
+        "nearest_all_support_m": 0.0049901580097692615,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "return_over_12cm_farther": 4,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 67
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.66
+        ],
+        "body_xy": [
+          0.10715499160399149,
+          0.07292950801198692
+        ],
+        "grid_age_s": 8.549,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 6,
+        "support_hits_in_cell_all_scans": 6,
+        "nearest_fresh_return_m": 0.04174842497018849,
+        "nearest_fresh_support_m": 0.04174842497018849,
+        "nearest_all_support_m": 0.010511500627716754,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 5,
+          "return_over_12cm_farther": 2,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 68
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.62
+        ],
+        "body_xy": [
+          0.14048760315947012,
+          0.09504142803017927
+        ],
+        "grid_age_s": 8.251000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 9,
+        "support_hits_in_cell_all_scans": 9,
+        "nearest_fresh_return_m": 0.07830527808555633,
+        "nearest_fresh_support_m": 0.07830527808555633,
+        "nearest_all_support_m": 0.005214354363765756,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 69
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.58
+        ],
+        "body_xy": [
+          0.1738202147149606,
+          0.11715334804837949
+        ],
+        "grid_age_s": 8.15,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 11,
+        "support_hits_in_cell_all_scans": 11,
+        "nearest_fresh_return_m": 0.07601973596945948,
+        "nearest_fresh_support_m": 0.07601973596945948,
+        "nearest_all_support_m": 0.002113445145956972,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.02,
+          -92.66
+        ],
+        "body_xy": [
+          0.12926691162218779,
+          0.03959689645650236
+        ],
+        "grid_age_s": 8.251000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 13,
+        "support_hits_in_cell_all_scans": 13,
+        "nearest_fresh_return_m": 0.03058429550906265,
+        "nearest_fresh_support_m": 0.03058429550906265,
+        "nearest_all_support_m": 0.0025336204307466314,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "return_over_12cm_farther": 2,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 66
+        }
+      },
+      {
+        "odom_xy": [
+          -37.02,
+          -92.62
+        ],
+        "body_xy": [
+          0.1625995231776664,
+          0.06170881647469472
+        ],
+        "grid_age_s": 8.251000000000001,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 14,
+        "support_hits_in_cell_all_scans": 14,
+        "nearest_fresh_return_m": 0.053316656884115896,
+        "nearest_fresh_support_m": 0.053316656884115896,
+        "nearest_all_support_m": 0.005860063185033502,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 7,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 67
+        }
+      }
+    ]
+  },
+  {
+    "source": "sweep-danger-d-a4-01",
+    "public_inputs": [
+      "design.outgoing_rad",
+      "onboard.pose/t",
+      "cloud-index",
+      "clouds.npy"
+    ],
+    "scan_code_sha256": "35b2dd5b28dbe46f697b914cbffa24373e99a0b19d7cef0a3b5cb070194f34be",
+    "scans": 108,
+    "fresh_scans": 80,
+    "t": 14.321,
+    "angle": 0.9,
+    "pivot": [
+      1,
+      -1
+    ],
+    "guard": {
+      "authorized": false,
+      "observable": false,
+      "reason": "unknown_support",
+      "covered_fraction": 0.9401993355481728,
+      "support_known": 112,
+      "support_required": 130,
+      "hull_known": 171,
+      "hull_required": 171,
+      "unknown_support": 18,
+      "unknown_hull": 0,
+      "obstacle_cells": 0,
+      "drop_cells": 0,
+      "min_obstacle_m": 0.021917337320377966,
+      "margin_m": -1.0,
+      "uncertainty_m": 0.024,
+      "cloud_age_s": 0.09999999999999964,
+      "sampling_inflation_m": 0.0098281483505287,
+      "sample_poses": 26,
+      "wheel_support": {
+        "FL": {
+          "required": 37,
+          "known": 19,
+          "below": 0
+        },
+        "FR": {
+          "required": 0,
+          "known": 0,
+          "below": 0
+        },
+        "RL": {
+          "required": 58,
+          "known": 58,
+          "below": 0
+        },
+        "RR": {
+          "required": 47,
+          "known": 47,
+          "below": 0
+        }
+      }
+    },
+    "missing_support_causes": {
+      "past_support_only": 18
+    },
+    "missing_cells": [
+      {
+        "odom_xy": [
+          -37.18,
+          -92.7
+        ],
+        "body_xy": [
+          0.0075266318267493415,
+          0.1510439731534956
+        ],
+        "grid_age_s": 8.802,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.055447976312686276,
+        "nearest_fresh_support_m": 0.055447976312686276,
+        "nearest_all_support_m": 0.003186332754152419,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 2,
+          "return_over_12cm_farther": 3,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.18,
+          -92.66
+        ],
+        "body_xy": [
+          0.0408610335431136,
+          0.17315319435670745
+        ],
+        "grid_age_s": 8.6,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.09451435207936082,
+        "nearest_fresh_support_m": 0.09451435207936082,
+        "nearest_all_support_m": 0.00869657123018363,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "return_over_12cm_farther": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 72
+        }
+      },
+      {
+        "odom_xy": [
+          -37.18,
+          -92.62
+        ],
+        "body_xy": [
+          0.07419543525946602,
+          0.19526241555991142
+        ],
+        "grid_age_s": 8.5,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.1341322012821222,
+        "nearest_fresh_support_m": 0.1341322012821222,
+        "nearest_all_support_m": 0.00924106226046095,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 73
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.7
+        ],
+        "body_xy": [
+          0.02963585302995725,
+          0.11770957143713727
+        ],
+        "grid_age_s": 8.698,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 9,
+        "support_hits_in_cell_all_scans": 9,
+        "nearest_fresh_return_m": 0.053305521115288725,
+        "nearest_fresh_support_m": 0.053305521115288725,
+        "nearest_all_support_m": 0.010809556752832522,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "return_over_12cm_farther": 3,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.66
+        ],
+        "body_xy": [
+          0.06297025474632151,
+          0.1398187926403491
+        ],
+        "grid_age_s": 9.099,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.09330053775958819,
+        "nearest_fresh_support_m": 0.09330053775958819,
+        "nearest_all_support_m": 0.01011426773159197,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "return_over_12cm_farther": 1,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.62
+        ],
+        "body_xy": [
+          0.09630465646267393,
+          0.1619280138435531
+        ],
+        "grid_age_s": 8.399999999999999,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.12541409217070545,
+        "nearest_fresh_support_m": 0.12541409217070545,
+        "nearest_all_support_m": 0.0050089723615020865,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 5,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 72
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.58
+        ],
+        "body_xy": [
+          0.1296390581790382,
+          0.18403723504676495
+        ],
+        "grid_age_s": 8.3,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 5,
+        "support_hits_in_cell_all_scans": 5,
+        "nearest_fresh_return_m": 0.10650678080882788,
+        "nearest_fresh_support_m": 0.10650678080882788,
+        "nearest_all_support_m": 0.007636235310300267,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 73
+        }
+      },
+      {
+        "odom_xy": [
+          -37.14,
+          -92.54
+        ],
+        "body_xy": [
+          0.16297345989539058,
+          0.2061464562499689
+        ],
+        "grid_age_s": 8.201,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 7,
+        "support_hits_in_cell_all_scans": 7,
+        "nearest_fresh_return_m": 0.08703727128571581,
+        "nearest_fresh_support_m": 0.08703727128571581,
+        "nearest_all_support_m": 0.00364531445773938,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 74
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.74
+        ],
+        "body_xy": [
+          0.01841067251681274,
+          0.06226594851757494
+        ],
+        "grid_age_s": 8.6,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 1,
+        "support_hits_in_cell_all_scans": 1,
+        "nearest_fresh_return_m": 0.023758012881464938,
+        "nearest_fresh_support_m": 0.023758012881464938,
+        "nearest_all_support_m": 0.015510575356070831,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 2,
+          "return_over_12cm_farther": 6,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 67
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.7
+        ],
+        "body_xy": [
+          0.051745074233165156,
+          0.08437516972077894
+        ],
+        "grid_age_s": 8.6,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 7,
+        "support_hits_in_cell_all_scans": 7,
+        "nearest_fresh_return_m": 0.0513048022718504,
+        "nearest_fresh_support_m": 0.0513048022718504,
+        "nearest_all_support_m": 0.0073140658189247655,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 3,
+          "return_over_12cm_farther": 4,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 68
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.66
+        ],
+        "body_xy": [
+          0.08507947594952942,
+          0.10648439092399076
+        ],
+        "grid_age_s": 8.698,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 8,
+        "support_hits_in_cell_all_scans": 8,
+        "nearest_fresh_return_m": 0.06888759062864916,
+        "nearest_fresh_support_m": 0.06888759062864916,
+        "nearest_all_support_m": 0.006415891984626002,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 4,
+          "return_over_12cm_farther": 2,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 69
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.62
+        ],
+        "body_xy": [
+          0.11841387766588184,
+          0.12859361212719475
+        ],
+        "grid_age_s": 8.399999999999999,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 10,
+        "support_hits_in_cell_all_scans": 10,
+        "nearest_fresh_return_m": 0.10017202977607485,
+        "nearest_fresh_support_m": 0.10017202977607485,
+        "nearest_all_support_m": 0.00024216981833835477,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.1,
+          -92.58
+        ],
+        "body_xy": [
+          0.1517482793822461,
+          0.1507028333304066
+        ],
+        "grid_age_s": 8.201,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 7,
+        "support_hits_in_cell_all_scans": 7,
+        "nearest_fresh_return_m": 0.07954180259565155,
+        "nearest_fresh_support_m": 0.07954180259565155,
+        "nearest_all_support_m": 0.004794787369648688,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 5,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 71
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.66
+        ],
+        "body_xy": [
+          0.10718869715273732,
+          0.07314998920763242
+        ],
+        "grid_age_s": 8.6,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 4,
+        "support_hits_in_cell_all_scans": 4,
+        "nearest_fresh_return_m": 0.04744724625388537,
+        "nearest_fresh_support_m": 0.04744724625388537,
+        "nearest_all_support_m": 0.008824842121710032,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 5,
+          "return_over_12cm_farther": 2,
+          "return_within_12cm": 2,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 68
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.62
+        ],
+        "body_xy": [
+          0.14052309886908976,
+          0.09525921041083642
+        ],
+        "grid_age_s": 8.201,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 8,
+        "support_hits_in_cell_all_scans": 8,
+        "nearest_fresh_return_m": 0.08016820607856617,
+        "nearest_fresh_support_m": 0.08016820607856617,
+        "nearest_all_support_m": 0.0072852609969729564,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 7,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 69
+        }
+      },
+      {
+        "odom_xy": [
+          -37.06,
+          -92.58
+        ],
+        "body_xy": [
+          0.17385750058545402,
+          0.11736843161404825
+        ],
+        "grid_age_s": 8.201,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 11,
+        "support_hits_in_cell_all_scans": 11,
+        "nearest_fresh_return_m": 0.06715729567270678,
+        "nearest_fresh_support_m": 0.06715729567270678,
+        "nearest_all_support_m": 0.005024084073195683,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 7,
+          "nominal_below_lowest_ring": 3,
+          "inside_min_range": 70
+        }
+      },
+      {
+        "odom_xy": [
+          -37.02,
+          -92.66
+        ],
+        "body_xy": [
+          0.12929791835594523,
+          0.0398155874912741
+        ],
+        "grid_age_s": 8.5,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 10,
+        "support_hits_in_cell_all_scans": 10,
+        "nearest_fresh_return_m": 0.02466117467742444,
+        "nearest_fresh_support_m": 0.02466117467742444,
+        "nearest_all_support_m": 0.009983518186255914,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 6,
+          "return_over_12cm_farther": 3,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 66
+        }
+      },
+      {
+        "odom_xy": [
+          -37.02,
+          -92.62
+        ],
+        "body_xy": [
+          0.16263232007229766,
+          0.06192480869447809
+        ],
+        "grid_age_s": 8.5,
+        "missing_support": true,
+        "missing_hull": false,
+        "actual_hits_in_cell_fresh_scans": 0,
+        "support_hits_in_cell_fresh_scans": 0,
+        "actual_hits_in_cell_all_scans": 10,
+        "support_hits_in_cell_all_scans": 10,
+        "nearest_fresh_return_m": 0.05419282582460796,
+        "nearest_fresh_support_m": 0.05419282582460796,
+        "nearest_all_support_m": 0.001452857377892964,
+        "nominal_tangent_visibility_fresh": {
+          "no_stored_return": 7,
+          "return_over_12cm_farther": 1,
+          "return_within_12cm": 1,
+          "nominal_below_lowest_ring": 4,
+          "inside_min_range": 67
+        }
+      }
+    ]
+  }
+]

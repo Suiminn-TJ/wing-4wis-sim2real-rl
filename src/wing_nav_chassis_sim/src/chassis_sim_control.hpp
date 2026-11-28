@@ -20,6 +20,8 @@ public:
     targets_.angle_rad = angles;
     motion_ = {};
     stationary_seconds_ = 0;
+    progress_ = {};
+    last_sample_ = -1.;
   }
 
   // The release SDK starts a discrete HALT from the four sampled motor RPMs.
@@ -32,8 +34,8 @@ public:
   }
 
   sdk::Result update(sdk::Motion desired, const sdk::WheelValues &angles,
-                     const sdk::WheelValues &wheel_rpm, double dt) {
-    if (!std::isfinite(dt) || dt <= 0 || dt > 0.25)
+                     const sdk::WheelValues &wheel_rpm, double dt, double sample_time) {
+    if (!std::isfinite(dt) || dt <= 0 || dt > 0.25 || !std::isfinite(sample_time) || sample_time < last_sample_)
       return stop_with_error("Invalid simulation control interval");
     for (double value : {desired.velocity.vx_mps, desired.velocity.vy_mps,
                          desired.velocity.yaw_rate_radps}) {
@@ -64,7 +66,31 @@ public:
     // 零牵引之后必须取得真实关节停稳反馈，才允许摆轮或重新牵引。
     const bool at_rest = std::all_of(targets_.motor_rpm.begin(), targets_.motor_rpm.end(),
                                    [](double rpm) { return rpm == 0; });
-    if (at_rest && stationary_seconds_ < 0.2) return {};
+    const bool fresh = sample_time > last_sample_;
+    last_sample_ = sample_time;
+    if (at_rest && stationary_seconds_ < 0.2) {
+      progress_ = {};
+      return {};
+    }
+    // The released SDK samples before planning. A withdrawn/reversed goal at
+    // the timeout boundary must not fault on the superseded request.
+    const double timeout = config_.steering_tracking_timeout.count() / 1000.;
+    for (std::size_t i = 0; fresh && i < progress_.size(); ++i) {
+      auto &wheel = progress_[i];
+      if (!wheel.direction) continue;
+      const double directed = wheel.direction * angles[i];
+      if (wheel.progress_at < 0. || directed - wheel.best > .001) {
+        wheel.best = directed;
+        wheel.progress_at = sample_time;
+      } else if (sample_time - wheel.progress_at >= timeout - 1e-9) {
+        if (goal_ahead(desired, i, wheel.direction, angles[i])) {
+          targets_.motor_rpm = {};
+          motion_ = {};
+          return {sdk::Error::hardware, "Stationary steering stalled; old stream target discarded. Wheel " + std::to_string(i)};
+        }
+        wheel = {};
+      }
+    }
 
     const auto step = sdk::next_stream_step(motion_, desired, config_, targets_, angles, dt);
     if (!step.value) {
@@ -73,12 +99,36 @@ public:
     }
     targets_ = step.value->targets;
     motion_ = step.value->motion;
+    const bool traction = std::any_of(targets_.motor_rpm.begin(), targets_.motor_rpm.end(), [](double v){ return v != 0.; });
+    for (std::size_t i = 0; i < progress_.size(); ++i) {
+      auto &wheel = progress_[i];
+      if (!fresh) {
+        if (wheel.direction && (traction || !goal_ahead(desired, i, wheel.direction, wheel.direction * wheel.best)))
+          wheel = {};
+        continue;
+      }
+      const auto &intent = step.value->steering_intent[i];
+      if (intent.direction != wheel.direction) {
+        wheel.direction = intent.limited ? intent.direction : 0;
+        wheel.best = wheel.direction * angles[i];
+        wheel.progress_at = -1.;
+      }
+    }
     return {};
   }
 
   const sdk::WheelTargets &targets() const { return targets_; }
 
 private:
+  struct WheelProgress {
+    int direction = 0;
+    double best = 0., progress_at = -1.;
+  };
+  bool goal_ahead(const sdk::Motion &desired, std::size_t i, int direction, double actual) const {
+    const auto goal = sdk::allocate_motion(desired, config_, targets_.angle_rad, config_.steering_path_verified);
+    return goal.value && goal.value->motor_rpm[i] != 0. &&
+           direction * (goal.value->angle_rad[i] - actual) > config_.tracking_error_limit_rad;
+  }
   sdk::Result stop_with_error(const std::string &message) {
     targets_.motor_rpm = {};
     motion_ = {};
@@ -91,5 +141,7 @@ private:
   sdk::Motion motion_;
   sdk::WheelTargets targets_;
   double stationary_seconds_ = 0;
+  std::array<WheelProgress,4> progress_{};
+  double last_sample_ = -1.;
 };
 }  // namespace wing_nav_chassis_sim

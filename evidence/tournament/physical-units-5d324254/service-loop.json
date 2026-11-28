@@ -1,0 +1,1387 @@
+{
+  "tuning": [
+    2.52,
+    3.141592653589793,
+    0.185,
+    0.13
+  ],
+  "gear_gains": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "results": {
+    "0": {
+      "mode1_si": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.3492063492063492,
+          "left": 0.0,
+          "turn": -0.3819718634205488
+        },
+        "expected_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.21109333322274654,
+          -0.2975280581048186,
+          0.21109333322274654,
+          0.2975280581048186
+        ],
+        "sdk_allocated_rpm": [
+          47.27877974100027,
+          33.791632537091566,
+          47.27877974100027,
+          33.791632537091566
+        ]
+      },
+      "mode2_signed": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": -0.3492063492063492,
+          "left": 0.0,
+          "turn": 0.5
+        },
+        "expected_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104046,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104043,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "sdk_allocated_rpm": [
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212
+        ]
+      },
+      "mode3_capped": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.3819718634205488
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -12.107528924393934,
+          12.107528924393934,
+          -12.107528924393934,
+          12.107528924393934
+        ]
+      },
+      "mode4_pivot": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            -1,
+            1
+          ],
+          "gear": 0,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": -0.3819718634205488
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          0.9582587701845933,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          19.812559270878936,
+          -24.21505784878787,
+          0.0,
+          -13.922338947104116
+        ]
+      },
+      "mode5_diagonal": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.25396825396825395,
+          "left": 0.19047619047619047,
+          "turn": 0.30557749073643903
+        },
+        "expected_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.9062255394507976,
+          0.7101747911927536,
+          0.5307734972029068,
+          0.37653240959270917
+        ],
+        "sdk_allocated_rpm": [
+          37.277304388261015,
+          45.00847050215137,
+          26.65733726877419,
+          36.69848259464066
+        ]
+      },
+      "mode5_radial_saturation": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.8,
+          "left": -0.6,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          0.504,
+          -0.378,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.504,
+          -0.378,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844
+        ],
+        "sdk_allocated_rpm": [
+          112.44966072661018,
+          112.44966072661018,
+          112.44966072661018,
+          112.44966072661018
+        ]
+      },
+      "diagnostic_full_yaw_stick": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            1,
+            -1
+          ],
+          "gear": 0,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.7853981633974483,
+          0.185,
+          -0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.7853981633974483,
+          0.185,
+          -0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.9582587701845933,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          -36.44859813084113,
+          0.0,
+          -63.39487320333654,
+          51.869158878504685
+        ]
+      },
+      "diagnostic_full_linear_stick": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 1.0,
+          "left": 0.0,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          0.63,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.63,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          112.44966072661018,
+          112.44966072661018,
+          112.44966072661018,
+          112.44966072661018
+        ]
+      },
+      "mode2_unknown_bearing": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.12698412698412698,
+          "left": 0.0,
+          "turn": -1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          4.898587196589413e-18,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      },
+      "mode3_unknown": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.15278874536821951
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -4.843011569757573,
+          4.843011569757573,
+          -4.843011569757573,
+          4.843011569757573
+        ]
+      },
+      "mode5_unknown": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 0,
+          "forward": 0.0,
+          "left": 0.12698412698412698,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      }
+    },
+    "1": {
+      "mode1_si": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.1746031746031746,
+          "left": 0.0,
+          "turn": -0.1909859317102744
+        },
+        "expected_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.21109333322274654,
+          -0.2975280581048186,
+          0.21109333322274654,
+          0.2975280581048186
+        ],
+        "sdk_allocated_rpm": [
+          47.27877974100027,
+          33.791632537091566,
+          47.27877974100027,
+          33.791632537091566
+        ]
+      },
+      "mode2_signed": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": -0.1746031746031746,
+          "left": 0.0,
+          "turn": 0.5
+        },
+        "expected_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104046,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104043,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "sdk_allocated_rpm": [
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212
+        ]
+      },
+      "mode3_capped": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.1909859317102744
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -12.107528924393934,
+          12.107528924393934,
+          -12.107528924393934,
+          12.107528924393934
+        ]
+      },
+      "mode4_pivot": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            -1,
+            1
+          ],
+          "gear": 1,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": -0.1909859317102744
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          0.9582587701845933,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          19.812559270878936,
+          -24.21505784878787,
+          0.0,
+          -13.922338947104116
+        ]
+      },
+      "mode5_diagonal": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.12698412698412698,
+          "left": 0.09523809523809523,
+          "turn": 0.15278874536821951
+        },
+        "expected_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.9062255394507976,
+          0.7101747911927536,
+          0.5307734972029068,
+          0.37653240959270917
+        ],
+        "sdk_allocated_rpm": [
+          37.277304388261015,
+          45.00847050215137,
+          26.65733726877419,
+          36.69848259464066
+        ]
+      },
+      "mode5_radial_saturation": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.8,
+          "left": -0.6,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          1.008,
+          -0.756,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          1.008,
+          -0.756,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844
+        ],
+        "sdk_allocated_rpm": [
+          224.89932145322035,
+          224.89932145322035,
+          224.89932145322035,
+          224.89932145322035
+        ]
+      },
+      "diagnostic_full_yaw_stick": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            1,
+            -1
+          ],
+          "gear": 1,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          1.5707963267948966,
+          0.185,
+          -0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          1.5707963267948966,
+          0.185,
+          -0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.9582587701845933,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          -72.89719626168225,
+          0.0,
+          -126.78974640667307,
+          103.73831775700937
+        ]
+      },
+      "diagnostic_full_linear_stick": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 1.0,
+          "left": 0.0,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          1.26,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          1.26,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          224.89932145322035,
+          224.89932145322035,
+          224.89932145322035,
+          224.89932145322035
+        ]
+      },
+      "mode2_unknown_bearing": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.06349206349206349,
+          "left": 0.0,
+          "turn": -1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          4.898587196589413e-18,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      },
+      "mode3_unknown": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.07639437268410976
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -4.843011569757573,
+          4.843011569757573,
+          -4.843011569757573,
+          4.843011569757573
+        ]
+      },
+      "mode5_unknown": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 1,
+          "forward": 0.0,
+          "left": 0.06349206349206349,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      }
+    },
+    "2": {
+      "mode1_si": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.0873015873015873,
+          "left": 0.0,
+          "turn": -0.0954929658551372
+        },
+        "expected_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.22,
+          0.0,
+          -0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.21109333322274654,
+          -0.2975280581048186,
+          0.21109333322274654,
+          0.2975280581048186
+        ],
+        "sdk_allocated_rpm": [
+          47.27877974100027,
+          33.791632537091566,
+          47.27877974100027,
+          33.791632537091566
+        ]
+      },
+      "mode2_signed": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": -0.0873015873015873,
+          "left": 0.0,
+          "turn": 0.5
+        },
+        "expected_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104046,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          -0.15556349186104046,
+          -0.15556349186104043,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483,
+          0.7853981633974483
+        ],
+        "sdk_allocated_rpm": [
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212,
+          -39.26813549183212
+        ]
+      },
+      "mode3_capped": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.0954929658551372
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -12.107528924393934,
+          12.107528924393934,
+          -12.107528924393934,
+          12.107528924393934
+        ]
+      },
+      "mode4_pivot": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            -1,
+            1
+          ],
+          "gear": 2,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": -0.0954929658551372
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          -0.3,
+          -0.185,
+          0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          0.9582587701845933,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          19.812559270878936,
+          -24.21505784878787,
+          0.0,
+          -13.922338947104116
+        ]
+      },
+      "mode5_diagonal": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.06349206349206349,
+          "left": 0.047619047619047616,
+          "turn": 0.07639437268410976
+        },
+        "expected_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.16,
+          0.12,
+          0.24,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.9062255394507976,
+          0.7101747911927536,
+          0.5307734972029068,
+          0.37653240959270917
+        ],
+        "sdk_allocated_rpm": [
+          37.277304388261015,
+          45.00847050215137,
+          26.65733726877419,
+          36.69848259464066
+        ]
+      },
+      "mode5_radial_saturation": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.8,
+          "left": -0.6,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          2.016,
+          -1.512,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          2.016,
+          -1.512,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844,
+          -0.6435011087932844
+        ],
+        "sdk_allocated_rpm": [
+          449.7986429064407,
+          449.7986429064407,
+          449.7986429064407,
+          449.7986429064407
+        ]
+      },
+      "diagnostic_full_yaw_stick": {
+        "command": {
+          "mode": 4,
+          "pivot": [
+            1,
+            -1
+          ],
+          "gear": 2,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          3.141592653589793,
+          0.185,
+          -0.13
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          3.141592653589793,
+          0.185,
+          -0.13
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.9582587701845933,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          -145.7943925233645,
+          0.0,
+          -253.57949281334615,
+          207.47663551401874
+        ]
+      },
+      "diagnostic_full_linear_stick": {
+        "command": {
+          "mode": 1,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 1.0,
+          "left": 0.0,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          2.52,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          2.52,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sdk_allocated_rpm": [
+          449.7986429064407,
+          449.7986429064407,
+          449.7986429064407,
+          449.7986429064407
+        ]
+      },
+      "mode2_unknown_bearing": {
+        "command": {
+          "mode": 2,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.031746031746031744,
+          "left": 0.0,
+          "turn": -1.0
+        },
+        "expected_reference_si": [
+          0.0,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          4.898587196589413e-18,
+          -0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      },
+      "mode3_unknown": {
+        "command": {
+          "mode": 3,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.0,
+          "left": 0.0,
+          "turn": 0.03819718634205488
+        },
+        "expected_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.0,
+          0.12,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          -0.9582587701845933,
+          0.9582587701845933,
+          0.9582587701845933,
+          -0.9582587701845933
+        ],
+        "sdk_allocated_rpm": [
+          -4.843011569757573,
+          4.843011569757573,
+          -4.843011569757573,
+          4.843011569757573
+        ]
+      },
+      "mode5_unknown": {
+        "command": {
+          "mode": 5,
+          "pivot": [
+            0,
+            0
+          ],
+          "gear": 2,
+          "forward": 0.0,
+          "left": 0.031746031746031744,
+          "turn": 0.0
+        },
+        "expected_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_ros_reference_si": [
+          0.0,
+          0.08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_clock_s": 0.08000000000000007,
+        "phase": "drive",
+        "sdk_allocated_angles_rad": [
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966
+        ],
+        "sdk_allocated_rpm": [
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864,
+          14.279321997029864
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "gate_h16/units.py": "2721dcf2b68b3f72b1b5c3cfbb81a77bd8408490aa8afa21d78d40529411b136",
+    "gate_h16/units_check.py": "9a66d9ef900fffc2ed7319cac4bb8c8b972a3bdb77301038a3ca6c69b26d774c",
+    "gate_b/plant.py": "516a7836050046c8eb36e08af8c350e536aa16327aca38706d892f9c1e568df2",
+    "gate_b/motion_guard.py": "72d95a77ec87dc2d8c979295b5c8318798ad57b681f16484def646ab84954aa9",
+    "gate_h16/transport.py": "5dd5e78fe28eb391aafa194e7e316587487f0457ef47b0a176d6669e25d3a98d",
+    "vendor/h16/chassis_tools/h16/input.py": "2b93ff903b50d5c8a127e5ec0d9837429b375c8b14587b8ae86b4395a1943762",
+    "vendor/h16/chassis_tools/h16/control.py": "87734ed42a63dc5c8589b9771a3457a359b11f9eb5539e465d696291ab06fbcb",
+    "vendor/h16/chassis_tools/stream.py": "675bc7e62cd9db585be1384e47c62135173d9d71708886353ade8c9a9ba8aab9",
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5",
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660"
+  },
+  "scope": "20 ms simulated stationary feedback fixture; actual frozen H16 controller and velocity stream, generated ROS set_velocity request accepted by simulation endpoint, compiled SDK allocation at zero initial steering. No Gazebo motion or hardware measurement."
+}

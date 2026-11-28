@@ -1,0 +1,41 @@
+{
+  "profile": "rubber-4050",
+  "baseline_commit": "dd0eac23412fccf4a512883781f66938f69687c6",
+  "environment": {
+    "WING_TIRE_KP": "4050",
+    "WING_TIRE_KD": "550",
+    "WING_TIRE_SUSPENSION": "0",
+    "WING_SUSPENSION_K": "5600",
+    "WING_SUSPENSION_D": "90",
+    "WING_SUSPENSION_REF": "-0.0044"
+  },
+  "wheels": [
+    "fl",
+    "fr",
+    "rl",
+    "rr"
+  ],
+  "wheel_radius_m": 0.0535,
+  "wheel_contact_ode": {
+    "kp": 4050,
+    "kd": 550,
+    "max_vel": 0.1,
+    "min_depth": 0.0001
+  },
+  "wheel_friction": {
+    "mu": 1,
+    "mu2": 1
+  },
+  "suspension_joints": 0,
+  "model_mass_kg": 16.11,
+  "physics_step_s": 0.001,
+  "world_physics": "ode",
+  "compiled_sdf_sha256": "74c77f82e11a13b96e45cafa49e9efba1a89524591fca70a7a9558791f4cb9dc",
+  "inputs": {
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "26929fc494be3b67f0f5c00315f1e916ea827056a9308c3e017118533c2c7572",
+    "src/wing_nav_chassis_sim/urdf/chassis.urdf.xacro": "6d4518b64d17f8eff6e12675e183962517e573e4864b1fee87902841927c8113",
+    "assets/scene/airplane_formation_control/worlds/c919_single.stl": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+    "evidence/gate-b/physics/frozen-profiles.json": "a95a3fc3372ab6582e963cb46fb50e2cdfad4d2211890b6324637f34349c4cc7",
+    "evidence/gate-b/physics/rubber-4050/calibration.json": "c017eb6d7a45de4659ac548d4c311a80658f9d9236c138d3467a51887fe0c407"
+  }
+}

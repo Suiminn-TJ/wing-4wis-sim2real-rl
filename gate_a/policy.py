@@ -6,8 +6,6 @@ import sys
 
 TAU = 2 * math.pi
 CORNERS = ((.185,.130),(.185,-.130),(-.185,.130),(-.185,-.130))
-MAX_LINEAR = 2.52
-MAX_ANGULAR = .30
 
 
 def wrap(angle):
@@ -160,7 +158,7 @@ class Navigation:
             qualified=False
             dock_event=True
         self.last_mode,self.last_pivot=mode,pivot
-        return {"mode":mode,"forward":f/MAX_LINEAR,"left":l/MAX_LINEAR,"turn":w/MAX_ANGULAR,
+        return {"mode":mode,"forward_mps":f,"left_mps":l,"yaw_radps":w,
                 "pivot":pivot,"done":qualified,"dock_event":dock_event,"phase":self.phase,
                 "waypoint":self.index,"estimate":[self.x,self.y,self.yaw],"last_tag":self.last_tag}
 

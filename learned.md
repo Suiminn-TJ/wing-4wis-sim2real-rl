@@ -34,3 +34,14 @@
 - 最后一次调姿后清空缓存，以仿真采样时戳、发布端 DDS 时间和世界代次一起过滤迟到包。进场全 +90° 用 CAD+52 mm 放置，按真实 200 ms 停稳才接管。若旧场景 STOP 13 仿真秒仍不能释放，保存实际 RPM、相位、所有权，完整关闭该世界，再以原种子在新世界重试一次。各槽同步等待时物理时钟停住；隔离仿真套接字的 5 s 墙钟等待足以让正常槽误断开，并发模式单独设为 120 s。H16 的停稳、换模和所有任务硬上限仍用仿真时间。[实际释放与重建](evidence/gate-b/contract/real-three-04/reset-recovery.jsonl) · [传输层暂停测试](evidence/gate-b/contract/lockstep-pause.json)
 - SB3/contrib 同锁 2.8.0，torch 保持 2.7.1+cu118。部署 Actor 只接受 100 维已缩放公开输入和七位掩码，真实净空仅用于评分与训练 Critic。原始舵角、已生效参考和真实角的单拍跳变要分开统计，累计超差按时间去除多轮重叠。P4 近柱的 0.9 m 激光盲区用未知扇区保守处理。[部署隔离](evidence/gate-b/learning/deployment-boundary.json) · [安全评分](evidence/gate-b/contract/checks.json)
 - 按 A0/A1/A5 轮转错相测三槽真实业务，三个 30 s 窗口共用 56.786 墙钟秒，RTF 1.585×。同期固定动作对照仅 1.033×。三槽最高 RSS 7.532 GiB、平均 2.122 vCPU。A5 在近距点云未知时执行保护保持并在 20 ms 返回，避免零输出动作占用整个决策时限。H16 制动与换模计入决策总时长，原语的主动上限从所选模式进入执行后累计。[业务负载](evidence/gate-b/contract/real-three-07/summary.json) · [原生末拍核对](evidence/gate-b/contract/real-three-07/native-throughput.json)
+
+## 同步 chassis_sdk_release 5d324254 后的仿真契约
+
+- 远端 main 的固定提交为 `5d3242541cac39ce410e35aa6b33d4d0bdba015d`。WSL 最小副本 18 文件中有 7 个变化。三条 ROS 消息、两条服务和运动学源码与上一版逐字节一致。流步结果增加四轮静止转向意图，重编所有 C++ 调用方。[双侧 SHA-256](evidence/tournament/upstream-5d324254/comparison.json) · [新冻结清单](evidence/tournament/upstream-5d324254/vendor-SHA256SUMS)
+- 实验偏航上限为 0.30 rad/s；高档 H16 的满杆上限为 π rad/s。上层先在物理单位内限幅，再按该档实际增益编码。模式 2 用方向杆表示蟹行方位角。三档共 33 项用例经上游 H16、ROS 服务和原生分配器复核。[杆量与服务实收](evidence/tournament/physical-units-5d324254/service-loop.json)
+- 全局 STOP 撤销持权。一次真实约 5 RPM 行驶中，服务在 3.481 s 撤权，四轮从 3.521 s 起低于 0.5 RPM，3.721 s 完成停车票据，3.781 s 得到 H16 确认。控制失联产生独立的故障锁存，reset 不能充当维护复位。静止卡舵单测在首次限幅后 1.02 s 触发，0.0004 rad 往复抖动没有延长计时。[停车实测](evidence/tournament/upstream-5d324254/stop-real-01/stop.json) · [无进展测试](evidence/tournament/upstream-5d324254/physical-interlock-cpp.json)
+- −30° 进场采用方案 1。原起点、种子 6011、前 3 秒，B1/B2 原生端点位移为 152.2/177.6 mm。实际障碍和跌落仍有否决权，进场走廊对未知区限 0.08 m/s、0.12 rad/s。A3/A4 继续要求完整扫掠证据。[入口复测](evidence/tournament/upstream-5d324254/entry-real-01/result.json)
+- 实走进场后，原 P4 两种初角允许 A3，预登记危险姿态拒绝 A3 并允许 A4。三段主动运动期间的原生实转分别为 −14.285°、−9.823°、+11.808°，随后因公开证据到期停车。三段共 5220/5220 个原生步四轮接触。P4/202 既有排序负结果保留在原物理归档。[新基线 P4 数据](evidence/tournament/upstream-5d324254/p4/复核.md)
+
+- 同一套新插件上，0.5×、1× 和不限制实时率三档均测得已停换模当拍受理、20 ms 后收到反馈，运动换模 0.30 s，退出回正 1.02 s。15°/90°压力用例在回正期间超过 0.5 RPM，均触发保护中止；两次在同世界用独立维护客户端重新走上游手势、停稳及释放才可继续。暂停恢复和 reset 迟到帧拒绝通过。[三档实测及压力用例](evidence/tournament/upstream-5d324254/h16-real-02/results.json)
+- 经最终 worker 逐槽重验，90 仿真秒用了 49.921 墙钟秒，总 RTF 为 1.803×，最低可用内存 5.11 GiB。正式采集使用这套柔顺胎与服务版本。[三槽数据](evidence/tournament/upstream-5d324254/business-three-final/summary.json) · [新基线放行记录](evidence/tournament/upstream-5d324254/release.json)

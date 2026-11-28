@@ -1,0 +1,101 @@
+[
+  {
+    "source": "fast-danger-p-a4-04",
+    "public_inputs": [
+      "design.outgoing_rad",
+      "onboard.pose/t",
+      "cloud-index",
+      "clouds.npy"
+    ],
+    "scan_code_sha256": "35b2dd5b28dbe46f697b914cbffa24373e99a0b19d7cef0a3b5cb070194f34be",
+    "scans": 97,
+    "fresh_scans": 80,
+    "t": 13.301,
+    "angle": 0.9,
+    "pivot": [
+      1,
+      -1
+    ],
+    "guard": {
+      "authorized": true,
+      "observable": true,
+      "reason": "observed_sweep",
+      "covered_fraction": 1.0,
+      "support_known": 130,
+      "support_required": 130,
+      "hull_known": 171,
+      "hull_required": 171,
+      "unknown_support": 0,
+      "unknown_hull": 0,
+      "obstacle_cells": 0,
+      "drop_cells": 0,
+      "min_obstacle_m": 0.017400359050930587,
+      "margin_m": 0.017400359050930587,
+      "uncertainty_m": 0.024,
+      "cloud_age_s": 0.0779999999999994,
+      "sampling_inflation_m": 0.0098281483505287,
+      "sample_poses": 26,
+      "wheel_support": {
+        "FL": {
+          "required": 37,
+          "known": 37,
+          "below": 0
+        },
+        "FR": {
+          "required": 0,
+          "known": 0,
+          "below": 0
+        },
+        "RL": {
+          "required": 58,
+          "known": 58,
+          "below": 0
+        },
+        "RR": {
+          "required": 47,
+          "known": 47,
+          "below": 0
+        }
+      }
+    },
+    "no_refresh_sensitivity_columns": [
+      "delay_s",
+      "unknown_support",
+      "unknown_hull"
+    ],
+    "fixed_pose_no_new_evidence": [
+      [
+        0.2,
+        0,
+        0
+      ],
+      [
+        0.5,
+        1,
+        0
+      ],
+      [
+        1.0,
+        5,
+        0
+      ],
+      [
+        1.5,
+        20,
+        0
+      ],
+      [
+        2.0,
+        34,
+        0
+      ],
+      [
+        3.0,
+        59,
+        0
+      ]
+    ],
+    "missing_support_causes": {},
+    "missing_cells": []
+  }
+]

@@ -19,6 +19,7 @@ class Session:
         self.clock = SimClock()
         self.namespace, self.module, self.controller_type, self.sticks_type = frozen_modules(self.clock)
         self.generation = None
+        self.last_switch = None
         self.row = self.bus = self.client = self.control = None
         self.pending = False
         self.events = []
@@ -33,6 +34,8 @@ class Session:
         self.close()
 
     def close(self):
+        if self.bus is not None:
+            self.bus.retire()
         self.socket.close()
         for key in tuple(sys.modules):
             if key == self.namespace or key.startswith(self.namespace + "."):
@@ -45,7 +48,7 @@ class Session:
         if not data:
             raise ConnectionError("Gazebo disconnected")
         fields = data.decode("ascii").split()
-        if len(fields) not in (26,35):
+        if len(fields) not in (26,35,36):
             raise ValueError(f"unexpected gate feedback: {len(fields)} fields")
         generation,seq = map(int, fields[:2])
         now = float(fields[2])
@@ -56,14 +59,23 @@ class Session:
                      contact_masks=masks, contacts=[int(bool(mask & (1<<i))) for i in range(4)],
                      angles=list(map(float,fields[8:12])), rpm=list(map(float,fields[12:16])),
                      pose=list(map(float,fields[16:22])), steer_rates=list(map(float,fields[22:26])))
-        if len(fields)==35:
+        if len(fields)>=35:
             row.update(z_active=bool(int(fields[26])),drive_targets=list(map(float,fields[27:31])),
                        angle_targets=list(map(float,fields[31:35])))
         else:
             row.update(z_active=None,drive_targets=None,angle_targets=None)
+        row["wheel_fault_mask"] = int(fields[35]) if len(fields)==36 else 0
+        if not 0 <= row.wheel_fault_mask <= 255:
+            raise ValueError("invalid per-device fault mask")
         if not all(math.isfinite(v) for v in (now,*row.angles,*row.rpm,*row.pose,*row.steer_rates)):
             raise ValueError("nonfinite physical feedback")
         if generation != self.generation:
+            if self.generation is not None:
+                if generation < self.generation:
+                    raise RuntimeError("received retired physics generation")
+                self.bus.retire()
+                self.clock.next_generation(now)
+            self.last_switch = None
             self.generation = generation
             self.clock.now = now
             self.bus = Bus(self.clock, generation, self.events)
@@ -82,12 +94,22 @@ class Session:
             raise RuntimeError("read one fresh feedback before issuing a frame")
         row = self.row
         packet = (row.generation if generation is None else generation,
-                  row.seq if seq is None else seq, self.bus.owner, self.bus.op, kind, *args)
+                  row.seq if seq is None else seq, self.bus.wire_owner, self.bus.op, kind, *args)
         self.socket.sendall(" ".join(str(v) for v in packet).encode("ascii"))
         self.pending = False
 
     def tick(self, mode=1, forward=0., left=0., turn=0., gear=2, pivot=(0,0),
-             switch="control", exiting=False):
+             switch="control", exiting=False, stop_edge=None):
+        return self._tick(mode,forward,left,turn,gear,pivot,switch,exiting,stop_edge,None)
+
+    def maintenance_tick(self, reset_switches, *, reset_batch_ok=True):
+        """Trusted diagnostic input for the frozen physical maintenance gesture."""
+        if len(reset_switches)!=2 or any(v not in (-1,0,1,None) for v in reset_switches):
+            raise ValueError("invalid physical maintenance switches")
+        return self._tick(1,0.,0.,0.,0,(0,0),"stop",False,None,
+                          (tuple(reset_switches),bool(reset_batch_ok)))
+
+    def _tick(self,mode,forward,left,turn,gear,pivot,switch,exiting,stop_edge,maintenance):
         if not self.pending:
             raise RuntimeError("tick needs a fresh feedback sample")
         axes = (forward,left,turn)
@@ -100,6 +122,13 @@ class Session:
             timer.advance(self.clock.now)
         before = self.control.phase
         sample = self.sticks_type(switch,mode,gear,tuple(pivot),*axes)
+        previous = self.last_switch
+        self.last_switch = (switch,self.clock.now)
+        transition = (switch=="stop" and previous is not None and previous[0]!="stop"
+                      and self.clock.now-previous[1]<.2)
+        sample = sample._replace(stop_edge=transition if stop_edge is None else bool(stop_edge))
+        if maintenance is not None:
+            sample = sample._replace(reset_switches=maintenance[0],reset_batch_ok=maintenance[1])
         self.control.tick(sample,self.clock.now,exiting=exiting,frame_received=self.clock.now)
         if before != self.control.phase:
             self.events.append(dict(t=self.clock.now, old=before, phase=self.control.phase,
@@ -124,7 +153,7 @@ class Session:
         self._send("B",(x,y,z,yaw,*angles))
 
     def _fixture_guard(self, angles):
-        if not self.pending or self.row.owner or self.bus.owner or not self.row.stopped:
+        if not self.pending or self.row.owner or self.bus.owner or self.bus.releasing or not self.row.stopped:
             raise RuntimeError("fixture requires an unclaimed stationary physics sample")
         if len(angles) != 4 or any(not math.isfinite(a) or abs(a)>math.radians(100) for a in angles):
             raise ValueError("invalid FL/FR/RL/RR angles")

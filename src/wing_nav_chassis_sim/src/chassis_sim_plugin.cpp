@@ -94,8 +94,10 @@ public:
     sdk::WheelValues angles{};
     for (std::size_t index = 0; index < 4; ++index) angles[index] = steering_[index]->Position(0);
     control_->reset(angles);
+    // In the leased profile neither a pause nor a clock reset clears a latched
+    // stop or stall; only a health-checked maintenance ticket may clear it.
     if (gate_) gate_->invalidate();
-    faulted_ = false;
+    else faulted_ = false;
     {
       std::lock_guard<std::mutex> lock(command_mutex_);
       command_ = {};
@@ -204,10 +206,10 @@ private:
     if (!faulted_ && !(gate_ && (gate_->discrete() || gate_->did_reset()))) {
       // 慢周期不补步、不扩大一拍的参考变化；实际停稳时间也只累计这一拍。
       const auto result = control_->update(gate_ ? gate_->desired() : current_command(now), angles, wheel_rpm,
-                                          std::min(elapsed, control_period));
+                                          std::min(elapsed, control_period), now);
       if (result.error != sdk::Error::none) {
         faulted_ = true;
-        RCLCPP_ERROR(node_->get_logger(), "Simulation control stopped: %s; reset simulation to recover",
+        RCLCPP_ERROR(node_->get_logger(), "Simulation control stopped: %s",
                      result.message.c_str());
       }
     }
@@ -233,7 +235,7 @@ private:
       if (!std::isfinite(error)) {
         faulted_ = true;
         stop_joints();
-        RCLCPP_ERROR(node_->get_logger(), "Non-finite steering feedback; reset simulation to recover");
+        RCLCPP_ERROR(node_->get_logger(), "Non-finite steering feedback");
         return;
       }
       const double rate_limit = std::min(rate_cap, std::abs(error) / physics_dt);

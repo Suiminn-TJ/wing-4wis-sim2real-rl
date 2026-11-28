@@ -19,8 +19,19 @@ def main():
     profile.add_argument("--clock-repeat",action="store_true")
     profile.add_argument("--single-fr",action="store_true")
     p.add_argument("--world",type=Path,default=Path("evidence/gate-a/throughput/wing-original.world"))
+    p.add_argument("--tournament-profile",action="store_true",help="use the attested rubber-tire world")
     args=p.parse_args()
     out=args.output.resolve();out.mkdir(exist_ok=False,parents=True)
+    if args.tournament_profile:
+        from gate_b.tournament_profile import profiled_world
+        args.angle,args.domain=-30,90
+        with profiled_world(args,out) as (address,_):
+            module="gate_h16.layout_exit" if args.single_fr else "gate_h16.selftest"
+            argv=[sys.executable,"-B","-m",module,str(address),str(out)]
+            if args.clock_repeat:
+                argv.append("--clock-repeat")
+            with (out/"client.log").open("x") as log:
+                return subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,timeout=240).returncode
     world=args.world.resolve(strict=True)
     root=Path.cwd()
     plugin=(root/"build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so").resolve(strict=True)

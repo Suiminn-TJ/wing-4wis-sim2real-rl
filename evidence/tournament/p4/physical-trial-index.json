@@ -1,0 +1,302 @@
+{
+  "official": [
+    "final-nominal-p-a3",
+    "final-nominal-d-a3",
+    "final-danger-d-a4"
+  ],
+  "declaration": "All physics acquisitions including engineering negatives. The retained clouds, sensor telemetry, source checksums and native data in the three official directories define the matched protocol.",
+  "trials": [
+    {
+      "case": "anchored-danger-d-a4-07",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "oblique",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.2200000000000024
+      ]
+    },
+    {
+      "case": "anchored-fast-nominal-p-a3-07",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "direct_fast",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "anchored-nominal-d-a3-07",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "3",
+      "ingress": "oblique",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "anchored-nominal-p-a3-07",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "oblique",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "collect-danger-diagonal",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "collect",
+      "ingress": "direct",
+      "status": "collected",
+      "turn": null,
+      "active_s": []
+    },
+    {
+      "case": "collect-danger-parallel",
+      "fixture": "danger",
+      "layout": "parallel",
+      "request": "collect",
+      "ingress": "direct",
+      "status": "collected",
+      "turn": null,
+      "active_s": []
+    },
+    {
+      "case": "collect-nominal-diagonal",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "collect",
+      "ingress": "direct",
+      "status": "collected",
+      "turn": null,
+      "active_s": []
+    },
+    {
+      "case": "collect-nominal-parallel",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "collect",
+      "ingress": "direct",
+      "status": "collected",
+      "turn": null,
+      "active_s": []
+    },
+    {
+      "case": "crossview-danger-d-a4-03",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "crossview",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "crossview-nominal-p-a4-03",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "4",
+      "ingress": "crossview",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "fast-danger-p-a4-04",
+      "fixture": "danger",
+      "layout": "parallel",
+      "request": "4",
+      "ingress": "direct_fast",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "fast-nominal-d-a3-04",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "3",
+      "ingress": "direct_fast",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.6799999999999997
+      ]
+    },
+    {
+      "case": "final-danger-d-a4",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "heading_conditioned",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.240000000000002
+      ]
+    },
+    {
+      "case": "final-nominal-d-a3",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "3",
+      "ingress": "heading_conditioned",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.5600000000000005
+      ]
+    },
+    {
+      "case": "final-nominal-p-a3",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "heading_conditioned",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.6799999999999997
+      ]
+    },
+    {
+      "case": "fullrays-danger-p-a4-05",
+      "fixture": "danger",
+      "layout": "parallel",
+      "request": "4",
+      "ingress": "direct_fast",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        0.0600000000000005
+      ]
+    },
+    {
+      "case": "fullrays-nominal-p-a3-05",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "direct_fast",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.6800000000000015
+      ]
+    },
+    {
+      "case": "oblique-danger-d-a4-06",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "oblique",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.2399999999999984
+      ]
+    },
+    {
+      "case": "oblique-nominal-d-a4-06",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "oblique",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        0.14000000000000057
+      ]
+    },
+    {
+      "case": "registered4-nominal-d-a3",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "3",
+      "ingress": "heading_conditioned",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.6400000000000006
+      ]
+    },
+    {
+      "case": "registered4-nominal-p-a3",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "heading_conditioned",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        1.6600000000000001
+      ]
+    },
+    {
+      "case": "sweep-danger-d-a4-01",
+      "fixture": "danger",
+      "layout": "diagonal",
+      "request": "4",
+      "ingress": "direct",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "sweep-danger-p-a4-02",
+      "fixture": "danger",
+      "layout": "parallel",
+      "request": "4",
+      "ingress": "direct",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "sweep-nominal-d-a3-02",
+      "fixture": "nominal",
+      "layout": "diagonal",
+      "request": "3",
+      "ingress": "direct",
+      "status": "finished",
+      "turn": "revoked_in_motion",
+      "active_s": [
+        0.0
+      ]
+    },
+    {
+      "case": "sweep-nominal-p-a3-01",
+      "fixture": "nominal",
+      "layout": "parallel",
+      "request": "3",
+      "ingress": "direct",
+      "status": "finished",
+      "turn": "public_sweep_denied",
+      "active_s": [
+        0.0
+      ]
+    }
+  ]
+}

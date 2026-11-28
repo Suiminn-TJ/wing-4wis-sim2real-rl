@@ -1,0 +1,91 @@
+{
+  "source": "post-run private native CSV, never sent to control; 30 mm denotes displacement from episode origin",
+  "warmup_hard_limit": [
+    {
+      "slot": 0,
+      "points_including_initial": 6001,
+      "max_excursion_m": 0.37660688692656663,
+      "end_displacement_m": 0.37660688692656663,
+      "first_30mm_s": 1.675,
+      "body_xy_path_m": 0.3776775074505665,
+      "max_yaw_excursion_deg": 0.667692355851137,
+      "public_guard_hold_ticks": 5,
+      "control_intervals": 300,
+      "public_guard_hold_fraction": 0.016666666666666666,
+      "received_cloud_frames": 60,
+      "fresh_imu_samples": 301
+    },
+    {
+      "slot": 1,
+      "points_including_initial": 6001,
+      "max_excursion_m": 0.45504662012230934,
+      "end_displacement_m": 0.45504662012230934,
+      "first_30mm_s": 0.681,
+      "body_xy_path_m": 0.4588090408361116,
+      "max_yaw_excursion_deg": 0.7818965954077935,
+      "public_guard_hold_ticks": 3,
+      "control_intervals": 300,
+      "public_guard_hold_fraction": 0.01,
+      "received_cloud_frames": 60,
+      "fresh_imu_samples": 301
+    },
+    {
+      "slot": 2,
+      "points_including_initial": 6001,
+      "max_excursion_m": 0.3977599135950778,
+      "end_displacement_m": 0.3977599135950778,
+      "first_30mm_s": 1.415,
+      "body_xy_path_m": 0.39893833398065975,
+      "max_yaw_excursion_deg": 0.9292155036918369,
+      "public_guard_hold_ticks": 3,
+      "control_intervals": 300,
+      "public_guard_hold_fraction": 0.01,
+      "received_cloud_frames": 60,
+      "fresh_imu_samples": 301
+    }
+  ],
+  "throughput": [
+    {
+      "slot": 0,
+      "points_including_initial": 30001,
+      "max_excursion_m": 1.2790209919185278,
+      "end_displacement_m": 1.2790209919185278,
+      "first_30mm_s": 1.497,
+      "body_xy_path_m": 1.5051324116420446,
+      "max_yaw_excursion_deg": 15.925138462121133,
+      "public_guard_hold_ticks": 6,
+      "control_intervals": 1500,
+      "public_guard_hold_fraction": 0.004,
+      "received_cloud_frames": 300,
+      "fresh_imu_samples": 1501
+    },
+    {
+      "slot": 1,
+      "points_including_initial": 30001,
+      "max_excursion_m": 1.1005465204012455,
+      "end_displacement_m": 1.1005465204012455,
+      "first_30mm_s": 2.253,
+      "body_xy_path_m": 1.1411039593991954,
+      "max_yaw_excursion_deg": 10.024992121118041,
+      "public_guard_hold_ticks": 6,
+      "control_intervals": 1500,
+      "public_guard_hold_fraction": 0.004,
+      "received_cloud_frames": 299,
+      "fresh_imu_samples": 1501
+    },
+    {
+      "slot": 2,
+      "points_including_initial": 30001,
+      "max_excursion_m": 1.1532558050098667,
+      "end_displacement_m": 1.1530538394734366,
+      "first_30mm_s": 1.476,
+      "body_xy_path_m": 1.2906727882930145,
+      "max_yaw_excursion_deg": 10.94932487847977,
+      "public_guard_hold_ticks": 5,
+      "control_intervals": 1500,
+      "public_guard_hold_fraction": 0.0033333333333333335,
+      "received_cloud_frames": 299,
+      "fresh_imu_samples": 1501
+    }
+  ]
+}

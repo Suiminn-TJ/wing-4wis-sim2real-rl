@@ -49,6 +49,18 @@ class GateBEnv(gym.Env):
         extra=critic(p["critic"]) if self.training else np.zeros(4,dtype=np.float32)
         return {"actor":onboard,"critic":extra}
 
+    def _verify_map_options(self,packet):
+        if not getattr(self.driver,"requires_sweep_options",False):
+            return
+        choices=packet.get("pivot_options")
+        if not isinstance(choices,dict) or set(choices)!={"3","4"}:
+            raise RuntimeError("simulator did not return both public pivot sweep results")
+        for q in choices.values():
+            if (type(q.get("authorized")) is not bool or not math.isfinite(q["margin_m"])
+                    or len(q["pivot"])!=2 or any(axis not in (-1,0,1) for axis in q["pivot"])
+                    or q["authorized"] and not q["detail"]["observable"]):
+                raise RuntimeError("invalid public swept-footprint evidence")
+
     def reset(self,*,seed=None,options=None):
         super().reset(seed=seed)
         self.done=True
@@ -58,6 +70,7 @@ class GateBEnv(gym.Env):
             local=opts.get("diagnostic_p4",False) or opts.get("diagnostic_p5",False)
             self.limit_s=LOCAL_LIMIT_S if local else ROUTE_LIMIT_S
         p=self.driver.reset(env_seed,opts)
+        self._verify_map_options(p)
         now=float(p["public"]["t"])
         require_ready(p["ready"],now)
         if p["generation"]!=p["ready"]["generation"] or p["score"]["outcome"] is not None:
@@ -75,7 +88,7 @@ class GateBEnv(gym.Env):
             raise RuntimeError("reset before mask lookup")
         if not self.use_mask:
             return np.ones(7,dtype=bool)
-        return action_mask(self.packet["public"])
+        return action_mask(self.packet["public"],self.packet.get("pivot_options"))
 
     def step(self,action):
         if self.done:
@@ -85,7 +98,8 @@ class GateBEnv(gym.Env):
         action=int(action)
         old=self.packet
         onboard=old["public"]
-        legal=action_mask(onboard)
+        options=old.get("pivot_options")
+        legal=action_mask(onboard,options)
         requested=action
         if not legal[action]:
             if self.use_mask:
@@ -93,8 +107,9 @@ class GateBEnv(gym.Env):
             # A no-mask ablation removes the policy prior while preserving the same
             # deployment shield and H16 stop/steer protections in every experiment.
             action=6 if legal[6] else 5
-        pivot=pivot_and_margin(onboard,action)[0] if action in (3,4) else (0,0)
+        pivot=pivot_and_margin(onboard,action,options)[0] if action in (3,4) else (0,0)
         p=self.driver.advance(action,pivot,self.deadline)
+        self._verify_map_options(p)
         now=float(p["public"]["t"])
         tau=now-float(onboard["t"])
         if p["generation"]!=old["generation"] or not 0<tau<=self.limit_s+1e-8 or now>self.deadline+1e-8:

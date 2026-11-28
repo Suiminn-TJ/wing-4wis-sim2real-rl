@@ -2,10 +2,15 @@
 #include "chassis_sdk/kinematics.hpp"
 
 namespace chassis_sdk {
+struct SteeringIntent {
+  int direction{};  // Still outside the alignment band: -1 or +1 in wheel coordinates.
+  bool limited{};   // The feedback lead clamp limits further travel in this direction.
+};
 struct StreamStep {
   Motion motion;  // Velocity at the body origin; reference_x/y are zero.
   WheelTargets targets;
   double fraction{};  // Towards the speed-limited goal; 0 while braking or steering in place.
+  std::array<SteeringIntent, 4> steering_intent{};  // FL, FR, RL, RR; stationary steering only.
 };
 struct StreamStepResult {
   Result result;
