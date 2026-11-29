@@ -23,8 +23,12 @@ def read_trial(root,row):
     events = [json.loads(s) for s in (root/row["decisions_log"]).read_text().splitlines()]
     requests = [e for e in events if e["op"] == "request"]
     ends = [e for e in events if e["op"] == "transition"]
-    if not len(requests) == len(ends) or not ticks or len(ticks) != row["control_intervals"]:
-        raise ValueError("control tape and sealed window have different coverage")
+    if not len(requests)==len(ends)==row["decisions"] or not ticks or len(ticks)!=row["control_intervals"]:
+        raise ValueError("decision or control tape differs from the sealed episode count")
+    if any(abs(a["end_s"]-b["start_s"])>1e-7 for a,b in zip(ticks,ticks[1:])):
+        raise ValueError("representative control tape contains a gap")
+    if abs(sum(e["tau"] for e in ends)-row["elapsed_s"])>1e-6:
+        raise ValueError("representative decision durations do not cover the complete episode")
     return ticks,requests,ends
 
 
@@ -74,6 +78,13 @@ def decisions(root,row):
                    requested=req["requested"],executed=req["executing"],wire_actions=sorted(set(t["delivered"]["action"] for t in wire)),
                    modes=sorted(set(t["delivered"]["mode"] for t in wire)),pivots=pivots,
                    tau_s=end["tau"],**durations, clearance_min_20ms_m=min(t["true_clearance_m"] for t in slab))
+        first_wire = wire[0] if wire else None
+        rec["wire_first_s"] = first_wire["end_s"]-start if first_wire else None
+        rec["wire_first_settled"] = first_wire["settled"] if first_wire else None
+        rec["wire_first_clearance_m"] = first_wire["true_clearance_m"] if first_wire else None
+        for i,w in enumerate(WHEEL):
+            rec[f"wire_{w}_deg"] = (float(np.rad2deg(first_wire["measured_steer_rad"][i]))
+                                    if first_wire else None)
         records.append(rec)
     return ticks,requests,records
 

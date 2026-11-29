@@ -1,6 +1,7 @@
 """Render representative Gazebo scorer tapes and source validation curves."""
 import argparse
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import matplotlib
@@ -8,16 +9,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
+from PIL import Image, ImageDraw
 import numpy as np
 
-from gate_scene.geometry import WingSurface, obstacle, route
+from gate_scene.geometry import POSE, SCALE, WING, WingSurface, obstacle, route
 from .gazebo_replay import decisions, save_table, tick_flags
 from .gazebo_release import RELEASE
 from .gazebo_stats import read_rows
 from .protocol import OUT, RUN
 
 COLORS = ("#28578a","#138369","#8771a2","#ab4c51","#d17b29","#147ba8","#59636d")
-LABELS = ("A0 · Mode 1","A1 · Mode 2","A2 · centre","A3 · pivot","A4 · pivot","A5 · Mode 5","A6 · stop")
+LABELS = ("A0 · Mode 1","A1 · Mode 2","A2 · centre","A3 · FL/RR pivot","A4 · FR/RL pivot","A5 · Mode 5","A6 · stop")
 INK = "#172938"
 
 
@@ -32,8 +34,24 @@ def delivered(t):
 
 
 def legend(fig):
-    fig.legend([Line2D([],[],color=c,lw=4) for c in COLORS], LABELS,loc="lower center",ncol=7,
-               frameon=False,fontsize=8,bbox_to_anchor=(.5,.005))
+    handles=[Line2D([],[],color=c,lw=4) for c in COLORS]
+    handles[6]=Line2D([],[],color=COLORS[6],lw=3,marker="s",mfc="white",markersize=4)
+    fig.legend(handles,LABELS,loc="lower center",ncol=7,frameon=False,fontsize=8,bbox_to_anchor=(.5,.005))
+
+
+@lru_cache(maxsize=1)
+def aircraft_planform():
+    """Rasterize the original whole-aircraft STL solely for the private report inset."""
+    dtype=np.dtype([("normal","<f4",(3,)),("points","<f4",(3,3)),("attribute","<u2")])
+    triangles=np.memmap(WING,mode="r",offset=84,dtype=dtype)["points"][:,:,:2]*SCALE+np.asarray(POSE[:2])
+    lo=triangles.min(axis=(0,1));hi=triangles.max(axis=(0,1))
+    scale=290/(hi-lo).max()
+    size=np.ceil((hi-lo)*scale).astype(int)+1
+    img=Image.new("RGB",tuple(size),color="white");draw=ImageDraw.Draw(img)
+    pixels=np.rint((triangles-lo)*scale).astype(int)
+    for triangle in pixels.reshape(-1,6).tolist():
+        draw.polygon(triangle,fill="#cad3d9")
+    return np.asarray(img),(lo[0],lo[0]+size[0]/scale,lo[1],lo[1]+size[1]/scale)
 
 
 def trajectory(out,row,replay,surface):
@@ -53,22 +71,41 @@ def trajectory(out,row,replay,surface):
     cx,cy,radius,_ = obstacle(row["route_angle"])
     ax.add_patch(plt.Circle((cx-offset[0],cy-offset[1]),radius,fc="#f1c5b6",ec="#994d40"))
     ax.add_collection(LineCollection(np.stack((xy[:-1],xy[1:]),axis=1),colors=color[1:],linewidth=2.7))
+    stopped=[i for i,t in enumerate(shown) if delivered(t)==6 and (i==0 or delivered(shown[i-1])!=6)]
+    if stopped:
+        ax.scatter(*xy[stopped].T,facecolors="white",edgecolors=COLORS[6],marker="s",s=17,zorder=3)
+    ax.annotate("P4 post",(cx-offset[0],cy-offset[1]+radius),xytext=(0,4),
+                textcoords="offset points",ha="center",color="#884736",fontsize=7.4)
     for i,(x,y) in enumerate(pts,1):
         ax.plot(x,y,marker="+",ms=6,color=INK)
-        ax.annotate(f"P{i}",(x,y),xytext=(5,5),textcoords="offset points",fontsize=8)
-    bounds = np.vstack([xy,pts])
-    ax.set_xlim(bounds[:,0].min()-.6,bounds[:,0].max()+.6)
-    ax.set_ylim(bounds[:,1].min()-.75,bounds[:,1].max()+.75)
-    ax.set(aspect="equal",xlabel="East from P1 (m)",ylabel="North from P1 (m)")
+        ax.annotate(f"P{i}",(x,y),xytext=(11,-14) if i==5 else (5,5),
+                    textcoords="offset points",fontsize=8,zorder=4)
+    post=np.asarray([cx,cy])-offset
+    bounds = np.vstack([xy,pts,post-radius,post+radius])
+    ax.set_xlim(bounds[:,0].min()-.6,bounds[:,0].max()+.34)
+    ax.set_ylim(bounds[:,1].min()-.65,bounds[:,1].max()+.65)
+    ax.set(aspect="equal",xlabel="Gazebo world x from P1 (m)",ylabel="Gazebo world y from P1 (m)")
     ax.grid(alpha=.13)
-    ax.set_title("P1 to P5 · executed macro actions" if use else "Approach only · P1 was not reached",loc="left")
+    inset=ax.inset_axes([.025,.69,.245,.29])
+    mask,extent=aircraft_planform()
+    inset.imshow(mask,origin="lower",extent=extent,interpolation="nearest")
+    inset.plot(*(pts+offset).T,color="#8f4128",lw=1.25)
+    inset.set_axis_off()
+    inset.set_title("C919 CAD · route",fontsize=7.7,pad=1)
+    if not use:
+        trajectory_label="Approach only · P1 handover was not reached"
+    elif row["p5_exit_result"]=="centered_and_released":
+        trajectory_label="P1 to P5 · executed macro actions"
+    else:
+        trajectory_label=f"Inspection after P1 · {row['reason'].replace('_',' ')}"
+    ax.set_title(trajectory_label,loc="left")
     notes.set_axis_off()
     notes.text(0,.97,f"{row['method']}   /   {row['condition']}",transform=notes.transAxes,fontsize=16,weight="bold",va="top")
     notes.text(0,.87,f"Seed {row['seed']}   ·   fit {row['train_seed']}\n{row['reason']},  {row['elapsed_s']:.2f} s\nP5 error  {row['true_p5_mm']:.1f} mm",
                transform=notes.transAxes,va="top",linespacing=1.5)
     choices = [r for r in records if r["leg_before"]>0] or records
-    first = {t["serial"]:t for t in reversed(shown)}
-    choices = [r for r in choices if r["serial"] in first]
+    first = {t["delivered"]["serial"]:t for t in reversed(ticks) if t["delivered"] is not None}
+    choices = [r for r in choices if r["serial"] in first and (not use or first[r["serial"]]["leg"]>0)]
     picked = []
     switch = [r for i,r in enumerate(choices) if r["switch_s"] or i and r["executed"] != choices[i-1]["executed"]]
     for label,pool,key in [("Longest switch",switch,lambda r:-r["switch_s"]),
@@ -81,13 +118,15 @@ def trajectory(out,row,replay,surface):
         picked.append(rec)
         p = np.asarray(first[rec["serial"]]["true_pose"][:2])-offset
         index = len(picked)
-        ax.scatter(*p,s=105,facecolors="white",edgecolors=INK,zorder=4)
-        ax.text(*p,str(index),va="center",ha="center",zorder=5,fontsize=8)
-        deg = "/".join(f"{rec[w+'_deg']:.0f}" for w in ("fl","fr","rl","rr"))
+        ax.annotate(str(index),xy=p,xytext=((0,0),(8,-7),(-8,7))[index-1],textcoords="offset points",
+                    va="center",ha="center",zorder=5,fontsize=8,
+                    bbox=dict(boxstyle="circle,pad=.19",facecolor="white",edgecolor=INK),
+                    arrowprops=dict(arrowstyle="-",color=INK,lw=.8,shrinkB=0))
+        deg = "/".join(f"{rec['wire_'+w+'_deg']:.1f}" for w in ("fl","fr","rl","rr"))
         notes.text(0,.65-.215*(index-1),
-                   f"{index}. {label}  ·  {rec['start_s']:.2f} s  ·  A{rec['executed']}\n"
-                   f"FL/FR/RL/RR   {deg}°\nsettled {int(rec['settled'])}   |   switch {rec['switch_s']:.2f} s\n"
-                   f"min clearance  {1000*rec['clearance_min_20ms_m']:.1f} mm",
+                   f"{index}. {label}  ·  {rec['wire_first_s']:.2f} s  ·  A{first[rec['serial']]['delivered']['action']}\n"
+                   f"FL/FR/RL/RR   {deg}°\nsettled {int(rec['wire_first_settled'])}   |   switch {rec['switch_s']:.2f} s\n"
+                   f"option min clearance  {1000*rec['clearance_min_20ms_m']:.1f} mm",
                    transform=notes.transAxes,va="top",fontsize=8.4,linespacing=1.22)
     legend(fig)
     fig.savefig(out/f"trajectory-{row['method']}-{row['condition']}.png")
@@ -130,11 +169,13 @@ def timeline(out, rows, datasets):
                 if not np.isclose(peak,row["max_raw_request_jump_deg"],atol=1e-6):
                     raise ValueError("B2 raw spike differs from sealed safety maximum")
                 g.plot(time[j],i,"v",color="#b03d30",zorder=5)
+                right=time[j]>0.65*max(r["elapsed_s"] for r in rows)
                 g.annotate(f"B2 raw {peak:.2f}° at {time[j]:.2f} s",(time[j],i),
-                           xytext=(5,13),textcoords="offset points",color="#943b31")
-        g.text(row["elapsed_s"]+.55,i,f"{row['elapsed_s']:.1f}s",va="center",fontsize=8)
-    g.set_yticks(range(len(rows)),[r["method"] for r in rows])
-    g.set_ylim(-.6,3.55);g.set_xlim(0,max(r["elapsed_s"] for r in rows)+10)
+                           xytext=(-5 if right else 5,-13),ha="right" if right else "left",
+                           va="top",textcoords="offset points",color="#943b31",fontsize=8)
+        g.text(row["elapsed_s"]+.65,i,f"{row['elapsed_s']:.1f}s",va="center",fontsize=8)
+    g.set_yticks(range(len(rows)),[f"{r['method']} · {r['reason'].replace('_',' ')}" for r in rows],fontsize=8)
+    g.set_ylim(-1.08,3.55);g.set_xlim(0,max(r["elapsed_s"] for r in rows)+10)
     wait.set_xlim(g.get_xlim());wait.set_xlabel("Mission simulation time (s)");g.set_xlabel("Mission simulation time (s)")
     wait.set_ylabel("Cumulative standstill or\nH16 transition (s)");wait.legend(ncol=4,frameon=False)
     progress.set_xticks(range(6),["Start","P1 held","P2","P3","P4","P5 released"])

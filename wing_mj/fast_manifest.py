@@ -24,6 +24,8 @@ def main():
         paths.update(trial/k for k in ("case.json","initial.json","terminal.json","deployment.json","native-window.json","sim2sim.json"))
         paths.update(trial.glob("engine-*/physics-attestation.json"))
         paths.update(trial.glob("engine-*/dr-transport.jsonl"))
+        paths.update(trial.glob("engine-*/contacts.csv.gz"))
+        paths.update(trial.glob("engine-*/spawn.sdf.gz"))
         for p in sorted(paths):
             resolved=p.resolve(strict=True)
             table.append(dict(method=r["method"],fit=r.get("train_seed"),field=r["condition"],seed=r["seed"],

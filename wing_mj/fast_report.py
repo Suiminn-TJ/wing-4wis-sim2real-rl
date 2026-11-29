@@ -45,9 +45,10 @@ def physics_summary():
     return lines
 
 
-def report(root,folder):
+def report(root,folder,render_plots=True):
     p,release,data,records=summarize(root,folder)
-    render(root,folder,p,release,data)
+    if render_plots:
+        render(root,folder,p,release,data)
     by={(r['scope'],r['statistic'],r['method'],r['reference'],r['condition'],r['metric']):r for r in records}
     def stat(m,c,k,scope='overall',kind='method',ref=None):
         return by[scope,kind,m,ref,c,k]
@@ -80,7 +81,76 @@ def report(root,folder):
         named=[m for m in methods if stat(m,c,'success')['estimate']==top]
         best=min(stat(m,c,'capped_elapsed_s')['estimate'] for m in named)
         fastest=[m for m in named if abs(stat(m,c,'capped_elapsed_s')['estimate']-best)<1e-9]
-        key_results.append(f"- {LABEL[c]}。{'、'.join(named)} 的完赛率为 {top:.0%}。其中{'、'.join(fastest)}的全尝试节拍 IQM 为 {best:.2f} s。")
+        key_results.append(f"- {LABEL[c]}。{'、'.join(named)} 的完赛率为 {top:.1%}。{'、'.join(fastest)} 的全尝试节拍 IQM 为 {best:.2f} s。")
+    key_results += ['', '## 全部登记回合', '',
+                    '|方法|初始化数|合格/全部|超时|提前报到|碰撞|落翼|回正保护|',
+                    '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for method, fits in p['method_fits'].items():
+        rows = [r for r in data.values() if r['method'] == method]
+        totals = Counter(r['reason'] for r in rows)
+        initializations = '静态' if fits == [None] else str(len(fits))
+        outcomes = '|'.join(str(totals[k]) for k in ('timeout', 'early_finish', 'collision', 'off_wing', 'h16_fault'))
+        key_results.append(f"|{method}|{initializations}|{totals['success']}/{len(rows)}|{outcomes}|")
+    rows = list(data.values())
+    sim_s = sum(r['elapsed_s'] for r in rows)
+    wall_s = (max(r['case_wall_end_ns'] for r in rows) - min(r['case_wall_start_ns'] for r in rows)) / 1e9
+    first_fit, second_fit = p['fits']
+    key_results.extend(['',
+        f"两次初始化分别为 {first_fit}、{second_fit}。训练共 2,850 个真实 MuJoCo 回合，"
+        "预算切换时保留 1,400 个，随后新增 1,450 个。9 个终版配置各验 16 场，"
+        "其中 32 场结果来自相同最终权重的已归档验证。", '',
+        f"从第一场目标任务开始至最后一场结束，五槽累计 {sim_s:,.2f} 仿真秒，"
+        f"经过 {wall_s / 3600:.3f} 墙钟小时，实测总 RTF 为 {sim_s / wall_s:.3f}×。"
+        "五槽资源、原生步与逐轮误差见[独立封账](closeout.json)。", '',
+        '[提前报到逐场判据](early-finish-audit.csv) · [原始轨迹和物理证据索引](raw-evidence-index.csv) · '
+        '[模型与交付物 SHA-256](checksums.json) · [复现命令](复现.md)', ''])
+    close_path = folder / 'closeout.json'
+    if close_path.exists():
+        cert = json.loads(close_path.read_bytes())
+        if cert['target_complete'] != len(rows):
+            raise ValueError('Target closeout and measured roster disagree')
+        proc = cert.get('gazebo_process_monotonic')
+        if proc:
+            key_results += [
+                f"WSL 的资源记录中有 {cert['resources']['wall_timestamp_backwards_count']} 次相邻系统时刻回拨。"
+                f"按 Linux 单调时钟测得完整评测进程 {proc['wall_s_lower']/3600:.3f} 小时，"
+                f"含调度与退出的总 RTF 为 {proc['rtf_lower']:.5f}–{proc['rtf_upper']:.5f}×。"
+                f"正式运行最低可用内存 {cert['resources']['minimum_available_gib']:.2f} GiB，"
+                f"峰值 swap {cert['resources']['peak_swap_kib']} KiB，基础设施失败 {cert['infrastructure_attempts']} 场。", '']
+        worst = min(rows, key=lambda r: r['four_wheel_contact_fraction'])
+        low_support = [r for r in rows if r['four_wheel_contact_fraction'] < .95]
+        key_results += [
+            f"原生 1 ms 复核共 {cert['total_physics_steps']:,} 步，缺步 {cert['missing_native_steps']}。"
+            f"按时间加权的四轮同时支承率为 {100*cert['time_weighted_four_wheel_contact_fraction']:.3f}%。"
+            f"{len(low_support)} 场低于 95%，其中 {sum(r['route_angle']==-40 for r in low_support)} 场属于 −40°。"
+            f"最低为 {worst['method']} 在 {worst['route_angle']}°、{LABEL[worst['condition']]} 下的 "
+            f"{100*worst['four_wheel_contact_fraction']:.3f}%。", '',
+            f"任一轮跟踪误差 >0.15 rad 累计 {cert['tracking_excess_any_seconds']:.2f} s。"
+            "左前、右前、左后、右后依次为 " + ' / '.join(f"{t:.2f}" for t in cert['wheel_excess_seconds_FL_FR_RL_RR']) + " s。"
+            f"单控制拍原始选角、已下发参考与真实舵角的全场峰值分别为 {fmtmax(rows,'max_raw_request_jump_deg')}°、"
+            f"{fmtmax(rows,'max_reference_jump_deg')}°、{fmtmax(rows,'max_actual_jump_deg')}°。"
+            f"合格回合的 P5 真距上限为 {cert['worst_success_true_p5_mm']:.2f} mm，终向误差上限为 "
+            f"{cert['worst_success_true_p5_heading_deg']:.2f}°。", '']
+    audit_path = folder / 'early-finish-audit.json'
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_bytes())
+        if audit['complete'] and audit['finalized'] == len(rows):
+            cases = audit['rows']
+            p1_only = sum((not r['p1_qualified']) and r['p5_qualified'] is True for r in cases)
+            p5_only = sum(r['p1_qualified'] and r['p5_qualified'] is False for r in cases)
+            both = sum((not r['p1_qualified']) and r['p5_qualified'] is False for r in cases)
+            key_results += ['## 提前报到发生在哪一段', '',
+                f"独立评分复核了全部 {len(cases)} 场提前报到。已确认只在 P1 失格 {p1_only} 场，"
+                f"只在 P5 失格 {p5_only} 场，两段均失格 {both} 场。另有 {audit['p5_unresolved']} 场"
+                "在延迟链路下缺少末段完整轮速证据，P5 驻留资格无法独立重定。", '']
+            diag = [r for r in cases if r['scenario_seed'] == 1617404133 and r['condition'] == 'nominal' and not r['p1_qualified']]
+            wet = [r['final_true_p5_mm'] for r in cases if r['scenario_seed'] == 1749199715 and r['condition'] == 'friction' and r['p5_qualified'] is False]
+            if diag and wet:
+                key_results += [
+                    f"−30° 对角标称种子 1617404133 有 {len(diag)} 场在 P1 转段前 0.5 s 的独立真距为 "
+                    f"{min(r['p1_transition_window_min_mm'] for r in diag):.2f}–{max(r['p1_transition_window_max_mm'] for r in diag):.2f} mm，越过 30 mm 门限。"
+                    f"−40° 同向低摩擦种子 1749199715 有 {len(wet)} 场在 P5 失格，终点真距为 {min(wet):.1f}–{max(wet):.1f} mm。"
+                    "这两组是按已封账失败做的事后定位。", '']
     lines[3:3]=['',*key_results]
     for m in methods:
         if p['method_fits'][m]==[None]:continue
@@ -170,6 +240,12 @@ def report(root,folder):
         lines.append(f"- {m} 对 {b}。节拍差区间支持更快的工况为{names(faster)}，支持更慢的工况为{names(slower)}，区间含零的工况为{names(unresolved)}。")
     lines+=['','## 代表回合与复现','',f"可视化使用预登记的首个 −30° 同向场景，在标称与低摩擦两次测试中复用同一源选模型。"
             f"M1 初始化为 {rep['M1']}，M2 为 {rep['M2']}。反事实表使用相同的公开状态和掩码；若代表模型的初始化没有正式消融，则单列固定权重的敏感性回放。",'']
+    representative_scene = next(s['seed'] for s in p['scenarios'] if s['angle'] == -30 and s['layout'] == 'parallel')
+    racers = ('B2','B4','M1','M2')
+    lap_times = [data[m,rep.get(m),representative_scene,'friction']['elapsed_s'] for m in racers]
+    lines += [f"低摩擦代表场景 {representative_scene} 中，B2、B4、M1、M2 实际分别用时 "
+              + ' / '.join(f'{t:.2f}' for t in lap_times) + " s。此处 B2 用时最短。时间轴标出了 B2 的原始选角尖峰。"
+              "完整逐场比较见各工况配对区间。", '']
     for m in ('M1','M2'):
         for c in ('nominal','friction'):
             lines += [f"![{m} {LABEL[c]}机翼俯视轨迹](trajectory-{m}-{c}.png)",'',
@@ -185,4 +261,5 @@ if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--run-root',type=Path,default=RUN/'fast-target')
     a.add_argument('--out',type=Path,default=OUT/'fast')
-    args=a.parse_args();report(args.run_root,args.out)
+    a.add_argument('--tables-only', action='store_true', help='reuse the existing figures and decision replays')
+    args=a.parse_args();report(args.run_root,args.out,not args.tables_only)
