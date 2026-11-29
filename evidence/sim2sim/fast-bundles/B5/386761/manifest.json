@@ -1,0 +1,12 @@
+{
+  "abi": "public100-mask7",
+  "entry": "actor.onnx",
+  "files": {
+    "actor.onnx": "b0e393c5f11ddc6cf0aa048ad375a2dfea4c5689f2593f72afae7d8d80f3ec0e"
+  },
+  "kind": "onnx",
+  "method": "B5",
+  "profile_sha256": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+  "protocol_sha256": "e0734c53dbbdd06ae4346d79ee8906c482435b24db654bb0d96b7c18cafa6e97",
+  "train_seed": 386761
+}

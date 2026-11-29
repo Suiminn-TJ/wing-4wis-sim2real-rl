@@ -1,0 +1,39 @@
+{
+  "source_launched": {
+    "utc_ns": 1795955330997334029,
+    "queued_utc_ns": 1795955322971274343,
+    "pid": 3577,
+    "workers": 10,
+    "command": [
+      "/home/wingrl/wing_mujoco_ws/.venv/bin/python",
+      "-u",
+      "-B",
+      "-m",
+      "wing_mj.fast_train",
+      "--workers",
+      "10"
+    ],
+    "prior_gazebo_servers": [
+      2814,
+      3139
+    ]
+  },
+  "target_release_sha256": "6e87890b3c4e4249d4ec5c4c022ec8a80bded574360fb862c795a29c5668c974",
+  "target_release_mtime_ns": 1795967366209183824,
+  "first_native_case_started_ns": 1795967367250742853,
+  "source_selected": {
+    "B5": 386761,
+    "M1": 386761,
+    "M1-no-residual": 386761,
+    "M2": 591832,
+    "M2-no-steer": 386761
+  },
+  "data": {
+    "source_train_episodes": 2850,
+    "reused_train": 1400,
+    "new_train": 1450,
+    "final_source_validation": 144,
+    "reused_final_validation": 32,
+    "new_final_validation": 112
+  }
+}

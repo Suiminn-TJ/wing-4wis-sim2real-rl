@@ -1,0 +1,14 @@
+{
+  "rows": 32,
+  "inputs": [
+    "public",
+    "option"
+  ],
+  "max_abs_error": [
+    2.384185791015625e-07,
+    3.5762786865234375e-07
+  ],
+  "network_sha256": "cd914943be097070db136ae944896886229ba4e03e491c770f8da72bd59d2a9f",
+  "onnx_sha256": "e56f2237da626c114f551ebbf6c7c5571db6b2a39396a9369e9cf942d26affe9",
+  "scope": "two learned heads; public mask, physical timing bounds and discrete rollout remain in the verified planner"
+}

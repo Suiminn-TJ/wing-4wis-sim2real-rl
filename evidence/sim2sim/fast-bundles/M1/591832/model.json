@@ -1,0 +1,26 @@
+{
+  "method": "M1",
+  "train_seed": 591832,
+  "abi": "public100-mask7",
+  "planner_revision": 6,
+  "value_target": "physical_reward_minus_pbrs",
+  "files": {
+    "timing.json": "937820917cfed8f0b0fa2c8d8bd370b33f30c5ff11fe74e3c0aee4ed4ca2eb53",
+    "networks.npz": "9a8e48e6896ce24ee9ef05ec6c2cbe6cf8866dd367f1a43ac40cf62ff8eafecd"
+  },
+  "public_source": {
+    "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+    "gate_b/planning/policy.py": "e59c085b820ac9fba7cb87e7b8f7816fd5b4920e362d73cbfaa1bbf168443f8a",
+    "gate_b/planning/model.py": "dbe7078c766cf878a1e020a9f8c4d8b3a58d48bb3c5dc0e6551e293112468784",
+    "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+    "gate_b/onboard_pose.py": "6bddee56df87a303d1f482029c32d50805d50af2e288c796290509a3c6bc32e4",
+    "gate_b/actions.py": "6edcaa579b34cbd2f34f5f176e0d7ded8bed5ae96637a78570e6347e0b6a1ca3",
+    "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+    "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400"
+  },
+  "runtime": {
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+    "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5"
+  },
+  "probe": false
+}

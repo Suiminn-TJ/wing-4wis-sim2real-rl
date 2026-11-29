@@ -73,6 +73,15 @@ def report(root,folder):
            "[注册的逐场剂量与预算](../fast-protocol.json) · [源权重与部署身份](../fast-target-release.json) · [预算与跨引擎物理门禁](预算与物理门禁.md) · [预算交接](budget-handoff.json)",'',
            *physics_summary(),'## 源域训练与选择','',
            '|方法|训练初始化|实际训练预算（回合）|最终源验证合格|封顶节拍 IQM s|','|---|---:|---:|---:|---:|']
+    key_results=['## 四个工况的实测结果','',
+                 '在各工况内先按完赛率排序，同率再比较全尝试节拍 IQM。下列名次为点估计，配对差值及其区间列在后文。','']
+    for c in fields:
+        top=max(stat(m,c,'success')['estimate'] for m in methods)
+        named=[m for m in methods if stat(m,c,'success')['estimate']==top]
+        best=min(stat(m,c,'capped_elapsed_s')['estimate'] for m in named)
+        fastest=[m for m in named if abs(stat(m,c,'capped_elapsed_s')['estimate']-best)<1e-9]
+        key_results.append(f"- {LABEL[c]}。{'、'.join(named)} 的完赛率为 {top:.0%}。其中{'、'.join(fastest)}的全尝试节拍 IQM 为 {best:.2f} s。")
+    lines[3:3]=['',*key_results]
     for m in methods:
         if p['method_fits'][m]==[None]:continue
         for fit in p['method_fits'][m]:
@@ -114,6 +123,10 @@ def report(root,folder):
             lines.append(f"|{m}|{count}|{sum(r['p5_exit_result']=='centered_and_released' for r in rr)}|"
                          f"{point('mode_changes'):.2f} / {point('extra_stops'):.2f}|{100*point('four_wheel_contact_fraction'):.3f}|"
                          f"{point('tracking_excess_s'):.3f}|{peaks}|{coverage}|")
+        lines+=['','|方法|FL 舵角超差 s|FR 舵角超差 s|RL 舵角超差 s|RR 舵角超差 s|','|---|---:|---:|---:|---:|']
+        for m in methods:
+            wheel_times=[fmt(stat(m,c,f'tracking_excess_{wheel}_s'),digits=3) for wheel in ('fl','fr','rl','rr')]
+            lines.append('|'+ '|'.join([m,*wheel_times])+'|')
         lines.append('')
     lines+=['## 主线、迁移路线与退化边界','',
             '每条路线每工况仅有两个配对场景。表中为成功数/尝试数与相应全尝试节拍 IQM。分路线区间条件于本次路线，在其两种初角布置间重抽。','',
@@ -162,6 +175,7 @@ def report(root,folder):
             lines += [f"![{m} {LABEL[c]}机翼俯视轨迹](trajectory-{m}-{c}.png)",'',
                       f"[{m} {LABEL[c]} 完整逐段回放与关键反事实]({m}-{c}-decisions.md) · [CSV]({m}-{c}-decisions.csv)",'']
     lines+=['![实测模式和累计用时对齐](timeline-friction.png)','','[逐情景 CSV](per-scenario.csv) · [逐情景 JSON](per-scenario.json) · [全指标、各轮超差、分场景配对区间及样本数](iqm-paired-ci.csv)','',
+            f"逐场记录内的 `trace`、`failure_trace` 和 `decisions_log` 给出原始回合入口。原始目录为 `{root}`。",'',
             '在独立 WSL 仓库内运行以下命令，由已封存的目标域结果重建全部统计与图表。','',
             '```bash','cd ~/wing_mujoco_ws','.venv/bin/python -m wing_mj.fast_report','```','']
     (folder/(TITLE+'.md')).write_text('\n'.join(lines))
