@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from gate_b.evaluation import identity
+from gate_b.evaluation import WHEELS, identity
 from gate_b.final_campaign import ROOT, RUNS
 from gate_b.learning.focus_eval import evidence
 from gate_b.tournament_eval.bundle import PROFILE, beneath, sha
@@ -82,6 +82,10 @@ def verify_row(area, row, settings, manifest):
         cached_nonzero_wire_frames_zeroed=cap["cached_nonzero_wire_frames_zeroed"],
         physics_steps=proof["counted_steps"],missing_steps=proof["missing_steps"],
         min_clearance_m=row["min_clearance_m"],tracking_excess_s=row["tracking_excess_s"],
+        four_wheel_contact_fraction=row["four_wheel_contact_fraction"],
+        max_raw_request_jump_deg=row["max_raw_request_jump_deg"],max_reference_jump_deg=row["max_reference_jump_deg"],
+        max_actual_jump_deg=row["max_actual_jump_deg"],
+        **{f"tracking_excess_{w}_s": row[f"tracking_excess_{w}_s"] for w in WHEELS},
         engine=str(engine),sdf_sha256=att["compiled_sdf_sha256"],model_lock=att["actuator"]["model_lock_sha256"],
         attestation_sha256=sha(engine/"physics-attestation.json"),delay_receipt_sha256=sha(engine/"dr-transport.jsonl"),
         **hashes)
@@ -110,8 +114,19 @@ def main():
             writer.writeheader()
             writer.writerows(data)
     calibrations=[read(p) for p in sorted((args.root/"calibration").glob("*/measured.json"))]
+    by_profile={}
+    for name in plan["profiles"]:
+        group=[v for v in data if v["profile"]==name]
+        b2=[v for v in group if v["method"]=="B2"]
+        by_profile[name]=dict(episodes=len(group),tracking_excess_episodes=sum(v["tracking_excess_s"]>0 for v in group),
+            peak_tracking_excess_s=max((v["tracking_excess_s"] for v in group),default=None),
+            tracking_excess_s_wheel={w:sum(v[f"tracking_excess_{w}_s"] for v in group) for w in WHEELS},
+            four_wheel_below_95=sum(v["four_wheel_contact_fraction"]<.95 for v in group),
+            minimum_four_wheel_fraction=min((v["four_wheel_contact_fraction"] for v in group),default=None),
+            b2_max_jumps={k:max((v[k] for v in b2 if v[k] is not None),default=None)
+                          for k in ("max_raw_request_jump_deg","max_reference_jump_deg","max_actual_jump_deg")})
     dump(args.output/"physical-summary.json",dict(registered=len(plan["jobs"]),verified=len(data),
-        calibration=calibrations,steps=sum(x["physics_steps"] for x in data),
+        calibration=calibrations,profiles=by_profile,steps=sum(x["physics_steps"] for x in data),
         missing_steps=sum(x["missing_steps"] for x in data),minimum_clearance_m=min((x["min_clearance_m"] for x in data), default=None),
         any_wheel_excursion_seconds=sum(x["tracking_excess_s"] for x in data),
         command_packets=sum(x["applied_command_packets"] for x in data),observation_packets=sum(x["received_board_packets"] for x in data)))

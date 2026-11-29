@@ -1,0 +1,17 @@
+{
+  "formal_wall_s": 14791.671897682998,
+  "utc_interval_s": 14630.174046033,
+  "simulated_s": 32305.280000000006,
+  "aggregate_rtf": 2.184018157207799,
+  "charged_through_evaluation_s": 17468.986681971404,
+  "clock": {
+    "budget_s": 21600,
+    "charged_from_utc_s": 1795917600.0,
+    "deadline_utc_s": 1795939200.0,
+    "preflight_included": true,
+    "trial_cutoff_utc_s": 1795938600.0
+  },
+  "formal_start_utc_ns": 1795920277314784372,
+  "formal_end_utc_ns": 1795934907488830405,
+  "coordinator_reported_complete": true
+}

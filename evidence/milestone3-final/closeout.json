@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-29T06:54:55.611371+00:00",
+  "charged_elapsed_s": 17857.109222690342,
+  "clock_basis": "UTC from the conservative preflight origin plus positive monotonic-vs-realtime difference during the formal dispatch",
+  "budget_s": 21600,
+  "formal_wall_s": 14791.671897682998,
+  "registered": 280,
+  "archived": 280,
+  "simulator_slots_released": true,
+  "sha256": {
+    "registration.json": "a792a693008a6147500a3d30afa5aa0d6389d2ae15ca2338eda408306d3e6e8d",
+    "statistics.json": "4132c09cafb92e2d743c2d7abdd6b4b1bdf334afa740692fab550bf7533046d4",
+    "physical-audit.csv": "64013e95ea9dc41d57c1784942dcd194e07758cbdb67a7096bb93edf91dec097",
+    "per-scenario.json": "2b14f7aa7c4f9ef6b6e7666de11a51f3bd58518fe76a591e5b3063d82617c28f",
+    "live-audit.jsonl": "4524e51e60c404edcd3287f550d618767bdd522eadeedbaab4db9cffdd9dbd4c",
+    "p1-timing.json": "e4546554064303c04f149f0caf54402c3622406ebe1d466d31e08e400c562037",
+    "robustness.png": "0ee080726f32b7db25d4772f6f8598bc1b41905a9d68b5e7c141a00de2a8b809"
+  }
+}

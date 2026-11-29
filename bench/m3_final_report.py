@@ -139,6 +139,7 @@ def estimate(plan, sc, results):
         data[p,m] = matrix
     contrasts = [(p,m,p,other,"method") for p in PROFILES for m in ("M1","M2")
                  for other in ("B4","B5","M1-no-residual")]
+    contrasts += [(p,"B4",p,"B2","leader_check") for p in PROFILES]
     contrasts += [(p,m,"nominal",m,"disturbance") for p in PROFILES[1:] for m in METHODS]
     by_scope = {}
     for scope,indices in scopes.items():
@@ -212,41 +213,6 @@ def cell(estimate, places=2, scale=1):
     return f"{point} [{number(ci[0],places,scale)}, {number(ci[1],places,scale)}]" if ci else point
 
 
-def figure(out,results,overall):
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.figure import Figure
-    from matplotlib.colors import TwoSlopeNorm
-    from matplotlib import colormaps
-
-    fig=Figure(figsize=(8.4,4.6),layout="constrained")
-    FigureCanvasAgg(fig)
-    ax=fig.subplots()
-    values=np.full((len(METHODS),len(PROFILES)),np.nan)
-    for i,m in enumerate(METHODS):
-        baseline=overall["estimates"]["nominal"][m].get("capped_elapsed_s",{}).get("point")
-        for j,p in enumerate(PROFILES):
-            value=overall["estimates"][p][m].get("capped_elapsed_s",{}).get("point")
-            if baseline is not None and value is not None:
-                values[i,j]=value-baseline
-    lim=max([1.,*abs(values[np.isfinite(values)]).tolist()])
-    norm=TwoSlopeNorm(0.,-lim,lim)
-    cmap=colormaps["RdBu_r"].with_extremes(bad="#dddddd")
-    grid=ax.imshow(values,aspect="auto",cmap=cmap,norm=norm)
-    for i,m in enumerate(METHODS):
-        for j,p in enumerate(PROFILES):
-            rows=[v for v in results.values() if v["profile"]==p and v["method"]==m]
-            n=sum(v["reason"]=="success" for v in rows)
-            v=values[i,j]
-            label=f"{n}/{len(rows)}" + (f"   {v:+.1f}s" if np.isfinite(v) else "   n/a")
-            color="white" if np.isfinite(v) and abs(v)/lim>.6 else "#171717"
-            ax.text(j,i,label,ha="center",va="center",color=color,fontsize=8)
-    ax.set_xticks(range(len(PROFILES)),["Nominal","Friction","Steering","Delay","Extreme"])
-    ax.set_yticks(range(len(METHODS)),METHODS)
-    ax.set_title("Successes / completed attempts and time change vs. matched nominal")
-    fig.colorbar(grid,ax=ax,label="Capped-time IQM difference (s)")
-    fig.savefig(out/"paired-performance.png",dpi=160)
-
-
 def report(root, out, plan, sc, rows, errors, meta, stats):
     overall = stats["scopes"]["all"]
     counts = { (p,m):Counter(r["reason"] for r in rows.values() if r["profile"]==p and r["method"]==m)
@@ -263,10 +229,49 @@ def report(root, out, plan, sc, rows, errors, meta, stats):
         text.append("| "+" | ".join(str(v) for v in args)+" |")
     n=len(rows)
     paragraph(f"已归档 **{n}/280 个正式 Gazebo 回合**，基础设施失败尝试 {len(errors)} 次，"
-              f"缺失情景在统计文件中逐例列出。在线域适应训练 {plan['adaptation_episodes']} 回合。")
+              f"在线域适应训练 {plan['adaptation_episodes']} 回合。")
+    finish=sorted((root/"commands").glob("*-m3.ended.json"))
+    if finish:
+        ending=json.loads(finish[-1].read_bytes())
+        start=min(json.loads(q.read_bytes())["started_utc_ns"] for q in (root/"commands").glob("*-m3.started.json"))
+        civil_seconds=(ending["ended_utc_ns"]-start)/1e9
+        # The WSL realtime and monotonic clocks can drift during long runs.
+        # The watchdog checks both. Use actual monotonic elapsed for throughput.
+        seconds=ending["wall_s"] if len(finish)==1 else civil_seconds
+        charged=start/1e9-plan["clock"]["charged_from_utc_s"]+max(civil_seconds,seconds)
+        sim=sum(r["elapsed_s"] for r in rows.values())
+        paragraph(f"正式评测按调度器单调时钟计 {seconds/3600:.3f} h，有效仿真 {sim:,.2f} s，三槽端到端总 RTF {sim/seconds:.3f}×。"
+                  f"从预先记账起点至正式评测结束按两时钟较长者计 {charged/3600:.3f} h，含名义收口和新夹具校准。")
+        dump(out/"run-accounting.json",dict(formal_wall_s=seconds,utc_interval_s=civil_seconds,simulated_s=sim,aggregate_rtf=sim/seconds,
+             charged_through_evaluation_s=charged,clock=plan["clock"],formal_start_utc_ns=start,
+             formal_end_utc_ns=ending["ended_utc_ns"],coordinator_reported_complete=ending["completed"]))
     if n<280:
         paragraph(f"**本次为部分结果。** 缺 {280-n} 个注册终态。下列置信区间只覆盖方法在相应总体上齐备的配对样本。"
                   "完整七法名次须有同工况全部七法的对应终态。")
+    title("进场对位的延迟边界")
+    paragraph("命令与观测链路分别增加表内的单向延迟。P1 转段取公开控制器进入巡检阶段的记录，P5 完赛取独立真值及回正验收。")
+    table(["工况","单向附加延迟","独立种子数","实跑","P1 转段","合格完赛","超时"])
+    for profile,lag in (("delay",40),("delay",80),("extreme",80)):
+        members=[r for r in rows.values() if r["profile"]==profile and plan["conditions"][profile][str(r["seed"])][2]==lag]
+        row(LABELS[profile],f"{lag} ms",len({r["seed"] for r in members}),len(members),
+            sum(r["p1_reached"] for r in members),sum(r["success"] for r in members),sum(r["reason"]=="timeout" for r in members))
+    text.append("")
+    paragraph("各单因素剂量占四个种子，七种方法重复同一批场景。两个已测时延之间的转折位置仍未测定。"
+              "在 P1 之前已超时的场景，终局无法比较 P4 的避障策略或 P5 末端残差收益。")
+    diagnostic=out/"p1-timing.json"
+    if diagnostic.is_file():
+        timing=json.loads(diagnostic.read_bytes())
+        if timing["registration_sha256"] != meta["registration_sha256"]:
+            raise ValueError("P1 timing replay is from a different scenario register")
+        group=timing["groups"]["delay_80ms"]
+        upper=group["inclusive_upper_ms_in_measured_window"]["max"]
+        far=group["terminal_true_p1_mm_without_transition"]["max"]
+        paragraph(f"80 ms 单因素组的 {group['cases']} 场均出现过几何、轮速和标签新鲜度同时达标的公开决策拍；"
+                  f"终局距 P1 最远 {far:.2f} mm。相机以 10 Hz 采样，板端按 20 ms 控制拍接收，"
+                  "P1 要求标签采集龄不超过 220 ms，连续驻留 500 ms。用原种子和原采集时钟重放，"
+                  f"即使每帧都识别成功，80 ms 档实际时基上连续满足新鲜度的首末采样时刻最多相距 {upper} ms。"
+                  "这条时间约束已足以解释 P1 停滞。单拍几何合格仍需通过连续驻留。"
+                  "[逐场 P1 证据与零丢检反事实](p1-timing.json)")
     phys=out/"physical-summary.json"
     if phys.is_file():
         audit=json.loads(phys.read_bytes())
@@ -285,28 +290,14 @@ def report(root, out, plan, sc, rows, errors, meta, stats):
             text.append("")
     else:
         paragraph("独立物理核验记录尚未归档，当前结果只完成逐场业务台账的统计。")
-    if "nominal" in overall["rankings"] and "extreme" in overall["rankings"]:
+    if set(overall["rankings"])==set(PROFILES):
         top=overall["rankings"]
-        changes=overall["rank_changes"]["extreme"]["reversed_pairs_winner_first"]
-        paragraph(f"标称领先组为 {'、'.join(top['nominal'][0])}，极端组合领先组为 "
-                  f"{'、'.join(top['extreme'][0])}。七种方法之间有 {len(changes)} 对名次次序互换。")
-    against={(d["lhs_method"],d["rhs_method"],d["metric"]):d["ci95"]
-             for d in overall["paired_differences"] if d["kind"]=="method" and d["lhs_profile"]=="extreme"}
-    for m in ("M1","M2"):
-        outcomes=[]
-        for ref in ("B4","B5","M1-no-residual"):
-            rate=against.get((m,ref,"success"))
-            time_diff=against.get((m,ref,"capped_elapsed_s"))
-            if not rate or not time_diff:
-                continue
-            if rate[0]>0: verdict="完赛率区间支持更高"
-            elif rate[1]<0: verdict="完赛率区间支持更低"
-            elif time_diff[1]<0: verdict="节拍区间支持更短，完赛率差含零"
-            elif time_diff[0]>0: verdict="节拍区间支持更长，完赛率差含零"
-            else: verdict="完赛率与节拍的差值区间均含零"
-            outcomes.append(f"相对 {ref}，{verdict}")
-        if outcomes:
-            paragraph(f"极端组合下的 {m}。"+"。".join(outcomes)+"。")
+        paragraph("按冻结规则，标称、单独降低摩擦、单独降低舵速及单独增加链路延迟的样本首位依次为 "
+                  +"、".join(" = ".join(top[g][0]) for g in PROFILES[:-1])+"。")
+        if all(counts["extreme",m]["timeout"]==8 for m in METHODS):
+            paragraph("极端组合的 56 场均在 P1 转段前超时，七法封顶节拍 IQM 均为 135 s。"
+                      "M1、M2 相对 B4、B5 的完赛率差和封顶节拍差均为零，95% 区间也退化为 [0, 0]。"
+                      "本次零适配实验未观察到残差代理或 PPO 在该工况下获胜。此前四个工况的比较见下表。")
     title("同一批未见种子的七法对照")
     conditions=plan["conditions"]
     for p in PROFILES:
@@ -331,26 +322,49 @@ def report(root, out, plan, sc, rows, errors, meta, stats):
         elif not reversal: swaptext="数据未齐"
         row(LABELS[p]," → ".join(" = ".join(group) for group in rank) if rank else "数据未齐",swaptext)
     text.append("")
-    paragraph("图中分子为合格完赛数，分母为已跑数。颜色和格内秒数表示相对同法标称节拍 IQM 的差值，"
-              "红色表示更慢。灰格表示相应工况或标称组的配对样本尚未齐备。")
-    paragraph("![七种方法在五类工况下的完赛数和配对节拍变化](paired-performance.png)")
+    paragraph("左图按完赛率着色，每格标出合格数与实跑数。右图给出极端组合的封顶节拍 IQM 配对差，"
+              "负值表示前一方法用时更短，横线表示 95% 区间。")
+    paragraph("![七种方法在五类工况下的完赛数，以及极端工况的配对节拍差](robustness.png)")
     title("扰动下的完赛、节拍与物理安全")
     paragraph("表中列出实际成功数和已跑数。成功节拍仅取完赛回合。终点真距对每个实际终态按末拍读取，"
               "完整逐场精确值保存在原始逐情景表中。表内连续量均为 IQM。")
-    table(["工况","方法","完赛/已跑","超时/碰撞/落翼数","全尝试节拍 [95% CI]","成功节拍 s",
-           "P5 真距 mm","最小净空 mm","四轮支承 %","任一轮超差 s","最大原始/下发/实测舵跳 °"])
+    table(["工况","方法","完赛/已跑","超时/提前报到/碰撞/落翼/H16 故障数","全尝试节拍 s [95% CI]",
+           "成功节拍 s","P5 真距 mm"])
     def val(ests,name,k=2,scale=1):
         return number(ests[name]["point"],k,scale) if name in ests else "—"
     for p in PROFILES:
         for m in METHODS:
             e=overall["estimates"][p][m]
             c=counts[p,m]
-            jumps="/".join(val(e,x) for x in ("max_raw_request_jump_deg","max_reference_jump_deg","max_actual_jump_deg"))
             row(LABELS[p],m,f"{c['success']}/{sum(c.values())}",
-                "/".join(str(c[k]) for k in ("timeout","collision","off_wing")),cell(e.get("capped_elapsed_s")),
-                val(e,"successful_elapsed_s"),val(e,"true_p5_mm"),val(e,"min_clearance_m",1,1000),
-                val(e,"four_wheel_contact_fraction",2,100),val(e,"tracking_excess_s",3),jumps)
+                "/".join(str(c[k]) for k in ("timeout","early_finish","collision","off_wing","h16_fault")),
+                cell(e.get("capped_elapsed_s")),val(e,"successful_elapsed_s"),val(e,"true_p5_mm"))
     text.append("")
+    table(["工况","方法","换模/多余停车","回正保护次数","最小真值净空 mm","四轮支承 %",
+           "任一轮超差 s","原始/下发/实测单拍最大跳变 °"])
+    for p in PROFILES:
+        for m in METHODS:
+            e=overall["estimates"][p][m]
+            jumps="/".join(val(e,x) for x in ("max_raw_request_jump_deg","max_reference_jump_deg","max_actual_jump_deg"))
+            protected=sum(r["p5_exit_result"]=="protected_abort" for r in rows.values() if r["profile"]==p and r["method"]==m)
+            row(LABELS[p],m,val(e,"mode_changes")+"/"+val(e,"extra_stops"),protected,
+                val(e,"min_clearance_m",1,1000),val(e,"four_wheel_contact_fraction",2,100),val(e,"tracking_excess_s",3),jumps)
+    text.append("")
+    if phys.is_file() and "profiles" in audit:
+        title("舵角超差与四轮支承的实测边界")
+        paragraph("下表的超差阈值为严格大于 0.15 rad。分轮累计取各回合相应轮的超差秒数之和。"
+                  "B2 三项跳变分别取该工况各回合的单拍最大值，其峰值可能出现在不同控制拍。")
+        table(["工况","超差回合/实跑","任一轮超差最长单局 s","FL/FR/RL/RR 累计超差 s",
+               "支承率低于 95% 回合","最低支承率","B2 原始/下发/实测跳变峰值 °"])
+        for group,values in audit["profiles"].items():
+            n=values["episodes"]
+            wheels=values["tracking_excess_s_wheel"]
+            jumps=values["b2_max_jumps"]
+            row(LABELS[group],f"{values['tracking_excess_episodes']}/{n}", number(values["peak_tracking_excess_s"],2),
+                "/".join(number(wheels[k],2) for k in ("fl","fr","rl","rr")), values["four_wheel_below_95"],
+                number(values["minimum_four_wheel_fraction"],1,100)+"%",
+                "/".join(number(jumps[k],2) for k in ("max_raw_request_jump_deg","max_reference_jump_deg","max_actual_jump_deg")))
+        text.append("")
     title("各方法相对自身标称值的退化")
     paragraph("正的节拍差表示同一方法在扰动下用时增加，负的完赛率差表示成功比例下降。"
               "下表来自相同场景索引的配对差值，百分比差单位为百分点。")
@@ -364,6 +378,12 @@ def report(root, out, plan, sc, rows, errors, meta, stats):
     text.append("")
     paragraph("每个单因素档位与这四个种子各自的标称回合的配对差见[档位分解](dose-summary.csv)。"
               "单档在每个路线与布局分层只剩一个种子，表中列出实测差值，各档位没有独立的分层区间。")
+    lead=[v for v in overall["paired_differences"] if v["kind"]=="leader_check"
+          and v["metric"]=="capped_elapsed_s" and v["lhs_profile"] in ("nominal","delay")]
+    if lead:
+        paragraph("补充核对 B4 与 B2 的样本名次。B4 减 B2 的配对封顶节拍 IQM 差为 "
+                  +"，".join(f"{LABELS[v['lhs_profile']]} {cell(v)} s" for v in lead)
+                  +"。方括号给出逐对 95% 区间。")
     title("M1、M2 相对 B4、B5 与去残差的配对证据")
     paragraph("下表取左方减去对照。证据列采用逐对的 95% 区间，当完赛差区间排除零时报告其方向，"
               "完赛率差区间含零时另查节拍差是否排除零。"
@@ -401,6 +421,7 @@ def report(root, out, plan, sc, rows, errors, meta, stats):
               "区间反映本组情景内的不确定性，对其他初始化、真实湿滑材料或现场通信链路的误差仍需单独验证。"
               "各工况的次序互换是样本名次，报告中的区间是逐对区间，未作多重比较校正。")
     title("复现与原始证据")
+    paragraph("[运行环境、六小时预算和复现命令](REPRODUCE.md) · [平板标定与档位核验](calibration-order.json)")
     paragraph(f"注册 SHA-256 为 `{meta['registration_sha256']}`。每次重采样的完整索引摘要为 "
               f"`{stats['shared_scenario_indices_sha256']}`。各次基础设施失败及对应重试均保留在原始 JSONL。")
     paragraph("注册种子、物参与冻结权重见[官方注册](registration.json)，逐场终态、文件路径与精确真距见"
@@ -423,7 +444,9 @@ def generate(root,out):
     available=sorted({k for r in rows.values() for k in r})
     first=["profile","method","train_seed","route_angle","layout","seed","reason","elapsed_s","capped_elapsed_s","true_p5_mm"]
     raw_fields=first+[x for x in available if x not in first]
-    save_csv(out/"per-scenario.csv",[rows[k] for k in sorted(rows)],raw_fields)
+    ordered=[rows[k] for k in sorted(rows)]
+    save_csv(out/"per-scenario.csv",ordered,raw_fields)
+    dump(out/"per-scenario.json",ordered)
     estimates=[]
     paired=[]
     for scope, data in stats["scopes"].items():
@@ -435,7 +458,8 @@ def generate(root,out):
                                             "defined_resamples","defined_episodes","planned_episodes"])
     save_csv(out/"paired-differences.csv",paired,["scope","kind","lhs_profile","lhs_method","rhs_profile","rhs_method",
                                                  "metric","point","ci95","estimator","defined_resamples"])
-    figure(out,rows,stats["scopes"]["all"])
+    from bench.m3_final_figure import render
+    render(out)
     report(root,out,plan,sc,rows,errors,provenance,stats)
     return provenance
 
