@@ -63,6 +63,56 @@ def case_id(r):
     return r["method"], (int(seed) if seed not in ("",None) else None), int(r["route_angle"]), r["layout"], int(r["seed"])
 
 
+def p1_qualification(area, row, native, contact):
+    """Recover the one-off P1 bonus at the phase transition, then check its physical window."""
+    import gzip
+    from gate_b.reward import GAMMA, potential, route_terms, wrap
+    from gate_scene.geometry import TAG_YAW, route
+
+    unknown={"p1_true_verdict":"undetermined"}
+    journal=child(area,row["failure_trace"])
+    identical(journal,row["failure_trace_sha256"])
+    events=[json.loads(line) for line in journal.read_text().splitlines()]
+    crossings=[(q,t) for q,t in zip(events[::2],events[1::2]) if q.get("op")=="request"
+               and len(q.get("public",[]))==100 and q["public"][27]==0 and t.get("phase")==1]
+    if len(crossings)!=1:return unknown
+    q,t=crossings[0]
+    if t.get("reason") is not None or not {"tau","sim_t","reward"}<=t.keys():return unknown
+    a,b=(round(v["sim_t"]*1e9) for v in (q,t))
+    first=b-500_000_000
+    if first<=native["start_exclusive_ns"] or a<native["start_exclusive_ns"]:return unknown
+    points=route(int(row["route_angle"]))
+    samples={}
+    with gzip.open(contact,"rt") as f:
+        table=csv.DictReader(f)
+        if not {"sim_ns","x","y","yaw"}<=set(table.fieldnames or []):return unknown
+        for sample in table:
+            ts=int(sample["sim_ns"])
+            if ts>b:break
+            if ts==a or ts==b or first<=ts<=b:
+                samples[ts]=(float(sample["x"]),float(sample["y"]),float(sample["yaw"]))
+    window=range(first,b+1,1_000_000)
+    if a not in samples or any(ts not in samples for ts in window):return unknown
+    distances=[1000*math.dist(samples[ts][:2],points[0]) for ts in window]
+    headings=[abs(math.degrees(wrap(TAG_YAW-samples[ts][2]))) for ts in window]
+    def phi(ts,leg,heading):
+        x,y,yaw=samples[ts]
+        return potential(*route_terms((x,y),yaw,points,leg,TAG_YAW,heading))
+    tau=t["tau"]
+    if not math.isclose((b-a)/1e9,tau,abs_tol=1e-7):return unknown
+    base=-tau+GAMMA**tau*phi(b,1,math.radians(int(row["route_angle"])))-phi(a,0,TAG_YAW)
+    residual=t["reward"]-base
+    # An ordinary nonterminal transition has nonnegative clearance; its penalty
+    # is between -2.5 and zero, too small to alias the one-time +15 P1 bonus.
+    tol=.01
+    verdict=("passed" if 12.5-tol<=residual<=15+tol else
+             "failed" if -2.5-tol<=residual<=tol else "undetermined")
+    return dict(p1_true_verdict=verdict,p1_switch_sim_s=t["sim_t"],p1_window_ms=500,
+                p1_native_samples=len(window),p1_min_distance_mm=min(distances),p1_max_distance_mm=max(distances),
+                p1_max_yaw_error_deg=max(headings),p1_transition_reward=t["reward"],
+                p1_reward_after_time_shaping=residual,p1_awarded_bonus=(15 if verdict=="passed" else 0 if verdict=="failed" else None))
+
+
 def evidence(root, out, plan, coverage):
     area=root/"paired-evaluation"
     src=child(root,coverage["per_scenario_csv"])
@@ -114,7 +164,7 @@ def evidence(root, out, plan, coverage):
             t,d=match[0]
             dst=out/"receipts"/"early-finish"/raw.parent.parent.parent.name/t.name
             dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(t,dst)
-            rec.update(true_p1_reached=d["score"]["p1_reached"],p5_exit_result=r["p5_exit_result"],
+            rec.update(**p1_qualification(area,r,native,raw),p5_exit_result=r["p5_exit_result"],
                        early_terminal=rel(dst,out),early_terminal_sha256=identical(dst,digest(t)))
         if r["method"]=="B2":
             trace=child(area,r["steering_trace"]);identical(trace,r["steering_trace_sha256"])
@@ -292,7 +342,9 @@ def summarize_batch(rows, commands, wall, status, plan, cov):
         group=[r for r in rows if r["method"]==method]
         methods[method]=dict(episodes=len(group),success=sum(r["reason"]=="success" for r in group),
             terminal_within_50mm=sum(float(r["true_p5_mm"])<=50. for r in group),
-            p5_exit_not_started=sum(r["p5_exit_result"]=="not_started" for r in group))
+            p5_exit_not_started=sum(r["p5_exit_result"]=="not_started" for r in group),
+            near_timeout_without_exit=sum(r["reason"]=="timeout" and float(r["true_p5_mm"])<=50.
+                                          and r["p5_exit_result"]=="not_started" for r in group))
     excess_keys=["tracking_excess_s",*(f"tracking_excess_{w}_s" for w in ("fl","fr","rl","rr"))]
     return dict(outcomes=dict(reasons),physical_episodes=len(rows),expected=cov.get("expected"),complete=cov.get("complete",False),
         training_initializations=plan.get("full_initializations",[]),methods=methods,method_routes=physical,
@@ -306,9 +358,176 @@ def summarize_batch(rows, commands, wall, status, plan, cov):
         status_wall_s=status.get("total_elapsed_s"),command_union_wall_s=wall,stages_wall_s=by_stage)
 
 
+# The historical comparison uses the exact per-scenario CSV committed in 64dbc3b.
+REPO = Path(__file__).resolve().parents[1]
+PRIOR_CSV = REPO/"evidence/milestone2-focus-tournament/m2-focus8h-01/per-scenario.csv"
+PRIOR_CSV_SHA = "58aeb1ca4a1fa96dbc81125091d35431ba00cafc9dca8f2bc9584fa6a892394c"
+
+
+def m2_terminal_diagnosis(root,out,rows):
+    """Align the last 30 requested and executed options of each failed primary M2 case."""
+    failed=[r for r in rows if r["method"]=="M2" and r["reason"]!="success"]
+    lines=["","### M2 主配置的失败终段",""]
+    if not failed:
+        return lines+["本轮 M2 主配置封存的业务回合全部完赛。"]
+    records=[]
+    area=root/"paired-evaluation"
+    for row in failed:
+        rec={k:row[k] for k in ("train_seed","route_angle","seed","layout","reason","true_p5_mm","p5_exit_result")}
+        records.append(rec)
+        if not row.get("failure_trace"):
+            rec["missing"]="无失败决策轨迹";continue
+        journal=child(area,row["failure_trace"])
+        terminal=child(area,row["trace"]).parent/"terminal.json"
+        if not terminal.is_file():
+            rec["missing"]="无终局回执";continue
+        rec["journal_sha256"]=identical(journal,row["failure_trace_sha256"])
+        rec["terminal_sha256"]=digest(terminal)
+        summary=read(terminal)
+        with journal.open() as f:
+            events=[json.loads(line) for line in f if line.strip()]
+        if not events or not any(e.get("op")=="request" for e in events):
+            rec["missing"]="轨迹缺少动作请求";continue
+        if len(events)%2 and events[-1].get("op")=="request":
+            rec["missing"]="原生终局已封存，最后一个请求缺少转移回执";continue
+        tail=events[-60:]
+        requests,steps=tail[::2],tail[1::2]
+        if len(events)%2 or any(q.get("op")!="request" or t.get("op")!="transition"
+                                or q["requested"]!=t["requested"] or q["executing"]!=t["executing"]
+                                for q,t in zip(requests,steps)):
+            raise ValueError("unmatched final M2 request and transition")
+        if ("p5_exit_in_progress" not in summary.get("physics",{}) or
+                any(len(q.get("public",[]))!=100 or len(q.get("masks",[]))!=7 for q in requests)
+                or len(steps[-1].get("waypoint",[]))!=2):
+            rec["missing"]="轨迹缺少终段公开观测或回正字段";continue
+        proof=read(child(area,row["native_proof"]))
+        last=steps[-1]
+        if (last["reason"]!=row["reason"] or summary["reason"]!=row["reason"]
+                or round(last["sim_t"]*1e9)!=proof["end_inclusive_ns"]):
+            raise ValueError("last M2 decision and native terminal differ")
+        rec["exit_started"]=bool(summary["physics"]["p5_exit_in_progress"])
+        if rec["exit_started"]!=(row["p5_exit_result"]!="not_started"):
+            raise ValueError("terminal M2 exit flag differs from scored episode")
+        def at_p5(x):
+            return x[27]>.5 and x[34:36]==x[36:38]
+        # The unscaled transition waypoint points to the active mission goal.
+        # Only label it a terminal P5 distance when the last decision already targeted P5.
+        rec["public_p5_mm"]=1000*math.hypot(*last["waypoint"]) if at_p5(requests[-1]["public"]) else None
+        narrow=[q for q in requests if at_p5(q["public"]) and q["public"][19]>.5
+                and 8000*math.hypot(*q["public"][34:36])<23.]
+        rec.update(window_decisions=len(requests),window_sim_s=last["sim_t"]-requests[0]["sim_t"],
+                   executed_A6=sum(t["executing"]==6 for t in steps),executed_A5=sum(t["executing"]==5 for t in steps),
+                   A5_available=sum(q["masks"][5] for q in requests),settled_p5_under23=len(narrow),
+                   settled_under23_A6_available=sum(q["masks"][6] for q in narrow),
+                   requested_A6=sum(q["requested"]==6 for q in requests),requested_A5=sum(q["requested"]==5 for q in requests))
+    csvout(out/"m2-terminal-decisions.csv",records,["train_seed","route_angle","seed","layout","reason","public_p5_mm","true_p5_mm",
+           "window_decisions","window_sim_s","requested_A6","requested_A5","executed_A6","executed_A5","A5_available",
+           "settled_p5_under23","settled_under23_A6_available","p5_exit_result"])
+    lines+=["末段取最后 30 次已完成决策。公开距离取终止仿真时刻至公开 P5 航点的距离；尚未转入 P5 的回合保持空缺。",
+            "", "| 路线 | 训练 / 场景种子 | 终局 | 公开 / 原生终距 mm | 执行 A6 / A5 | A5 可选 | P5 回正已启动 |",
+            "|---|---|---|---:|---:|---:|---|"]
+    for r in records:
+        n=r.get("window_decisions")
+        public=r.get("public_p5_mm")
+        distance=f"{public:.2f}" if public is not None else "—"
+        exit_label=("是" if r["exit_started"] else "否") if n is not None else "缺测"
+        lines.append(f"| {r['route_angle']}° | {r['train_seed']} / {r['seed']} | {r['reason']} | {distance} / {float(r['true_p5_mm']):.2f} | "
+                     +(f"{r['executed_A6']} / {r['executed_A5']} | {r['A5_available']}/{n}" if n else "— | —")
+                     +f" | {exit_label} |")
+    complete=[r for r in records if "window_decisions" in r]
+    if complete:
+        in_band=sum(r["settled_p5_under23"] for r in complete)
+        available=sum(r["settled_under23_A6_available"] for r in complete)
+        lines+=["",f"在可核对的 {len(complete)} 个末段中，共有 {in_band} 个请求同时满足已停稳且公开 P5 距离 <23 mm，其中 A6 合法 {available} 次。"
+                "共享掩码在此保留中性停车 A6，供固定 Mode 1 的 B1 在平移死区使用；学习策略也能选它。"
+                "M2 训练中由策略接管的动作按概率采样，正式评测取最高概率的合法动作。"
+                "这些轨迹记录了实际选择；强制改选 A5 后的完赛率需单独验证。"]
+    if len(complete)!=len(records):
+        lines+=["",f"{len(records)-len(complete)} 例缺少必要的决策或终局字段，动作计数列留空。"]
+    return lines+["","[失败逐场终段计数与源回执哈希](m2-terminal-decisions.csv)"]
+
+
+def repair_comparison(out, rows, plan, complete):
+    lines = ["", "## 与修复前的逐情景配对复测", "",
+             "两条路线的这些场景已用于诊断和设计修复，结果衡量相同场景上的复测表现。对未经查看的新场景，仍需独立盲测。"
+             "静态控制器按相同场景各计一次，学习配置仅比较新旧都具备的训练初始化 7321。"]
+    if not complete:
+        return lines+["", "本轮登记矩阵尚未全部封存，修复前后比较待全量复测结算。"]
+    from rliable import metrics
+    from gate_b.learning.focus_eval import trimmed
+
+    identical(PRIOR_CSV, PRIOR_CSV_SHA)
+    with PRIOR_CSV.open() as stream:
+        prior_rows = list(csv.DictReader(stream))
+    prior = {case_id(r):r for r in prior_rows}
+    matched = [r for r in rows if case_id(r)[1] in (None,7321)]
+    latest = {case_id(r):r for r in matched}
+    if len(prior)!=len(prior_rows) or len(latest)!=len(matched) or set(prior)!=set(latest):
+        raise ValueError("retest does not match the archived 7321/static identities")
+    if any(r["status"]!="measured" for r in (*prior_rows,*matched)):
+        raise ValueError("unmeasured retest pair")
+    scenarios = plan["scenarios"]
+    layouts = np.array([c["layout"] for c in scenarios])
+    rng = np.random.default_rng(20261128)
+    draw = np.empty((10000,len(scenarios)),dtype=int)
+    for layout in ("parallel","diagonal"):
+        ids = np.flatnonzero(layouts==layout)
+        draw[:,ids] = rng.choice(ids,(len(draw),len(ids)))
+    proportions=("success","timeout","collision","off_wing","early_finish")
+    continuous=("capped_elapsed_s","true_p5_mm","mode_changes","extra_stops","min_clearance_m",
+                "tracking_excess_s","max_actual_jump_deg","four_wheel_contact_fraction")
+    pairs,aggregates=[],[]
+    def measure(r,k):
+        if k in proportions:
+            return float(r["reason"]==k)
+        if k=="capped_elapsed_s":
+            return float(r["elapsed_s"]) if r["reason"]=="success" else 135.
+        return float(r[k])
+    lines+=["", "表中箭头表示旧批次 → 新批次。失败按 135 s 封顶。区间为同路线、同初角布局内共享场景抽样的 10,000 次配对自助 95% 区间。",
+            "", "| 路线 | 方法 | 完赛数（每组四例） | 超时数 | 封顶节拍 IQM（s） | 新减旧（s）[95% CI] |",
+            "|---|---|---:|---:|---:|---:|"]
+    for angle in plan["routes"]:
+        for method, seed in plan["bundles"]:
+            if seed not in (None,7321):continue
+            before,after=[],[]
+            for c in scenarios:
+                identity=(method,seed,angle,c["layout"],c["seed"])
+                old,new=prior[identity],latest[identity]
+                before.append(old);after.append(new)
+                pair=dict(method=method,train_seed=seed,route_angle=angle,**c,
+                          old_reason=old["reason"],new_reason=new["reason"],
+                          old_episode_sha256=old["episode_sha256"],new_episode_sha256=new["episode_sha256"])
+                for k in continuous:
+                    pair["old_"+k]=measure(old,k);pair["new_"+k]=measure(new,k)
+                pairs.append(pair)
+            group={}
+            for k in (*proportions,*continuous):
+                old=np.array([measure(r,k) for r in before]);new=np.array([measure(r,k) for r in after])
+                prop=k in proportions
+                stat=np.mean if prop else metrics.aggregate_iqm
+                oldpoint,newpoint=map(float,(stat(old),stat(new)))
+                deltas=(new-old)[draw].mean(axis=1) if prop else trimmed(new[draw])-trimmed(old[draw])
+                low,high=np.percentile(deltas,[2.5,97.5])
+                record=dict(route_angle=angle,method=method,train_seed=seed,metric=k,pair_count=len(before),
+                            estimator="proportion" if prop else "rliable_iqm",old=oldpoint,new=newpoint,
+                            new_minus_old=newpoint-oldpoint,difference_low95=float(low),difference_high95=float(high))
+                aggregates.append(record);group[k]=record
+            def counts(name):
+                return f"{sum(r['reason']==name for r in before)} → {sum(r['reason']==name for r in after)}"
+            t=group["capped_elapsed_s"]
+            lines.append(f"| {angle}° | {method} | {counts('success')} | {counts('timeout')} | {t['old']:.2f} → {t['new']:.2f} | "
+                         f"{t['new_minus_old']:+.2f} [{t['difference_low95']:.2f}, {t['difference_high95']:.2f}] |")
+    csvout(out/"retest-pairs.csv",pairs,["method","train_seed","route_angle","layout","seed"])
+    csvout(out/"retest-by-route.csv",aggregates,["route_angle","method","train_seed","metric","pair_count"])
+    lines+=["",f"旧批次提交 `64dbc3b`，原表 SHA-256 为 `{PRIOR_CSV_SHA}`。"
+            "正时间差表示修复后的封顶节拍更长。每组 4 个场景，共用一个训练初始化，区间仅反映已登记场景间的差异。"
+            " [逐情景新旧终局与原生回执哈希](retest-pairs.csv) · [各指标新旧值、配对差与区间](retest-by-route.csv)"]
+    return lines
+
+
 def report_receipts(root,out,plan,cov,stats):
     names=["focus-protocol.json","teacher-release.json","clock.json","reproduction.json","execution-lock.json",
-           "environment.lock","second-seed-decision.json","status.json","transfer-world-recovery.json"]
+           "environment.lock","second-seed-decision.json","status.json","transfer-world-recovery.json","offline-gate.json"]
     if plan:names+=["evaluation-freeze.json"]
     if cov:
         names.append("evaluation-coverage.json")
@@ -323,8 +542,76 @@ def report_receipts(root,out,plan,cov,stats):
         shutil.copyfile(source,destination)
         identical(destination,digest(source))
         receipts.append(destination)
+    gate = root/"offline-gate.json"
+    if gate.is_file():
+        release = read(root/"teacher-release.json")
+        identical(gate,release["offline_gate_sha256"])
+        for name, expected in read(gate).get("checks",{}).items():
+            source=child(root,Path("repair-checks")/Path(name).name)
+            identical(source,expected)
+            local=out/"receipts"/"repair-checks"/Path(name).name
+            if local.is_file():
+                raise ValueError(f"ambiguous offline proof filename: {name}")
+            local.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source,local)
+            receipts.append(local)
     return receipts
 
+
+def patch_verification(root, rows, out):
+    """Compare actually selected actions with the three published public stopping rules."""
+    checks=root/"repair-checks"
+    old=read(checks/"m1-exit.json")
+    choices=old["choices"]["pricing_only"]
+    bc=read(checks/"b5-sampling.json")
+    parity=read(checks/"onnx32.json")["models"]
+    summary=[]
+    for row in rows:
+        journal=child(root/"paired-evaluation",row["trace"]).with_name("decisions.jsonl")
+        counts=Counter()
+        parked=False
+        for line in journal.read_bytes().splitlines():
+            item=json.loads(line)
+            if item.get("op")=="transition" and parked:
+                counts["parked_A6_sim_s"]+=item["tau"]
+            if item.get("op")!="request":
+                continue
+            x=item["public"]; a=item["requested"]
+            patrol=x[27]>.5
+            final=patrol and x[34:36]==x[36:38]
+            heading=(math.atan2(x[38],x[39]) if patrol else math.atan2(x[30],x[31]))
+            distance=8*math.hypot(x[34],x[35])
+            parked=bool(final and .008<distance<.023 and x[19]>.5 and a==6)
+            counts["parked_A6_requests"]+=int(parked)
+            counts["A5_legal_at_parked_A6"]+=int(parked and item["masks"][5])
+            counts["requests"]+=1
+            counts["aligned_rotation"]+=int(a in (2,3,4) and abs(heading)<math.radians(3))
+            counts["a0_dead_zone"]+=int(a==0 and final and distance<.023)
+            counts["a1_reserve"]+=int(a==1 and final and distance<=.064 and abs(heading)>math.radians(1))
+        summary.append({k:row[k] for k in ("method","train_seed","route_angle","seed","layout")}
+                       | dict(counts,journal_sha256=digest(journal)))
+    csvout(out/"progress-mask-audit.csv",summary,["method","train_seed","route_angle","seed","layout","requests",
+                                                  "aligned_rotation","a0_dead_zone","a1_reserve","parked_A6_requests","parked_A6_sim_s","A5_legal_at_parked_A6","journal_sha256"])
+    total=Counter()
+    for row in summary:
+        total.update({k:row[k] for k in ("requests","aligned_rotation","a0_dead_zone","a1_reserve")})
+    m2=[row for row in summary if row["method"]=="M2"]
+    parked_count=sum(row.get("parked_A6_requests",0) for row in m2)
+    parked_time=sum(row.get("parked_A6_sim_s",0) for row in m2)
+    a5_available=sum(row.get("A5_legal_at_parked_A6",0) for row in m2)
+    return ["","## 三项修复的验证","",
+            f"仅修正 M1 退出计价并保留旧掩码，原 {old['snapshots']} 次 A0 首选中，{choices.get('5',0)} 次改选 A5、{choices.get('1',0)} 次改选 A1。"
+            "成功奖励在预测制动、驻留和回正完成后结算，触及硬截止仍判超时。 [逐快照重算](receipts/repair-checks/m1-exit.json)","",
+            f"本批 {len(rows)} 个评测回合共 {total['requests']:,} 次公开请求。按归档观测复查，航偏小于 3° 时选旋转、"
+            f"P5 小于 23 mm 时选 A0、P5 预留带内航偏超过 1° 时选 A1 的次数依次为 "
+            f"{total['aligned_rotation']}、{total['a0_dead_zone']}、{total['a1_reserve']}。"
+            "预留带含 60 mm 进近距离和 4 mm 既有对线公差。 [逐回合掩码审计](progress-mask-audit.csv)","",
+            f"M2 主配置在已停稳且公开 P5 距离处于 8–23 mm 时请求 A6 共 {parked_count} 次，对应用时 {parked_time:.2f} s；"
+            f"其中 A5 同时合法 {a5_available} 次。","",
+            f"B5 每次聚合每个物理回合最多保留 {bc['per_episode_cap']} 个不同决策，"
+            "按任务阶段、该阶段出现过的教师动作和提供样本的回合分配权重。"
+            f"开训前 {len(parity)} 个归档模型分别通过 32/32 次新版掩码 PyTorch 与 ONNX 对照。"
+            " [采样回执](receipts/repair-checks/b5-sampling.json) · [ONNX 检查](receipts/repair-checks/onnx32.json)"]
 
 def reproduction(root,out):
     import shlex
@@ -413,6 +700,8 @@ def build(root,out,training_csv=None):
     if terminal:
         lines+=["",f"P1 真值门槛为 {1000*terminal['p1_true_position_m']:g} mm、{terminal['p1_true_heading_deg']:g}°，连续 {terminal['p1_true_dwell_s']:g} s 且轮速 ≤{terminal['p1_max_wheel_rpm']:g} RPM。"
                 f"P5 公开定位门槛为 {1000*terminal['p5_public_position_m']:g} mm，独立真实验收为 {1000*terminal['p5_true_position_m']:g} mm、{terminal['p5_true_heading_deg']:g}°，连续 {terminal['p5_true_dwell_s']:g} s 且轮速 ≤{terminal['p5_max_wheel_rpm']:g} RPM，回正并释放控制。"]
+    if proto.get("repair_revision")=="focused-02" and cov.get("complete"):
+        lines+=patch_verification(root,rows,out)
     lines+=["","## 预算与模型","",f"预算 {proto['wall_limit_s']/3600:g} 小时，最多 {proto['maximum_slots']} 槽。已闭合命令的墙钟并集为 {wall/60:.1f} 分钟，另有 {sum(r['end_ns'] is None for r in cmds)} 个命令缺少结束回执。"
               +" [命令与分项墙钟](command-times.csv)"]
     if status.get("total_elapsed_s") is not None:
@@ -501,7 +790,7 @@ def build(root,out,training_csv=None):
             for m in ("M1","M2"):
                 v=by_method[m]
                 parts.append(f"{m} 在 {v['terminal_within_50mm']}/{v['episodes']} 个终局距 P5 ≤50 mm，"
-                             f"{v['p5_exit_not_started']}/{v['episodes']} 个终局尚未启动退出回正")
+                             f"{v['p5_exit_not_started']}/{v['episodes']} 个终局尚未启动退出回正，其中 {v['near_timeout_without_exit']} 例在 50 mm 内超时")
             lines+=["","。".join(parts)+"。这些计数可区分终点附近超时与停在远处的样本。"
                     "消融结果的适用范围是本次训练种子与共同场景。"]
     if cov and rows:
@@ -544,9 +833,24 @@ def build(root,out,training_csv=None):
                     +f"。原始请求有 {b['raw_comparable_intervals']:,}/{b['control_intervals']:,} 个可比相邻区间。"]
         early=[r for r in percase if r["reason"]=="early_finish"]
         if early:
-            lines+=["","提前报到的原生终局为 "+"；".join(f"{r['method']} {r['route_angle']}°/{r['seed']} 终距 {float(r['true_p5_mm']):.3f} mm，"
-                    f"P1 真值{'已通过' if r['true_p1_reached'] else '未通过'}，P5 {'已回正并释放控制' if r['p5_exit_result']=='centered_and_released' else r['p5_exit_result']}" for r in early).replace("；","。")+"。"
-                    " 完赛要求同时满足进场和巡检终局。仅凭末帧接近 P5 无法通过该验收。"]
+            lines+=["","提前报到按 P1 转段和 P5 终局分别核对。逐情景原表的 `p1_reached` 表示已切入公开巡检阶段，原生终局的同名字段表示终止这一步是否发出奖励脉冲。P1 的一次性 +15 分由转段奖励扣除时长和势函数项后辨识。"
+                    "原生 1 ms 位姿核对转段前 0.5 s 的平面距离和航向，停稳条件依据冻结控制器的轮速门控。"]
+            for r in early:
+                verdict={"passed":"通过","failed":"未通过","undetermined":"未定"}[r["p1_true_verdict"]]
+                detail=(f"，501 个原生位置样本距 P1 为 {r['p1_min_distance_mm']:.3f}–{r['p1_max_distance_mm']:.3f} mm，"
+                        f"最大航偏 {r['p1_max_yaw_error_deg']:.3f}°，转段奖励 {r['p1_transition_reward']:.3f}"
+                        if r.get("p1_native_samples")==501 else "，缺少足以核验转段的日志")
+                release="已回正并释放控制" if r["p5_exit_result"]=="centered_and_released" else r["p5_exit_result"]
+                lines+=["",f"{r['method']} {r['route_angle']}°/{r['seed']}：P1 独立判定{verdict}{detail}。"
+                        f"P5 终距 {float(r['true_p5_mm']):.3f} mm，{release}。"]
+    if proto.get("repair_revision"):
+        lines+=repair_comparison(out,rows,plan,bool(stats))
+        if stats:
+            lines+=m2_terminal_diagnosis(root,out,rows)
+            lines+=["","**原报告 P1 归因勘误。** `64dbc3b` 初稿把终局的 P1 单次奖励脉冲当作全程锁存，"
+                    "对旧 B4 −40°/87002 的提前报到归因有误。转段前 501 个原生样本的 P1 真距为 24.611–24.614 mm，"
+                    "最大航偏 0.624°，该步获得 +15。此例 P1 通过，P5 真距 55.117 mm，超过 50 mm。"
+                    "旧 B2 −40°/87001 的 P1 真距为 32.351–32.369 mm，该步未获得 +15。旧批次的业务终止标签和计数继续以封存台账为准。"]
     lines+=["","## 复现与原始证据","",
             f"P5 终距按精确终止时刻的真实底盘水平位置到注册 P5 的欧氏距离计算，单位 mm。失败回合也记录实测终距，失败封顶时间记 135 s。"]
     receipts=report_receipts(root,out,plan,cov,stats)

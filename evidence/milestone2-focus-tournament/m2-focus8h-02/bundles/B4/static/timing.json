@@ -1,0 +1,234 @@
+{
+  "features": [
+    "command_period",
+    "active_motion",
+    "fast_mode_change",
+    "moving_mode_wait",
+    "measured_braking",
+    "steer_travel",
+    "terminal_hold",
+    "exit_center"
+  ],
+  "coefficients": [
+    1.0246854392906142,
+    0.9767465861222611,
+    5.764016564275464e-20,
+    1.4189981555141322,
+    0.8336281255846246,
+    1.3233861181904398e-14,
+    1.032499662891908,
+    2.5500000000000034
+  ],
+  "prior": [
+    1.0,
+    1.0,
+    0.0,
+    1.1914921335241972,
+    1.0,
+    1.0,
+    1.0,
+    2.5500000000000034
+  ],
+  "fit": "nonnegative robust least-squares; Huber scale .2s, prior residual weight .8, upper 10, H16 dwell and exit minimum retained",
+  "independent_h16_qa": {
+    "source": "evidence/tournament/upstream-5d324254/h16-real-02/results.json",
+    "sha256": "a0cd5d40261f5f772a08d5d6485bd389191048c4802190eb57c2a3c7f75f2f17",
+    "scope": "independent H16 protected bench, not training route episodes",
+    "fast_branch_next_feedback_s": [
+      0.019999999999999574,
+      0.019999999999999574,
+      0.019999999999999574
+    ],
+    "moving_mode_switch_s": [
+      0.29999999999999893,
+      0.29999999999999893,
+      0.29999999999999716
+    ],
+    "successful_exit_s": [
+      1.0199999999999996,
+      1.0200000000000014,
+      1.0200000000000031
+    ],
+    "center_operation_s": [
+      0.4400000000000013,
+      0.4399999999999995,
+      0.4400000000000013
+    ],
+    "high_angle_pressure": [
+      {
+        "degrees": 15.0,
+        "centered": false,
+        "observed_s": 0.7800000000000011
+      },
+      {
+        "degrees": 90.0,
+        "centered": false,
+        "observed_s": 2.240000000000002
+      }
+    ],
+    "high_angle_successful_time_available": false
+  },
+  "measurement": "Each route label is a complete macro duration. Separate H16 phase times come from the cited QA.",
+  "prior_only": [
+    "exit_center"
+  ],
+  "train": {
+    "n": 878,
+    "mae_s": 0.07781845212898353,
+    "rmse_s": 0.26026688928691494,
+    "positive_feature_counts": {
+      "command_period": 878,
+      "active_motion": 746,
+      "fast_mode_change": 41,
+      "moving_mode_wait": 292,
+      "measured_braking": 392,
+      "steer_travel": 708,
+      "terminal_hold": 100,
+      "exit_center": 0
+    },
+    "design_rank": 7,
+    "by_action": {
+      "0": {
+        "n": 395,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.09300572080803475
+      },
+      "1": {
+        "n": 72,
+        "median_observed_macro_s": 1.8199999999999932,
+        "mae_s": 0.06913010261525696
+      },
+      "2": {
+        "n": 71,
+        "median_observed_macro_s": 0.7999999999999972,
+        "mae_s": 0.12024341780223144
+      },
+      "3": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "4": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "5": {
+        "n": 252,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.06730247290099653
+      },
+      "6": {
+        "n": 88,
+        "median_observed_macro_s": 0.2799999999999727,
+        "mae_s": 0.012641682122337928
+      }
+    }
+  },
+  "validation": {
+    "n": 299,
+    "mae_s": 0.08499227456316107,
+    "rmse_s": 0.28400779340102905,
+    "positive_feature_counts": {
+      "command_period": 299,
+      "active_motion": 250,
+      "fast_mode_change": 19,
+      "moving_mode_wait": 102,
+      "measured_braking": 136,
+      "steer_travel": 238,
+      "terminal_hold": 34,
+      "exit_center": 0
+    },
+    "design_rank": 7,
+    "by_action": {
+      "0": {
+        "n": 130,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.10088207441620359
+      },
+      "1": {
+        "n": 23,
+        "median_observed_macro_s": 1.8199999999999932,
+        "mae_s": 0.012855176350837496
+      },
+      "2": {
+        "n": 27,
+        "median_observed_macro_s": 0.34000000000003183,
+        "mae_s": 0.09414938582498715
+      },
+      "3": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "4": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "5": {
+        "n": 88,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.09769684885050575
+      },
+      "6": {
+        "n": 31,
+        "median_observed_macro_s": 0.28000000000000114,
+        "mae_s": 0.027838556390008668
+      }
+    }
+  },
+  "validation_prior": {
+    "n": 299,
+    "mae_s": 0.13288693410550703,
+    "rmse_s": 0.34660679655050397,
+    "positive_feature_counts": {
+      "command_period": 299,
+      "active_motion": 250,
+      "fast_mode_change": 19,
+      "moving_mode_wait": 102,
+      "measured_braking": 136,
+      "steer_travel": 238,
+      "terminal_hold": 34,
+      "exit_center": 0
+    },
+    "design_rank": 7,
+    "by_action": {
+      "0": {
+        "n": 130,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.13545051660509722
+      },
+      "1": {
+        "n": 23,
+        "median_observed_macro_s": 1.8199999999999932,
+        "mae_s": 0.06497328756201566
+      },
+      "2": {
+        "n": 27,
+        "median_observed_macro_s": 0.34000000000003183,
+        "mae_s": 0.07510893964647225
+      },
+      "3": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "4": {
+        "n": 0,
+        "median_observed_macro_s": null,
+        "mae_s": null
+      },
+      "5": {
+        "n": 88,
+        "median_observed_macro_s": 1.5,
+        "mae_s": 0.20082271547807728
+      },
+      "6": {
+        "n": 31,
+        "median_observed_macro_s": 0.28000000000000114,
+        "mae_s": 0.02999678040103413
+      }
+    }
+  }
+}

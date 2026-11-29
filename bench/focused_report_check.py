@@ -10,7 +10,7 @@ from urllib.parse import unquote
 
 from PIL import Image
 
-from bench.focused_report import build, digest, read
+from bench.focused_report import build, digest, read, m2_terminal_diagnosis, p1_qualification, repair_comparison
 from gate_b.evaluation import append_attempt
 from gate_b.learning import focus_eval as ev
 from gate_b.learning.focus_eval_check import prepare, make_row
@@ -42,8 +42,63 @@ def check_links(report):
     return len(links)
 
 
+def p1_pulse_fixture(temp):
+    import gzip
+    from gate_b.reward import potential, route_terms, transition_reward
+    from gate_scene.geometry import TAG_YAW, route
+
+    area=Path(temp)/"p1-pulse";area.mkdir()
+    p=route(-30)
+    for dx,bonus,wanted in ((.026,True,"passed"),(.032,False,"failed")):
+        raw=area/"contacts.csv.gz"
+        xy=(p[0][0]+dx,p[0][1])
+        with gzip.open(raw,"wt") as f:
+            writer=csv.writer(f);writer.writerow(["sim_ns","x","y","yaw"])
+            for i in range(901):writer.writerow([i*1_000_000,*xy,TAG_YAW])
+        before,after=[potential(*route_terms(xy,TAG_YAW,p,leg,TAG_YAW,TAG_YAW)) for leg in (0,1)]
+        score,_=transition_reward(.6,before,after,.20,bonus,None)
+        q=dict(op="request",sim_t=.3,public=[0.]*100)
+        t=dict(op="transition",sim_t=.9,reward=score,phase=1,tau=.6)
+        journal=area/"decisions.jsonl";journal.write_text(json.dumps(q)+"\n"+json.dumps(t)+"\n")
+        row=dict(route_angle=-30,failure_trace=journal.name,failure_trace_sha256=digest(journal))
+        result=p1_qualification(area,row,{"start_exclusive_ns":0},raw)
+        assert result["p1_true_verdict"]==wanted and result["p1_awarded_bonus"]==int(bonus)*15
+        assert result["p1_native_samples"]==501 and abs(result["p1_max_distance_mm"]-dx*1000)<1e-6
+
+
+def terminal_diagnostic_fixture(temp):
+    root=Path(temp)/"m2-diagnosis"
+    directory=root/"paired-evaluation"/"case"
+    directory.mkdir(parents=True)
+    out=root/"out";out.mkdir()
+    actor=[0.]*100
+    actor[19]=actor[27]=1.
+    actor[34]=actor[36]=.011/8
+    masks=[True]*7
+    requests=[]
+    for i in range(31):
+        action=5 if i==0 else 6
+        requests.extend((dict(op="request",sim_t=i,requested=action,executing=action,public=actor,masks=masks),
+                         dict(op="transition",sim_t=i+1,requested=action,executing=action,
+                              reason="timeout" if i==30 else "",waypoint=[.011,0.])))
+    journal=directory/"decisions.jsonl"
+    journal.write_text("".join(json.dumps(e)+"\n" for e in requests))
+    atomic_json(directory/"terminal.json",dict(reason="timeout",physics={"p5_exit_in_progress":False}))
+    atomic_json(directory/"native.json",dict(end_inclusive_ns=31_000_000_000))
+    atomic_json(directory/"episode.json",{})
+    row=dict(method="M2",train_seed=7321,route_angle=-30,seed=901,layout="diagonal",reason="timeout",
+             trace="case/episode.json",failure_trace="case/decisions.jsonl",failure_trace_sha256=digest(journal),
+             native_proof="case/native.json",true_p5_mm=9.2,p5_exit_result="not_started")
+    text="\n".join(m2_terminal_diagnosis(root,out,[row]))
+    rec=next(csv.DictReader((out/"m2-terminal-decisions.csv").open()))
+    assert rec["window_decisions"]==rec["executed_A6"]==rec["A5_available"]==rec["settled_under23_A6_available"]=="30"
+    assert rec["executed_A5"]=="0" and float(rec["public_p5_mm"])==11. and rec["exit_started"]=="False"
+    assert "11.00 / 9.20" in text and "最高概率" in text
+
 def test():
     with TemporaryDirectory(prefix="focus-report-synthetic-") as temp:
+        p1_pulse_fixture(temp)
+        terminal_diagnostic_fixture(temp)
         root=Path(temp)/"run"
         root.mkdir()
         plan,registration=prepare(root)
@@ -106,7 +161,7 @@ def test():
             with Image.open(final.parent/(kind+".png")) as pic:
                 sizes[kind]=pic.size
                 assert pic.size[0]>1500 and pic.size[1]>650 and pic.convert("L").getextrema()[0]<60
-        assert "仅成功耗时" in text and "换模 IQM" in text and "最多" in text and "P1 真值未通过" in text
+        assert "仅成功耗时" in text and "换模 IQM" in text and "最多" in text and "P1 独立判定未定" in text and "P1 真值未通过" not in text
         assert "test -s build/gate-scene/gate-minus40.world" in text and "gate_scene.world --angle -40" in text
         assert "第二种子决策" in text
         mirrors=("focus-protocol.json","status.json","environment.lock","evaluation-freeze.json","focused-statistics.json","paired-evaluation/ledger.jsonl")
@@ -121,7 +176,39 @@ def test():
         result=dict(synthetic_only=True,held_out_read=False,gazebo_started=False,
             before_freeze="poison guarded",partial_coverage="71/72",complete_coverage="72/72",
             valid_relative_links=dict(partial=plinks,complete=nlinks),metrics_rows=len(ci),indexed_episode_endpoints=len(records),
-            failure_trajectory_rows=len(failures),onnx_127mask_records=3,union_wall_s=150,images_pixels=sizes,local_bundles=True,local_receipts=True,early_finish_native_p1=True)
+            failure_trajectory_rows=len(failures),onnx_127mask_records=3,union_wall_s=150,images_pixels=sizes,local_bundles=True,local_receipts=True,early_finish_missing_p1_transition_is_undetermined=True)
+        # Prior and current evidence here are wholly synthetic; create a known changed paired cell.
+        baseline=Path(temp)/"registered-prior.csv"
+        with (final.parent/"per-scenario.csv").open() as f:
+            present=list(csv.DictReader(f))
+        previous=[r.copy() for r in present]
+        b1=next(r for r in previous if r["method"]=="B1" and r["reason"]=="success")
+        b1["reason"]="timeout"; b1["capped_elapsed_s"]="135"
+        with baseline.open("w",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=previous[0]);writer.writeheader();writer.writerows(previous)
+        atomic_json(root/"focus-protocol.json",{**registration,"repair_revision":"fixture"})
+        proof=root/"repair-checks"/"sampling.json";atomic_json(proof,{"synthetic":True})
+        gate=root/"offline-gate.json";atomic_json(gate,{"checks":{"evidence/sampling.json":digest(proof)}})
+        teacher=root/"teacher-release.json";atomic_json(teacher,{**read(teacher),"offline_gate_sha256":digest(gate)})
+        with patch("bench.focused_report.PRIOR_CSV",baseline), patch("bench.focused_report.PRIOR_CSV_SHA",digest(baseline)):
+            revised=build(root,Path(temp)/"retest",training)
+            assert "已用于诊断" in revised.read_text() and "独立盲测" in revised.read_text()
+            assert digest(revised.parent/"receipts/repair-checks/sampling.json")==digest(proof)
+            assert digest(revised.parent/"receipts/offline-gate.json")==digest(gate)
+            report_rows=list(csv.DictReader((revised.parent/"retest-by-route.csv").open()))
+            outcome=next(r for r in report_rows if r["method"]=="B1" and r["metric"]=="success" and r["route_angle"]==b1["route_angle"])
+            assert abs(float(outcome["new_minus_old"])-.25)<1e-9
+            assert check_links(revised)>nlinks
+            # A second initialization must not be paired with a first-seed historical result.
+            other=[{**r,"train_seed":"9413"} for r in present if r["train_seed"]=="7321"]
+            alt=Path(temp)/"paired-two-seeds";alt.mkdir()
+            other_plan={**plan,"bundles":plan["bundles"]+[[m,9413] for m,s in plan["bundles"] if s==7321]}
+            repair_comparison(alt,present+other,other_plan,True)
+            assert (alt/"retest-pairs.csv").read_bytes()==(revised.parent/"retest-pairs.csv").read_bytes()
+            assert (alt/"retest-by-route.csv").read_bytes()==(revised.parent/"retest-by-route.csv").read_bytes()
+        result["paired_retest_includes_static_and_common_initialization_only"]=True
+        result["m2_terminal_action_and_dead_zone_diagnosis"]=True
+        result["p1_one_time_reward_reconstruction"]=True
         # The report must reject a modified source; changing only the fixture is intentional.
         b2=next(r for r in records if r["method"]=="B2")
         steering=(final.parent/b2["steering_trace"]).resolve()
