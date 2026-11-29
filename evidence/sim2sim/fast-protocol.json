@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "revision": "compressed-176",
+  "clock_start_utc_ns": 1795955062294745344,
+  "wall_target_s": 25200,
+  "source_release_sha256": "c6f1acb091fff36c97ee59553f982e5e835b399237ae82b6a68b5051bc674743",
+  "parent_target_protocol_sha256": "2e2f57f80a327112d11dafa2a8220b220037a02652bc5b7bd1d97e758bf5b80d",
+  "fits": [
+    386761,
+    591832
+  ],
+  "methods": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "M1",
+    "M1-no-residual",
+    "M2",
+    "M2-no-steer"
+  ],
+  "method_fits": {
+    "B2": [
+      null
+    ],
+    "B3": [
+      null
+    ],
+    "B4": [
+      null
+    ],
+    "B5": [
+      386761,
+      591832
+    ],
+    "M1": [
+      386761,
+      591832
+    ],
+    "M1-no-residual": [
+      386761
+    ],
+    "M2": [
+      386761,
+      591832
+    ],
+    "M2-no-steer": [
+      386761
+    ]
+  },
+  "fields": [
+    "nominal",
+    "friction",
+    "steer",
+    "extreme"
+  ],
+  "scenarios": [
+    {
+      "seed": 1838771376,
+      "angle": -30,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 1617404133,
+      "angle": -30,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.55,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 1749199715,
+      "angle": -40,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 134988938,
+      "angle": -40,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    }
+  ],
+  "training": {
+    "386761": {
+      "B5": 500,
+      "B5-no-steer": 500,
+      "M1": 400,
+      "M2": 300,
+      "M2-no-steer": 300
+    },
+    "591832": {
+      "B5": 250,
+      "M1": 300,
+      "M2": 300
+    }
+  },
+  "second_b5_stages": [
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "ppo_wave_episodes": 20,
+  "validation_cases": 16,
+  "validation": "Final checkpoints only. Use the 16 registered source validation cases and reuse existing completed physical validation receipts. Fit 1 M1 and M1-no-residual each require final validation. Fit 2 M1 only. Old intermediate results remain historical.",
+  "source_selection": "Final budget checkpoint per initialization. Choose representative initialization for each main method by final source validation successes, then capped time IQM, then registered fit order.",
+  "gaze": "Exactly 176 full-ray zero-shot episodes. Choose the first pre-registered scenario for each route and steering layout; preserve its previously frozen actual dose. Target remains unopened before release.",
+  "bootstrap": 10000,
+  "bootstrap_seed": 1911405,
+  "minimum_available_kib": 2097152,
+  "requested_gazebo_workers": 5,
+  "fallback_gazebo_workers": 4,
+  "training_worker_limit": 12,
+  "case_count": 176,
+  "representatives": "First registered -30 parallel scenario, nominal and friction. Same source-selected policy for both. Time-aligned friction timeline for B2/B4/M1/M2.",
+  "start_snapshots": {
+    "b5": 500,
+    "b5-no-steer": 500,
+    "m1": 400
+  },
+  "source_dir": "prior RUN",
+  "target_run_subdir": "fast-target",
+  "failure_cap_s": 135.0
+}

@@ -11,10 +11,10 @@ BUNDLES = OUT / "bundles"
 RELEASE = OUT / "target-release.json"
 
 
-def selected(root, method, fit):
+def selected(root, method, fit, *, receipt_name="refined-selection.json"):
     group = "m1" if method.startswith("M1") else method.lower()
     area = root / str(fit) / group
-    receipt = area / "refined-selection.json"
+    receipt = area / receipt_name
     point = json.loads(receipt.read_bytes())
     physical_parity=None
     if method.startswith("M1"):

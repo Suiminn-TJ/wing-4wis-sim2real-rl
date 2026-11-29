@@ -1,0 +1,23 @@
+{
+  "utc_ns": 1795955119101686018,
+  "old_pid": 1003,
+  "status": "closed at user budget revision",
+  "completed": {
+    "b5": {
+      "training": 500,
+      "validations": 80,
+      "receipt_list_sha256": "0d9e560b19dc24e782df132c2b7e14e6c9d7526c2d55e73593ef82526bdfdb3d"
+    },
+    "b5-no-steer": {
+      "training": 500,
+      "validations": 80,
+      "receipt_list_sha256": "c62cd26b0879189fa984c35bce290db593df061d6c5674fdf87c8c1e1a4048b7"
+    },
+    "m1": {
+      "training": 400,
+      "validations": 32,
+      "receipt_list_sha256": "a5b5c7fd4b88e72a5c24e7d615e2acf82583296aa72fa0346ecc8c7f42177bf0"
+    }
+  },
+  "partial_validation": []
+}
