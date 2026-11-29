@@ -30,7 +30,7 @@ def dump(path,obj):
 
 
 @contextmanager
-def world(args,run_dir):
+def world(args,run_dir, *, chassis_launch=None, calibration_world=None):
     port=15400+args.domain
     with socket.socket() as check:
         if check.connect_ex(("127.0.0.1",port))==0:
@@ -42,7 +42,10 @@ def world(args,run_dir):
                           ROS_LOCALHOST_ONLY="1",GAZEBO_IP="127.0.0.1",WING_H16_SOCKET=name,
                           GATE_CONTACTS_FILE=str(contact_file),ROS_LOG_DIR=str(run_dir/"roslog"))
         world_file=ROOT/f"build/gate-scene/gate-minus{abs(args.angle)}.world"
-        cmd=["ros2","launch","wing_nav_chassis_sim","chassis.launch.py","gui:=false",
+        if calibration_world is not None:
+            world_file = calibration_world
+        launch = [str(chassis_launch)] if chassis_launch else ["wing_nav_chassis_sim","chassis.launch.py"]
+        cmd=["ros2","launch",*launch,"gui:=false",
              f"world:={world_file}","enable_lidar:=true",f"chassis_config:={ROOT}/vendor/chassis_sdk/config/chassis.rk3588.yaml",
              "x:=-42.49","y:=-94.54","z:=4.255","yaw:=0.4"]
         with (run_dir/"launch.log").open("x") as output:

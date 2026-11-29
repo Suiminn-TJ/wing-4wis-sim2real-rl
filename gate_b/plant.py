@@ -19,13 +19,14 @@ from gate_scene.geometry import WingSurface, entry, route, TAG, TAG_YAW
 from gate_scene.camera import TagCamera
 from gate_h16.session import Session
 from gate_h16.units import H16Units, HIGH_GEAR
-from .actions import MODE, OMEGA_MAX, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
+from .actions import MODE, MOVE_LIMIT_S, OMEGA_MAX, ROTATION, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
 from gate_scene.score import ClearanceTrace
 from .native_score import NativeScore
 from .terminal_score import within_truth_tolerance
 from .native import AllocationRejected, allocate
 from .reward import route_terms
 from .safety import SteeringSafety
+from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
 from .motion_guard import ObstacleBypass, guarded_command, in_entry_corridor
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
@@ -59,6 +60,45 @@ def requested_motion(command,units):
 
 
 
+class ActuatorSession(Session):
+    """Keep local option deadlines at the outgoing plant wire, after H16 stream filtering."""
+    cap_velocity=False
+    forwarded_velocity=None
+    motion_serial=None
+
+    def reset_deadline_meter(self):
+        self.cap_velocity=False
+        self.motion_serial=None
+        self.peak_wire_ticks={"rotation":0,"translation":0}
+        self.wire_overruns={"rotation":0,"translation":0}
+        self.neutralized_wire_frames=0
+
+    def authorize_velocity(self,serial,action,limit,remaining):
+        if serial!=self.motion_serial:
+            self.motion_serial=serial
+            self.motion_kind="rotation" if action in ROTATION else "translation"
+            self.motion_ticks=0
+            self.motion_limit=limit
+        self.remaining_wire_ticks=min(remaining,limit-self.motion_ticks)
+
+    def _send(self,kind,args=(),generation=None,seq=None):
+        if kind=="V" and any(args[:3]):
+            # A frozen stream may retain the preceding V while a new target is
+            # pending. Charge those physical frames to their last eligible owner.
+            exhausted=self.motion_serial is not None and self.remaining_wire_ticks<=0
+            if self.cap_velocity or exhausted:
+                args=(0.,0.,0.,*args[3:])
+                self.neutralized_wire_frames+=1
+            elif self.motion_serial is not None:
+                self.remaining_wire_ticks-=1
+                self.motion_ticks+=1
+                name=self.motion_kind
+                self.peak_wire_ticks[name]=max(self.peak_wire_ticks[name],self.motion_ticks)
+                self.wire_overruns[name]+=int(self.motion_ticks>self.motion_limit)
+        self.forwarded_velocity=tuple(args) if kind=="V" else None
+        super()._send(kind,args,generation,seq)
+
+
 class Plant:
     def __init__(self,session,sensors,surface,angle):
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
@@ -69,12 +109,22 @@ class Plant:
         self.missing_trace=None
         self.has_row=False
         self.world_id=uuid.uuid4().hex
+        self.trace_delay="WING_GATE_DELAY_MS" in os.environ
+        delay_ms=int(os.environ.get("WING_GATE_DELAY_MS","0"))
+        self.command_link=DelayLink(delay_ms)
+        self.observation_link=DelayLink(delay_ms)
+        self.private_dr=(1.,1.,delay_ms/1000.)
+        if "WING_M3_MU" in os.environ or "WING_M3_STEER_RPM" in os.environ:
+            from gate_m3.physical import settings
+            mu,rpm=settings()
+            self.private_dr=(mu,rpm/50.,delay_ms/1000.)
 
     def generation(self,native):
         # Gazebo's generation counter restarts in a new physics process.
         return [self.world_id,native]
 
     def reset(self,seed,options):
+        self.sim.reset_deadline_meter()
         if self.has_row:
             self.sim.tick(switch="stop")
         self.points=route(self.angle)
@@ -100,7 +150,22 @@ class Plant:
                 out.write(json.dumps(dict(seed=seed,layout=layout,requested=start,actual=self.row.pose,
                                           placements=self.sim.placement_evidence),allow_nan=False)+"\n")
         self.has_row=True
-        self.native.begin(self.row.t)
+        self.seed=seed
+        self.epoch=(self.world_id,self.row.generation)
+        self.command_link.reset(self.epoch)
+        self.observation_link.reset(self.epoch)
+        self.option_serial=0
+        self.actuator_serial=None
+        self.drive_ticks=0
+        self.cap_latched=False
+        self.sim.cap_velocity=False
+        self.cap_replacements=0
+        self.first_cap=None
+        self.calibration_commands={}
+        self.calibration_observations={}
+        self.board=None
+        self.warming=True
+        self.public_settled_from=None
         if max(abs(a-b) for a,b in zip(self.row.angles,initial))>math.radians(1):
             raise RuntimeError("wheel angles mismatched at reset")
         prior=random.Random(97131+seed)
@@ -119,9 +184,6 @@ class Plant:
         self.safety=SteeringSafety()
         self.rejected_allocations=0
         self.last_rejected_allocation=None
-        self.safety.update(self.row.t,self.row.angle_targets,self.row.angles)
-        if self.steering_trace:
-            self.steering_trace.record(self.row)
         self.leg=4 if local_exit or self.diag else 0
         self.last_mode=5
         self.switched=self.row.t
@@ -139,51 +201,105 @@ class Plant:
         self.cloud_start=self.sensors.cloud_frames
         self.control_ticks=self.fresh_imu_ticks=0
         self._observe()
+        # Prime the observation link at the claimed, stationary reset pose.
+        # Readiness must be proved by a delivered cohort from this epoch.
+        if self.observation_link.delay_ms:
+            warm_start=self.row.t
+            while self.board is None or not self._reset_proof_fresh():
+                if self.row.t-warm_start>2.:
+                    raise TimeoutError("post-claim delayed sensor readiness exceeded 2 sim s")
+                self.sim.tick(mode=5)
+                self.row=self.sim.read()
+                self._observe()
+        self.warming=False
+        self.min_clr=self.clearance
+        self.safety.update(self.row.t,self.row.angle_targets,self.row.angles)
+        if self.steering_trace:
+            self.steering_trace.record(self.row)
+        self.native.begin(self.row.t)
         pkt=self.packet(None,False,self.clearance)
-        stamp,cloud=self.sensors.scan(self.row.t)
+        stamp,cloud=self.board["scan"]
         point_range=None
-        if cloud is not None and len(cloud[1]):
+        if cloud is not None and cloud[1] is not None and len(cloud[1]):
             point_range=float((cloud[1]**2).sum(axis=1).min()**.5)
         self.start_audit=dict(world_id=self.world_id,generation=self.row.generation,ready=self.sensors.reset_proof,seed=seed,
              angle=self.angle,layout=layout,p4_diagnostic=self.diag,p5_diagnostic=local_exit,public_sectors_m=pkt["public"]["sectors"],
-             nearest_received_xyz_m=point_range,scorer_only_obstacle_m=self.clearances["obstacle_m"])
+             nearest_received_xyz_m=point_range,scorer_only_obstacle_m=self.clearances["obstacle_m"],
+             mission_start_s=self.row.t,onboard_source_s=self.board["t"],delivered_ready=self.board["ready"])
         with (self.archive/"reset-audit.jsonl").open("a") as f:
             f.write(json.dumps(self.start_audit,allow_nan=False)+"\n")
-        ready=self.sensors.ready(self.row.generation,self.row.t)
+        ready=self.board["ready"] if self.observation_link.delay_ms else self.sensors.ready(self.row.generation,self.row.t)
         if not ready:raise TimeoutError("post-claim onboard observation expired")
         pkt["ready"]=dict(generation=self.generation(self.row.generation),source_generation=self.generation(ready["generation"]),
                           after_t=ready["reset_stamp"],finite_xyz=ready["finite_xyz"],cloud_t=ready["cloud_stamp"],
                           imu_t=ready["imu_stamp"],joint_t=[ready["joint_stamp"]]*8)
         return pkt
 
+    def _reset_proof_fresh(self):
+        proof=self.board["ready"]
+        now=self.row.t
+        return (proof is not None and now-proof["imu_stamp"]<=.10+1e-8
+                and now-proof["joint_stamp"]<=.10+1e-8 and now-proof["cloud_stamp"]<=.25+1e-8)
+
     def _observe(self):
         row=self.row
-        gyro=self.sensors.gyro(row.t)
-        self.control_ticks+=1
-        self.fresh_imu_ticks+=int(gyro is not None)
-        yaw_rate=self.heading.rate(row.t,self.sensors.heading_rates(row.t))
-        snapshot=dict(t=row.t,angles=row.angles,rpm=row.rpm,gyro=yaw_rate,
-                      tag_samples=self.camera.tick(row.t,row.pose,self.surface,self.angle))
-        self.nav.estimate(snapshot)
-        self.local_odom.estimate({**snapshot,"tag_samples":[]})
-        self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
-        self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
-        if self.public_pose_trace is not None:
-            self.public_pose_trace.writerow((row.t, self.leg, *self.xy, *self.map_pose))
+        # The simulated camera transducer alone uses the plant pose to generate
+        # its observation. The transport carries only sensor and H16 status.
         stamp,cloud=self.sensors.scan(row.t)
-        if cloud is not None and cloud[1] is not None and stamp>self.map.last:
-            capture=captured_pose(self.local_odom.history,stamp)
-            imu_stamp,imu=self.sensors.inertial(stamp)
-            if capture is not None and imu is not None and 0.<=stamp-imu_stamp<=.025:
-                _,pitch,roll=imu
-                self.map.observe(stamp,cloud[1],capture,attitude=(roll,pitch))
+        cloud_att=self.sensors.inertial(stamp) if cloud is not None else (None,None)
+        imu_stamp,imu=self.sensors.inertial(row.t)
+        measurement=dict(t=row.t,angles=row.angles,rpm=row.rpm,stopped=row.stopped,
+            rates=self.sensors.heading_rates(row.t),imu=imu,imu_stamp=imu_stamp,
+            camera=self.camera.tick(row.t,row.pose,self.surface,self.angle),
+            selection=self.sim.control.selection,stream_active=self.sim.control.stream is not None,
+            scan=(stamp,cloud),cloud_att=cloud_att,
+            ready=self.sensors.ready(row.generation,row.t) if self.warming else None)
+        epoch=(self.world_id,row.generation)
+        self.observation_link.send(epoch,row.t,measurement)
+        for sample in self.observation_link.receive(epoch,row.t):
+            self._ingest(sample.value,row.t)
+            if self.trace_delay:
+                frame=sample.value
+                kind="moving" if max(map(abs,frame["rpm"]))>.5 else "stationary"
+                if kind not in self.calibration_observations:
+                    self.calibration_observations[kind]=dict(source_ns=sample.source_ns,arrival_ns=sample.arrival_ns,
+                        imu_stamp_s=frame["imu_stamp"],cloud_stamp_s=frame["scan"][0],
+                        received_rpm=frame["rpm"],native_rpm=row.rpm)
+        # Private scoring and the feedback entering the local H16 stay on native time.
         self.clearances=self.surface.clearance(row.pose[0],row.pose[1],row.pose[5],self.angle,*row.pose[3:5])
         self.clearance=self.clearances["min_m"]
         self.min_clr=min(self.min_clr,self.clearance)
         self.settled_from=(self.settled_from if self.settled_from is not None else row.t) if max(map(abs,row.rpm))<=.5 else None
 
+    def _ingest(self,frame,now):
+        self.board=frame
+        t=frame["t"]
+        self.control_ticks+=1
+        self.fresh_imu_ticks+=int(frame["imu"] is not None)
+        yaw_rate=self.heading.rate(t,frame["rates"])
+        snapshot=dict(t=t,angles=frame["angles"],rpm=frame["rpm"],gyro=yaw_rate,
+                      tag_samples=frame["camera"])
+        self.nav.estimate(snapshot)
+        self.local_odom.estimate({**snapshot,"tag_samples":[]})
+        self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
+        self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
+        if self.public_pose_trace is not None:
+            self.public_pose_trace.writerow((t,self.leg,*self.xy,*self.map_pose))
+        stamp,cloud=frame["scan"]
+        if cloud is not None and cloud[1] is not None and stamp>self.map.last:
+            capture=captured_pose(self.local_odom.history,stamp)
+            imu_stamp,imu=frame["cloud_att"]
+            if capture is not None and imu is not None and 0.<=stamp-imu_stamp<=.025:
+                _,pitch,roll=imu
+                self.map.observe(stamp,cloud[1],capture,attitude=(roll,pitch))
+        if max(map(abs,frame["rpm"]))>.5:
+            self.public_settled_from=None
+        elif self.public_settled_from is None:
+            self.public_settled_from=now
+
     def public(self):
         row=self.row
+        board=self.board
         x,y,yaw=self.xy
         points=self.points
         body=lambda p:turn2(p[0]-x,p[1]-y,-yaw)
@@ -197,7 +313,7 @@ class Plant:
             previous=points[self.leg-1]
             incoming=math.atan2(goal[1]-previous[1],goal[0]-previous[0])
             turn=wrap(math.atan2(nxt[1]-goal[1],nxt[0]-goal[0])-incoming)
-        selection=self.sim.control.selection
+        selection=board["selection"]
         mode=(selection[0] if selection else self.last_mode)
         pivot=(selection[1] if selection and selection[1] else (0,0))
         if (mode,tuple(pivot))!=self.last_selection:
@@ -205,12 +321,12 @@ class Plant:
             self.modes+=1
             self.switched=row.t
             self.last_mode=mode
-        imu=self.sensors.inertial(row.t)[1]
-        vx=sum(.0535*math.tau/60*v*math.cos(a) for v,a in zip(row.rpm,row.angles))/4
-        vy=sum(.0535*math.tau/60*v*math.sin(a) for v,a in zip(row.rpm,row.angles))/4
+        imu=board["imu"]
+        vx=sum(.0535*math.tau/60*v*math.cos(a) for v,a in zip(board["rpm"],board["angles"]))/4
+        vy=sum(.0535*math.tau/60*v*math.sin(a) for v,a in zip(board["rpm"],board["angles"]))/4
         age=min(10.,max(0.,row.t-self.nav.last_tag))
-        return dict(t=row.t,angles=row.angles,rpm=row.rpm,mode=mode,pivot=pivot,settled=row.stopped,
-             stream_active=self.sim.control.stream is not None,since_switch_s=row.t-self.switched,
+        return dict(t=row.t,angles=board["angles"],rpm=board["rpm"],mode=mode,pivot=pivot,settled=board["stopped"],
+             stream_active=board["stream_active"],since_switch_s=row.t-self.switched,
              twist=[vx,vy,imu[0] if imu else 0.],attitude=list(imu[1:]) if imu else [0.,0.],
              phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),age<=.22,age],
              lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
@@ -224,7 +340,7 @@ class Plant:
                    p1_reached=at_p1,outcome=outcome)
         if outcome is not None:
             score["true_p5_mm"]=1000*math.dist(self.row.pose[:2],self.points[-1])
-        return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[1.,1.,0.,self.clearance],
+        return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[*self.private_dr,self.clearance],
                     score=score,
                     metrics={**self.safety.summary(),"raw_allocation_rejections":self.rejected_allocations,
                              "last_raw_rejection":self.last_rejected_allocation,"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,
@@ -237,8 +353,61 @@ class Plant:
                              "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
                              "owner_present":bool(self.row.owner)})
 
+    def _dispatch(self,cmd,action):
+        epoch=(self.world_id,self.row.generation)
+        self.command_link.send(epoch,self.row.t,(self.option_serial,action,cmd,self.exiting))
+        arrivals=self.command_link.receive(epoch,self.row.t)
+        if len(arrivals)>1:
+            raise RuntimeError("command delivery skipped an H16 control tick")
+        self.dispatched_in_drive=False
+        if not arrivals:
+            self.sim.tick(mode=5)  # The first command is still in transit.
+            return None
+        delivery=arrivals[0]
+        serial,applied_action,applied,exit_request=delivery.value
+        if serial!=self.actuator_serial:
+            if self.actuator_serial is not None and serial<self.actuator_serial:
+                raise RuntimeError("command serial regressed at the actuator")
+            self.actuator_serial=serial
+            self.drive_ticks=0
+        period=self.safety.period_s  # SteeringSafety verifies every subsequent measured tick interval.
+        duration=ROTATION_LIMIT_S if applied_action in ROTATION else MOVE_LIMIT_S
+        max_ticks=round(duration/period) if applied_action!=6 else None
+        at_limit=max_ticks is not None and self.drive_ticks>=max_ticks
+        selection=(applied["mode"],tuple(applied["pivot"]) if applied["mode"]==4 else None)
+        ready=self.sim.control.phase=="drive" and self.sim.control.selection==selection
+        moving=any(applied[k] for k in ("forward","left","turn"))
+        if ready and moving and not exit_request and not at_limit:
+            self.sim.authorize_velocity(serial,applied_action,max_ticks,max_ticks-self.drive_ticks)
+            self.cap_latched=False  # A fresh eligible option may request the exact previous velocity.
+        self.sim.cap_velocity=at_limit or self.cap_latched
+        if at_limit and moving:
+            self.cap_replacements+=1
+            if self.first_cap is None:
+                self.first_cap=dict(serial=serial,action=applied_action,source_ns=delivery.source_ns,
+                    arrival_ns=delivery.arrival_ns,drive_ticks=self.drive_ticks)
+            applied=dict(applied,forward=0.,left=0.,turn=0.)
+        if exit_request:
+            self.sim.tick(mode=applied["mode"],pivot=applied["pivot"],exiting=True)
+        else:
+            tick_option(self.sim,applied)
+        self.dispatched_in_drive=(not exit_request and ready and self.sim.control.phase=="drive"
+                                  and self.sim.control.selection==selection and not at_limit)
+        if self.dispatched_in_drive:
+            self.drive_ticks+=1
+            if self.drive_ticks==max_ticks:
+                self.cap_latched=True
+        if self.trace_delay:
+            kind="exit" if exit_request else ("moving" if moving and not at_limit else "neutral")
+            if kind not in self.calibration_commands:
+                self.calibration_commands[kind]=dict(source_ns=delivery.source_ns,arrival_ns=delivery.arrival_ns,
+                    sim_seq=self.row.seq,h16_phase=self.sim.control.phase,bus_kind=self.sim.bus.kind,
+                    mode=applied["mode"],pivot=applied["pivot"],axes=[applied[k] for k in ("forward","left","turn")])
+        return serial
+
     def advance(self,action,pivot,deadline):
         begin=self.row.t
+        self.option_serial+=1
         active_s=0.
         minimum=self.clearance
         accepted=False
@@ -309,17 +478,16 @@ class Plant:
             if self.dwell is not None or self.exiting:
                 cmd=dict(mode=p["mode"],pivot=p["pivot"],forward=0.,left=0.,turn=0.)
             actual=self.row.angles
-            if self.exiting:self.sim.tick(mode=p["mode"],pivot=p["pivot"],exiting=True)
-            else:tick_option(self.sim,cmd)
+            serial=self._dispatch(cmd,action)
             raw=None
-            if self.sim.bus.kind=="V":
+            if self.sim.forwarded_velocity is not None:
                 try:
-                    raw,_=allocate(self.sim.bus.args,actual)
+                    raw,_=allocate(self.sim.forwarded_velocity,actual)
                 except AllocationRejected as exc:
                     # No raw target exists. The next native feedback still determines the outcome.
                     self.rejected_allocations+=1
                     self.last_rejected_allocation=dict(t=self.row.t,code=exc.code,
-                        measured_rad=list(actual),motion=list(self.sim.bus.args))
+                        measured_rad=list(actual),motion=list(self.sim.forwarded_velocity))
             self.row=self.sim.read()
             self.safety.update(self.row.t,self.row.angle_targets,self.row.angles,raw)
             if self.steering_trace:
@@ -329,8 +497,7 @@ class Plant:
             self._observe()
             row=self.row
             prior=p
-            selection=(cmd["mode"],tuple(cmd["pivot"]) if cmd["mode"]==4 else None)
-            selected=self.sim.control.selection==selection and self.sim.control.phase=="drive"
+            selected=serial==self.option_serial and self.dispatched_in_drive
             if selected:
                 active_s+=row.t-prior["t"]
             p=self.public()
@@ -365,7 +532,7 @@ class Plant:
             yawerr=wrap(yawgoal-self.nav.yaw)
             if self.leg in (0,4):
                 reached=capture_geometry(xy,yawerr,self.leg==0,row.t-self.nav.last_tag<=.22)
-                held=reached and max(map(abs,row.rpm))<=.5
+                held=reached and max(map(abs,p["rpm"]))<=.5
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
                 true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
                                                 yawgoal-row.pose[5],p1=self.leg==0)
@@ -386,12 +553,25 @@ class Plant:
             if self.exiting:continue
             corner=(0<old_leg<4 and prior["corner_m"]>.25>=p["corner_m"] and abs(p["corner_rad"])>.25)
             event=stop_event(action,active_s,error_rad=yawerr,waypoint=self.leg!=old_leg,corner=corner,
-                          alert=public_hold,p1_qualified=accepted,settled_duration_s=0. if self.settled_from is None
-                          else row.t-max(self.settled_from,begin),executing=selected)
+                          alert=public_hold,p1_qualified=accepted,settled_duration_s=0. if self.public_settled_from is None
+                          else row.t-max(self.public_settled_from,begin),executing=selected)
             if event:
                 break
         if self.steering_trace:
             self.steering_trace.flush()
+        if self.trace_delay and outcome is not None:
+            record=dict(seed=self.seed,generation=self.epoch,outcome=outcome,sim_end_s=self.row.t,
+                        command=self.command_link.summary(),observation=self.observation_link.summary(),
+                        delivered_commands=self.calibration_commands,delivered_observations=self.calibration_observations,
+                        actuator_deadlines=dict(control_period_s=self.safety.period_s,
+                            max_nonzero_s={k:n*self.safety.period_s for k,n in self.sim.peak_wire_ticks.items()},
+                            over_limit_nonzero_frames=self.sim.wire_overruns,
+                            late_nonzero_requests_zeroed=self.cap_replacements,
+                            cached_nonzero_wire_frames_zeroed=self.sim.neutralized_wire_frames,
+                            first_capped_request=self.first_cap),
+                        scorer_native_last_ns=self.native.last)
+            with (self.archive/"dr-transport.jsonl").open("a") as stream:
+                stream.write(json.dumps(record,allow_nan=False)+"\n")
         packet=self.packet(outcome,accepted,minimum)
         packet["metrics"].update(option_active_s=active_s,option_end=outcome or event)
         return packet
@@ -407,7 +587,7 @@ def serve(args):
         address,contact_file=stack.enter_context(world(args,out))
         sensors=Sensors()
         stack.callback(sensors.close)
-        session=stack.enter_context(Session(address))
+        session=stack.enter_context(ActuatorSession(address))
         plant=Plant(session,sensors,surface,args.angle)
         if args.steering_trace:
             from .steering_trace import SteeringTrace

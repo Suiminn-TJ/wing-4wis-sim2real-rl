@@ -1,0 +1,44 @@
+{
+  "baseline_manifest_sha256": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+  "inputs": {
+    "gate_m3/build_physics.sh": "9ecfb9636b6ddec2bf59d7ec10191f03e7cdee45946f8da92e4c4ece046edc50",
+    "gate_m3/chassis_dr.launch.py": "67c8d56432284f44b90617c3b257d4f6e3a1e451ef07f7803d559b8af39db881",
+    "gate_m3/physical.py": "c04c7fd8576bedd16a83bd73edc3d540feaf23fb28e775cfd36177c2fb4b6b74",
+    "gate_m3/traction_probe.cpp": "37fb673cb05dc50a2973febaea1fae16e6a72e2435ea21d893234596e5cdaaa7",
+    "src/wing_nav_chassis_sim/CMakeLists.txt": "555c96c1eb0c93394cf82525d2e36edecb6c3b7d4e1b88776225b08682140c56",
+    "src/wing_nav_chassis_sim/launch/chassis.launch.py": "f721ea0d68f513d4d5cc45039dc8b8c1968ebec9e7a9a18439377d298f6fcc58",
+    "src/wing_nav_chassis_sim/src/chassis_sim_control.hpp": "64e23a5e20e337234231670834db540c92d04ece1725637a140ded6cf5e90354",
+    "src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp": "51e0cfde8e33575af5ffe66316ab440bb2a708ecfd29b78a2f634e6074b920cb",
+    "src/wing_nav_chassis_sim/src/gate_interlock.hpp": "3ee96dc6abb4f192153f2cc4c4419420a6e92b39ebd8fef61a6f153a87a6d600",
+    "src/wing_nav_chassis_sim/src/gate_profile.hpp": "487c72a02747e738f4ae72e8d1dfce9c1e0deee33b4e5d591e9a98631921ffa4",
+    "src/wing_nav_chassis_sim/src/gate_socket.hpp": "0cb2ba111af5f94795a51448fcb94649219e113fc3177559f1cdf2bae99eebf7"
+  },
+  "models": {
+    "mu0.3-rpm25": {
+      "compiled_sdf_sha256": "c64b28e6970a471bcfbd45c21c4a7f06584b97afb66dc3f9bf0d94b732d4adb9",
+      "urdf_sha256": "0ec7e6cf21185896db00e008535f207259c5457f92ee50f81fc3b09401fe2f30"
+    },
+    "mu0.3-rpm50": {
+      "compiled_sdf_sha256": "e3efbd3bdacf6e06ffff6f0d760706b656f1ca89889a730569fc05063613b3f2",
+      "urdf_sha256": "6ce6421d6bcbe377e8b3eff0e23d1edbf26196d4ce05e5bf23fc3df9800d86a7"
+    },
+    "mu0.55-rpm50": {
+      "compiled_sdf_sha256": "b036acdadf1dc1f2438913cc5f3e7f72ecf8acb1674d370b2a235ffd0738f495",
+      "urdf_sha256": "46cfbfa3498c8359e03c92fa872be8efd2a2cd7b7455d8ee12eeb5256125e947"
+    },
+    "mu1-rpm25": {
+      "compiled_sdf_sha256": "fd24c29ba1df9937f8a08305d73cf5ee2575e8774848830e550cd05095c2c9d0",
+      "urdf_sha256": "f345ba32b8fb850f672da5a6ee7f183cd9f09c5bd75a965ea6fb263df1c8881c"
+    },
+    "mu1-rpm35": {
+      "compiled_sdf_sha256": "17ec0e55421549288b952a0e9ba35e66f5fa01b5c47f74ce548e59b9a2cb9464",
+      "urdf_sha256": "6b7388d72b65180c0f3cbf1a5c7badf7bc79e42b1d839c59306a15b6372a8bae"
+    },
+    "mu1-rpm50": {
+      "compiled_sdf_sha256": "f967ae5a3ecc7d8f76a14054820ffeae791f103181827e3e94d78eedc84c494f",
+      "urdf_sha256": "2e5ea3d0ae59648025629baed8b0310ac1845544a82bea6b7b0b14251b21563a"
+    }
+  },
+  "plugin_sha256": "dbda46dea5fa164ae5da0074ac485fa65fd7ec0effb708262ca6d5b8b8109ef8",
+  "traction_probe_sha256": "593baf0126ee15aeae90e62679e2c03013c5d1deeb9bad5d5a0ef841418e47c4"
+}

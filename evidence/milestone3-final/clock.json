@@ -1,0 +1,7 @@
+{
+  "budget_s": 21600,
+  "charged_from_utc_s": 1795917600.0,
+  "deadline_utc_s": 1795939200.0,
+  "preflight_included": true,
+  "trial_cutoff_utc_s": 1795938600.0
+}

@@ -1,0 +1,1696 @@
+{
+  "source": "offline deterministic timestamp fixtures",
+  "profiles": [
+    {
+      "delay_ms": 0,
+      "commands_delivered": 12,
+      "observations_delivered": 12,
+      "private_score_frames": 12,
+      "reset_ready_at_s": 1.0
+    },
+    {
+      "delay_ms": 40,
+      "commands_delivered": 10,
+      "observations_delivered": 10,
+      "private_score_frames": 12,
+      "reset_ready_at_s": 1.04
+    },
+    {
+      "delay_ms": 60,
+      "commands_delivered": 9,
+      "observations_delivered": 9,
+      "private_score_frames": 12,
+      "reset_ready_at_s": 1.06
+    },
+    {
+      "delay_ms": 80,
+      "commands_delivered": 8,
+      "observations_delivered": 8,
+      "private_score_frames": 12,
+      "reset_ready_at_s": 1.08
+    }
+  ],
+  "actuator_deadlines": [
+    {
+      "action": 2,
+      "one_way_ms": 0,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 5,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 153,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 154,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 155,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 156,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 157,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 158,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 159,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 160,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 0,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.12,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 9,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 10,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 11,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 12,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 13,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 16,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 0,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 4,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 152,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 148,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 153,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 154,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 155,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 156,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 157,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 158,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 159,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 0,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 5,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 78,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 79,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 80,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 81,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 82,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 83,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 84,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 85,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 0,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.12,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 9,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 10,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 11,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 12,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 13,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 16,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 0,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 4,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 77,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 73,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 78,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 79,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 80,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 81,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 82,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 83,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 84,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 40,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 9,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 2,
+      "terminal_trace": [
+        {
+          "tick": 155,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 156,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 157,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 158,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 159,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 160,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 161,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 162,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 163,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 166,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 40,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.16,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 11,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 12,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 13,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 7,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 8,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 16,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 17,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 18,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 19,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 22,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 40,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 6,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 152,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 146,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 153,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 147,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 154,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 148,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 155,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 156,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 157,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 158,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 159,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 160,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 163,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 40,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 9,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 2,
+      "terminal_trace": [
+        {
+          "tick": 80,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 81,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 82,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 83,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 84,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 85,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 86,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 87,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 88,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 91,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 40,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.16,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 11,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 12,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 13,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 7,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 8,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 16,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 17,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 18,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 19,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 22,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 40,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 6,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 77,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 71,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 78,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 72,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 79,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 73,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 80,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 81,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 82,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 83,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 84,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 85,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 88,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 80,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 13,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 4,
+      "terminal_trace": [
+        {
+          "tick": 157,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 158,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 159,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 160,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 161,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 162,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 150,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 163,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 164,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 165,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 166,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 167,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 172,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 80,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.2,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 13,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 7,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 16,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 8,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 17,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 9,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 18,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 10,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 19,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 20,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 21,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 22,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 23,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 28,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 2,
+      "one_way_ms": 80,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 8,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 3.0,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 152,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 144,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 153,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 145,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 154,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 146,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 155,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 147,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 156,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 148,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 157,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 149,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 158,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 159,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 160,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 161,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 162,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 167,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 80,
+      "soft_stop": false,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 13,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 4,
+      "terminal_trace": [
+        {
+          "tick": 82,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 83,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 84,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 85,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 86,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 87,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 75,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 88,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 89,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 90,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 91,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": true
+        },
+        {
+          "tick": 92,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": true
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 97,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 80,
+      "soft_stop": true,
+      "cached_soft_edge": false,
+      "cached_nonzero_wire_frames_zeroed": 0,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 0.2,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 13,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 5,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 14,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 6,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 15,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 7,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 16,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 8,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 17,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 9,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 18,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 10,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 19,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 20,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 21,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 22,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 23,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 28,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    },
+    {
+      "action": 5,
+      "one_way_ms": 80,
+      "soft_stop": true,
+      "cached_soft_edge": true,
+      "cached_nonzero_wire_frames_zeroed": 8,
+      "h16_switch_ticks_excluded": 5,
+      "original_serial_nonzero_wire_s": 1.5,
+      "late_nonzero_neutralized": 0,
+      "terminal_trace": [
+        {
+          "tick": 77,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 69,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 78,
+          "sent_serial": 1,
+          "received_serial": 1,
+          "drive_ticks": 70,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 79,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 71,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 80,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 72,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 81,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 73,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 82,
+          "sent_serial": 2,
+          "received_serial": 1,
+          "drive_ticks": 74,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 83,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 1,
+          "nonzero": true,
+          "wire_cap": false
+        },
+        {
+          "tick": 84,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 2,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 85,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 3,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 86,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 4,
+          "nonzero": false,
+          "wire_cap": false
+        },
+        {
+          "tick": 87,
+          "sent_serial": 2,
+          "received_serial": 2,
+          "drive_ticks": 5,
+          "nonzero": false,
+          "wire_cap": false
+        }
+      ],
+      "first_identical_target_resumed": {
+        "tick": 92,
+        "sent_serial": 3,
+        "received_serial": 3,
+        "drive_ticks": 1,
+        "nonzero": true,
+        "wire_cap": false
+      }
+    }
+  ],
+  "components_sha256": {
+    "gate_b/plant.py": "393b0b2a04f9b109e3ed93b04b6f4fbc70d5b8abbaf759330e91ed8aa4c67963",
+    "gate_b/transport_delay.py": "c5c0433232e875323917bc3ef0768c9f51b0149fcc0be960f747a48d9e13d410",
+    "bench/m3_transport_check.py": "41231d6b47a010e33847e9cf7b4978ed3ae9c61abb901e601641f08484afa343"
+  }
+}

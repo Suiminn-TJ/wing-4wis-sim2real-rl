@@ -1,0 +1,13 @@
+{
+  "abi": "public100-mask7",
+  "entry": "model.json",
+  "files": {
+    "model.json": "8afc24eaf30bda7aea3dedb644421c41bb2ba2ef9520b18e4e635ecdb91a8829",
+    "timing.json": "937820917cfed8f0b0fa2c8d8bd370b33f30c5ff11fe74e3c0aee4ed4ca2eb53"
+  },
+  "kind": "planning",
+  "method": "B4",
+  "profile_sha256": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+  "protocol_sha256": "e0734c53dbbdd06ae4346d79ee8906c482435b24db654bb0d96b7c18cafa6e97",
+  "train_seed": null
+}

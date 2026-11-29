@@ -1,0 +1,3184 @@
+{
+  "stage": "m3",
+  "base": "7c61210",
+  "scenarios": [
+    [
+      -30,
+      "parallel",
+      674228555
+    ],
+    [
+      -30,
+      "parallel",
+      450158833
+    ],
+    [
+      -30,
+      "diagonal",
+      832874285
+    ],
+    [
+      -30,
+      "diagonal",
+      894299394
+    ],
+    [
+      -40,
+      "parallel",
+      898296764
+    ],
+    [
+      -40,
+      "parallel",
+      167013591
+    ],
+    [
+      -40,
+      "diagonal",
+      105204078
+    ],
+    [
+      -40,
+      "diagonal",
+      448912622
+    ]
+  ],
+  "jobs": [
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 674228555
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 105204078
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 832874285
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 898296764
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "parallel",
+        "seed": 450158833
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "diagonal",
+        "seed": 448912622
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -30,
+        "layout": "diagonal",
+        "seed": 894299394
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "friction",
+      {
+        "method": "B5",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "B4",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B2",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "delay",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "extreme",
+      {
+        "method": "M1-no-residual",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "B3",
+        "train_seed": null,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "nominal",
+      {
+        "method": "M1",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ],
+    [
+      "steer",
+      {
+        "method": "M2",
+        "train_seed": 7321,
+        "route_angle": -40,
+        "layout": "parallel",
+        "seed": 167013591
+      }
+    ]
+  ],
+  "runtime": {
+    "gate_a/run.py": "be6d80d4da1365d7fae0c649647e685cab03918ce48c2664cfbf6a6aadfc6ad3",
+    "gate_a/run.sh": "d8865a8340bc9a3b37c9d981066fc3b0504be9cd27cc7ca8e82f484af9e210d6",
+    "gate_b/plant.py": "393b0b2a04f9b109e3ed93b04b6f4fbc70d5b8abbaf759330e91ed8aa4c67963",
+    "gate_b/worker.py": "d8989e9be64affd342be9a9ec78409d65a3d8eef619e5a6487fa79a509ced105",
+    "gate_b/env.py": "b4a812ebd39280ca9ecbc9f140f6f796c4704fcf489903878130df921008d45c",
+    "gate_b/tournament_profile.py": "18a7b137baad8b4f40ffa432f52fc3137204d12adf06ac3608c1170cac5e3098",
+    "gate_b/tournament_eval/run.py": "bc999ce8845af00a23b5b2e49d0b5b8a91cd2f532a3cbb18cb8f80fe47bce43d",
+    "gate_b/tournament_eval/bundle.py": "2a02530d96198f6d4b8bcecc05099e0097c1e86cb65fc7760dfc7ed58a3ffaa3",
+    "gate_b/tournament_eval/server.py": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952",
+    "gate_b/tournament_eval/deployment.py": "902dfdd3aa635dbab35f230b190747cab8f34d32a76fef7a81bd5cabbdf0c597",
+    "gate_b/tournament_eval/jail.sh": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+    "gate_b/actions.py": "6edcaa579b34cbd2f34f5f176e0d7ded8bed5ae96637a78570e6347e0b6a1ca3",
+    "gate_b/terminal_score.py": "2797140a9c9c8974a9759695328c79d31efd0fd7cf2b6dec1d6ea21b7635ffe7",
+    "gate_b/tournament_eval/native.py": "c631101c272c6e65c5d681eb15c42f785cd60af9c52143cf8ed20862803a5b4d",
+    "src/wing_nav_chassis_sim/launch/chassis.launch.py": "f721ea0d68f513d4d5cc45039dc8b8c1968ebec9e7a9a18439377d298f6fcc58",
+    "gate_b/transport_delay.py": "c5c0433232e875323917bc3ef0768c9f51b0149fcc0be960f747a48d9e13d410",
+    "gate_m3/physical.py": "c04c7fd8576bedd16a83bd73edc3d540feaf23fb28e775cfd36177c2fb4b6b74",
+    "gate_m3/chassis_dr.launch.py": "67c8d56432284f44b90617c3b257d4f6e3a1e451ef07f7803d559b8af39db881",
+    "gate_b/onboard_pose.py": "6bddee56df87a303d1f482029c32d50805d50af2e288c796290509a3c6bc32e4",
+    "gate_b/scan.py": "a4a33e4b0c69d2944154f28c7c0ae40ffece63bb5d6abb7ab422dce7bde3ebbf",
+    "gate_b/motion_guard.py": "ef0e72ecd9c0df3bba204f054fc2bf5bd86736d3c41f091a87c1aedf2502da29",
+    "gate_b/native_score.py": "d22dcbaa47a30cc7852c58464968863f71287f557423ca4e79d10f6799e24b11",
+    "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400",
+    "gate_b/safety.py": "e942a24d50419f376232bf309bcfc182eb34b8aaef319e335036e72d849c07d4",
+    "gate_b/steering_trace.py": "463804278a9536406ed99004ea31e050b125312a60551d81e1bf9a43aa0afeef",
+    "gate_scene/score.py": "3a1e853ae4f04c7066eee24b878719b89ab8e0688fd5e5632ced161b6b8123ae",
+    "gate_b/final_campaign.py": "04955942ac3a29b247d9a05f6655424d00ca8d83545a0118628f47cb2219dc85",
+    "evidence/milestone3/physical-models.json": "24ee71efcfeff34aaf19979c9d738fe684c939e222c9134c8ef9a3832ff0307b"
+  },
+  "profiles": {
+    "nominal": [
+      1.0,
+      50,
+      0
+    ],
+    "friction": [
+      0.55,
+      50,
+      0
+    ],
+    "steer": [
+      1.0,
+      35,
+      0
+    ],
+    "delay": [
+      1.0,
+      50,
+      40
+    ],
+    "extreme": [
+      0.3,
+      25,
+      80
+    ]
+  },
+  "models": {
+    "B2": {
+      "archived": "5aa32fb3f7c959c95fe02f0b53a13710c3c9c6c73279a1d0e44bb7f89d274cf3",
+      "rebound": "5aa32fb3f7c959c95fe02f0b53a13710c3c9c6c73279a1d0e44bb7f89d274cf3",
+      "files": {}
+    },
+    "B3": {
+      "archived": "71b515dcafa7e722d300ce33f341b0930e2f2aa12f62ba972a3999ba292b4bb8",
+      "rebound": "f1c6f50323eb064689e365f6582818150da9925994d6852e901928201bd3a977",
+      "files": {
+        "model.json": "14d5970f78f9e010ac0e8b55b6a0b8c017e414418738c255af3dc4e4a37e8960"
+      }
+    },
+    "B4": {
+      "archived": "0deb407f0d869de04aa5bf8846421ef08ee65ce7f55bbb0131ea1dcf9fda8312",
+      "rebound": "8c4bb1e03e98a61f4df974922c618528ef1f8f71fe29ee50ea20e906d16e680b",
+      "files": {
+        "model.json": "8afc24eaf30bda7aea3dedb644421c41bb2ba2ef9520b18e4e635ecdb91a8829",
+        "timing.json": "937820917cfed8f0b0fa2c8d8bd370b33f30c5ff11fe74e3c0aee4ed4ca2eb53"
+      }
+    },
+    "B5": {
+      "archived": "9758d05b4e6bc35f7fabe8290093abe797efe84a9b44909b264ee03c966fc5eb",
+      "rebound": "9758d05b4e6bc35f7fabe8290093abe797efe84a9b44909b264ee03c966fc5eb",
+      "files": {
+        "actor.onnx": "e0cafde99753b74c467cd97c8fd7c119a45d93d5cf2c2ff260ef424690f256e4"
+      }
+    },
+    "M1": {
+      "archived": "c527953b78177d319c36fbd4dab61867feaf13de3002c405860e94045c4234d7",
+      "rebound": "9a0f96efa91f617a74102e82e509d72f067d487946bfe3a6f90d6ef4cbb05a2d",
+      "files": {
+        "model.json": "0152041c290de37785439c6028c169c910b988717dc02bc91e19c4e5362c1c9b",
+        "networks.npz": "504f4376b77ea97d574705336e0d0775c167c8563cc1f0b8ee1b93a70f6c3f38",
+        "timing.json": "937820917cfed8f0b0fa2c8d8bd370b33f30c5ff11fe74e3c0aee4ed4ca2eb53"
+      }
+    },
+    "M1-no-residual": {
+      "archived": "3eceb6154e103553190c8174ed3487a64f64e3593a41f90934c6cf818d64304e",
+      "rebound": "1d1c65d8c68e0adc299c68cff40a5e7fd19945be16ed03503bb2810831af417b",
+      "files": {
+        "model.json": "7bcb13afd199f9e0bc009c879236f0e1a1768532d826dc380b83ae2dfc5bb1d4",
+        "networks.npz": "504f4376b77ea97d574705336e0d0775c167c8563cc1f0b8ee1b93a70f6c3f38",
+        "timing.json": "937820917cfed8f0b0fa2c8d8bd370b33f30c5ff11fe74e3c0aee4ed4ca2eb53"
+      }
+    },
+    "M2": {
+      "archived": "bf4476c17ed7753391773335042f298cddfa153d488bf010acd8756fd4476fa1",
+      "rebound": "bf4476c17ed7753391773335042f298cddfa153d488bf010acd8756fd4476fa1",
+      "files": {
+        "actor.onnx": "825ba1f62b25bcf18fe97e26fb5475444f9fd63c21a544cd7a17db5c1fcb11a6"
+      }
+    }
+  },
+  "adaptation_episodes": 0,
+  "bootstrap_repetitions": 10000,
+  "failure_cost_s": 135,
+  "conditions": {
+    "nominal": {
+      "674228555": [
+        1.0,
+        50,
+        0
+      ],
+      "450158833": [
+        1.0,
+        50,
+        0
+      ],
+      "832874285": [
+        1.0,
+        50,
+        0
+      ],
+      "894299394": [
+        1.0,
+        50,
+        0
+      ],
+      "898296764": [
+        1.0,
+        50,
+        0
+      ],
+      "167013591": [
+        1.0,
+        50,
+        0
+      ],
+      "105204078": [
+        1.0,
+        50,
+        0
+      ],
+      "448912622": [
+        1.0,
+        50,
+        0
+      ]
+    },
+    "friction": {
+      "674228555": [
+        0.55,
+        50,
+        0
+      ],
+      "450158833": [
+        0.3,
+        50,
+        0
+      ],
+      "832874285": [
+        0.55,
+        50,
+        0
+      ],
+      "894299394": [
+        0.3,
+        50,
+        0
+      ],
+      "898296764": [
+        0.55,
+        50,
+        0
+      ],
+      "167013591": [
+        0.3,
+        50,
+        0
+      ],
+      "105204078": [
+        0.55,
+        50,
+        0
+      ],
+      "448912622": [
+        0.3,
+        50,
+        0
+      ]
+    },
+    "steer": {
+      "674228555": [
+        1.0,
+        25,
+        0
+      ],
+      "450158833": [
+        1.0,
+        35,
+        0
+      ],
+      "832874285": [
+        1.0,
+        35,
+        0
+      ],
+      "894299394": [
+        1.0,
+        25,
+        0
+      ],
+      "898296764": [
+        1.0,
+        35,
+        0
+      ],
+      "167013591": [
+        1.0,
+        25,
+        0
+      ],
+      "105204078": [
+        1.0,
+        35,
+        0
+      ],
+      "448912622": [
+        1.0,
+        25,
+        0
+      ]
+    },
+    "delay": {
+      "674228555": [
+        1.0,
+        50,
+        80
+      ],
+      "450158833": [
+        1.0,
+        50,
+        40
+      ],
+      "832874285": [
+        1.0,
+        50,
+        80
+      ],
+      "894299394": [
+        1.0,
+        50,
+        40
+      ],
+      "898296764": [
+        1.0,
+        50,
+        80
+      ],
+      "167013591": [
+        1.0,
+        50,
+        40
+      ],
+      "105204078": [
+        1.0,
+        50,
+        80
+      ],
+      "448912622": [
+        1.0,
+        50,
+        40
+      ]
+    },
+    "extreme": {
+      "674228555": [
+        0.3,
+        25,
+        80
+      ],
+      "450158833": [
+        0.3,
+        25,
+        80
+      ],
+      "832874285": [
+        0.3,
+        25,
+        80
+      ],
+      "894299394": [
+        0.3,
+        25,
+        80
+      ],
+      "898296764": [
+        0.3,
+        25,
+        80
+      ],
+      "167013591": [
+        0.3,
+        25,
+        80
+      ],
+      "105204078": [
+        0.3,
+        25,
+        80
+      ],
+      "448912622": [
+        0.3,
+        25,
+        80
+      ]
+    }
+  },
+  "bootstrap_seed": 20261129,
+  "ranking": "success rate descending, then all-attempt capped-time IQM ascending; exact ties shared",
+  "heldout_extreme": "simultaneous minimum friction and RPM and maximum delay; never fitted",
+  "clock": {
+    "budget_s": 21600,
+    "charged_from_utc_s": 1795917600.0,
+    "deadline_utc_s": 1795939200.0,
+    "preflight_included": true,
+    "trial_cutoff_utc_s": 1795938600.0
+  }
+}

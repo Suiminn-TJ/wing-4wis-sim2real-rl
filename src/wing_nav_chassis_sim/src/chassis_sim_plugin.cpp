@@ -1,6 +1,9 @@
 #include "chassis_sim_control.hpp"
 #include "gate_profile.hpp"
 #include <cstdlib>
+#include <fstream>
+#include <iomanip>
+#include <gazebo/physics/SurfaceParams.hh>
 
 #include <gazebo/common/Events.hh>
 #include <gazebo/common/Plugin.hh>
@@ -63,6 +66,19 @@ public:
         if (!steering_[index] || !wheels_[index])
           throw std::invalid_argument("Missing steering/wheel joint for " + wheel_names[index]);
       }
+      if (const char *audit = std::getenv("WING_M3_WHEEL_READBACK")) {
+        std::ofstream report(audit);
+        report << "wheel,mu,mu2,physical_rpm,sdk_reference_rpm\n" << std::setprecision(17);
+        for (const auto &name : wheel_names) {
+          const auto link = model_->GetLink(name + "_wheel_link");
+          const auto contact = link->GetCollisions().at(0)->GetSurface()->FrictionPyramid();
+          if (!contact) throw std::runtime_error("missing ODE wheel friction");
+          report << name << ',' << contact->MuPrimary() << ',' << contact->MuSecondary() << ','
+                 << physical_steering_rate_ * 60 / (2 * pi) << ','
+                 << config_.stream_steering_motor_rpm.value() << '\n';
+        }
+        if (!report.good()) throw std::runtime_error("could not record ODE wheel parameters");
+      }
       control_ = std::make_unique<ChassisSimControl>(config_, max_yaw_radps_);
       odom_publisher_ = node_->create_publisher<nav_msgs::msg::Odometry>("odom", 10);
       joint_publisher_ = node_->create_publisher<sensor_msgs::msg::JointState>("joint_states", 10);
@@ -123,6 +139,9 @@ private:
     config_.steering_path_verified = true;
     config_.stream_period = std::chrono::milliseconds(20);
     config_.steering_rate_limit_radps = positive(sdf, "steering_rate", 50 * 2 * pi / 60);
+    // Limit only the physical ODE motor. The SDK stream retains its nominal reference ramp.
+    physical_steering_rate_ = positive(sdf, "physical_steering_rpm",
+        config_.steering_rate_limit_radps * 60 / (2 * pi)) * (2 * pi / 60);
     config_.stream_steering_motor_rpm = config_.steering_rate_limit_radps * 60 / (2 * pi);
     config_.max_drive_motor_rpm = positive(sdf, "max_wheel_rpm", 450);
     config_.drive_acceleration_rpmps = positive(sdf, "drive_acceleration_rpmps", 125);
@@ -224,7 +243,7 @@ private:
       return;
     }
     auto targets = control_->targets();
-    double rate_cap = config_.steering_rate_limit_radps;
+    double rate_cap = std::min(physical_steering_rate_, config_.steering_rate_limit_radps);
     if (gate_ && gate_->discrete()) {
       targets.angle_rad = gate_->goal();
       targets.motor_rpm = {};
@@ -311,6 +330,7 @@ private:
   std::string odom_frame_, base_frame_;
   double max_yaw_radps_ = pi;
   double command_timeout_ = 1.0;
+  double physical_steering_rate_ = 0;
   double steering_torque_ = 5;
   double drive_torque_ = 2.0;
   double last_update_ = 0;

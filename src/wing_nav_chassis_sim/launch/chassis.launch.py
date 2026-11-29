@@ -48,13 +48,15 @@ def chassis_parameters(path):
     return {name: str(value) for name, value in values.items()}
 
 
-def launch_chassis(context):
+def launch_chassis(context, transform_model=None):
     share = Path(get_package_share_directory("wing_nav_chassis_sim"))
     gazebo = Path(get_package_share_directory("gazebo_ros"))
     config = LaunchConfiguration("chassis_config").perform(context)
     mappings = chassis_parameters(config) if config else {}
     mappings["enable_lidar"] = LaunchConfiguration("enable_lidar").perform(context)
     model = xacro.process_file(str(share / "urdf/chassis.urdf.xacro"), mappings=mappings).toxml()
+    if transform_model is not None:
+        model = transform_model(model)
     return [
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gazebo / "launch/gazebo.launch.py")),
                                  condition=IfCondition(LaunchConfiguration("start_gazebo")),
@@ -73,9 +75,9 @@ def launch_chassis(context):
     ]
 
 
-def generate_launch_description():
+def generate_launch_description(transform_model=None):
     share = Path(get_package_share_directory("wing_nav_chassis_sim"))
     defaults = {"world": str(share / "worlds/flat.world"), "gui": "false", "start_gazebo": "true",
                 "chassis_config": "", "enable_lidar": "true", "x": "0", "y": "0", "z": "0.06", "yaw": "0"}
     return LaunchDescription([DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()]
-                             + [OpaqueFunction(function=launch_chassis)])
+                             + [OpaqueFunction(function=launch_chassis, kwargs={"transform_model": transform_model})])

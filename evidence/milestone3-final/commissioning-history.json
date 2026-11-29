@@ -1,0 +1,22 @@
+{
+  "before_formal_trials": [
+    {
+      "attempt": "01-readback-missing",
+      "registration_sha256": "9f86f1568af77e7b9d4a3bcf96834de8978df820776aaf487c1b0858cdb0f835",
+      "changed_runtime": [
+        "gate_b/plant.py",
+        "evidence/milestone3/physical-models.json"
+      ]
+    },
+    {
+      "attempt": "02-pad",
+      "registration_sha256": "c77c743375c15d3ea07987dcafb65ea97f0b2e13e0975f33a9744c1c741dcb05",
+      "changed_runtime": [
+        "gate_b/plant.py",
+        "evidence/milestone3/physical-models.json"
+      ]
+    }
+  ],
+  "original_directories": "/home/wingrl/wing_tournament_runs/m3-dr-final/commissioning-attempts",
+  "physical_pad_retries_do_not_enter_tournament": true
+}

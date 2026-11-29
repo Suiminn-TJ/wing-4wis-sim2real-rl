@@ -1,0 +1,111 @@
+{
+  "profile": "rubber-4050/mu1-rpm50",
+  "domain": 108,
+  "manifest_sha256": "d841531beee0749a37420cf3729752d22d585ec844bb79461acb1d3b7183d14c",
+  "validated": true,
+  "topic": "/robot1/robot_description",
+  "source": "live spawn description expanded by gz sdf -p",
+  "world_sha256": "e5c908f8312e00cd228ed8427db0ec97e86a6470609fa5ac261516fbda9d7a97",
+  "solver": "ode",
+  "step_s": 0.001,
+  "collision_mesh_sha256": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+  "publishers": [
+    "/robot1/robot_state_publisher"
+  ],
+  "urdf_sha256": "2e5ea3d0ae59648025629baed8b0310ac1845544a82bea6b7b0b14251b21563a",
+  "server_pid": 480,
+  "engine_process": 475,
+  "runtime_sha256": {
+    "build/gate-scene/libgate_scene_contacts.so": "a87e5bc3ced4f8c7c2fdab1ed516ce54b5e543881be9de4f8a12dab385813978",
+    "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+    "build/gate-h16-dr/libwing_nav_chassis_sim.so": "dbda46dea5fa164ae5da0074ac485fa65fd7ec0effb708262ca6d5b8b8109ef8"
+  },
+  "wheels": {
+    "fl": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "fr": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "rl": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    },
+    "rr": {
+      "contact": {
+        "kp": 4050.0,
+        "kd": 550.0,
+        "max_vel": 0.1,
+        "min_depth": 0.0001
+      },
+      "friction": {
+        "mu": 1.0,
+        "mu2": 1.0
+      },
+      "radius_m": 0.0535
+    }
+  },
+  "springs": [],
+  "mass_kg": 16.11,
+  "compiled_sdf_sha256": "f967ae5a3ecc7d8f76a14054820ffeae791f103181827e3e94d78eedc84c494f",
+  "actuator": {
+    "sdk_reference_rpm": 50.0,
+    "ode_motor_rpm": 50.0,
+    "model_lock_sha256": "24ee71efcfeff34aaf19979c9d738fe684c939e222c9134c8ef9a3832ff0307b"
+  },
+  "ode_readback": {
+    "fl": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "fr": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "rl": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "rr": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    }
+  }
+}

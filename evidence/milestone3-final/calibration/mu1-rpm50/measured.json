@@ -1,0 +1,84 @@
+{
+  "wheel_mu": 1.0,
+  "physical_rpm": 50.0,
+  "applied_lateral_N": 217.4850000000001,
+  "mass_kg": 16.11,
+  "window_s": [
+    2.055,
+    2.175
+  ],
+  "samples": 121,
+  "com_a_y_mps2": 3.699991803868204,
+  "measured_traction_mu": 1.0000008363399797,
+  "crest_roll_deg": 0.507375344498309,
+  "pulse_displacement_m": 0.051281900522980095,
+  "steering": {
+    "fl": {
+      "samples": 877,
+      "p95_rad_s": 5.235980242251098,
+      "p95_rpm": 49.99992824914571,
+      "angle_range_deg": [
+        5.041088182209923,
+        69.90024684713894
+      ]
+    },
+    "fr": {
+      "samples": 877,
+      "p95_rad_s": 5.235973019565552,
+      "p95_rpm": 49.9998592775793,
+      "angle_range_deg": [
+        5.040420532867709,
+        69.89977981687225
+      ]
+    },
+    "rl": {
+      "samples": 877,
+      "p95_rad_s": 5.235990590018058,
+      "p95_rpm": 50.00002706304141,
+      "angle_range_deg": [
+        5.039401892114993,
+        69.90021795138765
+      ]
+    },
+    "rr": {
+      "samples": 877,
+      "p95_rad_s": 5.235949201385066,
+      "p95_rpm": 49.999631830709696,
+      "angle_range_deg": [
+        5.0388463329223585,
+        69.89965322859113
+      ]
+    }
+  },
+  "physical_readback": {
+    "fl": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "fr": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "rl": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    },
+    "rr": {
+      "mu": 1.0,
+      "mu2": 1.0,
+      "physical_rpm": 49.99999999999999,
+      "sdk_reference_rpm": 50.0
+    }
+  },
+  "four_tire_ground_fraction": 1.0,
+  "mean_vertical_N": 155.26003714166666,
+  "traction_identified": true,
+  "steering_identified": true,
+  "checks_passed": true
+}

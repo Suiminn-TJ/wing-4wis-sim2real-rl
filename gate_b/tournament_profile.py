@@ -124,12 +124,19 @@ def expand_and_archive(directory, urdf):
 
 
 @contextmanager
-def profiled_world(args, run_dir):
+def profiled_world(args, run_dir, *, calibration_world=None):
     from gate_a.run import world
 
     definition = profile()
     apply_profile(definition, os.environ)
-    with world(args, run_dir) as endpoints:
+    from gate_m3 import physical
+    pair = physical.settings()
+    launch = None
+    if pair is not None:
+        definition = physical.locked_definition(definition, pair)
+        launch = physical.ROOT / "gate_m3/chassis_dr.launch.py"
+        os.environ["WING_M3_WHEEL_READBACK"] = str(Path(run_dir).resolve() / "ode-wheels.csv")
+    with world(args, run_dir, chassis_launch=launch, calibration_world=calibration_world) as endpoints:
         run_dir = Path(run_dir)
         path = run_dir / "physics-attestation.json"
         record = dict(profile=definition["profile"], domain=args.domain,
@@ -153,7 +160,11 @@ def profiled_world(args, run_dir):
                 if actual != expected:
                     raise ValueError(f"runtime binary differs from release: {binary}")
                 record["runtime_sha256"][name] = actual
-            record.update(inspect_sdf(expand_and_archive(run_dir, urdf), definition))
+            compiled = expand_and_archive(run_dir, urdf)
+            record.update(inspect_sdf(compiled, definition))
+            if pair is not None:
+                record["actuator"] = physical.inspect_actuator(compiled, definition)
+                record["ode_readback"] = physical.verify_readback(run_dir / "ode-wheels.csv", pair)
             record["validated"] = True
         except Exception as exc:
             record["error"] = repr(exc)
