@@ -35,7 +35,7 @@ def main():
                 p=RUN/str(fit)/method/"selected.json"
                 if not p.is_file() or json.loads(p.read_bytes())["episodes"]<500:
                     raise RuntimeError(f"source campaign incomplete: {fit}/{method}")
-        for stage in ("gazebo_release","gazebo_campaign","gazebo_report","calibration_figure","final_report"):
+        for stage in ("refine","gazebo_release","gazebo_campaign","gazebo_report","calibration_figure","final_report"):
             write_json(RUN/"pipeline-status.json",dict(stage=stage,started_ns=time.time_ns()))
             with (RUN/(stage+".log")).open("a") as output:
                 subprocess.run([sys.executable,"-u","-B","-m","wing_mj."+stage],check=True,

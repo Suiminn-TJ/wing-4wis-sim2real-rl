@@ -14,8 +14,9 @@ RELEASE = OUT / "target-release.json"
 def selected(root, method, fit):
     group = "m1" if method.startswith("M1") else method.lower()
     area = root / str(fit) / group
-    receipt = area / "selected.json"
+    receipt = area / "refined-selection.json"
     point = json.loads(receipt.read_bytes())
+    physical_parity=None
     if method.startswith("M1"):
         variant = method.lower()
         directory = Path(point["models"]).resolve(strict=True)
@@ -31,9 +32,11 @@ def selected(root, method, fit):
                 or not 32 <= parity["rows"] == parity["identical_actions"]
                 or parity["illegal_nonzero_probabilities"] != 0):
             raise ValueError(f"source ONNX proof failed: {model}")
+        from .frozen_parity import parity as real_parity
+        physical_parity=real_parity(area,point)
     return model, dict(selected_sha256=sha(receipt), model_sha256=sha(model),
                        source_n=score["n"], success=score["success"],
-                       capped_iqm_s=score["capped_iqm_s"], onnx_parity=parity)
+                       capped_iqm_s=score["capped_iqm_s"], onnx_parity=parity,physical_source_parity=physical_parity)
 
 
 def seal(source=RUN):
@@ -77,7 +80,7 @@ def seal(source=RUN):
         verify(m, method, fit)
         result["B5-archived" if fit else method] = {"archive_sha256": sha(m)}
     freeze(RELEASE, dict(artifacts=result, selected_on_source=best,
-                         source_release_sha256=sha(src), target_protocol_sha256=sha(OUT/"target-protocol.json"),
+                         source_release_sha256=sha(src), convergence_protocol_sha256=sha(OUT/"convergence-extension.json"), target_protocol_sha256=sha(OUT/"target-protocol.json"),
                          selection_rule="Maximum source validation successes, then minimum capped IQM, then registered fit order."))
     return RELEASE
 

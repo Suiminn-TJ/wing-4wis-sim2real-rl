@@ -165,6 +165,29 @@ def convergence(out):
     axs[0,0].set_ylabel("Source validation\nsuccess fraction");axs[1,0].set_ylabel("Capped elapsed IQM (s)")
     axs[0,-1].legend(title="Initialization",fontsize=8,frameon=False)
     fig.tight_layout();fig.savefig(out/"source-validation.png");plt.close(fig)
+    fig,axs=plt.subplots(2,2,figsize=(10,6.5),sharex="col")
+    for col,(primary,variant) in enumerate((("m1","m1-no-residual"),("m2","m2-no-steer"))):
+        for j,fit in enumerate(json.loads((OUT/"target-protocol.json").read_text())["fits"]):
+            for name,line in ((primary,"-"),(variant,"--")):
+                area=RUN/str(fit)/("m1" if primary=="m1" else name)
+                pattern="fit-*/validation.json" if primary=="m1" else "fit-*.json"
+                points=[]
+                for path in area.glob(pattern):
+                    q=json.loads(path.read_bytes())
+                    val=q["variants"][name] if primary=="m1" else q.get("validation")
+                    if val is not None:points.append((q["episodes"],val))
+                points.sort(key=lambda t:t[0])
+                if not points:raise ValueError(f"no validation evidence for {name} fit {fit}")
+                x=[n for n,_ in points]
+                style=dict(color=f"C{j}",linestyle=line,marker=".",linewidth=1.3)
+                axs[0,col].plot(x,[v["success"]/v["n"] for _,v in points],**style)
+                axs[1,col].plot(x,[v["capped_iqm_s"] for _,v in points],label=f"{fit} {name}",**style)
+        axs[0,col].set(title=f"{primary.upper()} and {variant}",ylim=(-.05,1.05))
+        axs[1,col].set_xlabel("Source training episodes")
+        axs[1,col].legend(fontsize=6.5,ncol=2,frameon=False)
+    axs[0,0].set_ylabel("Validation success fraction")
+    axs[1,0].set_ylabel("Capped time IQM (s)")
+    fig.tight_layout();fig.savefig(out/"source-ablation-validation.png",dpi=160);plt.close(fig)
 
 
 def render(root,out):

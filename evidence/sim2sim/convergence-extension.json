@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "registered_after": "First B5 initialization had completed its 500-episode budget; zero target cases opened.",
+  "applies": "All three registered source initializations and deployable B5, M1 (same fit for no residual), M2, M2-no-steer; source validation only.",
+  "maximum_episodes": 1000,
+  "increment": 100,
+  "ppo_wave_episodes": 20,
+  "ppo_extra_kl": 0.0,
+  "ppo_extra_prefix": 0,
+  "m2_warmstart": "Matched immutable 500-episode B5 rollout, kept for reproduction.",
+  "plateau": {
+    "checkpoints": 3,
+    "eligible_minimum": {
+      "B5": 500,
+      "M1": 400,
+      "M2": 500
+    },
+    "maximum_success_span": 1,
+    "maximum_capped_iqm_span_s": 5.0,
+    "maximum_adjacent_flips": 2,
+    "source_validation_cases": 16
+  },
+  "selection": "Highest source success count then lowest capped-time IQM among checkpoints with >=500 training episodes, then earliest checkpoint; no residual uses full M1 selected value. Preserve inconclusive convergence status at cap.",
+  "retained_initial_stop_rule": "Original training phase and receipts are kept intact. Additional updates happen before Gazebo release. Auxiliary reduced-feature B5 is only the 500-episode M2 warm start.",
+  "m1_plateau_requires_both": true
+}

@@ -1,0 +1,54 @@
+{
+  "seed": 386761,
+  "summary": [
+    {
+      "episodes": 100,
+      "success": 15,
+      "n": 16,
+      "capped_iqm": 121.88999999999996,
+      "onnx_sha256": "9c5ad65a3cfb3e619c9bbcd38bdde43a1876faa6c792f5f9e18f78eaa040d298"
+    },
+    {
+      "episodes": 200,
+      "success": 12,
+      "n": 16,
+      "capped_iqm": 109.5750000000001,
+      "onnx_sha256": "f98d652e61faad9c19ebfab48b4677bb67af6e4c67ff07753c2d47e0a16e11aa"
+    },
+    {
+      "episodes": 300,
+      "success": 11,
+      "n": 16,
+      "capped_iqm": 112.85500000000002,
+      "onnx_sha256": "a3f0cd1295ee3cb4d636e517e593518989716fbe952760365aadc8bb732d6e34"
+    },
+    {
+      "episodes": 400,
+      "success": 14,
+      "n": 16,
+      "capped_iqm": 109.29000000000019,
+      "onnx_sha256": "a0be2c640178aa255c5284e88757566d34fb40c195d35e4872d2720c372635f0"
+    },
+    {
+      "episodes": 500,
+      "success": 14,
+      "n": 16,
+      "capped_iqm": 112.39750000000004,
+      "onnx_sha256": "b0e393c5f11ddc6cf0aa048ad375a2dfea4c5689f2593f72afae7d8d80f3ec0e"
+    }
+  ],
+  "teacher_labels_A0_A6": [
+    1437,
+    99068,
+    51,
+    3,
+    3,
+    274763,
+    5608
+  ],
+  "real_sim_s": 54001.01999999998,
+  "decisions": 380933,
+  "success": 453,
+  "eligible_for_source_extension": true,
+  "target_cases_seen": 0
+}
