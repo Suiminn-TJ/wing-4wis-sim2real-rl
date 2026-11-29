@@ -1,0 +1,49 @@
+{
+  "closure": [
+    125624423,
+    143528268,
+    350312494,
+    379667291,
+    410724227,
+    743699219,
+    792829109,
+    869281338
+  ],
+  "extreme_and_controls": [
+    105204078,
+    167013591,
+    448912622,
+    450158833,
+    674228555,
+    832874285,
+    894299394,
+    898296764
+  ],
+  "indexed_roots": [
+    "/home/wingrl/wing_gate_a",
+    "/home/wingrl/wing_gate_b",
+    "/home/wingrl/wing_mode_rl_ws",
+    "/home/wingrl/wing_tournament",
+    "/home/wingrl/wing_tournament_runs"
+  ],
+  "archive_sha256": "52ce029fae4a39ae9560d0723ecbc41b9f4ecb0b3ba27264fe43af8b9e88b453",
+  "counts": {
+    "episodes.jsonl": 126,
+    "protocol.json": 3,
+    "frozen-protocol.json": 2,
+    "registration.json": 26,
+    "manifest.json": 44,
+    "per-scenario.csv": 4,
+    "training-episodes.csv": 4,
+    "evaluation-freeze.json": 4,
+    "focus-protocol.json": 4,
+    "terminal-*.json": 1195,
+    "ledger.jsonl": 4,
+    "selection-protocol.json": 1,
+    "assignments.json": 12,
+    "episode.json": 1076,
+    "training.json": 10,
+    "case.json": 168
+  },
+  "found": []
+}

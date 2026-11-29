@@ -112,9 +112,8 @@ def progress_mask(mask, error_rad, final, distance_m, settled):
     # docking line tolerance so measured jitter outside 60 mm cannot reopen A1.
     if final and distance_m<=RUN_IN_M+LINE_LATERAL_M and abs(error_rad)>LINE_YAW:
         mask[1]=False
-    # A neutral A6 preserves the current mode. It remains available to a
-    # fixed Mode 1 controller whose sole motion option cannot translate here.
-    mask[6]=not settled or mode1_dead_zone
+    # A settled chassis may hold only when its controller has no legal motion.
+    mask[6]=not settled or not mask[:6].any()
     return mask
 
 
@@ -131,11 +130,15 @@ def actor_progress_mask(actor, mask):
     return progress_mask(legal,math.atan2(x[30],x[31]),False,0.,x[19]>.5)
 
 
-def action_mask(public,options=None):
+def action_mask(public,options=None,*,fixed_action=None):
     mask=np.ones(7,dtype=bool)
     for act in (3,4):
         _,margin=pivot_and_margin(public,act,options)
         mask[act]=margin>=PIVOT_EDGE_MARGIN_M
+    if fixed_action is not None:
+        if fixed_action not in (0,5):
+            raise ValueError("fixed modes provide only A0 or A5")
+        mask[:6] &= np.arange(6)==fixed_action
     # Only P5 repeats its waypoint in both lookahead slots; at P1 the
     # unused lookahead slots can be identical as well.
     near_x,near_y,next_x,next_y=public["lookahead"]

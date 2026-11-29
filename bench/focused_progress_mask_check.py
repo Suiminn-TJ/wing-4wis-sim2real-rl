@@ -42,18 +42,26 @@ def check():
                         expected=np.array([not(final and d<.023),
                             not(final and d<=.064 and abs(err)>1),abs(err)>=3,
                             abs(err)>=3 and old[3],abs(err)>=3 and old[4],True,
-                            not stopped or (final and d<.023)])
+                            not stopped])
                         np.testing.assert_array_equal(m,expected)
                         x=np.concatenate([frame(raw,10.,135.),np.zeros(48,dtype=np.float32)])
                         np.testing.assert_array_equal(actor_progress_mask(x,old),m)
-                        assert b1(x,m)==(0 if m[0] else 6) and b2(x,m)==5
-                        assert m[b1(x,m)] and m[b2(x,m)]
+                        for policy,action in ((b1,0),(b2,5)):
+                            fixed=action_mask(raw,options,fixed_action=action)
+                            expected_fixed=np.zeros(7,dtype=bool)
+                            expected_fixed[action]=m[action]
+                            expected_fixed[6]=not stopped or not m[action]
+                            np.testing.assert_array_equal(fixed,expected_fixed)
+                            assert policy(x,fixed)==(action if m[action] else 6)
                         counter+=1
     ones=lambda:np.ones(7,dtype=bool)
     assert progress_mask(ones(),math.radians(3),True,.023,True)[[0,2,3,4]].all()
     assert progress_mask(ones(),math.radians(1),True,.06,True)[1]
     assert not progress_mask(ones(),math.radians(1.01),True,.064,True)[1]
     assert progress_mask(ones(),math.radians(1.01),True,math.nextafter(.064,math.inf),True)[1]
+    for settled in (True,False):
+        empty=np.zeros(7,dtype=bool)
+        assert progress_mask(empty,0.,False,0.,settled).tolist()==[False]*6+[True]
     assert stop_event(6,.02,error_rad=0.,settled_duration_s=.02) is None
     assert stop_event(6,.2,error_rad=0.,settled_duration_s=.2)=="settled"
     return dict(passed=True,public_mask_cases=counter,matching_recorded_mask=True,
@@ -68,7 +76,6 @@ def archived_requests(run):
     reserve=Counter()
     examples={}
     cases=steps=0
-    b1,b2=(resident(m,"fixed") for m in ("B1","B2"))
     with data.open() as stream:
         for case in csv.DictReader(stream):
             decisions=(area/case["trace"]).parent/"decisions.jsonl"
@@ -79,7 +86,7 @@ def archived_requests(run):
                     continue
                 x,old,a=event["public"],event["masks"],event["requested"]
                 m=actor_progress_mask(x,old)
-                assert m.any() and m[5] and m[b1(x,m)] and m[b2(x,m)]
+                assert m.any() and m[5] and m[6]==(x[19]<=.5 or not m[:6].any())
                 assert not np.any(m[3:5] & ~np.array(old[3:5]))
                 steps+=1
                 if (case["method"] in ("B5","M2") and a==1 and x[27]>.5 and x[34:36]==x[36:38]
@@ -114,14 +121,50 @@ def archived_requests(run):
                 examples=[examples[a] for a in sorted(examples)])
 
 
+def parked_m2(run):
+    """Compare actual old A6 decisions against the new public mask at the same instant."""
+    area=run/"paired-evaluation"
+    cases=[]
+    for case in csv.DictReader((area/"per-scenario.csv").read_text().splitlines()):
+        if case["method"]!="M2":
+            continue
+        path=(area/case["trace"]).parent/"decisions.jsonl"
+        counts=Counter()
+        for line in path.read_bytes().splitlines():
+            event=json.loads(line)
+            if event["op"]!="request" or event["requested"]!=6:
+                continue
+            x=event["public"]
+            counts["A6_requests"]+=1
+            mask=actor_progress_mask(x,event["masks"])
+            stopped=x[19]>.5
+            if not stopped:
+                assert mask[6]
+                continue
+            assert event["masks"][6] and mask[5] and not mask[6]
+            counts["settled_A6_removed"]+=1
+            distance=math.hypot(x[34],x[35])*8
+            if x[27]>.5 and x[34:36]==x[36:38] and .008<=distance<.023:
+                counts["P5_8_to_23mm_removed"]+=1
+        cases.append(dict(angle=int(case["route_angle"]),seed=int(case["seed"]),
+                          log_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),**counts))
+    removed=sum(c.get("settled_A6_removed",0) for c in cases)
+    band=sum(c.get("P5_8_to_23mm_removed",0) for c in cases)
+    assert len(cases)==8 and removed==band==712
+    return dict(source=str(run),cases=cases,settled_A6_removed=removed,P5_8_to_23mm_removed=band)
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous-run",type=Path)
+    parser.add_argument("--parked-run",type=Path)
     parser.add_argument("--out",type=Path)
     args=parser.parse_args()
     result=check()
     if args.previous_run:
         result["archived_replay"]=archived_requests(args.previous_run.resolve(strict=True))
+    if args.parked_run:
+        result["parked_replay"]=parked_m2(args.parked_run.resolve(strict=True))
     if args.out:
         args.out.parent.mkdir(parents=True,exist_ok=True)
         with args.out.open("x") as dst:

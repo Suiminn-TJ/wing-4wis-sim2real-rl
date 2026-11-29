@@ -1,0 +1,68 @@
+{
+  "excluded_source_window": {
+    "path": "/home/wingrl/wing_tournament_runs/m2-a6-source-window-diagnostic/regression",
+    "completed": 3,
+    "counts": {
+      "success": 3
+    }
+  },
+  "ledgers": {
+    "archived": "4d47daf1d3fc366535c03fce2685bc09e15fb137691e880c242b7d6d2902f29f",
+    "regression": "abee9dea3d81cb71b29a2c685ba878d0f7411120684b15a5b6631d54d6cf2f3f",
+    "fresh": "7d9cf6b970a86989b956cc584adb413ca2c85e5b953b847581e13e2e5b7dee2d"
+  },
+  "registration_sha256": "55085182b8d7893f32a70c4d906a3a0a56649bda9cc8d4c556abb5175ac23c56",
+  "merged_rows": 72,
+  "frozen_actor_replay": {
+    "B1_archived_actions_unchanged": 2001,
+    "B2_archived_actions_unchanged": 1032,
+    "M2_same_observation_A6_to_A5": 712,
+    "M2_actor_sha256": "825ba1f62b25bcf18fe97e26fb5475444f9fd63c21a544cd7a17db5c1fcb11a6"
+  },
+  "archived": 60,
+  "targeted_retests": 12,
+  "new_m2": 8,
+  "infrastructure": {
+    "regression": [],
+    "fresh": []
+  },
+  "M2_settled_A6_with_motion_after": 0,
+  "methods": {
+    "B1": {
+      "timeout": 8
+    },
+    "B2": {
+      "success": 8
+    },
+    "B3": {
+      "success": 6,
+      "timeout": 2
+    },
+    "B4": {
+      "success": 8
+    },
+    "B5": {
+      "early_finish": 1,
+      "timeout": 1,
+      "success": 6
+    },
+    "M1": {
+      "success": 8
+    },
+    "M1-no-residual": {
+      "success": 8
+    },
+    "M2": {
+      "early_finish": 2,
+      "success": 6
+    },
+    "M2-no-steer": {
+      "success": 6,
+      "timeout": 2
+    }
+  },
+  "fresh_m2": {
+    "success": 7,
+    "timeout": 1
+  }
+}

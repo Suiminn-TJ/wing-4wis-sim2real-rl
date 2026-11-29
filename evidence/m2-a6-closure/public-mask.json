@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "public_mask_cases": 1152,
+  "matching_recorded_mask": true,
+  "fixed_modes_unchanged": true,
+  "a6_confirm_s": 0.2,
+  "parked_replay": {
+    "source": "/home/wingrl/wing_tournament_runs/m2-focus8h-02",
+    "cases": [
+      {
+        "angle": -30,
+        "seed": 87001,
+        "log_sha256": "dab151f7e4d68dcac82db3af3b4f32ca2e3ee7c6bfd2a0df90dbcb69593a7b52",
+        "A6_requests": 218,
+        "settled_A6_removed": 161,
+        "P5_8_to_23mm_removed": 161
+      },
+      {
+        "angle": -30,
+        "seed": 87002,
+        "log_sha256": "ec9a8ff0d5cf94aa223c179ca9e1a35697586a3f5c2e2ec54e192a3b6aaca925",
+        "A6_requests": 112,
+        "settled_A6_removed": 70,
+        "P5_8_to_23mm_removed": 70
+      },
+      {
+        "angle": -30,
+        "seed": 87003,
+        "log_sha256": "a65dacf0b64f895dbba21601e44efddefdc8dc05129a58e3b9ee4135f59943ec",
+        "A6_requests": 210,
+        "settled_A6_removed": 152,
+        "P5_8_to_23mm_removed": 152
+      },
+      {
+        "angle": -30,
+        "seed": 87004,
+        "log_sha256": "044727515c8841b948b4692307254dcf3008f464e8d0d59bf77c457a99c76ca7",
+        "A6_requests": 203,
+        "settled_A6_removed": 145,
+        "P5_8_to_23mm_removed": 145
+      },
+      {
+        "angle": -40,
+        "seed": 87001,
+        "log_sha256": "7d1d2acc40d16c5c6065995ce65497076ad38f98264314a370d6cced836ae06a",
+        "A6_requests": 134,
+        "settled_A6_removed": 67,
+        "P5_8_to_23mm_removed": 67
+      },
+      {
+        "angle": -40,
+        "seed": 87002,
+        "log_sha256": "c997e3af837aa5013fbb333df181cdaa92bc15cb7940ba83acdf828a2be8de54",
+        "A6_requests": 84,
+        "settled_A6_removed": 12,
+        "P5_8_to_23mm_removed": 12
+      },
+      {
+        "angle": -40,
+        "seed": 87003,
+        "log_sha256": "55acde2cd1be6a274a211ece9eff1258f43b6047c4b03501ea7c45ca6bbf4c4e",
+        "A6_requests": 111,
+        "settled_A6_removed": 42,
+        "P5_8_to_23mm_removed": 42
+      },
+      {
+        "angle": -40,
+        "seed": 87004,
+        "log_sha256": "8d23746a6c6fbf668133c415b1b5ff945e8301b58ddf51ee803e304449870fb9",
+        "A6_requests": 126,
+        "settled_A6_removed": 63,
+        "P5_8_to_23mm_removed": 63
+      }
+    ],
+    "settled_A6_removed": 712,
+    "P5_8_to_23mm_removed": 712
+  }
+}

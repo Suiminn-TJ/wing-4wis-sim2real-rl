@@ -60,7 +60,6 @@ def event(file,obj):
 
 
 def simulate(run,c,slot,manifest):
-    from gate_b.actions import action_mask
     from gate_b.worker import make_env
     method=c["method"]
     with ExitStack() as stack:
@@ -68,7 +67,7 @@ def simulate(run,c,slot,manifest):
         negatives=abi_negatives(actor)
         dump(run/"deployment.json",dict(identity=actor.identity,ready=actor.ready,rejected=negatives))
         env=make_env(slot,c["route_angle"],run_root=run,training=False,use_mask=method!="M2-no-mask",
-                     observe_steering=method!="M2-no-steer",steering_trace=method=="B2",limit_s=135.)
+                     fixed_action={"B1":0,"B2":5}.get(method),observe_steering=method!="M2-no-steer",steering_trace=method=="B2",limit_s=135.)
         stack.callback(env.close)
         obs,_=env.reset(seed=c["seed"],options={"layout":c["layout"]})
         dump(run/"initial.json",reset_audit(env.packet))
@@ -77,7 +76,7 @@ def simulate(run,c,slot,manifest):
                 if obs["critic"].any():raise RuntimeError("deployment received nonzero privileged features")
                 masks=env.action_masks()
                 requested=actor.act(obs["actor"],masks)
-                legal=action_mask(env.packet["public"],env.packet["pivot_options"])
+                legal=env.physical_mask()
                 executing=requested if legal[requested] else (6 if legal[6] else 5)
                 details = {}
                 if os.environ.get("WING_REPAIR_TRACE") == "1":

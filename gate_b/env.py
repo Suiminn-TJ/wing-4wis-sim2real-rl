@@ -22,7 +22,7 @@ class GateBEnv(gym.Env):
     metadata={"render_modes":[]}
 
     def __init__(self,driver: MacroDriver,*,training=True,limit_s=None,
-                 use_mask=True,observe_steering=True):
+                 use_mask=True,observe_steering=True,fixed_action=None):
         super().__init__()
         if limit_s is not None and (not math.isfinite(limit_s) or limit_s<=0):
             raise ValueError("invalid episode limit")
@@ -30,6 +30,7 @@ class GateBEnv(gym.Env):
         self.training=training
         self.automatic_limit=limit_s is None
         self.limit_s=ROUTE_LIMIT_S if self.automatic_limit else float(limit_s)
+        self.fixed_action=fixed_action
         self.use_mask=use_mask
         self.observe_steering=observe_steering
         self.action_space=gym.spaces.Discrete(7)
@@ -83,12 +84,15 @@ class GateBEnv(gym.Env):
         self.done=False
         return self._obs(),{"seed":env_seed,"sim_start_s":now}
 
+    def physical_mask(self):
+        return action_mask(self.packet["public"],self.packet.get("pivot_options"),fixed_action=self.fixed_action)
+
     def action_masks(self):
         if self.packet is None:
             raise RuntimeError("reset before mask lookup")
         if not self.use_mask:
             return np.ones(7,dtype=bool)
-        return action_mask(self.packet["public"],self.packet.get("pivot_options"))
+        return self.physical_mask()
 
     def step(self,action):
         if self.done:
@@ -99,7 +103,7 @@ class GateBEnv(gym.Env):
         old=self.packet
         onboard=old["public"]
         options=old.get("pivot_options")
-        legal=action_mask(onboard,options)
+        legal=self.physical_mask()
         requested=action
         if not legal[action]:
             if self.use_mask:
