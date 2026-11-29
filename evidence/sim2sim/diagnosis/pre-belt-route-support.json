@@ -1,0 +1,76 @@
+{
+  "method": "B2",
+  "timing": "after claim through terminal, 1 ms native",
+  "runs": [
+    {
+      "seed": 101,
+      "angle": -30,
+      "layout": "parallel",
+      "terminal": "early_finish",
+      "elapsed_s": 81.63999999999999,
+      "true_p5_mm": 145.89646026794682,
+      "min_clearance_m": 0.69527685382572,
+      "scored_steps": 81640,
+      "four_wheel_steps": 81637,
+      "four_wheel_fraction": 0.9999632533072024,
+      "segment_counts": {
+        "0": [
+          9978,
+          9980
+        ],
+        "1": [
+          7359,
+          7360
+        ],
+        "2": [
+          24120,
+          24120
+        ],
+        "3": [
+          6760,
+          6760
+        ],
+        "4": [
+          33420,
+          33420
+        ]
+      },
+      "wall_s": 34.620270817000005
+    },
+    {
+      "seed": 102,
+      "angle": -30,
+      "layout": "diagonal",
+      "terminal": "timeout",
+      "elapsed_s": 135.0,
+      "true_p5_mm": 83.59685879808772,
+      "min_clearance_m": 0.6907739546626165,
+      "scored_steps": 135000,
+      "four_wheel_steps": 134951,
+      "four_wheel_fraction": 0.999637037037037,
+      "segment_counts": {
+        "0": [
+          10596,
+          10600
+        ],
+        "1": [
+          7340,
+          7340
+        ],
+        "2": [
+          24072,
+          24100
+        ],
+        "3": [
+          6765,
+          6780
+        ],
+        "4": [
+          86178,
+          86180
+        ]
+      },
+      "wall_s": 56.443375278000076
+    }
+  ]
+}

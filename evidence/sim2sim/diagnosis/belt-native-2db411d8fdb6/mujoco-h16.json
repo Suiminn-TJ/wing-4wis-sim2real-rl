@@ -1,0 +1,185 @@
+{
+  "pacing_rate": 0.0,
+  "native_update_rate": 0,
+  "initial_deg": 0.5,
+  "completed": true,
+  "validated": true,
+  "precenter_wait_s": 0.24,
+  "exit_peak_wheel_rpm": 0.0006852398801335142,
+  "actual_rtf": 15.598150464921492,
+  "sim_s": 1.4,
+  "wall_s": 0.08975423099991531,
+  "fast_switch_s": 0.0,
+  "fast_next_feedback_s": 0.020000000000000018,
+  "moving_switch_s": 0.30000000000000004,
+  "exit_s": 1.02,
+  "center_operation_s": 0.44000000000000017,
+  "center_command_cap_radps": 0.5,
+  "center_peak_20ms_difference_radps": 0.41371271415059646,
+  "center_peak_sampled_joint_rate_radps": 0.11942381352289569,
+  "exit_initial_angles_rad": [
+    0.00872662983089769,
+    0.008726479755293205,
+    0.008726637781708802,
+    0.008726430788653644
+  ],
+  "moving_initial": {
+    "t": 0.62,
+    "rpm": [
+      7.499920152001046,
+      7.500253514399394,
+      7.500018305926672,
+      7.504681345405848
+    ],
+    "angles": [
+      0.008726641567726453,
+      0.00872653240443399,
+      0.0087266437898695,
+      0.008726505071931259
+    ]
+  },
+  "exit_final_angles_rad": [
+    -2.2549112442735554e-08,
+    -1.0138365901569742e-07,
+    -1.1384106146636663e-08,
+    -1.4327612357316703e-08
+  ],
+  "events": [
+    {
+      "t": 0.62,
+      "command": "halt",
+      "op": 8589934595,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-518dce61561d4550b8ce1df1dcbe4a71"
+    },
+    {
+      "t": 0.62,
+      "old": "drive",
+      "phase": "halt",
+      "status": "\u7b49\u5f85 halt \u505c\u7a33\u786e\u8ba4",
+      "selection": [
+        5,
+        null
+      ]
+    },
+    {
+      "t": 0.86,
+      "completed": "H",
+      "op": 8589934595,
+      "session": 8589934593
+    },
+    {
+      "t": 0.9,
+      "old": "halt",
+      "phase": "drive",
+      "status": "\u65b0\u6a21\u5f0f\u5df2\u5c31\u7eea",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 0.92,
+      "command": "halt",
+      "op": 8589934596,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-518dce61561d4550b8ce1df1dcbe4a71"
+    },
+    {
+      "t": 0.92,
+      "old": "drive",
+      "phase": "halt",
+      "status": "\u7b49\u5f85 halt \u505c\u7a33\u786e\u8ba4",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.14,
+      "completed": "H",
+      "op": 8589934596,
+      "session": 8589934593
+    },
+    {
+      "t": 1.18,
+      "command": "set_steering",
+      "op": 8589934597,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-518dce61561d4550b8ce1df1dcbe4a71"
+    },
+    {
+      "t": 1.18,
+      "old": "halt",
+      "phase": "set_steering",
+      "status": "\u9000\u51fa\u4e2d\uff0c\u7b49\u5f85\u56db\u8f6e\u56de\u5230\u6807\u5b9a\u96f6\u4f4d",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.62,
+      "completed": "Z",
+      "op": 8589934597,
+      "session": 8589934593
+    },
+    {
+      "t": 1.66,
+      "command": "release",
+      "op": 8589934598,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-518dce61561d4550b8ce1df1dcbe4a71"
+    },
+    {
+      "t": 1.66,
+      "old": "set_steering",
+      "phase": "release",
+      "status": "\u7b49\u5f85 release \u505c\u7a33\u786e\u8ba4 \u56db\u8f6e\u56de\u6b63\u5df2\u786e\u8ba4\u3002",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.88,
+      "completed": "R",
+      "op": 8589934598,
+      "session": 8589934593
+    },
+    {
+      "t": 1.92,
+      "old": "release",
+      "phase": "idle",
+      "status": "\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002\u56db\u8f6e\u56de\u6b63\u5df2\u786e\u8ba4\u3002",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "abs_sim2sim_delta_s": {
+    "fast_next_feedback_s": 2.220446049250313e-16,
+    "moving_switch_s": 2.220446049250313e-16,
+    "exit_s": 4.440892098500626e-16
+  }
+}

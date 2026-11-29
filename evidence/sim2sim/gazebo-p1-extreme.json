@@ -1,0 +1,107 @@
+{
+  "method": "B2",
+  "route_angle": -30,
+  "layout": "parallel",
+  "seed": 4832991,
+  "elapsed_s": 87.8,
+  "p1_reached": true,
+  "true_p5_mm": 10.781446480450555,
+  "four_wheel_contact_fraction": 0.9960706150341686,
+  "max_raw_request_jump_deg": 93.0595529213133,
+  "p5_exit_result": "centered_and_released",
+  "reason": "success",
+  "min_clearance_m": 0.0680198642102171,
+  "tracking_excess_s": 0.11999999999998678,
+  "max_actual_jump_deg": 3.003115690977387,
+  "p1_first_transition_sim_s": 15.801,
+  "mission_start_sim_s": 5.681,
+  "p1_elapsed_s": 10.12,
+  "command_delay": {
+    "configured_ms": 80,
+    "sent": 4390,
+    "received": 4386,
+    "pending": 4,
+    "min_ns": 80000000,
+    "max_ns": 80000000,
+    "first_pairs_ns": [
+      [
+        5681000000,
+        5761000000
+      ],
+      [
+        5701000000,
+        5781000000
+      ],
+      [
+        5721000000,
+        5801000000
+      ],
+      [
+        5741000000,
+        5821000000
+      ]
+    ],
+    "last_pair_ns": [
+      93381000000,
+      93461000000
+    ]
+  },
+  "observation_delay": {
+    "configured_ms": 80,
+    "sent": 4395,
+    "received": 4391,
+    "pending": 4,
+    "min_ns": 80000000,
+    "max_ns": 80000000,
+    "first_pairs_ns": [
+      [
+        5601000000,
+        5681000000
+      ],
+      [
+        5621000000,
+        5701000000
+      ],
+      [
+        5641000000,
+        5721000000
+      ],
+      [
+        5661000000,
+        5741000000
+      ]
+    ],
+    "last_pair_ns": [
+      93401000000,
+      93481000000
+    ]
+  },
+  "physical_sha256": "c64b28e6970a471bcfbd45c21c4a7f06584b97afb66dc3f9bf0d94b732d4adb9",
+  "measurements": {
+    "fl": {
+      "mu": 0.3,
+      "mu2": 0.3,
+      "physical_rpm": 24.999999999999996,
+      "sdk_reference_rpm": 50.0
+    },
+    "fr": {
+      "mu": 0.3,
+      "mu2": 0.3,
+      "physical_rpm": 24.999999999999996,
+      "sdk_reference_rpm": 50.0
+    },
+    "rl": {
+      "mu": 0.3,
+      "mu2": 0.3,
+      "physical_rpm": 24.999999999999996,
+      "sdk_reference_rpm": 50.0
+    },
+    "rr": {
+      "mu": 0.3,
+      "mu2": 0.3,
+      "physical_rpm": 24.999999999999996,
+      "sdk_reference_rpm": 50.0
+    }
+  },
+  "trace": "/home/wingrl/wing_mujoco_runs/p1-extreme-dev/attempts/B2-static-minus30-parallel-4832991/attempt-6e9f95d81fe342449d78977cd940d2d6/episode.json"
+}

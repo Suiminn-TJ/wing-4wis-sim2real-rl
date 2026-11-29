@@ -1,0 +1,203 @@
+{
+  "archive": "f5b92390c29ddd800c200f8929e4251906992ee9",
+  "sdk": "5d324254",
+  "train_seeds": [
+    386761,
+    591832,
+    745319
+  ],
+  "train_angle": -30,
+  "validation": [
+    {
+      "seed": 688667273,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.6973155080714148,
+      "steer_rpm": 26.430518323080662,
+      "delay_ms": 80
+    },
+    {
+      "seed": 1982356994,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.35882346972931123,
+      "steer_rpm": 40.008400262907124,
+      "delay_ms": 80
+    },
+    {
+      "seed": 1862214370,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.8137108035434484,
+      "steer_rpm": 49.96345446338576,
+      "delay_ms": 80
+    },
+    {
+      "seed": 647840027,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.8706893962655609,
+      "steer_rpm": 43.037322135296534,
+      "delay_ms": 20
+    },
+    {
+      "seed": 393135019,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.8486581597118921,
+      "steer_rpm": 28.558609799081268,
+      "delay_ms": 60
+    },
+    {
+      "seed": 1825410600,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.8513111680404286,
+      "steer_rpm": 29.15173828772738,
+      "delay_ms": 0
+    },
+    {
+      "seed": 2043034603,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.5236394901874324,
+      "steer_rpm": 35.99637813961066,
+      "delay_ms": 40
+    },
+    {
+      "seed": 1105365479,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.9514500350876114,
+      "steer_rpm": 33.2583962836082,
+      "delay_ms": 20
+    },
+    {
+      "seed": 739723598,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.5204694342851597,
+      "steer_rpm": 46.724391586725616,
+      "delay_ms": 20
+    },
+    {
+      "seed": 1924933116,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.8098612942381429,
+      "steer_rpm": 25.730333403314432,
+      "delay_ms": 60
+    },
+    {
+      "seed": 1388116324,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.878632887440604,
+      "steer_rpm": 32.4995126710586,
+      "delay_ms": 0
+    },
+    {
+      "seed": 220631438,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.5405435447424826,
+      "steer_rpm": 33.874041002053666,
+      "delay_ms": 60
+    },
+    {
+      "seed": 1454336346,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 1.0,
+      "steer_rpm": 50.0,
+      "delay_ms": 0
+    },
+    {
+      "seed": 1887849767,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 1.0,
+      "steer_rpm": 50.0,
+      "delay_ms": 0
+    },
+    {
+      "seed": 1446131200,
+      "angle": -30,
+      "layout": "parallel",
+      "mu": 0.6171256248751992,
+      "steer_rpm": 25.965313702123307,
+      "delay_ms": 60
+    },
+    {
+      "seed": 1547566799,
+      "angle": -30,
+      "layout": "diagonal",
+      "mu": 0.5493281781847952,
+      "steer_rpm": 33.08241463695522,
+      "delay_ms": 60
+    }
+  ],
+  "teacher_sha256": "8afc24eaf30bda7aea3dedb644421c41bb2ba2ef9520b18e4e635ecdb91a8829",
+  "dr": {
+    "friction": [
+      0.3,
+      1.0
+    ],
+    "servo_rpm": [
+      25,
+      50
+    ],
+    "one_way_delay_ms": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ],
+    "withheld": "mu<=0.40 AND steer_rpm<=30 AND delay_ms>=60",
+    "dry_control_probability": 0.1
+  },
+  "training": {
+    "B5": {
+      "budget": 500,
+      "demonstrations": 100,
+      "dagger_rounds": 4,
+      "episodes_per_round": 100
+    },
+    "M1": {
+      "budget": 600,
+      "validation_fraction": 0.25,
+      "no_residual_shares_data_and_value": true
+    },
+    "M2": {
+      "minimum": 500,
+      "maximum": 1000,
+      "batch_episodes": 20,
+      "validation_every": 100,
+      "variants": [
+        "primary",
+        "no_steering"
+      ],
+      "kl_initial": 0.1,
+      "jsrl_initial_decisions": 6
+    }
+  },
+  "selection": "Use MuJoCo validation only. Select by qualified successes, then capped-time IQM. After 500 episodes stop PPO if three validation checkpoints improve neither success count nor time by at least 2 s. At maximum budget report a non-plateau honestly.",
+  "calibration": {
+    "integration_s": 0.001,
+    "control_s": 0.02,
+    "static_sag_m": [
+      0.003,
+      0.006
+    ],
+    "support_min_each": 0.99,
+    "max_event_delta_s": 0.06,
+    "max_common_trace_horizontal_rms_m": 0.03,
+    "max_common_trace_endpoint_m": 0.05,
+    "max_option_time_delta_s": 0.3,
+    "note": "Relative trajectories are aligned at takeover, same acquisition epoch. Report absolute displacement too. Use the physical gates before training. Do not match the Gazebo policy outcome by tuning on target seeds."
+  },
+  "target_policy": "No updates or model selection using target trajectories.",
+  "max_workers": 6,
+  "reserve_kib": 2097152
+}

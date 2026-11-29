@@ -1,0 +1,146 @@
+{
+  "runtime_sha256": {
+    "env.py": "5c20fdfa9cc5717752360df3921b436eca5a4f6fdb531dadaed54dcee2189d9a",
+    "physics.py": "053682d683c9b39804414fca79198a37b309beab9e21c926d6c0c97cdc10f273",
+    "physics_step.c": "21512fcf009cc5f3ed47e649a123d9e62e54974bd26d282a0b3ee5e24e805597",
+    "sensors.py": "842b77a3891dfc1109e88fe6e95ff9481a379c4c03b1e6d778da2b63a147ff04",
+    "h16_bridge.py": "a3f1a5509ff240944c762f649c866136a0cdf6f838881306bcafbe1bf59dda2b"
+  },
+  "contact_solref_s": 0.072,
+  "workers": 6,
+  "worker_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "episodes": [
+    {
+      "seed": 4833110,
+      "layout": "parallel",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.916455645000042,
+      "worker": 879
+    },
+    {
+      "seed": 4833111,
+      "layout": "diagonal",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.868874563999952,
+      "worker": 878
+    },
+    {
+      "seed": 4833112,
+      "layout": "parallel",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.938743334000037,
+      "worker": 875
+    },
+    {
+      "seed": 4833113,
+      "layout": "diagonal",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.891330184000026,
+      "worker": 882
+    },
+    {
+      "seed": 4833114,
+      "layout": "parallel",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.874215737999975,
+      "worker": 881
+    },
+    {
+      "seed": 4833115,
+      "layout": "diagonal",
+      "actions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sim_s": 12.0,
+      "wall_s": 6.995826806999958,
+      "worker": 880
+    }
+  ],
+  "sim_s": 72.0,
+  "wall_s": 8.126041780999913,
+  "aggregate_rtf": 8.86040238783271,
+  "peak_sum_rss_bytes": 614137856,
+  "monitored_cpu_core_equiv": 5.6362004078158074,
+  "min_memavailable_kib": 19319072,
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

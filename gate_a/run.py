@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from wing_mj.gazebo_archive import ARCHIVE
 from gate_h16.session import Session
 from gate_scene.geometry import WingSurface
 from .isolation import Policy
@@ -41,12 +42,12 @@ def world(args,run_dir, *, chassis_launch=None, calibration_world=None):
         os.environ.update(ROS_DOMAIN_ID=str(args.domain),GAZEBO_MASTER_URI=f"http://127.0.0.1:{port}",
                           ROS_LOCALHOST_ONLY="1",GAZEBO_IP="127.0.0.1",WING_H16_SOCKET=name,
                           GATE_CONTACTS_FILE=str(contact_file),ROS_LOG_DIR=str(run_dir/"roslog"))
-        world_file=ROOT/f"build/gate-scene/gate-minus{abs(args.angle)}.world"
+        world_file=ARCHIVE/f"build/gate-scene/gate-minus{abs(args.angle)}.world"
         if calibration_world is not None:
             world_file = calibration_world
         launch = [str(chassis_launch)] if chassis_launch else ["wing_nav_chassis_sim","chassis.launch.py"]
         cmd=["ros2","launch",*launch,"gui:=false",
-             f"world:={world_file}","enable_lidar:=true",f"chassis_config:={ROOT}/vendor/chassis_sdk/config/chassis.rk3588.yaml",
+             f"world:={world_file}","enable_lidar:=true",f"chassis_config:={ARCHIVE}/vendor/chassis_sdk/config/chassis.rk3588.yaml",
              "x:=-42.49","y:=-94.54","z:=4.255","yaw:=0.4"]
         with (run_dir/"launch.log").open("x") as output:
             proc=subprocess.Popen(cmd,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)

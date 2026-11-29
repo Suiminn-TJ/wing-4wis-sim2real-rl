@@ -1,0 +1,14 @@
+{
+  "minimum_collection_for_deployment": 500,
+  "train_only_angle": -30,
+  "m1_validation_holdout": "(episode_index // 2) % 4 == 3, balanced initial steering layouts",
+  "m1_checkpoint_episodes": [
+    200,
+    400,
+    500,
+    600
+  ],
+  "m1_shared_value": true,
+  "ablation": "No-steering actor removes 20 steering, margin, and steering-history channels. Full public B4 teacher labels and JSRL prefixes; unchanged common public H16 shield.",
+  "no_source_weight_updates_in_target": true
+}

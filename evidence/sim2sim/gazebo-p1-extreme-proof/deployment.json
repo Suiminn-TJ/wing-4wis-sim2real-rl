@@ -1,0 +1,31 @@
+{
+  "identity": {
+    "manifest_sha256": "5aa32fb3f7c959c95fe02f0b53a13710c3c9c6c73279a1d0e44bb7f89d274cf3",
+    "source_sha256": {},
+    "jail_sha256": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+    "server_sha256": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952"
+  },
+  "ready": {
+    "ready": true,
+    "method": "B2",
+    "kind": "fixed",
+    "read_only": true,
+    "net": "net:[4026532227]",
+    "ipc": "ipc:[4026532225]",
+    "inputs": [
+      "public",
+      "masks"
+    ]
+  },
+  "rejected": {
+    "critic": true,
+    "score": true,
+    "odom": true,
+    "dynamic_tf": true,
+    "leaf_score": true,
+    "seed": true,
+    "layout": true,
+    "route_angle": true,
+    "empty_mask": true
+  }
+}

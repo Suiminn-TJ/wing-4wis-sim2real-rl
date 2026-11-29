@@ -1,0 +1,117 @@
+{
+  "seed": 383029,
+  "method": "B4",
+  "segment_counts": {
+    "0": [
+      8736,
+      8740
+    ],
+    "1": [
+      7420,
+      7420
+    ],
+    "2": [
+      30193,
+      30200
+    ],
+    "3": [
+      8317,
+      8400
+    ],
+    "4": [
+      33155,
+      33220
+    ]
+  },
+  "angle": -30,
+  "p1_true": true,
+  "reason": "success",
+  "elapsed_s": 87.97999999999999,
+  "true_p5_mm": 7.5044461878566215,
+  "public_error_m": 0.007944948943891052,
+  "private_final_pose": [
+    -41.35785154716892,
+    -95.53710048633519,
+    4.189307382254361,
+    0.05736702692762376,
+    0.06848269981392155,
+    -0.5292187651746095
+  ],
+  "est_final_pose": [
+    -41.34537878629323,
+    -95.53195672868112,
+    -0.5249288156444424
+  ],
+  "points": [
+    [
+      -42.49,
+      -94.54
+    ],
+    [
+      -42.07966679003209,
+      -94.86928203230276
+    ],
+    [
+      -38.161539030917346,
+      -91.84288568297004
+    ],
+    [
+      -37.21793032464094,
+      -92.46850746123495
+    ],
+    [
+      -41.35328240239904,
+      -95.53114736709749
+    ]
+  ],
+  "guard": {
+    "stale_cloud": 1
+  },
+  "p5_exit": true,
+  "h16_phase": "idle",
+  "physics": {
+    "control_intervals": 4399,
+    "measured_s": 87.97999999999999,
+    "tracking_excess_s": 0.0,
+    "tracking_excess_s_wheel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 6.000000000000001,
+    "max_reference_jump_deg": 6.000000000000001,
+    "max_actual_jump_deg": 5.992777200801767,
+    "raw_comparable_intervals": 4275,
+    "max_raw_request_jump_deg": 83.55153694873715,
+    "raw_allocation_rejections": 0,
+    "last_raw_rejection": null,
+    "mode_switches": 4,
+    "extra_stops": 12,
+    "min_clearance_m": 0.07872028251063229,
+    "native_scored_steps": 87980,
+    "native_four_wheel_steps": 87821,
+    "native_feedback_lag_ms": 0,
+    "public_caution_ticks": {
+      "caution_entry": 409,
+      "caution_partial_observation": 702
+    },
+    "obstacle_bypass_ticks": 0,
+    "public_guard_holds": 1,
+    "public_guard_reasons": {
+      "stale_cloud": 1
+    },
+    "physics_steps": 87980,
+    "four_wheel_steps": 87821,
+    "cloud_frames": 880,
+    "finite_xyz": 2560,
+    "fresh_imu_ticks": 4400,
+    "control_ticks": 4400,
+    "p5_exit_in_progress": true,
+    "h16_centered": true,
+    "h16_phase": "idle",
+    "owner_present": false,
+    "option_active_s": 0.9000000000000057,
+    "option_end": "success"
+  }
+}

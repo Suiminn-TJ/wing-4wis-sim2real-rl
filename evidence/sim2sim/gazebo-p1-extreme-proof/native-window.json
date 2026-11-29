@@ -1,0 +1,75 @@
+{
+  "slot": 0,
+  "epoch": [
+    "15ea2cdee78f4811abc49eedbe541134",
+    3
+  ],
+  "source": "engine-0-8b59893630ed432389a5d1e5f4d28fae/contacts.csv.gz",
+  "source_sha256": "8c7487d199de497694cd7b9b9c1e0c43a1bed1b2d242752b5c86b64b4efb5b49",
+  "start_exclusive_ns": 5681000000,
+  "end_inclusive_ns": 93481000000,
+  "expected_steps": 87800,
+  "counted_steps": 87800,
+  "missing_steps": 0,
+  "wheel_mask_histogram": {
+    "15": 87455,
+    "13": 345
+  },
+  "four_wheel_steps": 87455,
+  "contact_pairs_by_step": {
+    "chassis_on_wing": 0,
+    "wheel_obstacle": 0,
+    "any_chassis_obstacle": 0,
+    "ground_wheels": 0
+  },
+  "online_native_steps": 87799,
+  "online_four_wheel_steps": 87454,
+  "online_last_step_lag": 1,
+  "last_physical_step": {
+    "step": 93481,
+    "sim_ns": 93481000000,
+    "wheel_mask": 15,
+    "obstacle_mask": 0,
+    "body_wing": 0
+  },
+  "oldest_newest_contact_offsets_ns": [
+    [
+      0,
+      0,
+      87800
+    ]
+  ],
+  "clearance": {
+    "post_min_m": 0.0680198642102171,
+    "post_min_location": {
+      "sim_t": 59.7,
+      "x": -37.23256711,
+      "y": -92.47642467
+    },
+    "edge_min_bracket_m": [
+      0.6848211638524976,
+      0.6856699549551448
+    ],
+    "edge_sample_min_location": {
+      "sim_t": 89.22,
+      "x": -41.29846678,
+      "y": -95.55124927
+    },
+    "edge_samples": 4391,
+    "max_interpolated_pose_bound_m": 0.006216462295534968,
+    "terminal_p5": {
+      "step": 93481,
+      "sim_ns": 93481000000,
+      "native_xy_m": [
+        -41.34466528,
+        -95.5246678
+      ],
+      "p5_xy_m": [
+        -41.35328240239904,
+        -95.53114736709749
+      ],
+      "route_angle": -30,
+      "true_p5_mm": 10.781446480450555
+    }
+  }
+}

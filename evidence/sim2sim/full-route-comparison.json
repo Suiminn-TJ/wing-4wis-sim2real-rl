@@ -1,0 +1,494 @@
+{
+  "source_model": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+  "layout": {
+    "101": "parallel",
+    "102": "diagonal"
+  },
+  "route_deg": -30,
+  "option": "fixed B2 A5",
+  "sign": "Gazebo minus MuJoCo",
+  "scope": "existing development tapes only",
+  "transfer": "Least-squares horizontal native body velocity / nominal RPM-based velocity. A5, consecutive clear guard ticks, encoder norm >=0.10 m/s. Includes tilt and slip.",
+  "by_seed": {
+    "101": {
+      "engines": {
+        "Gazebo": {
+          "segments": [
+            {
+              "leg": 0,
+              "elapsed_s": 10.98,
+              "seconds_by_guard": {
+                "stale_cloud": 0.1,
+                "caution_entry": 9.62,
+                "neutral": 1.26
+              },
+              "reconstructed_actually_capped_s": null,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "stale_cloud": 1.457019177278907e-06,
+                "caution_entry": 0.5807456225665186,
+                "neutral": 0.0005509015491360226
+              },
+              "true_path_first_to_last_m": 0.581297981134832,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 1,
+              "elapsed_s": 7.38,
+              "seconds_by_guard": {
+                "caution_partial_observation": 7.38
+              },
+              "reconstructed_actually_capped_s": 6.06,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.5245440777518986
+              },
+              "true_path_first_to_last_m": 0.5245440777518986,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 2,
+              "elapsed_s": 26.14,
+              "seconds_by_guard": {
+                "caution_partial_observation": 3.38,
+                "clear": 22.76
+              },
+              "reconstructed_actually_capped_s": 3.38,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.2563473473796667,
+                "clear": 4.668981376190186
+              },
+              "true_path_first_to_last_m": 4.925328723569853,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 1058,
+              "clear_empirical_body_to_encoder": 0.9996667563594923
+            },
+            {
+              "leg": 3,
+              "elapsed_s": 6.78,
+              "seconds_by_guard": {
+                "clear": 6.78
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "clear": 1.1081590364434881
+              },
+              "true_path_first_to_last_m": 1.1081590364434881,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 248,
+              "clear_empirical_body_to_encoder": 0.9999128977203219
+            },
+            {
+              "leg": 4,
+              "elapsed_s": 59.0,
+              "seconds_by_guard": {
+                "clear": 37.2,
+                "caution_partial_observation": 20.24,
+                "neutral": 1.56
+              },
+              "reconstructed_actually_capped_s": 1.44,
+              "p5_public_geometry_s": {
+                "outside": 24.12,
+                "lateral_or_yaw": 20.14,
+                "longitudinal": 14.74
+              },
+              "p5_detail_s": {
+                "outside": 24.12,
+                "horizontal_error_only": 20.14,
+                "closing_along_axis": 13.68,
+                "qualified_geometry": 1.06
+              },
+              "native_path_by_guard_m": {
+                "clear": 5.051384548321532,
+                "caution_partial_observation": 0.3108632947174453,
+                "neutral": 0.00013837213381494133
+              },
+              "true_path_first_to_last_m": 5.362386215172792,
+              "native_inside_p5_60mm_s": 30.16,
+              "clear_motion_samples": 1115,
+              "clear_empirical_body_to_encoder": 0.9996378735530438
+            }
+          ],
+          "elapsed_s": 110.28,
+          "true_p5_mm": 43.29149104478947,
+          "reason": "success"
+        },
+        "MuJoCo": {
+          "segments": [
+            {
+              "leg": 0,
+              "elapsed_s": 9.9,
+              "seconds_by_guard": {
+                "stale_cloud": 0.02,
+                "caution_entry": 8.94,
+                "neutral": 0.94
+              },
+              "reconstructed_actually_capped_s": null,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_entry": 0.577589198597326,
+                "neutral": 0.0010330803803062566
+              },
+              "true_path_first_to_last_m": 0.5786222789776323,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 1,
+              "elapsed_s": 7.34,
+              "seconds_by_guard": {
+                "caution_partial_observation": 7.34
+              },
+              "reconstructed_actually_capped_s": 6.02,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.5216659548354642
+              },
+              "true_path_first_to_last_m": 0.5216659548354642,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 2,
+              "elapsed_s": 26.42,
+              "seconds_by_guard": {
+                "caution_partial_observation": 3.84,
+                "clear": 22.58
+              },
+              "reconstructed_actually_capped_s": 3.84,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.31468256843207965,
+                "clear": 4.616512062173306
+              },
+              "true_path_first_to_last_m": 4.931194630605385,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 1049,
+              "clear_empirical_body_to_encoder": 0.9990136731295952
+            },
+            {
+              "leg": 3,
+              "elapsed_s": 6.74,
+              "seconds_by_guard": {
+                "clear": 6.74
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "clear": 1.109138772318305
+              },
+              "true_path_first_to_last_m": 1.109138772318305,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 247,
+              "clear_empirical_body_to_encoder": 0.996378767344554
+            },
+            {
+              "leg": 4,
+              "elapsed_s": 32.06,
+              "seconds_by_guard": {
+                "clear": 29.96,
+                "caution_partial_observation": 0.56,
+                "neutral": 1.54
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": {
+                "outside": 23.22,
+                "lateral_or_yaw": 4.58,
+                "longitudinal": 4.26
+              },
+              "p5_detail_s": {
+                "outside": 23.22,
+                "horizontal_error_only": 4.58,
+                "closing_along_axis": 2.72,
+                "qualified_geometry": 1.54
+              },
+              "native_path_by_guard_m": {
+                "clear": 5.174545122809314,
+                "caution_partial_observation": 0.002457714489435734,
+                "neutral": 0.0001102135370957716
+              },
+              "true_path_first_to_last_m": 5.177113050835845,
+              "native_inside_p5_60mm_s": 6.62,
+              "clear_motion_samples": 1151,
+              "clear_empirical_body_to_encoder": 0.9993662733462596
+            }
+          ],
+          "elapsed_s": 82.46,
+          "true_p5_mm": 8.37341124396597,
+          "reason": "success"
+        }
+      },
+      "sha256": {
+        "gazebo": "0294b23f9749b3299c883cc2ed731b1f82985a56e5fdd620f9143a2f7aa52d17",
+        "mujoco": "0ed6d45ae5b88a6ee8c158b2ca3796d7823852e75919a916188fc4c5e1212e4b"
+      }
+    },
+    "102": {
+      "engines": {
+        "Gazebo": {
+          "segments": [
+            {
+              "leg": 0,
+              "elapsed_s": 10.6,
+              "seconds_by_guard": {
+                "stale_cloud": 0.1,
+                "caution_entry": 9.78,
+                "neutral": 0.72
+              },
+              "reconstructed_actually_capped_s": null,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "stale_cloud": 7.315073089770477e-07,
+                "caution_entry": 0.5826071676439022,
+                "neutral": 0.00035848868091591514
+              },
+              "true_path_first_to_last_m": 0.5829663878321271,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 1,
+              "elapsed_s": 7.2,
+              "seconds_by_guard": {
+                "caution_partial_observation": 7.2
+              },
+              "reconstructed_actually_capped_s": 5.86,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.5257211636487469
+              },
+              "true_path_first_to_last_m": 0.5257211636487469,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 2,
+              "elapsed_s": 26.1,
+              "seconds_by_guard": {
+                "caution_partial_observation": 3.32,
+                "clear": 22.78
+              },
+              "reconstructed_actually_capped_s": 3.32,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.25639969322822215,
+                "clear": 4.675102937045596
+              },
+              "true_path_first_to_last_m": 4.931502630273818,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 1059,
+              "clear_empirical_body_to_encoder": 0.9999277726356746
+            },
+            {
+              "leg": 3,
+              "elapsed_s": 6.78,
+              "seconds_by_guard": {
+                "clear": 6.78
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "clear": 1.1104774070287557
+              },
+              "true_path_first_to_last_m": 1.1104774070287557,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 248,
+              "clear_empirical_body_to_encoder": 0.9998859335935157
+            },
+            {
+              "leg": 4,
+              "elapsed_s": 37.34,
+              "seconds_by_guard": {
+                "clear": 28.32,
+                "caution_partial_observation": 7.24,
+                "neutral": 1.78
+              },
+              "reconstructed_actually_capped_s": 2.3,
+              "p5_public_geometry_s": {
+                "outside": 24.86,
+                "lateral_or_yaw": 6.0,
+                "longitudinal": 6.48
+              },
+              "p5_detail_s": {
+                "outside": 24.86,
+                "horizontal_error_only": 6.0,
+                "closing_along_axis": 4.82,
+                "qualified_geometry": 1.66
+              },
+              "native_path_by_guard_m": {
+                "clear": 4.877431443762613,
+                "caution_partial_observation": 0.30268721947847865,
+                "neutral": 0.00017257690355409162
+              },
+              "true_path_first_to_last_m": 5.180291240144646,
+              "native_inside_p5_60mm_s": 10.14,
+              "clear_motion_samples": 1104,
+              "clear_empirical_body_to_encoder": 1.0004231501049168
+            }
+          ],
+          "elapsed_s": 88.02,
+          "true_p5_mm": 5.880429109949558,
+          "reason": "success"
+        },
+        "MuJoCo": {
+          "segments": [
+            {
+              "leg": 0,
+              "elapsed_s": 8.78,
+              "seconds_by_guard": {
+                "stale_cloud": 0.02,
+                "caution_entry": 8.22,
+                "neutral": 0.54
+              },
+              "reconstructed_actually_capped_s": null,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_entry": 0.5820859159684392,
+                "neutral": 0.0003113609549392375
+              },
+              "true_path_first_to_last_m": 0.5823972769233784,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 1,
+              "elapsed_s": 7.56,
+              "seconds_by_guard": {
+                "caution_partial_observation": 7.56
+              },
+              "reconstructed_actually_capped_s": 6.22,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.5194898878179541
+              },
+              "true_path_first_to_last_m": 0.5194898878179541,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 0,
+              "clear_empirical_body_to_encoder": null
+            },
+            {
+              "leg": 2,
+              "elapsed_s": 43.92,
+              "seconds_by_guard": {
+                "caution_partial_observation": 4.14,
+                "clear": 22.46,
+                "below_surface": 17.32
+              },
+              "reconstructed_actually_capped_s": 4.14,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "caution_partial_observation": 0.33527073515257205,
+                "clear": 4.58205665327478,
+                "below_surface": 0.004535345987197404
+              },
+              "true_path_first_to_last_m": 4.92186273441455,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 1043,
+              "clear_empirical_body_to_encoder": 0.9979700443053132
+            },
+            {
+              "leg": 3,
+              "elapsed_s": 6.78,
+              "seconds_by_guard": {
+                "clear": 6.78
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": null,
+              "p5_detail_s": null,
+              "native_path_by_guard_m": {
+                "clear": 1.1060633419886081
+              },
+              "true_path_first_to_last_m": 1.1060633419886081,
+              "native_inside_p5_60mm_s": 0.0,
+              "clear_motion_samples": 248,
+              "clear_empirical_body_to_encoder": 0.9957399467720085
+            },
+            {
+              "leg": 4,
+              "elapsed_s": 31.82,
+              "seconds_by_guard": {
+                "clear": 27.76,
+                "caution_partial_observation": 2.52,
+                "neutral": 1.54
+              },
+              "reconstructed_actually_capped_s": 0.0,
+              "p5_public_geometry_s": {
+                "outside": 22.98,
+                "lateral_or_yaw": 4.58,
+                "longitudinal": 4.26
+              },
+              "p5_detail_s": {
+                "outside": 22.98,
+                "horizontal_error_only": 4.58,
+                "closing_along_axis": 2.72,
+                "qualified_geometry": 1.54
+              },
+              "native_path_by_guard_m": {
+                "clear": 5.123318683217324,
+                "caution_partial_observation": 0.0520196982223274,
+                "neutral": 0.00010302113995713196
+              },
+              "true_path_first_to_last_m": 5.175441402579609,
+              "native_inside_p5_60mm_s": 7.36,
+              "clear_motion_samples": 1151,
+              "clear_empirical_body_to_encoder": 0.999663221131547
+            }
+          ],
+          "elapsed_s": 98.86,
+          "true_p5_mm": 23.907591258177124,
+          "reason": "success"
+        }
+      },
+      "sha256": {
+        "gazebo": "6d2c02fa2bb5dd9954f6bbbc7813d8131eab15e3f97782656119e5f9a972a2a8",
+        "mujoco": "0f0ca7d827e1b60e30d9784901913a6d9e4032694df01a229731a199a93fd4e9"
+      }
+    }
+  },
+  "short_common": {
+    "common_ticks": 483,
+    "period_ns": 20000000,
+    "common_end_s": 9.66,
+    "mujoco_ticks": 483,
+    "gazebo_ticks": 485,
+    "start_xy_mujoco": [
+      -43.00967888642962,
+      -94.24001966466312
+    ],
+    "start_xy_gazebo": [
+      -43.009641053315,
+      -94.23999200797
+    ],
+    "aligned_xy_rms_m": 0.015041624499935789,
+    "aligned_endpoint_m": 0.002884157218785815,
+    "absolute_endpoint_m": 0.0028916715419682903,
+    "abs_xy_rms_m": 0.01502254033354874,
+    "gazebo_trace_sha256": "804df42f88b55b4ac6c55c505f16c3b786220c37f0717055bfbe19a456e958e2"
+  }
+}

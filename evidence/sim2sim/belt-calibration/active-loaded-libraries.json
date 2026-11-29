@@ -1,0 +1,8 @@
+{
+  "source": "captured while this previously started, already running process was live",
+  "process_id": 2442,
+  "native": {
+    "/home/wingrl/wing_mujoco_ws/build/wing-mj/h16-stream.so": "e7b06026a3790d9004b2bae2b5232f1e28f346bd5c47ec4b9c83df3cec12d129",
+    "/home/wingrl/wing_mujoco_ws/build/wing_mj/physics-1a641bf83aa64725.so": "2db411d8fdb6e009c0181291a8a11adda89828fcf15e957ec2f88a814f99146f"
+  }
+}

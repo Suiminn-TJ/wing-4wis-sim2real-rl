@@ -1,0 +1,153 @@
+{
+  "rows": 32,
+  "same_actions": 32,
+  "max_abs_prob_error": 1.1920928955078125e-07,
+  "illegal_probability_nonzero": 0,
+  "privileged_replacement_actor_equal": true,
+  "inputs": [
+    "public",
+    "masks"
+  ],
+  "jails": {
+    "B2": {
+      "abi_rejected": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "readonly": true,
+      "isolated_identity": {
+        "manifest_sha256": "5aa32fb3f7c959c95fe02f0b53a13710c3c9c6c73279a1d0e44bb7f89d274cf3",
+        "source_sha256": {},
+        "jail_sha256": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+        "server_sha256": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952"
+      }
+    },
+    "B4": {
+      "abi_rejected": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "readonly": true,
+      "isolated_identity": {
+        "manifest_sha256": "8c4bb1e03e98a61f4df974922c618528ef1f8f71fe29ee50ea20e906d16e680b",
+        "source_sha256": {
+          "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+          "gate_b/planning/model.py": "dbe7078c766cf878a1e020a9f8c4d8b3a58d48bb3c5dc0e6551e293112468784",
+          "gate_b/planning/policy.py": "e59c085b820ac9fba7cb87e7b8f7816fd5b4920e362d73cbfaa1bbf168443f8a",
+          "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+          "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+          "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400",
+          "gate_b/actions.py": "6edcaa579b34cbd2f34f5f176e0d7ded8bed5ae96637a78570e6347e0b6a1ca3",
+          "gate_b/onboard_pose.py": "6bddee56df87a303d1f482029c32d50805d50af2e288c796290509a3c6bc32e4",
+          "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+          "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5"
+        },
+        "jail_sha256": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+        "server_sha256": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952"
+      }
+    },
+    "M1": {
+      "abi_rejected": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "readonly": true,
+      "isolated_identity": {
+        "manifest_sha256": "9a0f96efa91f617a74102e82e509d72f067d487946bfe3a6f90d6ef4cbb05a2d",
+        "source_sha256": {
+          "gate_b/planning/__init__.py": "5f6343e853c7ef46f583702f8546ccada2fd864b7980d606200bd793d4f878db",
+          "gate_b/planning/model.py": "dbe7078c766cf878a1e020a9f8c4d8b3a58d48bb3c5dc0e6551e293112468784",
+          "gate_b/planning/policy.py": "e59c085b820ac9fba7cb87e7b8f7816fd5b4920e362d73cbfaa1bbf168443f8a",
+          "gate_b/planning/fsm.py": "9acb7d7b57e4590ce43981955d64fcf112c6278b70716ecbfa8e681bf73a13ba",
+          "gate_b/native.py": "afd18d104537b2754b98dc93426d4c583e88495fa129ed5f7fcf3cb75960f5ce",
+          "gate_b/observations.py": "7b9851f2536f5fc5b5408bbab778677924919131d1daf31939f5e5fbb6193400",
+          "gate_b/actions.py": "6edcaa579b34cbd2f34f5f176e0d7ded8bed5ae96637a78570e6347e0b6a1ca3",
+          "gate_b/onboard_pose.py": "6bddee56df87a303d1f482029c32d50805d50af2e288c796290509a3c6bc32e4",
+          "build/gate-b/libgate_allocator.so": "6a82eceb3dd32de6e8ed36d5e221214921bf32c380657dafc06f98ce915c3660",
+          "vendor/chassis_sdk/config/chassis.rk3588.yaml": "95e5a3cb7898517c7bbeb3160702c359e9724f0e04a5bf8989ff39de6c88b5e5"
+        },
+        "jail_sha256": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+        "server_sha256": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952"
+      }
+    },
+    "M2": {
+      "abi_rejected": {
+        "critic": true,
+        "score": true,
+        "odom": true,
+        "dynamic_tf": true,
+        "leaf_score": true,
+        "seed": true,
+        "layout": true,
+        "route_angle": true,
+        "empty_mask": true
+      },
+      "readonly": true,
+      "isolated_identity": {
+        "manifest_sha256": "bf4476c17ed7753391773335042f298cddfa153d488bf010acd8756fd4476fa1",
+        "source_sha256": {},
+        "jail_sha256": "994777451ad55bb00ebe1690288a9ff055ae6187e9c372335e753cca4ca56275",
+        "server_sha256": "e8a5002fcf812eb01e063efef55c129798b88a5b029d614c92c2348d56e99952"
+      }
+    }
+  },
+  "sample_source": "full-ray qualified +80 ms developer case, equally spaced public requests",
+  "scenario_ledger_sha256": "d3d0673ad1a315b972cfb068564aa1fab15f4ebef94932ecb010208989b58179",
+  "indices": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+  ],
+  "model_zip": "9d436e3b883e417fe1eff78ad7b18c64d021bfb7257744c7cb9000b51d5114ed",
+  "onnx": "27be055f7ee6580f63eafbc23b9775bb7226d37f63c848488326cf79815e0f63"
+}

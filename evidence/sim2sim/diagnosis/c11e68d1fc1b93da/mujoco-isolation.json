@@ -1,0 +1,53 @@
+{
+  "actor_shape": [
+    100
+  ],
+  "mask_shape": [
+    7
+  ],
+  "independent": true,
+  "deployed_critic_zero": true,
+  "action_mask": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+  ],
+  "runtime_manifest": {
+    "model_id": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+    "source_at_first_initialization_sha256": {
+      "wing_mj/physics.py": "053682d683c9b39804414fca79198a37b309beab9e21c926d6c0c97cdc10f273",
+      "wing_mj/terrain.py": "5b35035b579d20f74bde741b21484b137f5b0b8e7c13497445d0b0054a38076d",
+      "wing_mj/physics_step.c": "21512fcf009cc5f3ed47e649a123d9e62e54974bd26d282a0b3ee5e24e805597",
+      "wing_mj/sensors.py": "842b77a3891dfc1109e88fe6e95ff9481a379c4c03b1e6d778da2b63a147ff04",
+      "wing_mj/h16_bridge.py": "a3f1a5509ff240944c762f649c866136a0cdf6f838881306bcafbe1bf59dda2b",
+      "wing_mj/h16_stream.cpp": "a4ab93d0e25f8a6639a9df32277822443265e9793cb4e9ddde5967962e7d85a7",
+      "wing_mj/env.py": "5c20fdfa9cc5717752360df3921b436eca5a4f6fdb531dadaed54dcee2189d9a",
+      "gate_b/plant.py": "a81604d2b520eb60c4cda3bdc1beb03cbacf7b99ec467c2e758e3f6a04dc0ec8"
+    },
+    "loaded_native_sha256": {
+      "build/wing-mj/h16-stream.so": "e7b06026a3790d9004b2bae2b5232f1e28f346bd5c47ec4b9c83df3cec12d129",
+      "build/wing_mj/physics-d4497f94c32ade7e.so": "74768f6b68a52fa0eed1f5c24a8bca1e61ba21414c58fa0439de030f7f6153ac"
+    },
+    "loaded_physics_functions_sha256": {
+      "model_xml": "36281c37208a13de6796fcfa9a471eee60ac0ee8a2751e87bab1f618eda0628a",
+      "ChassisPhysics.__init__": "8a11e2a1ab0d013f766eb304942175f1ebff1f9b8309c4214703c241a4e031a1",
+      "ChassisPhysics.set_domain": "b8dbc1881057ba7b0e852213a23a02921948c0bdf13dcdb76bbd26affff89ac5",
+      "ChassisPhysics._select_tile": "50eaf43ce269984967661ba284f90fd288571e61d24870921d0f3c9d3e8687b2",
+      "ChassisPhysics.reset": "8d554f4da922dc283e0ebb7aa5be7f6f2bf5886ce55e22cc02bd53ec191262ba",
+      "ChassisPhysics.step": "625189f464ccd67c27f5ad8573ea3593807ed98dff116e782356eb309bbec098",
+      "ChassisPhysics.frame": "6ef198fa7634ab1bcd45556725afc1a63c70b75f9fa0b8af0d02bc5bb01c1126"
+    },
+    "physics_constants": {
+      "RPM": 0.10471975511965977,
+      "RADIUS": 0.0535,
+      "STEP": 0.001,
+      "DEFAULT_REF": 0.072,
+      "IMPEDANCE": 0.5,
+      "TREAD_HALF_FLAT": 0.005
+    }
+  }
+}

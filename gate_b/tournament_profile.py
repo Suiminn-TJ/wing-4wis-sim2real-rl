@@ -11,7 +11,7 @@ import time
 from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+from wing_mj.gazebo_archive import ARCHIVE as ROOT
 MANIFEST = ROOT / "evidence/tournament/physics-manifest.json"
 TOPIC = "/robot1/robot_description"
 

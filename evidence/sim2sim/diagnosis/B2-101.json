@@ -1,0 +1,93 @@
+{
+  "seed": 101,
+  "method": "B2",
+  "reason": "timeout",
+  "elapsed_s": 135.0,
+  "true_p5_mm": 94.97070301913391,
+  "public_error_m": 0.060219451514641524,
+  "private_final_pose": [
+    -41.43393574514431,
+    -95.48100284859385,
+    4.1904846262570254,
+    0.04375766000707479,
+    0.05127733569065517,
+    -0.5511237566974844
+  ],
+  "est_final_pose": [
+    -41.301412632364276,
+    -95.56174000178731,
+    -0.5403924530603952
+  ],
+  "points": [
+    [
+      -42.49,
+      -94.54
+    ],
+    [
+      -42.07966679003209,
+      -94.86928203230276
+    ],
+    [
+      -38.161539030917346,
+      -91.84288568297004
+    ],
+    [
+      -37.21793032464094,
+      -92.46850746123495
+    ],
+    [
+      -41.35328240239904,
+      -95.53114736709749
+    ]
+  ],
+  "guard": {
+    "stale_cloud": 1
+  },
+  "p5_exit": false,
+  "h16_phase": "drive",
+  "physics": {
+    "control_intervals": 6750,
+    "measured_s": 135.0,
+    "tracking_excess_s": 0.0,
+    "tracking_excess_s_wheel": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_command_jump_deg": 6.000000000000001,
+    "max_reference_jump_deg": 6.000000000000001,
+    "max_actual_jump_deg": 5.99367793112529,
+    "raw_comparable_intervals": 6748,
+    "max_raw_request_jump_deg": 83.38076649679174,
+    "raw_allocation_rejections": 0,
+    "last_raw_rejection": null,
+    "mode_switches": 0,
+    "extra_stops": 175,
+    "min_clearance_m": 0.70249413542186,
+    "native_scored_steps": 135000,
+    "native_four_wheel_steps": 134993,
+    "native_feedback_lag_ms": 0,
+    "public_caution_ticks": {
+      "caution_entry": 461,
+      "caution_partial_observation": 827
+    },
+    "obstacle_bypass_ticks": 0,
+    "public_guard_holds": 1,
+    "public_guard_reasons": {
+      "stale_cloud": 1
+    },
+    "physics_steps": 135000,
+    "four_wheel_steps": 134993,
+    "cloud_frames": 1350,
+    "finite_xyz": 2673,
+    "fresh_imu_ticks": 6751,
+    "control_ticks": 6751,
+    "p5_exit_in_progress": false,
+    "h16_centered": null,
+    "h16_phase": "drive",
+    "owner_present": true,
+    "option_active_s": 1.1800000000000068,
+    "option_end": "timeout"
+  }
+}

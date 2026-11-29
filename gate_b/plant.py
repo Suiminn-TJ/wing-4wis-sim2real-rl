@@ -32,6 +32,9 @@ from .motion_guard import ObstacleBypass, guarded_command, in_entry_corridor
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
 
 
+from wing_mj.p1 import tag_fresh
+
+
 def primitives(a,p,pivot,units,gear=HIGH_GEAR):
     """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
     phase=p["phase"]
@@ -104,6 +107,7 @@ class Plant:
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
         self.units=H16Units.from_session(session)
         self.steering_trace=None
+        self.scorer_tape=None
         self.public_pose_trace=None
         self.public_guard_trace=None
         self.missing_trace=None
@@ -328,7 +332,7 @@ class Plant:
         return dict(t=row.t,angles=board["angles"],rpm=board["rpm"],mode=mode,pivot=pivot,settled=board["stopped"],
              stream_active=board["stream_active"],since_switch_s=row.t-self.switched,
              twist=[vx,vy,imu[0] if imu else 0.],attitude=list(imu[1:]) if imu else [0.,0.],
-             phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),age<=.22,age],
+             phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),tag_fresh(row.t,self.nav.last_tag),age],
              lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
              corner_rad=turn,sectors=self.map.distances(row.t,self.map_pose))
 
@@ -360,6 +364,7 @@ class Plant:
         if len(arrivals)>1:
             raise RuntimeError("command delivery skipped an H16 control tick")
         self.dispatched_in_drive=False
+        self.delivery_trace=None
         if not arrivals:
             self.sim.tick(mode=5)  # The first command is still in transit.
             return None
@@ -387,6 +392,9 @@ class Plant:
                 self.first_cap=dict(serial=serial,action=applied_action,source_ns=delivery.source_ns,
                     arrival_ns=delivery.arrival_ns,drive_ticks=self.drive_ticks)
             applied=dict(applied,forward=0.,left=0.,turn=0.)
+        if self.scorer_tape is not None:
+            self.delivery_trace=dict(serial=serial,action=applied_action,mode=applied["mode"],
+                pivot=applied["pivot"],exiting=exit_request,axes=[applied[k] for k in ("forward","left","turn")])
         if exit_request:
             self.sim.tick(mode=applied["mode"],pivot=applied["pivot"],exiting=True)
         else:
@@ -420,6 +428,7 @@ class Plant:
             p=self.public()
             cmd=primitives(action,p,pivot,self.units)
             public_hold=False
+            guard=None
             if action!=6 and not self.exiting and self.dwell is None:
                 vx,vy,wz=requested_motion(cmd,self.units)
                 if abs(vx)+abs(vy)+abs(wz)>1e-9:
@@ -478,6 +487,8 @@ class Plant:
             if self.dwell is not None or self.exiting:
                 cmd=dict(mode=p["mode"],pivot=p["pivot"],forward=0.,left=0.,turn=0.)
             actual=self.row.angles
+            phase0=self.sim.control.phase
+            selection0=self.sim.control.selection
             serial=self._dispatch(cmd,action)
             raw=None
             if self.sim.forwarded_velocity is not None:
@@ -498,6 +509,8 @@ class Plant:
             row=self.row
             prior=p
             selected=serial==self.option_serial and self.dispatched_in_drive
+            if self.scorer_tape is not None:
+                self.scorer_tape.tick(self,action,self.delivery_trace,selected,prior,phase0,selection0,guard,raw)
             if selected:
                 active_s+=row.t-prior["t"]
             p=self.public()
@@ -531,7 +544,7 @@ class Plant:
             yawgoal=TAG_YAW if self.leg==0 else self.patrol_heading
             yawerr=wrap(yawgoal-self.nav.yaw)
             if self.leg in (0,4):
-                reached=capture_geometry(xy,yawerr,self.leg==0,row.t-self.nav.last_tag<=.22)
+                reached=capture_geometry(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
                 held=reached and max(map(abs,p["rpm"]))<=.5
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
                 true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
@@ -589,6 +602,9 @@ def serve(args):
         stack.callback(sensors.close)
         session=stack.enter_context(ActuatorSession(address))
         plant=Plant(session,sensors,surface,args.angle)
+        if os.environ.get("WING_SIM2SIM_TRACE")=="1":
+            from wing_mj.gazebo_trace import ScorerTape
+            plant.scorer_tape=ScorerTape(stack,out)
         if args.steering_trace:
             from .steering_trace import SteeringTrace
             plant.steering_trace=SteeringTrace(stack.enter_context((out/"steering.csv").open("x",newline="")))

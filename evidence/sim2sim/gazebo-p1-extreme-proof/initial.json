@@ -1,0 +1,52 @@
+{
+  "generation": [
+    "15ea2cdee78f4811abc49eedbe541134",
+    3
+  ],
+  "ready": {
+    "generation": [
+      "15ea2cdee78f4811abc49eedbe541134",
+      3
+    ],
+    "source_generation": [
+      "15ea2cdee78f4811abc49eedbe541134",
+      3
+    ],
+    "after_t": 5.461,
+    "finite_xyz": 10319,
+    "cloud_t": 5.506,
+    "imu_t": 5.597,
+    "joint_t": [
+      5.581,
+      5.581,
+      5.581,
+      5.581,
+      5.581,
+      5.581,
+      5.581,
+      5.581
+    ]
+  },
+  "time": 5.681,
+  "public_keys": [
+    "angles",
+    "attitude",
+    "corner_m",
+    "corner_rad",
+    "heading_rad",
+    "lookahead",
+    "mode",
+    "p1",
+    "phase",
+    "pivot",
+    "rpm",
+    "sectors",
+    "settled",
+    "since_switch_s",
+    "stream_active",
+    "t",
+    "twist"
+  ],
+  "min_sector_m": 0.0,
+  "max_sector_m": 0.0
+}

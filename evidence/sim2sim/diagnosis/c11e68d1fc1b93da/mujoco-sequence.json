@@ -1,0 +1,386 @@
+{
+  "complete": true,
+  "common_time": {
+    "common_ticks": 483,
+    "period_ns": 20000000,
+    "common_end_s": 9.66,
+    "mujoco_ticks": 483,
+    "gazebo_ticks": 485,
+    "start_xy_mujoco": [
+      -43.00967888642962,
+      -94.24001966466312
+    ],
+    "start_xy_gazebo": [
+      -43.009641053315,
+      -94.23999200797
+    ],
+    "aligned_xy_rms_m": 0.015041624499935789,
+    "aligned_endpoint_m": 0.002884157218785815,
+    "absolute_endpoint_m": 0.0028916715419682903,
+    "abs_xy_rms_m": 0.01502254033354874,
+    "gazebo_trace_sha256": "804df42f88b55b4ac6c55c505f16c3b786220c37f0717055bfbe19a456e958e2"
+  },
+  "seed": 483021,
+  "route": -30,
+  "layout": "parallel",
+  "actions": [
+    5,
+    5,
+    5,
+    5,
+    0,
+    5,
+    5
+  ],
+  "events": [
+    {
+      "serial": 1,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsed_s": 0.020000000000000018,
+      "tau_s": 0.020000000000000018,
+      "active_s": 0.020000000000000018,
+      "end": "clearance_alert",
+      "full_steps": 20,
+      "native_steps": 20,
+      "public_steer_rad": [
+        1.5707963209778029,
+        1.5707963336345554,
+        1.5707963347846206,
+        1.5707962023815494
+      ],
+      "public_wheel_rpm": [
+        8.914078896763762e-05,
+        5.333144299972036e-05,
+        -7.277543205129347e-05,
+        -0.0003825326984392196
+      ],
+      "true_pose": [
+        -43.00967911850257,
+        -94.2400200247195,
+        4.2201087308018845,
+        -0.01583819882392123,
+        -0.015688500504043554,
+        -0.5235356304227335
+      ],
+      "true_min_clearance_m": 2.6542503209427455,
+      "gazebo_xy_error_m": 4.680195473515627e-05,
+      "gazebo_yaw_error_deg": 0.003478494630576147,
+      "gazebo_elapsed_error_s": 0.0
+    },
+    {
+      "serial": 2,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "elapsed_s": 1.5200000000000002,
+      "tau_s": 1.5000000000000002,
+      "active_s": 1.5000000000000002,
+      "end": "translation_limit",
+      "full_steps": 1520,
+      "native_steps": 1520,
+      "public_steer_rad": [
+        0.026304312156526805,
+        0.025983368812615315,
+        0.00872671559397739,
+        0.0086204181403945
+      ],
+      "public_wheel_rpm": [
+        14.193774060586524,
+        14.370179462524467,
+        14.190231882683038,
+        14.365189441894511
+      ],
+      "true_pose": [
+        -42.95719040159577,
+        -94.26901142201726,
+        4.21949403218947,
+        -0.00779456645444182,
+        -0.021807245320248792,
+        -0.5151801297553237
+      ],
+      "true_min_clearance_m": 2.604124653405565,
+      "gazebo_xy_error_m": 0.01685964910106929,
+      "gazebo_yaw_error_deg": 0.13521686219932327,
+      "gazebo_elapsed_error_s": 2.220446049250313e-16
+    },
+    {
+      "serial": 3,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsed_s": 3.0200000000000005,
+      "tau_s": 1.5,
+      "active_s": 1.5,
+      "end": "translation_limit",
+      "full_steps": 3020,
+      "native_steps": 3020,
+      "public_steer_rad": [
+        0.016707092004988447,
+        0.016646303661283134,
+        0.01151034536000352,
+        0.01146846456601418
+      ],
+      "public_wheel_rpm": [
+        14.253883812973719,
+        14.305901286459695,
+        14.252663211280776,
+        14.304831027019512
+      ],
+      "true_pose": [
+        -42.8515244846346,
+        -94.32620596711276,
+        4.2168764485860795,
+        -0.01814676604016948,
+        -0.017353729788236377,
+        -0.5119389293132233
+      ],
+      "true_min_clearance_m": 2.505565329460539,
+      "gazebo_xy_error_m": 0.01689135654487357,
+      "gazebo_yaw_error_deg": 0.05074246173673792,
+      "gazebo_elapsed_error_s": 0.0
+    },
+    {
+      "serial": 4,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsed_s": 4.5200000000000005,
+      "tau_s": 1.5,
+      "active_s": 1.5,
+      "end": "translation_limit",
+      "full_steps": 4520,
+      "native_steps": 4520,
+      "public_steer_rad": [
+        0.013278249696466538,
+        0.013270843812965113,
+        0.012504122833361034,
+        0.012497289967576694
+      ],
+      "public_wheel_rpm": [
+        14.275758411783633,
+        14.282809809319804,
+        14.275040823814395,
+        14.283575894444317
+      ],
+      "true_pose": [
+        -42.74618537200734,
+        -94.38319537622165,
+        4.2240759791857965,
+        -0.02424259649479107,
+        -0.017188936905564577,
+        -0.5107435466286878
+      ],
+      "true_min_clearance_m": 2.406985099180354,
+      "gazebo_xy_error_m": 0.016710473821155706,
+      "gazebo_yaw_error_deg": 0.0057497860342086895,
+      "gazebo_elapsed_error_s": 8.881784197001252e-16
+    },
+    {
+      "serial": 5,
+      "action": 0,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsed_s": 6.36,
+      "tau_s": 1.8399999999999999,
+      "active_s": 1.5,
+      "end": "translation_limit",
+      "full_steps": 6359,
+      "native_steps": 6360,
+      "public_steer_rad": [
+        -0.019690761712676242,
+        -0.020251110701403292,
+        0.019690766311346954,
+        0.02025109844125039
+      ],
+      "public_wheel_rpm": [
+        14.482386002721697,
+        14.0818950962185,
+        14.48232320752339,
+        14.08176245834242
+      ],
+      "true_pose": [
+        -42.643520798471094,
+        -94.4445931799876,
+        4.223320923414416,
+        0.0074364157637280695,
+        0.005473600278247896,
+        -0.5307296601155711
+      ],
+      "true_min_clearance_m": 2.3070165641794915,
+      "gazebo_xy_error_m": 0.01727866728258859,
+      "gazebo_yaw_error_deg": 0.38042112868699157,
+      "gazebo_elapsed_error_s": 8.881784197001252e-16
+    },
+    {
+      "serial": 6,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsed_s": 8.200000000000001,
+      "tau_s": 1.8400000000000007,
+      "active_s": 1.5000000000000009,
+      "end": "translation_limit",
+      "full_steps": 8199,
+      "native_steps": 8200,
+      "public_steer_rad": [
+        0.00611720951676862,
+        0.006273162502517911,
+        0.041459526394244696,
+        0.042514991783485716
+      ],
+      "public_wheel_rpm": [
+        9.60242810193304,
+        9.364406084492103,
+        9.610434596345007,
+        9.372189694355088
+      ],
+      "true_pose": [
+        -42.54633928401288,
+        -94.50028497408489,
+        4.225372993347865,
+        -0.03571423474681171,
+        -0.01698881347255803,
+        -0.5277842338592217
+      ],
+      "true_min_clearance_m": 2.2135444589433755,
+      "gazebo_xy_error_m": 0.01319455565659951,
+      "gazebo_yaw_error_deg": 0.016512340932369102,
+      "gazebo_elapsed_error_s": 0.0
+    },
+    {
+      "serial": 7,
+      "action": 5,
+      "mask_before": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "elapsed_s": 9.66,
+      "tau_s": 1.459999999999999,
+      "active_s": 1.459999999999999,
+      "end": "waypoint",
+      "full_steps": 9659,
+      "native_steps": 9660,
+      "public_steer_rad": [
+        -0.10009517582476586,
+        -0.08810687638683666,
+        -0.28712455808469006,
+        -0.25410750293926126
+      ],
+      "public_wheel_rpm": [
+        -3.729423512374743e-05,
+        0.00040437737634631813,
+        1.1360579439826964e-05,
+        -5.604517214591511e-05
+      ],
+      "true_pose": [
+        -42.51790143978888,
+        -94.52590951743268,
+        4.222737040859121,
+        -0.017182125638820735,
+        -0.015636441975478615,
+        -0.5251984041910515
+      ],
+      "true_min_clearance_m": 2.178040388802809,
+      "gazebo_xy_error_m": 0.002892367634147499,
+      "gazebo_yaw_error_deg": 0.22505291874316194,
+      "gazebo_elapsed_error_s": 0.040000000000000924
+    }
+  ],
+  "native_start": [
+    -43.00967888642962,
+    -94.24001966466312,
+    4.220109718861908,
+    -0.015847433687374866,
+    -0.015685199760607674,
+    -0.5235374015675047
+  ],
+  "rtf": 2.7935105607978197,
+  "wall_s": 3.458014490999858,
+  "max_xy_error_m": 0.01727866728258859,
+  "max_yaw_error_deg": 0.38042112868699157,
+  "max_elapsed_error_s": 0.040000000000000924,
+  "four_wheel_contact_fraction": 0.999896480331263,
+  "runtime_manifest": {
+    "model_id": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+    "source_at_first_initialization_sha256": {
+      "wing_mj/physics.py": "053682d683c9b39804414fca79198a37b309beab9e21c926d6c0c97cdc10f273",
+      "wing_mj/terrain.py": "5b35035b579d20f74bde741b21484b137f5b0b8e7c13497445d0b0054a38076d",
+      "wing_mj/physics_step.c": "21512fcf009cc5f3ed47e649a123d9e62e54974bd26d282a0b3ee5e24e805597",
+      "wing_mj/sensors.py": "842b77a3891dfc1109e88fe6e95ff9481a379c4c03b1e6d778da2b63a147ff04",
+      "wing_mj/h16_bridge.py": "a3f1a5509ff240944c762f649c866136a0cdf6f838881306bcafbe1bf59dda2b",
+      "wing_mj/h16_stream.cpp": "a4ab93d0e25f8a6639a9df32277822443265e9793cb4e9ddde5967962e7d85a7",
+      "wing_mj/env.py": "5c20fdfa9cc5717752360df3921b436eca5a4f6fdb531dadaed54dcee2189d9a",
+      "gate_b/plant.py": "a81604d2b520eb60c4cda3bdc1beb03cbacf7b99ec467c2e758e3f6a04dc0ec8"
+    },
+    "loaded_native_sha256": {
+      "build/wing-mj/h16-stream.so": "e7b06026a3790d9004b2bae2b5232f1e28f346bd5c47ec4b9c83df3cec12d129",
+      "build/wing_mj/physics-d4497f94c32ade7e.so": "74768f6b68a52fa0eed1f5c24a8bca1e61ba21414c58fa0439de030f7f6153ac"
+    },
+    "loaded_physics_functions_sha256": {
+      "model_xml": "36281c37208a13de6796fcfa9a471eee60ac0ee8a2751e87bab1f618eda0628a",
+      "ChassisPhysics.__init__": "8a11e2a1ab0d013f766eb304942175f1ebff1f9b8309c4214703c241a4e031a1",
+      "ChassisPhysics.set_domain": "b8dbc1881057ba7b0e852213a23a02921948c0bdf13dcdb76bbd26affff89ac5",
+      "ChassisPhysics._select_tile": "50eaf43ce269984967661ba284f90fd288571e61d24870921d0f3c9d3e8687b2",
+      "ChassisPhysics.reset": "8d554f4da922dc283e0ebb7aa5be7f6f2bf5886ce55e22cc02bd53ec191262ba",
+      "ChassisPhysics.step": "625189f464ccd67c27f5ad8573ea3593807ed98dff116e782356eb309bbec098",
+      "ChassisPhysics.frame": "6ef198fa7634ab1bcd45556725afc1a63c70b75f9fa0b8af0d02bc5bb01c1126"
+    },
+    "physics_constants": {
+      "RPM": 0.10471975511965977,
+      "RADIUS": 0.0535,
+      "STEP": 0.001,
+      "DEFAULT_REF": 0.072,
+      "IMPEDANCE": 0.5,
+      "TREAD_HALF_FLAT": 0.005
+    }
+  }
+}

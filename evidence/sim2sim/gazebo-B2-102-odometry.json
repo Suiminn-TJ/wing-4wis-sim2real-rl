@@ -1,0 +1,104 @@
+{
+  "seed": 102,
+  "layout": "diagonal",
+  "elapsed_s": 88.02,
+  "reason": "success",
+  "true_p5_mm": 5.880429109949558,
+  "p5_exit_result": "centered_and_released",
+  "four_wheel_contact_fraction": 0.9946262213133379,
+  "segments": [
+    {
+      "leg": 0,
+      "start_s": 0.0,
+      "initial_error_tangent_left_mm": [
+        1.1633830102937825,
+        -0.9132138037923588
+      ],
+      "initial_yaw_error_deg": -0.8876284657681109,
+      "native_path_m": 0.5829663878321272,
+      "public_path_m": 0.8342768108222958,
+      "end_s": 10.600000000000001,
+      "final_error_tangent_left_mm": [
+        4.298373393940085,
+        2.137774787075723
+      ],
+      "final_error_norm_mm": 4.800634840725617,
+      "final_yaw_error_deg": -0.026545051437896608
+    },
+    {
+      "leg": 1,
+      "start_s": 10.600000000000001,
+      "initial_error_tangent_left_mm": [
+        3.788130944119436,
+        2.7137278766276935
+      ],
+      "initial_yaw_error_deg": -0.02585723543770707,
+      "native_path_m": 0.5258736778991495,
+      "public_path_m": 0.5917010886894353,
+      "end_s": 17.8,
+      "final_error_tangent_left_mm": [
+        -3.8032120863383003,
+        1.1783468757771944
+      ],
+      "final_error_norm_mm": 3.9815729973621736,
+      "final_yaw_error_deg": -0.23697020217746853
+    },
+    {
+      "leg": 2,
+      "start_s": 17.8,
+      "initial_error_tangent_left_mm": [
+        0.3202387915718181,
+        3.6331834695581726
+      ],
+      "initial_yaw_error_deg": -0.2370182713419559,
+      "native_path_m": 4.9316858472958796,
+      "public_path_m": 4.930020829557845,
+      "end_s": 43.9,
+      "final_error_tangent_left_mm": [
+        -1.2761659262022096,
+        -25.681427708243422
+      ],
+      "final_error_norm_mm": 25.713115886740223,
+      "final_yaw_error_deg": -0.24207673734350132
+    },
+    {
+      "leg": 3,
+      "start_s": 43.9,
+      "initial_error_tangent_left_mm": [
+        23.906478597457664,
+        -9.472945592817098
+      ],
+      "initial_yaw_error_deg": -0.24207692606063197,
+      "native_path_m": 1.1109897674328473,
+      "public_path_m": 1.1145655957980718,
+      "end_s": 50.68,
+      "final_error_tangent_left_mm": [
+        29.929246205389386,
+        -9.933285138686724
+      ],
+      "final_error_norm_mm": 31.53458311234302,
+      "final_yaw_error_deg": -0.212457164221861
+    },
+    {
+      "leg": 4,
+      "start_s": 50.68,
+      "initial_error_tangent_left_mm": [
+        -0.8623185244822431,
+        31.522725142938246
+      ],
+      "initial_yaw_error_deg": -0.21246605070131624,
+      "native_path_m": 5.1808042513499375,
+      "public_path_m": 5.170957667572039,
+      "end_s": 88.02,
+      "final_error_tangent_left_mm": [
+        -2.9182223234466176,
+        9.59475187559168
+      ],
+      "final_error_norm_mm": 10.028723003614779,
+      "final_yaw_error_deg": -0.2124265107079495
+    }
+  ],
+  "tape_sha256": "6d2c02fa2bb5dd9954f6bbbc7813d8131eab15e3f97782656119e5f9a972a2a8",
+  "source_tape": "/home/wingrl/wing_mujoco_runs/dev-reference-101-102/attempts/B2-static-minus30-diagonal-102/attempt-b0deef7f816d456abc3ff01d17b629a1/engine-1-24aa43d93d8a471f9398e9f2d568fd94/controls.jsonl.gz",
+  "convention": "public minus truth, tangent toward current waypoint and normal toward its left; both on world XY"
+}

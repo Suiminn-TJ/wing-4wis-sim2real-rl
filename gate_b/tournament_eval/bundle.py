@@ -60,9 +60,9 @@ def verify(manifest,method,train,*,allow_probe=False):
     return spec
 
 
-def publish(bundles,method,train,model=None,*,allow_probe=False):
-    protocol=json.loads(PROTOCOL.read_bytes())
-    if method not in METHODS or (method in STATIC)!=(train is None) or train is not None and train not in protocol["training"]["seeds"]:
+def publish(bundles,method,train,model=None,*,allow_probe=False,registered_seeds=None):
+    seeds=json.loads(PROTOCOL.read_bytes())["training"]["seeds"] if registered_seeds is None else registered_seeds
+    if method not in METHODS or (method in STATIC)!=(train is None) or train is not None and train not in seeds:
         raise ValueError("invalid published method/training seed")
     target=locate(bundles,method,train)
     target.parent.parent.mkdir(parents=True,exist_ok=True)

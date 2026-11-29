@@ -1,0 +1,1266 @@
+{
+  "metric": "Least-squares true horizontal body velocity vs symmetric mechanical encoder velocity using 0.0535 m. Includes slip and tilt projection.",
+  "records": {
+    "gazebo_B2_101": [
+      {
+        "leg": 0,
+        "ticks": 548,
+        "end_s": 10.98,
+        "end_error_world_mm": [
+          -3.7605840457928252,
+          -3.6633985461520524
+        ],
+        "end_error_norm_mm": 5.249998216515936,
+        "end_yaw_error_deg": 0.27035549512189,
+        "true_path_m": 0.581297981134832,
+        "wheel_path_m": 0.5747240918992452,
+        "body_to_encoded_ls_ratio": 1.0019735601795112,
+        "equivalent_rolling_distance_mm_per_rad": 53.605585469603845,
+        "peak_roll_pitch_deg": [
+          1.5689035092211339,
+          1.293332036415633
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 368,
+        "end_s": 18.36,
+        "end_error_world_mm": [
+          4.883910408544523,
+          12.770564716518606
+        ],
+        "end_error_norm_mm": 13.672596829332733,
+        "end_yaw_error_deg": 0.16386381628323096,
+        "true_path_m": 0.5245440777518986,
+        "wheel_path_m": 0.5226751086136153,
+        "body_to_encoded_ls_ratio": 1.0027189340107914,
+        "equivalent_rolling_distance_mm_per_rad": 53.64546296957734,
+        "peak_roll_pitch_deg": [
+          0.8414238836059864,
+          0.7320379225713287
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1306,
+        "end_s": 44.5,
+        "end_error_world_mm": [
+          14.409640851610561,
+          18.895636915814862
+        ],
+        "end_error_norm_mm": 23.76305628337208,
+        "end_yaw_error_deg": 0.15886309505145352,
+        "true_path_m": 4.925328723569855,
+        "wheel_path_m": 4.92883399361282,
+        "body_to_encoded_ls_ratio": 0.9991701232307376,
+        "equivalent_rolling_distance_mm_per_rad": 53.45560159284446,
+        "peak_roll_pitch_deg": [
+          2.082301741267961,
+          3.8825666819266815
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 338,
+        "end_s": 51.28,
+        "end_error_world_mm": [
+          27.442637446377205,
+          24.41431437745223
+        ],
+        "end_error_norm_mm": 36.730873887431194,
+        "end_yaw_error_deg": 0.17238635057478519,
+        "true_path_m": 1.1081590364434881,
+        "wheel_path_m": 1.1140182507523058,
+        "body_to_encoded_ls_ratio": 0.9981623794061388,
+        "equivalent_rolling_distance_mm_per_rad": 53.401687298228424,
+        "peak_roll_pitch_deg": [
+          2.119515653203307,
+          3.893841549713899
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 2949,
+        "end_s": 110.28,
+        "end_error_world_mm": [
+          36.893825860381924,
+          32.14043209223405
+        ],
+        "end_error_norm_mm": 48.93017230392403,
+        "end_yaw_error_deg": 0.1844790968174734,
+        "true_path_m": 5.362386215172801,
+        "wheel_path_m": 5.176234405014791,
+        "body_to_encoded_ls_ratio": 1.0000337993638437,
+        "equivalent_rolling_distance_mm_per_rad": 53.501808265965636,
+        "peak_roll_pitch_deg": [
+          3.1703911338673176,
+          3.331415472913641
+        ]
+      }
+    ],
+    "gazebo_B2_102": [
+      {
+        "leg": 0,
+        "ticks": 529,
+        "end_s": 10.600000000000001,
+        "end_error_world_mm": [
+          4.7913879476411125,
+          -0.2978194237925891
+        ],
+        "end_error_norm_mm": 4.800634840725617,
+        "end_yaw_error_deg": -0.026545051437896608,
+        "true_path_m": 0.5829663878321271,
+        "wheel_path_m": 0.5719410442208105,
+        "body_to_encoded_ls_ratio": 1.002028484169552,
+        "equivalent_rolling_distance_mm_per_rad": 53.608523903071024,
+        "peak_roll_pitch_deg": [
+          1.5438240620073869,
+          1.3181401967856747
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 359,
+        "end_s": 17.8,
+        "end_error_world_mm": [
+          -2.2287321230507473,
+          3.299344883004096
+        ],
+        "end_error_norm_mm": 3.9815729973621736,
+        "end_yaw_error_deg": -0.23697020217746853,
+        "true_path_m": 0.525721163648747,
+        "wheel_path_m": 0.5238972424647936,
+        "body_to_encoded_ls_ratio": 1.002237713917917,
+        "equivalent_rolling_distance_mm_per_rad": 53.61971769460856,
+        "peak_roll_pitch_deg": [
+          0.8633425595446879,
+          0.7233167337132338
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1304,
+        "end_s": 43.9,
+        "end_error_world_mm": [
+          14.68882506875957,
+          -21.104566963202842
+        ],
+        "end_error_norm_mm": 25.713115886740223,
+        "end_yaw_error_deg": -0.24207673734350132,
+        "true_path_m": 4.9315026302738065,
+        "wheel_path_m": 4.929492544527939,
+        "body_to_encoded_ls_ratio": 1.0000464322478757,
+        "equivalent_rolling_distance_mm_per_rad": 53.50248412526135,
+        "peak_roll_pitch_deg": [
+          2.4753842895605906,
+          3.6982869135109016
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 338,
+        "end_s": 50.68,
+        "end_error_world_mm": [
+          19.45564210880235,
+          -24.817492262585006
+        ],
+        "end_error_norm_mm": 31.53458311234302,
+        "end_yaw_error_deg": -0.21245716422186098,
+        "true_path_m": 1.1104774070287577,
+        "wheel_path_m": 1.11404154390128,
+        "body_to_encoded_ls_ratio": 0.9989561447268832,
+        "equivalent_rolling_distance_mm_per_rad": 53.444153742888254,
+        "peak_roll_pitch_deg": [
+          2.423780701412689,
+          3.647354044452286
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1866,
+        "end_s": 88.02,
+        "end_error_world_mm": [
+          8.055474607687074,
+          -5.973660011093784
+        ],
+        "end_error_norm_mm": 10.028723003614779,
+        "end_yaw_error_deg": -0.2124265107079495,
+        "true_path_m": 5.180291240144639,
+        "wheel_path_m": 5.170589753436697,
+        "body_to_encoded_ls_ratio": 1.0004230810236585,
+        "equivalent_rolling_distance_mm_per_rad": 53.522634834765725,
+        "peak_roll_pitch_deg": [
+          3.1920323334204914,
+          3.318374180099582
+        ]
+      }
+    ],
+    "diagnosis/B2-101": [
+      {
+        "leg": 0,
+        "ticks": 497,
+        "end_s": 9.96,
+        "end_error_world_mm": [
+          -3.5023667260531965,
+          -6.53248397404127
+        ],
+        "end_error_norm_mm": 7.41214675751031,
+        "end_yaw_error_deg": 0.09232217539389809,
+        "true_path_m": 0.5754920174370012,
+        "wheel_path_m": 0.6358641921240712,
+        "body_to_encoded_ls_ratio": 0.8956642688999109,
+        "equivalent_rolling_distance_mm_per_rad": 47.91803838614523,
+        "peak_roll_pitch_deg": [
+          3.0511493522541646,
+          2.1100437386033035
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 367,
+        "end_s": 17.32,
+        "end_error_world_mm": [
+          37.09783653552989,
+          -31.434627359786305
+        ],
+        "end_error_norm_mm": 48.624944965167025,
+        "end_yaw_error_deg": 0.5207583383308368,
+        "true_path_m": 0.4782516756419266,
+        "wheel_path_m": 0.5367935111694604,
+        "body_to_encoded_ls_ratio": 0.8891233877548655,
+        "equivalent_rolling_distance_mm_per_rad": 47.568101244885305,
+        "peak_roll_pitch_deg": [
+          1.3390682335344088,
+          1.9830116924698225
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1210,
+        "end_s": 41.54,
+        "end_error_world_mm": [
+          484.9553747033539,
+          351.8932709504128
+        ],
+        "end_error_norm_mm": 599.1749240362543,
+        "end_yaw_error_deg": 0.5183409345810772,
+        "true_path_m": 4.34089658370895,
+        "wheel_path_m": 4.929777924193094,
+        "body_to_encoded_ls_ratio": 0.8811145705185807,
+        "equivalent_rolling_distance_mm_per_rad": 47.139629522744066,
+        "peak_roll_pitch_deg": [
+          2.993136330324014,
+          4.212585224975146
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 338,
+        "end_s": 48.32,
+        "end_error_world_mm": [
+          583.6172473160843,
+          308.5762386409385
+        ],
+        "end_error_norm_mm": 660.1729973412977,
+        "end_yaw_error_deg": 0.5213503280592481,
+        "true_path_m": 1.0075296436386962,
+        "wheel_path_m": 1.1141087784230685,
+        "body_to_encoded_ls_ratio": 0.9048966852582591,
+        "equivalent_rolling_distance_mm_per_rad": 48.41197266131686,
+        "peak_roll_pitch_deg": [
+          2.7531847350824417,
+          4.9854019305582415
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 4333,
+        "end_s": 135.0,
+        "end_error_world_mm": [
+          132.52311278003504,
+          -80.73715319346775
+        ],
+        "end_error_norm_mm": 155.1800996477814,
+        "end_yaw_error_deg": 0.6148584070786003,
+        "true_path_m": 4.65648874310406,
+        "wheel_path_m": 5.1267435903535095,
+        "body_to_encoded_ls_ratio": 0.8838273186945849,
+        "equivalent_rolling_distance_mm_per_rad": 47.28476155016029,
+        "peak_roll_pitch_deg": [
+          3.3654287604464743,
+          3.592111921410824
+        ]
+      }
+    ],
+    "diagnosis/B4-383029": [
+      {
+        "leg": 0,
+        "ticks": 640,
+        "end_s": 12.82,
+        "end_error_world_mm": [
+          0.8682116442315646,
+          -1.5945459358874814
+        ],
+        "end_error_norm_mm": 1.815590317454508,
+        "end_yaw_error_deg": -0.059377989576971074,
+        "true_path_m": 0.5904453883368163,
+        "wheel_path_m": 0.6474196654732451,
+        "body_to_encoded_ls_ratio": 0.8958820677674806,
+        "equivalent_rolling_distance_mm_per_rad": 47.92969062556021,
+        "peak_roll_pitch_deg": [
+          3.1051016708769614,
+          2.1015565974786563
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 394,
+        "end_s": 20.72,
+        "end_error_world_mm": [
+          37.99708633867027,
+          -25.274772195672313
+        ],
+        "end_error_norm_mm": 45.635432284262336,
+        "end_yaw_error_deg": 0.11083537170404006,
+        "true_path_m": 0.4772538843733187,
+        "wheel_path_m": 0.5332948733906268,
+        "body_to_encoded_ls_ratio": 0.8897552002111823,
+        "equivalent_rolling_distance_mm_per_rad": 47.60190321129825,
+        "peak_roll_pitch_deg": [
+          1.3879562836701471,
+          1.9020346007719506
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1445,
+        "end_s": 49.64,
+        "end_error_world_mm": [
+          507.1886653606015,
+          329.52060783283343
+        ],
+        "end_error_norm_mm": 604.8340047126882,
+        "end_yaw_error_deg": 0.05116436434811102,
+        "true_path_m": 4.345247684200281,
+        "wheel_path_m": 4.929628150091649,
+        "body_to_encoded_ls_ratio": 0.8809930619138429,
+        "equivalent_rolling_distance_mm_per_rad": 47.13312881239059,
+        "peak_roll_pitch_deg": [
+          4.422630460534866,
+          3.842753627346294
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 482,
+        "end_s": 59.3,
+        "end_error_world_mm": [
+          604.7872434707102,
+          265.87605203688724
+        ],
+        "end_error_norm_mm": 660.649441770461,
+        "end_yaw_error_deg": 0.038801106317834635,
+        "true_path_m": 1.0122107120161552,
+        "wheel_path_m": 1.1140109788282695,
+        "body_to_encoded_ls_ratio": 0.9035142422470696,
+        "equivalent_rolling_distance_mm_per_rad": 48.33801196021822,
+        "peak_roll_pitch_deg": [
+          3.080221862063533,
+          4.7954219406962615
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 3784,
+        "end_s": 135.0,
+        "end_error_world_mm": [
+          116.7441083388212,
+          -87.47154791318223
+        ],
+        "end_error_norm_mm": 145.87823184476346,
+        "end_yaw_error_deg": -0.13925217415112326,
+        "true_path_m": 4.6724826915059205,
+        "wheel_path_m": 5.127225578967629,
+        "body_to_encoded_ls_ratio": 0.8821030636427111,
+        "equivalent_rolling_distance_mm_per_rad": 47.19251390488504,
+        "peak_roll_pitch_deg": [
+          3.6156626320255243,
+          3.5543191963307743
+        ]
+      }
+    ],
+    "belt-calibration/B2-101": [
+      {
+        "leg": 0,
+        "ticks": 434,
+        "end_s": 8.7,
+        "end_error_world_mm": [
+          -3.1731889522461643,
+          -4.9098078282554525
+        ],
+        "end_error_norm_mm": 5.8459679298688965,
+        "end_yaw_error_deg": 0.1578432183366101,
+        "true_path_m": 0.5783182857820666,
+        "wheel_path_m": 0.5737345799708987,
+        "body_to_encoded_ls_ratio": 0.9999149266903156,
+        "equivalent_rolling_distance_mm_per_rad": 53.49544857793188,
+        "peak_roll_pitch_deg": [
+          2.9105882382577892,
+          1.9853645723077462
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 391,
+        "end_s": 16.54,
+        "end_error_world_mm": [
+          -2.1149720402959815,
+          -0.5162023065707899
+        ],
+        "end_error_norm_mm": 2.177055707266755,
+        "end_yaw_error_deg": -0.18271287455959517,
+        "true_path_m": 0.5241922645585714,
+        "wheel_path_m": 0.5229058043105548,
+        "body_to_encoded_ls_ratio": 0.9995854247544556,
+        "equivalent_rolling_distance_mm_per_rad": 53.47782022436337,
+        "peak_roll_pitch_deg": [
+          1.3262603656278484,
+          1.7791587770032515
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 2249,
+        "end_s": 61.54,
+        "end_error_world_mm": [
+          14.505001263479755,
+          -12.591473540666698
+        ],
+        "end_error_norm_mm": 19.207817876553776,
+        "end_yaw_error_deg": -0.18822255072528793,
+        "true_path_m": 4.926216711947828,
+        "wheel_path_m": 4.929903530897481,
+        "body_to_encoded_ls_ratio": 0.99899376167893,
+        "equivalent_rolling_distance_mm_per_rad": 53.44616624982275,
+        "peak_roll_pitch_deg": [
+          3.6839363315516565,
+          4.75156875603629
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 339,
+        "end_s": 68.34,
+        "end_error_world_mm": [
+          20.971698924427074,
+          -15.544801821988585
+        ],
+        "end_error_norm_mm": 26.104655130104963,
+        "end_yaw_error_deg": -0.23098598872409168,
+        "true_path_m": 1.106470890411229,
+        "wheel_path_m": 1.1140150032247471,
+        "body_to_encoded_ls_ratio": 0.9950341155446387,
+        "equivalent_rolling_distance_mm_per_rad": 53.23432518163817,
+        "peak_roll_pitch_deg": [
+          3.416515612557162,
+          4.018387405196125
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1589,
+        "end_s": 100.14,
+        "end_error_world_mm": [
+          6.564516003841447,
+          4.134149045725621
+        ],
+        "end_error_norm_mm": 7.7578385325401396,
+        "end_yaw_error_deg": -0.23772497005679857,
+        "true_path_m": 5.173623012624391,
+        "wheel_path_m": 5.16927927421137,
+        "body_to_encoded_ls_ratio": 0.9996888306894357,
+        "equivalent_rolling_distance_mm_per_rad": 53.48335244188481,
+        "peak_roll_pitch_deg": [
+          4.113230893211309,
+          3.8273851874346496
+        ]
+      }
+    ],
+    "belt-calibration/B2-102": [
+      {
+        "leg": 0,
+        "ticks": 575,
+        "end_s": 11.52,
+        "end_error_world_mm": [
+          2.0255073855821593,
+          3.1204695066548993
+        ],
+        "end_error_norm_mm": 3.7202164064756964,
+        "end_yaw_error_deg": 0.08239396902316773,
+        "true_path_m": 0.5806683031932651,
+        "wheel_path_m": 0.5756967753346992,
+        "body_to_encoded_ls_ratio": 0.9973201997325033,
+        "equivalent_rolling_distance_mm_per_rad": 53.35663068568893,
+        "peak_roll_pitch_deg": [
+          2.9128997429913763,
+          1.985330458472221
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 384,
+        "end_s": 19.22,
+        "end_error_world_mm": [
+          1.8999776883887876,
+          0.4908321676992955
+        ],
+        "end_error_norm_mm": 1.9623535444011075,
+        "end_yaw_error_deg": 0.5184923927289671,
+        "true_path_m": 0.5246177438725115,
+        "wheel_path_m": 0.5227171693506136,
+        "body_to_encoded_ls_ratio": 1.0000078580869443,
+        "equivalent_rolling_distance_mm_per_rad": 53.50042040765152,
+        "peak_roll_pitch_deg": [
+          1.391317686370234,
+          1.7646218508999139
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1314,
+        "end_s": 45.52,
+        "end_error_world_mm": [
+          -16.287237909388352,
+          36.06815473547442
+        ],
+        "end_error_norm_mm": 39.57506670542885,
+        "end_yaw_error_deg": 0.5157772075906754,
+        "true_path_m": 4.922682271151276,
+        "wheel_path_m": 4.92973907812171,
+        "body_to_encoded_ls_ratio": 0.9989063345354264,
+        "equivalent_rolling_distance_mm_per_rad": 53.441488897645314,
+        "peak_roll_pitch_deg": [
+          3.0704637508043646,
+          4.772018539489186
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 336,
+        "end_s": 52.26,
+        "end_error_world_mm": [
+          -7.541885530393699,
+          42.40740998147885
+        ],
+        "end_error_norm_mm": 43.0728273821303,
+        "end_yaw_error_deg": 0.4959076818673243,
+        "true_path_m": 1.1110164129778197,
+        "wheel_path_m": 1.1136319804303996,
+        "body_to_encoded_ls_ratio": 0.9966768396764253,
+        "equivalent_rolling_distance_mm_per_rad": 53.322210922688754,
+        "peak_roll_pitch_deg": [
+          2.024382688456681,
+          3.830861171443881
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1590,
+        "end_s": 84.08,
+        "end_error_world_mm": [
+          20.885256688174536,
+          0.6952898746277469
+        ],
+        "end_error_norm_mm": 20.89682691081828,
+        "end_yaw_error_deg": 0.5440553838793708,
+        "true_path_m": 5.172262645630452,
+        "wheel_path_m": 5.169583520902267,
+        "body_to_encoded_ls_ratio": 0.9993564076345491,
+        "equivalent_rolling_distance_mm_per_rad": 53.46556780844838,
+        "peak_roll_pitch_deg": [
+          4.092833148023851,
+          4.056280494563229
+        ]
+      }
+    ],
+    "belt-calibration/B4-383029": [
+      {
+        "leg": 0,
+        "ticks": 436,
+        "end_s": 8.74,
+        "end_error_world_mm": [
+          -5.34534725678526,
+          0.40833783944549396
+        ],
+        "end_error_norm_mm": 5.360921290855212,
+        "end_yaw_error_deg": -0.1785100862107162,
+        "true_path_m": 0.580004204703877,
+        "wheel_path_m": 0.5771295033601187,
+        "body_to_encoded_ls_ratio": 0.9977744747461091,
+        "equivalent_rolling_distance_mm_per_rad": 53.380934398916835,
+        "peak_roll_pitch_deg": [
+          2.932405954945669,
+          2.1959264114094506
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 370,
+        "end_s": 16.16,
+        "end_error_world_mm": [
+          -2.7766789193037766,
+          7.80726639058571
+        ],
+        "end_error_norm_mm": 8.28633539717499,
+        "end_yaw_error_deg": 0.24009598789278813,
+        "true_path_m": 0.5276159028949587,
+        "wheel_path_m": 0.5270150298680082,
+        "body_to_encoded_ls_ratio": 1.000164172398287,
+        "equivalent_rolling_distance_mm_per_rad": 53.508783223308356,
+        "peak_roll_pitch_deg": [
+          1.3747412898998417,
+          1.7618408669895051
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1509,
+        "end_s": 46.36,
+        "end_error_world_mm": [
+          -7.690142912252895,
+          21.01841791953518
+        ],
+        "end_error_norm_mm": 22.381067665576435,
+        "end_yaw_error_deg": 0.2307331665629603,
+        "true_path_m": 4.92936254295541,
+        "wheel_path_m": 4.92923315382953,
+        "body_to_encoded_ls_ratio": 0.9995886681323374,
+        "equivalent_rolling_distance_mm_per_rad": 53.47799374508005,
+        "peak_roll_pitch_deg": [
+          3.0206761585348825,
+          4.65708151861997
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 419,
+        "end_s": 54.76,
+        "end_error_world_mm": [
+          2.4379788064905483,
+          26.062766201221166
+        ],
+        "end_error_norm_mm": 26.17654527855831,
+        "end_yaw_error_deg": 0.2349432162757863,
+        "true_path_m": 1.1142009232470382,
+        "wheel_path_m": 1.1121371702741956,
+        "body_to_encoded_ls_ratio": 0.9973725869786243,
+        "equivalent_rolling_distance_mm_per_rad": 53.3594334033564,
+        "peak_roll_pitch_deg": [
+          2.0973926088534562,
+          4.142449298803435
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1660,
+        "end_s": 87.98,
+        "end_error_world_mm": [
+          12.472760875688493,
+          5.1437576540678265
+        ],
+        "end_error_norm_mm": 13.491775519400214,
+        "end_yaw_error_deg": 0.245796002402708,
+        "true_path_m": 5.173048074444186,
+        "wheel_path_m": 5.169509907047459,
+        "body_to_encoded_ls_ratio": 0.9994618179832976,
+        "equivalent_rolling_distance_mm_per_rad": 53.47120726210642,
+        "peak_roll_pitch_deg": [
+          4.087613050434845,
+          4.0346182440041245
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da/B2-101": [
+      {
+        "leg": 0,
+        "ticks": 494,
+        "end_s": 9.9,
+        "end_error_world_mm": [
+          -3.463292174892274,
+          -6.494600646476556
+        ],
+        "end_error_norm_mm": 7.3603145480260395,
+        "end_yaw_error_deg": 0.0984664426766646,
+        "true_path_m": 0.578622278977633,
+        "wheel_path_m": 0.5716195441709171,
+        "body_to_encoded_ls_ratio": 0.9995852954478297,
+        "equivalent_rolling_distance_mm_per_rad": 53.477813306458884,
+        "peak_roll_pitch_deg": [
+          2.8498743897665784,
+          2.1568038526875473
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 366,
+        "end_s": 17.24,
+        "end_error_world_mm": [
+          -0.07527103102944466,
+          -4.689053478443839
+        ],
+        "end_error_norm_mm": 4.689657583642807,
+        "end_yaw_error_deg": 0.5237468503075884,
+        "true_path_m": 0.5216659548354642,
+        "wheel_path_m": 0.5210384931244159,
+        "body_to_encoded_ls_ratio": 1.0002781239624692,
+        "equivalent_rolling_distance_mm_per_rad": 53.5148796319921,
+        "peak_roll_pitch_deg": [
+          1.3066729731853544,
+          1.8454874883122812
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1320,
+        "end_s": 43.66,
+        "end_error_world_mm": [
+          -25.580984422099107,
+          28.42304312979138
+        ],
+        "end_error_norm_mm": 38.23945795590803,
+        "end_yaw_error_deg": 0.5132928027148235,
+        "true_path_m": 4.93119463060539,
+        "wheel_path_m": 4.929899335192822,
+        "body_to_encoded_ls_ratio": 0.9994373724281532,
+        "equivalent_rolling_distance_mm_per_rad": 53.469899424906195,
+        "peak_roll_pitch_deg": [
+          3.12133412479813,
+          4.809248295743201
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 336,
+        "end_s": 50.4,
+        "end_error_world_mm": [
+          -13.702753043517646,
+          39.513169159036465
+        ],
+        "end_error_norm_mm": 41.82171658316122,
+        "end_yaw_error_deg": 0.5349902030980439,
+        "true_path_m": 1.1091387723183053,
+        "wheel_path_m": 1.1133938758423216,
+        "body_to_encoded_ls_ratio": 0.9966606078745384,
+        "equivalent_rolling_distance_mm_per_rad": 53.3213425212878,
+        "peak_roll_pitch_deg": [
+          1.8895782654146465,
+          4.035223271974989
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1602,
+        "end_s": 82.46,
+        "end_error_world_mm": [
+          15.142246435068785,
+          -4.950713501955306
+        ],
+        "end_error_norm_mm": 15.931013504444591,
+        "end_yaw_error_deg": 0.5766762060053292,
+        "true_path_m": 5.177113050835846,
+        "wheel_path_m": 5.16965015416198,
+        "body_to_encoded_ls_ratio": 0.9993439252762623,
+        "equivalent_rolling_distance_mm_per_rad": 53.46490000228003,
+        "peak_roll_pitch_deg": [
+          4.110321929240627,
+          4.028206345186707
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da/B2-102": [
+      {
+        "leg": 0,
+        "ticks": 438,
+        "end_s": 8.78,
+        "end_error_world_mm": [
+          -5.546578266283575,
+          -3.4493264010819757
+        ],
+        "end_error_norm_mm": 6.531644745790331,
+        "end_yaw_error_deg": -0.29440442897200525,
+        "true_path_m": 0.5823972769233787,
+        "wheel_path_m": 0.5784112833513696,
+        "body_to_encoded_ls_ratio": 0.99870474886967,
+        "equivalent_rolling_distance_mm_per_rad": 53.43070406452735,
+        "peak_roll_pitch_deg": [
+          2.8804597896254136,
+          1.9064317601260812
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 377,
+        "end_s": 16.34,
+        "end_error_world_mm": [
+          6.00901534816245,
+          4.307261550280828
+        ],
+        "end_error_norm_mm": 7.39329206219932,
+        "end_yaw_error_deg": -0.01617023122100818,
+        "true_path_m": 0.5194898878179535,
+        "wheel_path_m": 0.5187124709076748,
+        "body_to_encoded_ls_ratio": 0.9989088193799216,
+        "equivalent_rolling_distance_mm_per_rad": 53.4416218368258,
+        "peak_roll_pitch_deg": [
+          1.4442146026577918,
+          1.7667537911202957
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 2195,
+        "end_s": 60.26,
+        "end_error_world_mm": [
+          17.358887373490006,
+          4.668588749908054
+        ],
+        "end_error_norm_mm": 17.97572506913918,
+        "end_yaw_error_deg": 0.0030427319507169517,
+        "true_path_m": 4.921862734414551,
+        "wheel_path_m": 4.929240051492874,
+        "body_to_encoded_ls_ratio": 0.9982926000458342,
+        "equivalent_rolling_distance_mm_per_rad": 53.40865410245213,
+        "peak_roll_pitch_deg": [
+          3.099439307588141,
+          5.006625292135901
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 338,
+        "end_s": 67.04,
+        "end_error_world_mm": [
+          27.565646846298364,
+          5.356815004205373
+        ],
+        "end_error_norm_mm": 28.08131679683342,
+        "end_yaw_error_deg": -0.04387941434265031,
+        "true_path_m": 1.1060633419886075,
+        "wheel_path_m": 1.1136812657472435,
+        "body_to_encoded_ls_ratio": 0.9952840202916414,
+        "equivalent_rolling_distance_mm_per_rad": 53.247695085602814,
+        "peak_roll_pitch_deg": [
+          3.4684734648616775,
+          4.567489343012293
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1590,
+        "end_s": 98.86,
+        "end_error_world_mm": [
+          29.23247987860833,
+          9.922469396784095
+        ],
+        "end_error_norm_mm": 30.87058921989274,
+        "end_yaw_error_deg": -0.0073668657015636425,
+        "true_path_m": 5.175441402579612,
+        "wheel_path_m": 5.169195596369828,
+        "body_to_encoded_ls_ratio": 0.9996512750316731,
+        "equivalent_rolling_distance_mm_per_rad": 53.48134321419451,
+        "peak_roll_pitch_deg": [
+          4.178644177694892,
+          3.946925989445706
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da/B4-383029": [
+      {
+        "leg": 0,
+        "ticks": 468,
+        "end_s": 9.38,
+        "end_error_world_mm": [
+          4.470472581971308,
+          2.801542539913271
+        ],
+        "end_error_norm_mm": 5.2757715747652405,
+        "end_yaw_error_deg": -0.4177125699669742,
+        "true_path_m": 0.5797692546904731,
+        "wheel_path_m": 0.5745706596398771,
+        "body_to_encoded_ls_ratio": 0.9990469955266279,
+        "equivalent_rolling_distance_mm_per_rad": 53.44901426067459,
+        "peak_roll_pitch_deg": [
+          2.8932666369200573,
+          1.9452588392057455
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 378,
+        "end_s": 16.96,
+        "end_error_world_mm": [
+          1.3098032397707016,
+          2.2238212350487174
+        ],
+        "end_error_norm_mm": 2.5808846181818024,
+        "end_yaw_error_deg": -0.1432338151336614,
+        "true_path_m": 0.5221667994687624,
+        "wheel_path_m": 0.5208080204046088,
+        "body_to_encoded_ls_ratio": 0.9999813366237381,
+        "equivalent_rolling_distance_mm_per_rad": 53.49900150936999,
+        "peak_roll_pitch_deg": [
+          1.2948703668948576,
+          1.7570816073490527
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 2345,
+        "end_s": 63.88,
+        "end_error_world_mm": [
+          15.042322596009683,
+          -7.998022829994511
+        ],
+        "end_error_norm_mm": 17.036426804689324,
+        "end_yaw_error_deg": -0.13481541134229905,
+        "true_path_m": 4.9315085264855645,
+        "wheel_path_m": 4.92948444907046,
+        "body_to_encoded_ls_ratio": 1.0001428323393406,
+        "equivalent_rolling_distance_mm_per_rad": 53.50764153015472,
+        "peak_roll_pitch_deg": [
+          3.396044111525827,
+          4.934531218889369
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 375,
+        "end_s": 71.4,
+        "end_error_world_mm": [
+          24.221732104251714,
+          -7.116704147293262
+        ],
+        "end_error_norm_mm": 25.245589397957005,
+        "end_yaw_error_deg": -0.1778766651986863,
+        "true_path_m": 1.1064617248677924,
+        "wheel_path_m": 1.1135429665950032,
+        "body_to_encoded_ls_ratio": 0.9956128078144634,
+        "equivalent_rolling_distance_mm_per_rad": 53.26528521807379,
+        "peak_roll_pitch_deg": [
+          3.5643561638341197,
+          4.148046416833855
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1646,
+        "end_s": 104.34,
+        "end_error_world_mm": [
+          13.485312645812542,
+          9.065789297153515
+        ],
+        "end_error_norm_mm": 16.249375149084806,
+        "end_yaw_error_deg": -0.18580024456119817,
+        "true_path_m": 5.175392618084775,
+        "wheel_path_m": 5.169069944076822,
+        "body_to_encoded_ls_ratio": 0.9995192774753738,
+        "equivalent_rolling_distance_mm_per_rad": 53.4742813449325,
+        "peak_roll_pitch_deg": [
+          4.189374104724376,
+          3.8292452392902687
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da-validated/B2-101": [
+      {
+        "leg": 0,
+        "ticks": 494,
+        "end_s": 9.9,
+        "end_error_world_mm": [
+          -3.463292174892274,
+          -6.494600646476556
+        ],
+        "end_error_norm_mm": 7.3603145480260395,
+        "end_yaw_error_deg": 0.0984664426766646,
+        "true_path_m": 0.578622278977633,
+        "wheel_path_m": 0.5716195441709171,
+        "body_to_encoded_ls_ratio": 0.9995852954478297,
+        "equivalent_rolling_distance_mm_per_rad": 53.477813306458884,
+        "peak_roll_pitch_deg": [
+          2.8498743897665784,
+          2.1568038526875473
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 366,
+        "end_s": 17.24,
+        "end_error_world_mm": [
+          -0.07527103102944466,
+          -4.689053478443839
+        ],
+        "end_error_norm_mm": 4.689657583642807,
+        "end_yaw_error_deg": 0.5237468503075884,
+        "true_path_m": 0.5216659548354642,
+        "wheel_path_m": 0.5210384931244159,
+        "body_to_encoded_ls_ratio": 1.0002781239624692,
+        "equivalent_rolling_distance_mm_per_rad": 53.5148796319921,
+        "peak_roll_pitch_deg": [
+          1.3066729731853544,
+          1.8454874883122812
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 1320,
+        "end_s": 43.66,
+        "end_error_world_mm": [
+          -25.580984422099107,
+          28.42304312979138
+        ],
+        "end_error_norm_mm": 38.23945795590803,
+        "end_yaw_error_deg": 0.5132928027148235,
+        "true_path_m": 4.93119463060539,
+        "wheel_path_m": 4.929899335192822,
+        "body_to_encoded_ls_ratio": 0.9994373724281532,
+        "equivalent_rolling_distance_mm_per_rad": 53.469899424906195,
+        "peak_roll_pitch_deg": [
+          3.12133412479813,
+          4.809248295743201
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 336,
+        "end_s": 50.4,
+        "end_error_world_mm": [
+          -13.702753043517646,
+          39.513169159036465
+        ],
+        "end_error_norm_mm": 41.82171658316122,
+        "end_yaw_error_deg": 0.5349902030980439,
+        "true_path_m": 1.1091387723183053,
+        "wheel_path_m": 1.1133938758423216,
+        "body_to_encoded_ls_ratio": 0.9966606078745384,
+        "equivalent_rolling_distance_mm_per_rad": 53.3213425212878,
+        "peak_roll_pitch_deg": [
+          1.8895782654146465,
+          4.035223271974989
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1602,
+        "end_s": 82.46,
+        "end_error_world_mm": [
+          15.142246435068785,
+          -4.950713501955306
+        ],
+        "end_error_norm_mm": 15.931013504444591,
+        "end_yaw_error_deg": 0.5766762060053292,
+        "true_path_m": 5.177113050835846,
+        "wheel_path_m": 5.16965015416198,
+        "body_to_encoded_ls_ratio": 0.9993439252762623,
+        "equivalent_rolling_distance_mm_per_rad": 53.46490000228003,
+        "peak_roll_pitch_deg": [
+          4.110321929240627,
+          4.028206345186707
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da-validated/B2-102": [
+      {
+        "leg": 0,
+        "ticks": 438,
+        "end_s": 8.78,
+        "end_error_world_mm": [
+          -5.546578266283575,
+          -3.4493264010819757
+        ],
+        "end_error_norm_mm": 6.531644745790331,
+        "end_yaw_error_deg": -0.29440442897200525,
+        "true_path_m": 0.5823972769233787,
+        "wheel_path_m": 0.5784112833513696,
+        "body_to_encoded_ls_ratio": 0.99870474886967,
+        "equivalent_rolling_distance_mm_per_rad": 53.43070406452735,
+        "peak_roll_pitch_deg": [
+          2.8804597896254136,
+          1.9064317601260812
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 377,
+        "end_s": 16.34,
+        "end_error_world_mm": [
+          6.00901534816245,
+          4.307261550280828
+        ],
+        "end_error_norm_mm": 7.39329206219932,
+        "end_yaw_error_deg": -0.01617023122100818,
+        "true_path_m": 0.5194898878179535,
+        "wheel_path_m": 0.5187124709076748,
+        "body_to_encoded_ls_ratio": 0.9989088193799216,
+        "equivalent_rolling_distance_mm_per_rad": 53.4416218368258,
+        "peak_roll_pitch_deg": [
+          1.4442146026577918,
+          1.7667537911202957
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 2195,
+        "end_s": 60.26,
+        "end_error_world_mm": [
+          17.358887373490006,
+          4.668588749908054
+        ],
+        "end_error_norm_mm": 17.97572506913918,
+        "end_yaw_error_deg": 0.0030427319507169517,
+        "true_path_m": 4.921862734414551,
+        "wheel_path_m": 4.929240051492874,
+        "body_to_encoded_ls_ratio": 0.9982926000458342,
+        "equivalent_rolling_distance_mm_per_rad": 53.40865410245213,
+        "peak_roll_pitch_deg": [
+          3.099439307588141,
+          5.006625292135901
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 338,
+        "end_s": 67.04,
+        "end_error_world_mm": [
+          27.565646846298364,
+          5.356815004205373
+        ],
+        "end_error_norm_mm": 28.08131679683342,
+        "end_yaw_error_deg": -0.04387941434265031,
+        "true_path_m": 1.1060633419886075,
+        "wheel_path_m": 1.1136812657472435,
+        "body_to_encoded_ls_ratio": 0.9952840202916414,
+        "equivalent_rolling_distance_mm_per_rad": 53.247695085602814,
+        "peak_roll_pitch_deg": [
+          3.4684734648616775,
+          4.567489343012293
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1590,
+        "end_s": 98.86,
+        "end_error_world_mm": [
+          29.23247987860833,
+          9.922469396784095
+        ],
+        "end_error_norm_mm": 30.87058921989274,
+        "end_yaw_error_deg": -0.0073668657015636425,
+        "true_path_m": 5.175441402579612,
+        "wheel_path_m": 5.169195596369828,
+        "body_to_encoded_ls_ratio": 0.9996512750316731,
+        "equivalent_rolling_distance_mm_per_rad": 53.48134321419451,
+        "peak_roll_pitch_deg": [
+          4.178644177694892,
+          3.946925989445706
+        ]
+      }
+    ],
+    "diagnosis/c11e68d1fc1b93da-validated/B4-383029": [
+      {
+        "leg": 0,
+        "ticks": 468,
+        "end_s": 9.38,
+        "end_error_world_mm": [
+          4.470472581971308,
+          2.801542539913271
+        ],
+        "end_error_norm_mm": 5.2757715747652405,
+        "end_yaw_error_deg": -0.4177125699669742,
+        "true_path_m": 0.5797692546904731,
+        "wheel_path_m": 0.5745706596398771,
+        "body_to_encoded_ls_ratio": 0.9990469955266279,
+        "equivalent_rolling_distance_mm_per_rad": 53.44901426067459,
+        "peak_roll_pitch_deg": [
+          2.8932666369200573,
+          1.9452588392057455
+        ]
+      },
+      {
+        "leg": 1,
+        "ticks": 378,
+        "end_s": 16.96,
+        "end_error_world_mm": [
+          1.3098032397707016,
+          2.2238212350487174
+        ],
+        "end_error_norm_mm": 2.5808846181818024,
+        "end_yaw_error_deg": -0.1432338151336614,
+        "true_path_m": 0.5221667994687624,
+        "wheel_path_m": 0.5208080204046088,
+        "body_to_encoded_ls_ratio": 0.9999813366237381,
+        "equivalent_rolling_distance_mm_per_rad": 53.49900150936999,
+        "peak_roll_pitch_deg": [
+          1.2948703668948576,
+          1.7570816073490527
+        ]
+      },
+      {
+        "leg": 2,
+        "ticks": 2345,
+        "end_s": 63.88,
+        "end_error_world_mm": [
+          15.042322596009683,
+          -7.998022829994511
+        ],
+        "end_error_norm_mm": 17.036426804689324,
+        "end_yaw_error_deg": -0.13481541134229905,
+        "true_path_m": 4.9315085264855645,
+        "wheel_path_m": 4.92948444907046,
+        "body_to_encoded_ls_ratio": 1.0001428323393406,
+        "equivalent_rolling_distance_mm_per_rad": 53.50764153015472,
+        "peak_roll_pitch_deg": [
+          3.396044111525827,
+          4.934531218889369
+        ]
+      },
+      {
+        "leg": 3,
+        "ticks": 375,
+        "end_s": 71.4,
+        "end_error_world_mm": [
+          24.221732104251714,
+          -7.116704147293262
+        ],
+        "end_error_norm_mm": 25.245589397957005,
+        "end_yaw_error_deg": -0.1778766651986863,
+        "true_path_m": 1.1064617248677924,
+        "wheel_path_m": 1.1135429665950032,
+        "body_to_encoded_ls_ratio": 0.9956128078144634,
+        "equivalent_rolling_distance_mm_per_rad": 53.26528521807379,
+        "peak_roll_pitch_deg": [
+          3.5643561638341197,
+          4.148046416833855
+        ]
+      },
+      {
+        "leg": 4,
+        "ticks": 1646,
+        "end_s": 104.34,
+        "end_error_world_mm": [
+          13.485312645812542,
+          9.065789297153515
+        ],
+        "end_error_norm_mm": 16.249375149084806,
+        "end_yaw_error_deg": -0.18580024456119817,
+        "true_path_m": 5.175392618084775,
+        "wheel_path_m": 5.169069944076822,
+        "body_to_encoded_ls_ratio": 0.9995192774753738,
+        "equivalent_rolling_distance_mm_per_rad": 53.4742813449325,
+        "peak_roll_pitch_deg": [
+          4.189374104724376,
+          3.8292452392902687
+        ]
+      }
+    ]
+  }
+}

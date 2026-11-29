@@ -1,0 +1,269 @@
+{
+  "stl_sha256": "afd53c97e3d8c33250d1e4b64b2560800fb737c94bb92424533e5198efbf200c",
+  "upper_and_lower_original_route_triangles": {
+    "-30": 4689,
+    "-40": 3520
+  },
+  "wheel_envelope_m": [
+    0.107,
+    0.041
+  ],
+  "tread_flat_halfwidth_m": 0.005,
+  "contact_solref": [
+    0.072,
+    1
+  ],
+  "contact_solimp": [
+    0.5,
+    0.5,
+    0.01,
+    0.5,
+    2
+  ],
+  "timestep_s": 0.001,
+  "steer_and_wheel_torque_Nm": [
+    5,
+    2
+  ],
+  "static": {
+    "samples": 2000,
+    "sag_mm": [
+      3.780461183889048,
+      3.780461183889048,
+      3.7804618112382564,
+      3.7804618112382564
+    ],
+    "p99_p1_mm": 0.0005663556340209652,
+    "four_contact_fraction": 1.0,
+    "pass_gate": true
+  },
+  "domains": [
+    {
+      "mu": 1.0,
+      "steer_rpm": 50,
+      "measured_traction_mu": 0.9701261647421398,
+      "measured_steer_rpm": [
+        49.99892195265336,
+        49.99896753478919,
+        49.9989786899977,
+        49.99895830927712
+      ],
+      "applied_lateral_N": 217.48499999999999,
+      "pulse_s": [
+        2.0,
+        2.25
+      ],
+      "regression_window_s": [
+        2.055,
+        2.175
+      ],
+      "samples": 121,
+      "com_accel_y_mps2": 3.9927635855270305,
+      "four_tire_ground_fraction": 1.0,
+      "pass_gate": true
+    },
+    {
+      "mu": 0.55,
+      "steer_rpm": 35,
+      "measured_traction_mu": 0.5491254533357602,
+      "measured_steer_rpm": [
+        34.99927783976836,
+        34.9992726474891,
+        34.99927175170443,
+        34.99926991469424
+      ],
+      "applied_lateral_N": 217.48499999999999,
+      "pulse_s": [
+        2.0,
+        2.25
+      ],
+      "regression_window_s": [
+        2.055,
+        2.175
+      ],
+      "samples": 121,
+      "com_accel_y_mps2": 8.11857055730955,
+      "four_tire_ground_fraction": 1.0,
+      "pass_gate": true
+    },
+    {
+      "mu": 0.3,
+      "steer_rpm": 25,
+      "measured_traction_mu": 0.29986444924704403,
+      "measured_steer_rpm": [
+        24.999596169531582,
+        24.99959855935637,
+        24.99960622261417,
+        24.999600199511747
+      ],
+      "applied_lateral_N": 217.48499999999999,
+      "pulse_s": [
+        2.0,
+        2.25
+      ],
+      "regression_window_s": [
+        2.055,
+        2.175
+      ],
+      "samples": 121,
+      "com_accel_y_mps2": 10.561328397378968,
+      "four_tire_ground_fraction": 1.0,
+      "pass_gate": true
+    }
+  ],
+  "independent_rolling": {
+    "flat": {
+      "window_s": [
+        1.0,
+        4.0
+      ],
+      "target_rpm": 30.0,
+      "actual_mean_wheel_delta_rad": 9.424757084025979,
+      "delta_xy_m": [
+        0.5038405027235133,
+        2.8367613143582843e-08
+      ],
+      "effective_radius_mm": 53.45925610936683
+    },
+    "wing": {
+      "window_s": [
+        1.0,
+        4.0
+      ],
+      "target_rpm": 30.0,
+      "actual_mean_wheel_delta_rad": 9.424707603806459,
+      "delta_xy_m": [
+        0.5032451458768818,
+        -1.9621076233988788e-05
+      ],
+      "effective_radius_mm": 53.39636701897625
+    }
+  },
+  "slip_corner": [
+    {
+      "mu": 0.3,
+      "turn_twist_reference_mps_radps": [
+        0.18,
+        0.0,
+        0.3
+      ],
+      "steps": 3200,
+      "four_contact_fraction": 1.0,
+      "kinetic_steps": 225,
+      "peak_patch_slip_mps": 0.152902102176826,
+      "work_J": -0.583340702435432,
+      "peak_kinetic_power_W": -0.2921809314496012,
+      "max_ratio_force_over_mu_normal": 1.0000000000000004,
+      "max_power_minus_wrench_power_W": 1.7763568394002505e-15
+    },
+    {
+      "mu": 1.0,
+      "turn_twist_reference_mps_radps": [
+        0.18,
+        0.0,
+        0.3
+      ],
+      "steps": 3200,
+      "four_contact_fraction": 1.0,
+      "kinetic_steps": 54,
+      "peak_patch_slip_mps": 0.20240869915266718,
+      "work_J": -0.1386720823060216,
+      "peak_kinetic_power_W": -1.2294692478889897,
+      "max_ratio_force_over_mu_normal": 0.6452956548825868,
+      "max_power_minus_wrench_power_W": 1.5987211554602254e-14
+    }
+  ],
+  "routes": [
+    {
+      "angle": -30,
+      "seed": 101,
+      "native_steps": 82460,
+      "full_steps": 82318,
+      "four_contact_fraction": 0.9982779529468834,
+      "missing_steps": 0,
+      "terminal": "success",
+      "finished": true,
+      "true_p5_mm": 8.37341124396597,
+      "body_contact": false,
+      "post_contact": false,
+      "body_contact_control_ticks": 0,
+      "post_contact_control_ticks": 0,
+      "segments": {
+        "0": [
+          9899,
+          9900
+        ],
+        "1": [
+          7340,
+          7340
+        ],
+        "2": [
+          26420,
+          26420
+        ],
+        "3": [
+          6604,
+          6740
+        ],
+        "4": [
+          32055,
+          32060
+        ]
+      },
+      "source": "evidence/sim2sim/diagnosis/c11e68d1fc1b93da-validated/B2-101.json",
+      "model_id": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+      "runtime_sha256": "21636a1bf7a882c160f9100b17694d020d607c44ab3f6e7fd270f07af3bbfb9f",
+      "trace_sha256": "f2cd5f2b6b8963d54ceef76271f89ad981533e6d1a8a19e46c9c8e273e839136",
+      "source_sha256": "de39ec951837d3c4cc7a738e52834c557ddebd29880252e70cc7b672008dcc76"
+    },
+    {
+      "angle": -30,
+      "seed": 102,
+      "native_steps": 98860,
+      "full_steps": 98722,
+      "four_contact_fraction": 0.9986040865870929,
+      "missing_steps": 0,
+      "terminal": "success",
+      "finished": true,
+      "true_p5_mm": 23.907591258177124,
+      "body_contact": false,
+      "post_contact": false,
+      "body_contact_control_ticks": 0,
+      "post_contact_control_ticks": 0,
+      "segments": {
+        "0": [
+          8779,
+          8780
+        ],
+        "1": [
+          7560,
+          7560
+        ],
+        "2": [
+          43916,
+          43920
+        ],
+        "3": [
+          6648,
+          6780
+        ],
+        "4": [
+          31819,
+          31820
+        ]
+      },
+      "source": "evidence/sim2sim/diagnosis/c11e68d1fc1b93da-validated/B2-102.json",
+      "model_id": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+      "runtime_sha256": "21636a1bf7a882c160f9100b17694d020d607c44ab3f6e7fd270f07af3bbfb9f",
+      "trace_sha256": "ea0b4c1fecfcdec32afe5d5dec24f3a5566691d25170da6aedd0356939ec9cc9",
+      "source_sha256": "7d73dda5621627b1c78f8b47eeff46d86da0faa38b49aaf8f83a751e365d16e5"
+    }
+  ],
+  "calibration_files_sha256": {
+    "physics_calibrate.py": "bfe422628186336e77bd7f90dcee62c2e59241f52bf2c366a8d7a8cef54865bb",
+    "terrain.py": "5b35035b579d20f74bde741b21484b137f5b0b8e7c13497445d0b0054a38076d",
+    "physics.py": "053682d683c9b39804414fca79198a37b309beab9e21c926d6c0c97cdc10f273",
+    "physics_step.c": "21512fcf009cc5f3ed47e649a123d9e62e54974bd26d282a0b3ee5e24e805597"
+  },
+  "route_attachment_sha256": "73318ddfe69fdcd20763da3b93496ddcb3ca05c06606729c315d280d2231da02"
+}

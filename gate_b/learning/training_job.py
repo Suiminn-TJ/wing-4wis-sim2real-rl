@@ -204,7 +204,7 @@ def bc_fit(model, out, records, seed, epochs):
                 loss_last=losses[-1], sampling=receipt.name, sampling_sha256=sha(receipt))
 
 
-def ppo_fit(model,out,records,finished,total,seed):
+def ppo_fit(model,out,records,finished,total,seed,*,progress=None):
     # Each wave's behavior stays frozen until all of its preassigned whole episodes finish.
     # Flatten full episodes into a 1-column buffer; true terminal boundaries split GAE.
     n=sum(row["steps"] for row in records)
@@ -241,7 +241,7 @@ def ppo_fit(model,out,records,finished,total,seed):
     model.rollout_buffer=buf
     model.num_timesteps+=n
     # All final-wave learner transitions still train PPO with a zero KL coefficient.
-    model._current_progress_remaining=wave_progress(finished-len(records),total)
+    model._current_progress_remaining=wave_progress(finished-len(records),total) if progress is None else progress
     np.random.seed(seed)
     torch.manual_seed(seed)
     model.train()

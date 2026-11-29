@@ -21,8 +21,8 @@ class DelayLink:
     """Packets can neither mature during a pause nor survive an epoch reset."""
 
     def __init__(self, delay_ms):
-        if delay_ms not in (0, 40, 60, 80):
-            raise ValueError("expected an added one-way delay of 0, 40, 60, or 80 ms")
+        if delay_ms not in (0, 20, 40, 60, 80):
+            raise ValueError("expected an added one-way delay of 0, 20, 40, 60, or 80 ms")
         self.delay_ms = int(delay_ms)
         self.epoch = None
 

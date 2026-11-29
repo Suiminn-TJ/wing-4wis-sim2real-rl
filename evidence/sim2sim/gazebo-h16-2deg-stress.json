@@ -1,0 +1,142 @@
+{
+  "pacing_rate": 0.0,
+  "native_update_rate": 0,
+  "initial_deg": 2.0,
+  "completed": false,
+  "actual_rtf": 2.22912487742326,
+  "fast_switch_s": 0.0,
+  "fast_next_feedback_s": 0.019999999999999796,
+  "moving_switch_s": 0.30000000000000004,
+  "exit_s": 0.7999999999999998,
+  "reason": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+  "exit_peak_wheel_rpm": 0.58261055222306,
+  "first_z_active": 2.621,
+  "events": [
+    {
+      "t": 1.821,
+      "command": "halt",
+      "op": 8589934595,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-6310494e65584947bbd18403a6715c8e"
+    },
+    {
+      "t": 1.821,
+      "old": "drive",
+      "phase": "halt",
+      "status": "等待 halt 停稳确认",
+      "selection": [
+        5,
+        null
+      ]
+    },
+    {
+      "t": 2.061,
+      "completed": "H",
+      "op": 8589934595,
+      "session": 8589934593
+    },
+    {
+      "t": 2.101,
+      "old": "halt",
+      "phase": "drive",
+      "status": "新模式已就绪",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 2.121,
+      "command": "halt",
+      "op": 8589934596,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-6310494e65584947bbd18403a6715c8e"
+    },
+    {
+      "t": 2.121,
+      "old": "drive",
+      "phase": "halt",
+      "status": "等待 halt 停稳确认",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 2.341,
+      "completed": "H",
+      "op": 8589934596,
+      "session": 8589934593
+    },
+    {
+      "t": 2.381,
+      "command": "set_steering",
+      "op": 8589934597,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-6310494e65584947bbd18403a6715c8e"
+    },
+    {
+      "t": 2.381,
+      "old": "halt",
+      "phase": "set_steering",
+      "status": "退出中，等待四轮回到标定零位",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 2.641,
+      "command": "control_lost",
+      "op": 8589934598,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-6310494e65584947bbd18403a6715c8e"
+    },
+    {
+      "t": 2.641,
+      "old": "set_steering",
+      "phase": "control_lost",
+      "status": "等待 control_lost 停稳确认 退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 2.861,
+      "completed": "L",
+      "op": 8589934598,
+      "session": 8589934593
+    },
+    {
+      "t": 2.901,
+      "old": "control_lost",
+      "phase": "idle",
+      "status": "会话已结束。退出回正未确认。回正期间底盘未保持停稳 控制失联；请先检查 SDK 故障并由维护端显式复位。",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "valid_clouds": 3
+}

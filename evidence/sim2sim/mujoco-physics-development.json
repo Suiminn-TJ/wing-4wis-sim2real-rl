@@ -1,0 +1,91 @@
+{
+  "scope": "Development measurements. No held-out policy outcomes were used for the physical calibration.",
+  "stages": [
+    {
+      "model": "Full-size flat cylinder on original CAD, limited speed drive motors",
+      "observation": "Passive rotation at the rim exceeded the 0.5 RPM stop threshold. H16 repeated its 200 ms dwell. MuJoCo and Gazebo short traces differed by up to 235.5 mm.",
+      "seven_option_four_contact_fraction": 0.98711
+    },
+    {
+      "model": "Fully rounded soft tread with bounded velocity constraints",
+      "observation": "A 15-step 0.1-rad sweep held zero drive and seldom excited passive wheel spin. The same Gazebo entry produced three genuine H16 dwell restarts.",
+      "continuous_trace_rms_mm": 34.8981,
+      "final_position_delta_mm": 3.8
+    },
+    {
+      "model": "3 mm flat half-width and rounded shoulders with native midpoint rolling arm",
+      "observation": "Pressure-support calibration passed. The nominal rolling distance did not match the Gazebo encoders. The closed-loop -30 degree B2 tests independently exposed early finish and timeout.",
+      "short_trace_rms_mm": 15.4309,
+      "rolling_mm_per_rad": {
+        "flat": 51.59776,
+        "wing": 47.48535,
+        "gazebo_ingress": 53.64286
+      },
+      "b2_p5_mm": {
+        "101": 145.89646,
+        "102": 83.59686
+      }
+    },
+    {
+      "model": "Native soft elliptic contact under the original lateral-load pulse",
+      "force_N": 217.485,
+      "window_s": [
+        2.055,
+        2.175
+      ],
+      "observed": [
+        {
+          "nominal": 1,
+          "measured": 0.911022,
+          "support": 0.07438
+        },
+        {
+          "nominal": 0.55,
+          "measured": 0.530059,
+          "support": 0.04959
+        },
+        {
+          "nominal": 0.3,
+          "measured": 0.288136,
+          "support": 0.00826
+        }
+      ],
+      "observation": "A wet-pad wheel axis rose above the undeformed radius while the tow stayed horizontal. Sweeping tangential impedance and the native friction cone failed to recover stable support and the intended available traction together."
+    },
+    {
+      "model": "Non-associated kinetic friction and inextensible belt. First 3 mm half-width",
+      "short_trace_rms_mm": 43.881,
+      "observation": "B2/101 P5 was 5.30 mm and the long driving segment's measured rolling-distance ratio rose from 0.881 to 0.9990. During the initial steering sweep, a high point slip on a lightly loaded edge prematurely selected kinetic friction."
+    },
+    {
+      "model": "Load-weighted slip, friction saturation, common inextensible 53.5 mm belt and 5 mm flat half-width",
+      "sweep": {
+        "command": "Start all four wheels at +90 degrees on the original entry. Decrement all steering references by 0.1 rad every 20 ms for 15 frames with all drive references zero; count frames with at least one wheel above 0.5 RPM.",
+        "halfwidth_mm": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "over_threshold_frames": [
+          1,
+          1,
+          3,
+          4,
+          3,
+          6,
+          9,
+          11
+        ],
+        "selection": "Narrowest tested width matching the three observed stationary-confirmation interruptions. Full tire width is 41 mm."
+      },
+      "locked_metrics": "mujoco-physics.json",
+      "short_trace": "diagnosis/c11e68d1fc1b93da/mujoco-sequence.json"
+    }
+  ],
+  "trace_units": "mujoco-static-native: 1 ms, sag in mm, pose XYZ/m and roll-pitch-yaw/rad. Pad measured columns are body gyroscope XYZ rad/s, four actual steer angles rad, four actual steer rates rad/s, and mass-averaged COM vy m/s sampled before integration. Corner tire columns are maximum patch slip m/s, wheels in kinetic slip, sum of applied lateral/longitudinal force norms N, summed Coulomb capacity N, maximum per-wheel ratio, generalized wrench power W, contact-derived friction power W, reserved. Hinge/gyro measurements are post-integration. Wheel bit order is FL, FR, RL, RR."
+}

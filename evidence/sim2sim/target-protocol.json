@@ -1,0 +1,282 @@
+{
+  "scenarios": [
+    {
+      "seed": 1838771376,
+      "angle": -30,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          80
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 1972827292,
+      "angle": -30,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.55,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          40
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 1617404133,
+      "angle": -30,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.55,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          80
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 966470832,
+      "angle": -30,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          40
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 1749199715,
+      "angle": -40,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          40
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 686223968,
+      "angle": -40,
+      "layout": "parallel",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.55,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          80
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 134988938,
+      "angle": -40,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.3,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          25,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          80
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "seed": 440634325,
+      "angle": -40,
+      "layout": "diagonal",
+      "fields": {
+        "nominal": [
+          1.0,
+          50,
+          0
+        ],
+        "friction": [
+          0.55,
+          50,
+          0
+        ],
+        "steer": [
+          1.0,
+          35,
+          0
+        ],
+        "delay": [
+          1.0,
+          50,
+          40
+        ],
+        "extreme": [
+          0.3,
+          25,
+          80
+        ]
+      }
+    }
+  ],
+  "fits": [
+    386761,
+    591832,
+    745319
+  ],
+  "bootstrap": 10000,
+  "bootstrap_seed": 1911405,
+  "methods": [
+    "B2",
+    "B3",
+    "B4",
+    "B5-archived",
+    "B5",
+    "M1",
+    "M1-no-residual",
+    "M2",
+    "M2-no-steer"
+  ],
+  "source_only_checkpoint_selection": true,
+  "representatives": "First registered -30 parallel seed, nominal and friction. Use the same disturbance case for all four timelines. Best M1/M2 initialization chosen on source validation before observing target outcomes.",
+  "failure_cap_s": 135.0,
+  "max_concurrent_worlds": 3
+}

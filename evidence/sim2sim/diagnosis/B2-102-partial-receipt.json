@@ -1,0 +1,9 @@
+{
+  "status": "retired incomplete development run on superseded physical model",
+  "seed": 102,
+  "source_sha256": "43305ab00766b113f2caf24e9a037f29e810a501e88339f38bcfba43824e413e",
+  "retained_control_ticks": 1017,
+  "last_elapsed_s": 20.34,
+  "closed_csv": "B2-102-partial-controls.csv.gz",
+  "counts_towards_calibration": false
+}

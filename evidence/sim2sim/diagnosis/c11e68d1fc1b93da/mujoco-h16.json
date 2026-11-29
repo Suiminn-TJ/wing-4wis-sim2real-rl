@@ -1,0 +1,219 @@
+{
+  "pacing_rate": 0.0,
+  "native_update_rate": 0,
+  "initial_deg": 0.5,
+  "completed": true,
+  "validated": true,
+  "precenter_wait_s": 0.24,
+  "exit_peak_wheel_rpm": 0.008547986607234152,
+  "actual_rtf": 15.867538513836994,
+  "sim_s": 1.4,
+  "wall_s": 0.08823044600012508,
+  "fast_switch_s": 0.0,
+  "fast_next_feedback_s": 0.020000000000000018,
+  "moving_switch_s": 0.30000000000000004,
+  "exit_s": 1.02,
+  "center_operation_s": 0.44000000000000017,
+  "center_command_cap_radps": 0.5,
+  "center_peak_20ms_difference_radps": 0.4137203729774633,
+  "center_peak_sampled_joint_rate_radps": 0.11941540068022,
+  "exit_initial_angles_rad": [
+    0.008726609839478159,
+    0.008726464844446377,
+    0.008726619718279292,
+    0.008726831924073248
+  ],
+  "moving_initial": {
+    "t": 0.62,
+    "rpm": [
+      7.4995101087782725,
+      7.500133512881366,
+      7.499616602485569,
+      7.506678355917649
+    ],
+    "angles": [
+      0.00872662913302351,
+      0.008726523622853562,
+      0.00872663240520753,
+      0.008726864727064298
+    ]
+  },
+  "exit_final_angles_rad": [
+    -4.89117987353866e-08,
+    -1.2508828622034386e-07,
+    -2.7756416245560487e-08,
+    -1.3556054506791992e-07
+  ],
+  "events": [
+    {
+      "t": 0.62,
+      "command": "halt",
+      "op": 8589934595,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-2865a5b595e64e1f895ec37d03d0277d"
+    },
+    {
+      "t": 0.62,
+      "old": "drive",
+      "phase": "halt",
+      "status": "\u7b49\u5f85 halt \u505c\u7a33\u786e\u8ba4",
+      "selection": [
+        5,
+        null
+      ]
+    },
+    {
+      "t": 0.86,
+      "completed": "H",
+      "op": 8589934595,
+      "session": 8589934593
+    },
+    {
+      "t": 0.9,
+      "old": "halt",
+      "phase": "drive",
+      "status": "\u65b0\u6a21\u5f0f\u5df2\u5c31\u7eea",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 0.92,
+      "command": "halt",
+      "op": 8589934596,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-2865a5b595e64e1f895ec37d03d0277d"
+    },
+    {
+      "t": 0.92,
+      "old": "drive",
+      "phase": "halt",
+      "status": "\u7b49\u5f85 halt \u505c\u7a33\u786e\u8ba4",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.14,
+      "completed": "H",
+      "op": 8589934596,
+      "session": 8589934593
+    },
+    {
+      "t": 1.18,
+      "command": "set_steering",
+      "op": 8589934597,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-2865a5b595e64e1f895ec37d03d0277d"
+    },
+    {
+      "t": 1.18,
+      "old": "halt",
+      "phase": "set_steering",
+      "status": "\u9000\u51fa\u4e2d\uff0c\u7b49\u5f85\u56db\u8f6e\u56de\u5230\u6807\u5b9a\u96f6\u4f4d",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.62,
+      "completed": "Z",
+      "op": 8589934597,
+      "session": 8589934593
+    },
+    {
+      "t": 1.66,
+      "command": "release",
+      "op": 8589934598,
+      "session": 8589934593,
+      "prior_session": 8589934593,
+      "issuer": "wing-gate-2-2865a5b595e64e1f895ec37d03d0277d"
+    },
+    {
+      "t": 1.66,
+      "old": "set_steering",
+      "phase": "release",
+      "status": "\u7b49\u5f85 release \u505c\u7a33\u786e\u8ba4 \u56db\u8f6e\u56de\u6b63\u5df2\u786e\u8ba4\u3002",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "t": 1.88,
+      "completed": "R",
+      "op": 8589934598,
+      "session": 8589934593
+    },
+    {
+      "t": 1.92,
+      "old": "release",
+      "phase": "idle",
+      "status": "\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002\u56db\u8f6e\u56de\u6b63\u5df2\u786e\u8ba4\u3002",
+      "selection": [
+        4,
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "abs_sim2sim_delta_s": {
+    "fast_next_feedback_s": 2.220446049250313e-16,
+    "moving_switch_s": 2.220446049250313e-16,
+    "exit_s": 4.440892098500626e-16
+  },
+  "runtime_manifest": {
+    "model_id": "c11e68d1fc1b93da936f1379e60e84ffc7190d8b9feb0c58f59ded0a1488c9f5",
+    "source_at_first_initialization_sha256": {
+      "wing_mj/physics.py": "053682d683c9b39804414fca79198a37b309beab9e21c926d6c0c97cdc10f273",
+      "wing_mj/terrain.py": "5b35035b579d20f74bde741b21484b137f5b0b8e7c13497445d0b0054a38076d",
+      "wing_mj/physics_step.c": "21512fcf009cc5f3ed47e649a123d9e62e54974bd26d282a0b3ee5e24e805597",
+      "wing_mj/sensors.py": "842b77a3891dfc1109e88fe6e95ff9481a379c4c03b1e6d778da2b63a147ff04",
+      "wing_mj/h16_bridge.py": "a3f1a5509ff240944c762f649c866136a0cdf6f838881306bcafbe1bf59dda2b",
+      "wing_mj/h16_stream.cpp": "a4ab93d0e25f8a6639a9df32277822443265e9793cb4e9ddde5967962e7d85a7",
+      "wing_mj/env.py": "5c20fdfa9cc5717752360df3921b436eca5a4f6fdb531dadaed54dcee2189d9a",
+      "gate_b/plant.py": "a81604d2b520eb60c4cda3bdc1beb03cbacf7b99ec467c2e758e3f6a04dc0ec8"
+    },
+    "loaded_native_sha256": {
+      "build/wing-mj/h16-stream.so": "e7b06026a3790d9004b2bae2b5232f1e28f346bd5c47ec4b9c83df3cec12d129",
+      "build/wing_mj/physics-d4497f94c32ade7e.so": "74768f6b68a52fa0eed1f5c24a8bca1e61ba21414c58fa0439de030f7f6153ac"
+    },
+    "loaded_physics_functions_sha256": {
+      "model_xml": "36281c37208a13de6796fcfa9a471eee60ac0ee8a2751e87bab1f618eda0628a",
+      "ChassisPhysics.__init__": "8a11e2a1ab0d013f766eb304942175f1ebff1f9b8309c4214703c241a4e031a1",
+      "ChassisPhysics.set_domain": "b8dbc1881057ba7b0e852213a23a02921948c0bdf13dcdb76bbd26affff89ac5",
+      "ChassisPhysics._select_tile": "50eaf43ce269984967661ba284f90fd288571e61d24870921d0f3c9d3e8687b2",
+      "ChassisPhysics.reset": "8d554f4da922dc283e0ebb7aa5be7f6f2bf5886ce55e22cc02bd53ec191262ba",
+      "ChassisPhysics.step": "625189f464ccd67c27f5ad8573ea3593807ed98dff116e782356eb309bbec098",
+      "ChassisPhysics.frame": "6ef198fa7634ab1bcd45556725afc1a63c70b75f9fa0b8af0d02bc5bb01c1126"
+    },
+    "physics_constants": {
+      "RPM": 0.10471975511965977,
+      "RADIUS": 0.0535,
+      "STEP": 0.001,
+      "DEFAULT_REF": 0.072,
+      "IMPEDANCE": 0.5,
+      "TREAD_HALF_FLAT": 0.005
+    }
+  }
+}

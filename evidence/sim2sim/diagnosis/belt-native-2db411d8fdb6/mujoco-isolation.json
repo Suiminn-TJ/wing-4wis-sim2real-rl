@@ -1,0 +1,19 @@
+{
+  "actor_shape": [
+    100
+  ],
+  "mask_shape": [
+    7
+  ],
+  "independent": true,
+  "deployed_critic_zero": true,
+  "action_mask": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "timestamp_gate": "passed",
+  "p1_80ms_all_hit_hold_s": 2.82,
+  "prior_80ms_all_hit_hold_s": 0.04,
+  "unique_target_cases": 760,
+  "stratified_pairing": "passed",
+  "rliable_point_check": "passed",
+  "no_steer_zero_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    52,
+    53,
+    54,
+    55,
+    68,
+    69,
+    70,
+    71,
+    84,
+    85,
+    86,
+    87
+  ],
+  "source_tape_steps": 485,
+  "source_same_action_count": 7,
+  "measured_switched_s": 0.68
+}
