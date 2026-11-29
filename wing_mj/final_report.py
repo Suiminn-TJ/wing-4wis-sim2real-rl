@@ -8,6 +8,8 @@ def read(p):
     return json.loads(p.read_bytes())
 
 def main():
+    import subprocess,sys
+    subprocess.run([sys.executable,"-B","-m","wing_mj.source_accounting","--final"],check=True)
     final=OUT/"target"
     source=read(OUT/"source-release.json")
     target=read(OUT/"target-release.json")
@@ -46,7 +48,7 @@ def main():
             lines.append(f"| {name} | {fit} | {n} | {d['episodes']} | {v['success']}/{v['n']} |")
     lines+=["","M1 两分支复用同批物理轨迹和价值网络，去残差版本直接使用标定耗时。去舵角版本在部署、DAgger 学生及在线 PPO 的 Actor 输入中移除当前角度、裕度和角增量历史 20 项。它的示教和 JSRL 专家前缀沿用全公开输入 B4，共享执行保护也使用实测反馈。","",
         "两端完整闭环受传感器近似影响。4 cm 栅格与全量雷达在个别翼面区域产生不同的保护时长。固定动作时序对齐和完整控制器的节拍差分别见开发记录与零样本评测。","",
-        "[复现入口](../复现.md) · [物理台架原始记录](../mujoco-physics.json) · [配对考场注册](../target-protocol.json)",""]
+        "[训练与源验证成本](source-costs.csv) · [完整路线分岔](../全线配对与反馈分岔.md) · [复现入口](../复现.md) · [物理台架原始记录](../mujoco-physics.json) · [配对考场注册](../target-protocol.json)",""]
     contents=(final/"Gazebo零样本终审结果.md").read_text().splitlines()
     lines+=contents[1:]
     (final/"MuJoCo→Gazebo Sim2Sim终审验收报告.md").write_text("\n".join(lines)+"\n")
