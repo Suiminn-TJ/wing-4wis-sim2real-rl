@@ -87,3 +87,9 @@ S2 与 S8 约束控制器实际收到的四轮采样。在 Gazebo 开发台架�
 base="$HOME/wing_mujoco_runs/v2-fast-minimal-verified"
 PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native200.py"
 ```
+
+## 入口先验与实测动量
+
+仅在入口有勘测先验、前向制动扫掠没有新传感见证的分支，原本用计划速度代替了对实测速度的限额检查。原生 MuJoCo 从静止正常起步后，仅向公开处理器传送每个真实扫描的一个后向回波。2.140 s 时，取自 3,388 个回波的一束形成前方壳体见证 0 格，50 个轮胎支承格全来自先验，实测车速 0.080006484 m/s，原版仍继续发出限内请求。验证的 76 拍中出现了 14 次纯先验下的越限放行。1,520 个原生步均四轮支承，零碰撞，最低原生净空 2.60517 m。四个完整传感入口的 789、491、554、554 拍与上一批正式 MuJoCo 的位姿、四轮转速和接触逐项一致，原路线中没有触发此分支。它是稀疏传感故障下的可达反例。[原生反例与全传感对照脚本](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/entry-momentum-5e46037/entry_probe.py)
+
+相同的原生故障注入在 `465e4df` 的 2.140 s 触发安全停止，当拍送达执行器，2.420 s 完成停稳。1,240 个原生步全部四轮支承、零接触，最小净空 2.63964 m。四场旧 Gazebo 档案分别有 70、59、88、69 拍同时满足实测平移超限和请求限内，但当时只保存了请求的 0.30 s 预审，未保存实测动量扫掠中是否存在传感见证。由这些帧不能断言实际走过纯先验放行分支。[同输入修复后原生回执](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/entry-momentum-5e46037/one_beam-nominal-fixed.px9l77s3/check.json) [Gazebo 原件复核](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/entry-momentum-5e46037/gazebo-original-screen.json)

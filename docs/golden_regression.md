@@ -97,3 +97,21 @@ PYTHONPATH="$HOME/wing_mujoco_runs/v2-fast-minimal-verified/test-libs:$PWD" .ven
 ### 同一翼面上的接触点分布
 
 `golden/facet-audit.dqsp4hgX` 使用 MuJoCo 本身在相同刚体质量矩阵、执行器、材料和关节配置下，把翼面的一块 flex 网格换成 540 个 CAD 三角面的独立凸棱柱。1,620 个顶点的编译几何误差最大 0.0725 µm。开发／留出接触压力中心的平面误差由 12.98／12.99 降至 2.83／5.19 mm，留出轮速 RMSE 从 1.230 降至 0.355 RPM。开发首个牵引却提前到第 27 拍，留出到第 120 拍仍无牵引。两场分别有 1.405% 和 2.896% 正载力未能归于 CAD 三角顶面。该试验模型保留在诊断目录。归档 Gazebo 只保存逐轮候选点总数与合力，未记录每个点的法向载荷。
+
+### 纵向滞后与轮速触发时刻
+
+将原始相对 XY 差投影到 P1 进场方向及其法向，各拍仍按原来 20 ms 时轴计分。归档纵向／横向 RMS 为 14.989／1.262 mm。独立批 `cx1eecmo`、`0_wz0fk4`、`o823iqs3`、`nwo50mmq` 的纵向 RMS 为 30.417–30.447 mm，横向为 1.453–1.502 mm。MuJoCo 在 1.400、3.900、7.760 s 越过 50、250、500 mm；归档 Gazebo 为 1.620、4.120、7.960 s，这四次 Gazebo 均为 1.840、4.340、8.200 s。投影只用于定位误差来源。[同轴投影离线脚本](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/longitudinal.GjMhXxCp/decompose.py)
+
+归档两端的控制序号、动作和时间网格保持一致。归档 Gazebo 第 36 拍绝对轮速峰值 0.342 RPM，第 37 拍可从约 12.44° 摆到 6.44°，第 49 拍进入直行加速。四次较慢的重放在第 36 拍右后轮达到 0.961–1.486 RPM，第 48 拍再次超过 0.5 RPM（0.514–0.883 RPM），随后需重新取得停稳窗；第 60 拍才进入直行加速。第 49 至 60 拍的十一拍正好占 220 ms。这解释了这一组重放多出的一个停稳窗口。
+
+按冻结 SDK 的有限被动摆舵条款，在独立开发／留出原生台架测试了零牵引时继续摆舵的候选实现。首次牵引和跨引擎位置误差有所改善，但其 Gazebo 开发场在许可后 20 个原生毫秒内曾达到 7.803 RPM 且有三轮同时超过 0.5 RPM。留出场的被动区间最高 12.368 RPM。八个物理试次均保持 2,400/2,400 步四轮支承、零碰撞和零落翼。这条路径未通过预登记原生门槛，实验停在独立台架。[开发与留出原始证据](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/passive-closed.WlwPa8Hz/REPORT.md)
+
+最新同批次 `regression.8zorb0ov` 在第 48 拍测得右后轮 0.495193 RPM，第 49 拍恢复牵引。50、250、500 mm 三条线的原生通过时刻分别为 1.607、4.105、7.953 s，归档分别为 1.607、4.105、7.952 s。尽管这些事件几乎重合，完整 483 拍仍为 15.04979707 / 2.90723577 mm。四个慢批次扣除首个牵引事件的 220 ms 差之后，到三条线的额外时间差为 −1、−1 至 0、+11 ms。所有正式评分沿用原始时轴。[逐拍轮速和过线原件](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/first-traction.lEIYKqhN/REPORT.md)
+
+另一项开局试验用整数纳秒判定公开扫描的新鲜度，并纳入正好 20 ms 的边界。原先按浮点秒相减，同样的 20 ms 会落到界限两侧。预登记的两次独立试验分别只取得 7 拍和 81 拍配对，均未形成七个完整相同宏动作的 483 拍轨迹。该变体未进入功能分支。[预登记条件](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/receipt-age.gYYyAtCr/registered.json)
+
+在 `465e4df` 的正式批 `regression.ix_6wfxo` 中，MuJoCo 完成 483 拍，Gazebo 的七宏分别获得 1、1、1、1、1、1、75 拍。前六宏均以陈旧点云触发净空警报，第七宏达到时限。两端只有最初两拍的宏请求相同；共同前缀的 23.21235 / 42.49528 mm 不能算入 483 拍验收。该黄金入口关闭全线入口制动监护。
+
+开局 4.321 s 时最新点云采于 4.221 s，早于同代里程计首个姿态，虽有 10,319 个有效点仍无法配准。上一批完整重放的开局云龄同为 100 ms，但首份可用于入口的地图在第 20 ms 出现，本批在第 120 ms 出现。正式原件保留了控制端时戳、点云状态及动作，未同时采集逐帧原生雷达时标、DDS 到达时间、同一时刻的姿态和 IMU 配对状态。仅由这两批档案不能区分采集相位与传输延迟。[Gazebo 宏与原生回执](../../wing_mujoco_runs/v2-fast-minimal-verified/regression.ix_6wfxo/golden/run.tqw_qoci/gazebo-sequence/summary.json)
+
+随后在独立域的两个新 Gazebo 进程各登记一次 320 ms 开局，逐帧匹配原生 SensorUpdated、LaserScanStamped、ROS 回调、IMU、姿态历史和控制消费。两场各有六份扫描，每份 14,080 束，均按源时间戳匹配。两场的首份可配准点云均采于任务开始的 4.101 s，在控制器第一次消费旧云之后才产生；从原生更新到 ROS 回调分别经历 2.523 和 2.288 ms 墙钟。到 4.121 s 时，两份新云均已进入缓存并被注册，只经历一拍陈旧保护。两个短探针都没有出现正式 81 拍试次的 120 ms 开局延迟，不能据此外推延长壁钟等待可修复该次失败。[预登记](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/lidar-chain.qrG11Hdj/registration.json) [两组原生采集至消费的逐帧记录](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/lidar-chain.qrG11Hdj/analysis.json)
