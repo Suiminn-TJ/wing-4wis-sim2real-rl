@@ -49,15 +49,19 @@ def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,align_exit=True):
     if a==6 or (last or not phase) and not (f or l or w) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
         mode=p["mode"]
         pivot=p["pivot"]
-    bearing_stick_rad=0.
-    if mode==2 and (f or l):
-        bearing_stick_rad=math.atan2(l,f)
-        f,l=math.hypot(f,l),0.
-        if abs(bearing_stick_rad)>math.pi/2:
-            bearing_stick_rad=wrap(bearing_stick_rad+math.pi)
-            f=-f
-    return units.encode(mode,pivot,forward_mps=f,left_mps=l,yaw_radps=w,
-                        bearing_rad=bearing_stick_rad,gear=gear)
+    return encode_body_velocity(units, mode, pivot, f, l, w, gear)
+
+
+def encode_body_velocity(units, mode, pivot, vx, vy, yaw_rate, gear):
+    bearing = 0.
+    if mode == 2 and (vx or vy):
+        bearing = math.atan2(vy, vx)
+        vx, vy = math.hypot(vx, vy), 0.
+        if abs(bearing) > math.pi/2:
+            bearing = wrap(bearing + math.pi)
+            vx = -vx
+    return units.encode(mode, pivot, forward_mps=vx, left_mps=vy, yaw_radps=yaw_rate,
+                        bearing_rad=bearing, gear=gear)
 
 
 def requested_motion(command,units):
@@ -514,7 +518,7 @@ class Plant:
                     ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
                     cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
                     bypass_cert = None
-                    if action==5 and p["phase"]==1:
+                    if p["phase"] == 1 and (action == 5 or (action == 1 and self.braking_monitor)):
                         avoidance = check
                         if self.braking_monitor:
                             # Far lookahead selects an alternate or reduces speed.
@@ -529,7 +533,7 @@ class Plant:
                             transit=self.leg<len(self.points)-1, avoid_drop=self.braking_monitor)
                         if alternate is not None:
                             dx,dy,bypass_cert=alternate
-                            cmd=self.units.encode(5,(0,0),forward_mps=dx,left_mps=dy,gear=cmd["gear"])
+                            cmd=encode_body_velocity(self.units, cmd["mode"], (0,0), dx, dy, 0., cmd["gear"])
                             guard="obstacle_bypass"
                             self.bypass_ticks+=1
                         elif self.braking_monitor and (avoidance["obstacle_cells"] or avoidance["drop_cells"]):
@@ -549,7 +553,7 @@ class Plant:
                                     ratio=scale
                                     break
                             cmd = dict(cmd, forward=cmd["forward"]*ratio, left=cmd["left"]*ratio,
-                                       turn=cmd["turn"]*ratio)
+                                       turn=cmd["turn"] if cmd["mode"] == 2 else cmd["turn"]*ratio)
                             if guard == "clear":
                                 guard = "caution_preview" if ratio else "preview_hold"
                     if self.public_guard_trace is not None:

@@ -512,3 +512,17 @@ def test_full_route_wheel_feedback_detects_missing_frames_and_foreign_runs(tmp_p
         write(stamps, values, identity)
         with pytest.raises(ValueError):
             wheel_feedback(tmp_path, engine, t0, 60, seed, epoch)
+
+
+def test_public_detour_translation_preserves_selected_mode_and_direction():
+    from wing_mj.env import make_env
+    from gate_b.plant import encode_body_velocity
+
+    with make_env(training=False) as env:
+        units = env.driver.units
+        for mode in (2, 5):
+            for vx, vy in ((0., 0.), (.06, .03), (-.06, .03), (.06, -.03),
+                           (-.06, -.03), (0., .06), (0., -.06)):
+                cmd = encode_body_velocity(units, mode, (0,0), vx, vy, 0., 2)
+                assert cmd["mode"] == mode
+                np.testing.assert_allclose(units.reference(cmd)[:3], [vx, vy, 0.], atol=1e-12)
