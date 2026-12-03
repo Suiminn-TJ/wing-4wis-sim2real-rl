@@ -89,6 +89,11 @@ int main() {
   require(zero(brake.targets().motor_rpm),"soft brake did not output zero");
 
   GateInterlock gate;
+  auto quiet_window = [&](double start) {
+    for (int tick = 0; tick <= 10; ++tick)
+      require(gate.observe(start + tick*period, true, true, true) == (tick == 10),
+              "full 200 ms of consecutive stationary receipts required");
+  };
   constexpr GateInterlock::Id generation=31, base=generation<<32;
   require(gate.begin('S',generation,base+7),"independent stop rejected");
   require(!gate.begin('S',generation,base+7) && !gate.can_claim(generation,base+5),"duplicate or revoked claim");
@@ -96,14 +101,16 @@ int main() {
   require(!gate.observe(2.42,true,true,true) && !gate.observe(2.60,true,true,true),"counted pre-stop stationary interval");
   require(!gate.observe(2.62,false,true,true),"counted moving wheel");
   require(!gate.observe(2.64,true,true,true) && !gate.observe(2.83,true,true,true),"failed to restart all-wheel dwell");
-  require(gate.observe(2.84,true,true,true) && gate.can_claim(generation,base+8),"confirmed stop/new claim rejected");
+  require(!gate.observe(2.84,true,true,true) && !gate.can_claim(generation,base+8),"missing samples authorized a new claim");
+  quiet_window(2.90);
+  require(gate.can_claim(generation,base+8),"confirmed stop/new claim rejected");
   require(!gate.begin('L',generation,base+6),"superseded stop ticket accepted");
   require(gate.begin('L',generation,base+9),"control-loss stop rejected");
-  require(!gate.observe(3.,true,true,false) && !gate.can_claim(generation,base+10),"unhealthy feedback authorized");
-  require(!gate.observe(3.02,true,true,true) && gate.observe(3.22,true,true,true),"hard stop failed");
+  require(!gate.observe(3.2,true,true,false) && !gate.can_claim(generation,base+10),"unhealthy feedback authorized");
+  quiet_window(3.22);
   gate.finish();
-  require(gate.begin('X',generation,base+11) && !gate.observe(3.24,true,true,true)
-          && gate.observe(3.44,true,true,true),"gated reset did not require a new dwell");
+  require(gate.begin('X',generation,base+11),"gated reset rejected");
+  quiet_window(3.44);
   require(!gate.after_last_stop(generation,base+11) && gate.after_last_stop(generation,base+12),
           "reset ticket cannot be reused for motion");
   require(!gate.begin('S',generation,base-(1ull<<32)+99),"prior epoch accepted");

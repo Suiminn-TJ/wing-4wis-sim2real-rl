@@ -1,5 +1,6 @@
 // Exercise the shared controller at the SDK reference boundary.
 #include "chassis_sim_control.hpp"
+#include "gate_interlock.hpp"
 #include <iostream>
 
 using wing_nav_chassis_sim::ChassisSimControl;
@@ -60,5 +61,15 @@ int main() {
       angles[i] = next;
     }
   }
+  wing_nav_chassis_sim::GateInterlock brake;
+  const auto stop = (std::uint64_t{9} << 32) + 1;
+  if (!brake.begin('S', 9, stop)) return 10;
+  if (brake.observe(1., true, true, true)) return 11;
+  if (brake.observe(1.2, true, true, true) || brake.can_claim(9, stop+1)) {
+    std::cerr << "Two isolated samples 200 ms apart discharged the active stop ticket\n";
+    return 12;
+  }
+  for (int tick = 1; tick <= 10; ++tick)
+    if (brake.observe(1.2 + tick*.02, true, true, true) != (tick == 10)) return 13;
   return turned ? 0 : 9;
 }

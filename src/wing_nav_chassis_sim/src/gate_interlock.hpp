@@ -1,8 +1,28 @@
 #pragma once
 
+#include <cmath>
 #include <cstdint>
 
 namespace wing_nav_chassis_sim {
+
+// A stop receipt is issued every 20 ms. Time without feedback cannot
+// certify a stopped wheel, even if both ends of the gap are stationary.
+class StandstillWindow {
+public:
+  bool observe(double now, bool eligible) {
+    if (!std::isfinite(now) || now < 0. || now < last_) {
+      since_ = -1.;
+      return false;
+    }
+    if (!eligible) since_ = -1.;
+    else if (since_ < 0. || now - last_ > .020 + 1e-9) since_ = now;
+    last_ = now;
+    return since_ >= 0. && now - since_ >= .200 - 1e-9;
+  }
+
+private:
+  double since_ = -1., last_ = -1.;
+};
 
 // Tickets include the world generation in their high word. A preempted claim
 // cannot be revived by a delayed C, even when its sender supplies a fresh tick.
@@ -15,21 +35,14 @@ public:
       return false;
     last_ticket_ = ticket;
     kind_ = kind;
-    stationary_since_ = -1.;
+    window_ = {};
     confirmed_ = false;
     return true;
   }
 
   bool observe(double now, bool all_wheels_still, bool zero_written, bool healthy) {
     if (!active()) return false;
-    if (!all_wheels_still || !zero_written || !healthy) {
-      stationary_since_ = -1.;
-      confirmed_ = false;
-    } else if (stationary_since_ < 0.) {
-      stationary_since_ = now;
-    } else {
-      confirmed_ = now - stationary_since_ >= .200 - 1e-9;
-    }
+    confirmed_ = window_.observe(now, all_wheels_still && zero_written && healthy);
     return confirmed_;
   }
 
@@ -46,7 +59,7 @@ public:
 private:
   Id last_ticket_ = 0;
   char kind_ = 0;
-  double stationary_since_ = -1.;
+  StandstillWindow window_;
   bool confirmed_ = false;
 };
 

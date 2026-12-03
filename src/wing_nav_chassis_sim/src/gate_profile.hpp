@@ -33,7 +33,7 @@ public:
     ++generation_;
     tick_ = owner_ = operation_ = 0;
     brake_ = {};
-    stationary_since_ = -1;
+    quiet_ = {};
     discrete_ = false;
     z_active_ = false;
     desired_ = {};
@@ -58,14 +58,12 @@ public:
     did_reset_ = false;
     ++tick_;
     const bool still = std::all_of(rpm.begin(),rpm.end(),[](double v){ return std::isfinite(v) && std::abs(v)<=0.5; });
-    if (!still) stationary_since_ = -1;
-    else if (stationary_since_ < 0) stationary_since_ = now;
-    bool stopped = stationary_since_ >= 0 && now-stationary_since_ >= 0.2-1e-9;
     unsigned wheel_fault_mask = 0;
     for (std::size_t i = 0; i < angles.size(); ++i) {
       if (!std::isfinite(angles[i]) || std::abs(angles[i]) > 1.7453292521 + 1e-6) wheel_fault_mask |= 1u << i;
       if (!std::isfinite(rpm[i])) wheel_fault_mask |= 1u << (4+i);
     }
+    bool stopped = quiet_.observe(now, still && wheel_fault_mask == 0);
     const auto &drives = control.targets().motor_rpm;
     const bool zero_written = faulted || discrete_ ||
         std::all_of(drives.begin(), drives.end(), [](double v){return v == 0.;});
@@ -127,14 +125,14 @@ public:
       owner_ = 0;
       discrete_ = false;
       desired_ = {};
-      stationary_since_ = -1;
+      quiet_ = {};
       if (kind == 'L') faulted = true;
       if (faulted) control.reset(angles);
       else control.begin_measured_halt(angles, rpm);
       return;
     }
     if (kind == 'C') {
-      if (!owner_ && brake_.can_claim(generation_, owner) && still && (!faulted || stopped)) {
+      if (!owner_ && brake_.can_claim(generation_, owner) && still && wheel_fault_mask == 0 && (!faulted || stopped)) {
         brake_.finish();
         owner_ = owner;
       }
@@ -148,7 +146,7 @@ public:
       operation_ = operation;
       desired_ = {};
       discrete_ = false;
-      stationary_since_ = -1;
+      quiet_ = {};
       control.reset(angles);
       return;
     }
@@ -209,7 +207,7 @@ public:
       desired_ = {};
       // SDK Kind::steer calls stop_and_wait for this ticket before rotate().
       if (operation != operation_) {
-        stationary_since_ = -1;
+        quiet_ = {};
         discrete_ = z_active_ = false;
         control.begin_measured_halt(angles,rpm);
       } else if (stopped) {
@@ -221,7 +219,7 @@ public:
       discrete_ = false; desired_ = {};
     }
     if (kind == 'H' && operation != operation_) {
-      stationary_since_ = -1;
+      quiet_ = {};
       control.begin_measured_halt(angles,rpm);
     }
     operation_ = operation;
@@ -244,7 +242,7 @@ private:
   std::array<gazebo::physics::LinkPtr,4> wheel_links_{};
   gazebo::physics::ContactManager *contact_manager_;
   unsigned long long generation_ = 0, tick_ = 0, owner_ = 0, operation_ = 0;
-  double stationary_since_ = -1;
+  StandstillWindow quiet_;
   bool discrete_ = false, did_reset_ = false, z_active_ = false;
   sdk::Motion desired_{};
   Values goal_{};

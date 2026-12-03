@@ -82,7 +82,7 @@ class LocalWire:
         self.generation += 1
         self.seq = self.owner = self.op = self.stop_ticket = 0
         self.discrete = self.fault = self.braking = False
-        self.stationary_since = None
+        self.stationary_since = self.last_receipt = None
         self.confirmed = False
         self.wheel_fault_mask = 0
         self.angle_ref, self.drive_ref = tuple(self.frame.angles), ZERO4
@@ -103,11 +103,16 @@ class LocalWire:
             if not math.isfinite(rpm):
                 self.wheel_fault_mask |= 1 << (4+i)
         still = all(math.isfinite(rpm) and abs(rpm) <= .5 for rpm in f.rpm)
-        quiet = still and (not self.braking or (not any(self.drive_ref) and not self.wheel_fault_mask))
-        if not quiet:
+        quiet = still and not self.wheel_fault_mask and (not self.braking or not any(self.drive_ref))
+        valid_time = math.isfinite(self.now) and self.now >= 0 and (
+            self.last_receipt is None or self.now >= self.last_receipt)
+        if not (quiet and valid_time):
             self.stationary_since = None
-        elif self.stationary_since is None:
+        elif (self.stationary_since is None or self.last_receipt is None
+              or self.now - self.last_receipt > .020 + 1e-9):
             self.stationary_since = self.now
+        if valid_time:
+            self.last_receipt = self.now
         self.confirmed = (self.stationary_since is not None and
                           self.now - self.stationary_since >= .2 - 1e-9)
         if self.braking == "X" and self.confirmed:
@@ -142,22 +147,22 @@ class LocalWire:
             if owner_ok and self.fresh_ticket(ticket):
                 self.stop_ticket = self.op = ticket
                 self.owner, self.discrete, self.braking = 0, False, kind
-                self.stationary_since = None
+                self.stationary_since, self.confirmed = None, False
                 self.fault |= kind == "L"
                 self.lib.wing_stream_reset(self.handle,Four(*f.angles),Four(*f.rpm),int(not self.fault))
         elif kind == "C":
-            if not self.owner and self.fresh_ticket(owner) and (not self.braking or self.confirmed) and (not self.fault or self.confirmed) and all(math.isfinite(v) and abs(v)<=.5 for v in f.rpm):
+            if not self.owner and not self.wheel_fault_mask and self.fresh_ticket(owner) and (not self.braking or self.confirmed) and (not self.fault or self.confirmed) and all(math.isfinite(v) and abs(v)<=.5 for v in f.rpm):
                 self.owner, self.braking = owner, False
         elif kind == "X" and self.fault and owner and owner == self.owner and self.confirmed and not self.wheel_fault_mask and self.fresh_ticket(ticket):
             self.braking, self.stop_ticket, self.op = kind, ticket, ticket
-            self.stationary_since = None
+            self.stationary_since, self.confirmed = None, False
             self.lib.wing_stream_reset(self.handle,Four(*f.angles),Four(*f.rpm),0)
         elif not self.braking and self.owner and owner == self.owner and not self.fault:
             if kind in ("V","H","Z") and self.fresh_ticket(ticket) and ticket >= self.op:
                 if kind == "Z" and self.op == ticket:
                     self.discrete = self.discrete or self.confirmed
                 elif kind in ("H","Z") and self.op != ticket:
-                    self.stationary_since, self.discrete = None, False
+                    self.stationary_since, self.confirmed, self.discrete = None, False, False
                     self.lib.wing_stream_reset(self.handle,Four(*f.angles),Four(*f.rpm),1)
                 elif kind == "V":
                     if self.discrete:

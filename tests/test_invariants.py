@@ -244,6 +244,39 @@ def test_mujoco_fault_mask_blocks_unhealthy_release():
             assert int(words[4]) == 0
 
 
+def test_stop_ticket_needs_contiguous_native_receipts():
+    from wing_mj.env import make_env
+
+    with make_env(training=False, mu=.30, steer_rpm=25, delay_ms=80) as env:
+        env.reset(seed=483021, options={"layout": "parallel"})
+        wire = env.driver.sim.socket
+        stop = max(wire.generation << 32, wire.stop_ticket, wire.op, wire.owner) + 1
+        wire.sendall(f"{wire.generation} {wire.seq} 0 {stop} S".encode())
+        first = wire.recv(8192).split()
+        assert wire.braking == "S" and first[4] == b"0"
+
+        def advance_without_receipt():
+            wire.frame = wire.physics.step(wire.angle_ref, wire.drive_ref)
+            wire.now = round(wire.now + .020, 9)
+            assert len(wire.frame.poses) == 20
+
+        # The plant integrates 200 actual milliseconds. The observer receives
+        # only the endpoints; it cannot infer wheel speeds between them.
+        for _ in range(10):
+            advance_without_receipt()
+        after_gap = wire.recv(8192).split()
+        assert max(map(abs, wire.frame.rpm)) <= .5
+        assert after_gap[4] == b"0", "two isolated feedback frames authorized release"
+        wire.sendall(f"{wire.generation} {wire.seq} {stop+1} 0 C".encode())
+        assert wire.owner == 0
+        for tick in range(1, 11):
+            if tick > 1:
+                advance_without_receipt()
+            assert int(wire.recv(8192).split()[4]) == (tick == 10)
+        wire.sendall(f"{wire.generation} {wire.seq} {stop+1} 0 C".encode())
+        assert wire.owner == stop + 1
+
+
 def test_released_h16_feedback_and_stop_service(tmp_path):
     # Exercise the actual generated ROS service types and the frozen Python H16.
     # The simulation prefix and ROS overlay are the same ones used by Gazebo.

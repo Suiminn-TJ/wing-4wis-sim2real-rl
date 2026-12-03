@@ -35,6 +35,14 @@ def contracts():
     release = z.And(z.Not(duplicate), start >= 0, t-start >= 200)
     yield "standstill.fresh-dwell-ms", [t >= last, period == 20, duplicate == (t == last)], \
         z.Implies(release, z.And(still, t > last, start == since, t-since >= 200))
+    # At either physical stop endpoint, a gap starts a new witness at t.
+    # On each later release step, the retained start came from an uninterrupted
+    # run of eligible observations. This is the induction step for a ticket.
+    eligible = z.Bool("eligible")
+    next_start = z.If(z.Not(eligible), -1, z.If(z.Or(since < 0, t-last > period), t, since))
+    confirmed = z.And(next_start >= 0, t-next_start >= 200)
+    yield "ticket.consecutive-stop-receipts", [period == 20, t >= last, last >= 0, since <= last], \
+        z.Implies(confirmed, z.And(eligible, since >= 0, next_start == since, t-last <= period))
     first, second = z.Ints("first second")
     yield "delay.fifo", [first < second, z.Or(*[delay == v for v in (0,20,40,60,80)])], \
         z.And(first+delay < second+delay, z.Implies(second+delay <= t, first+delay <= t))
