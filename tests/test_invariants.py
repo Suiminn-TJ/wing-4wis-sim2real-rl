@@ -323,35 +323,115 @@ def test_released_h16_feedback_and_stop_service(tmp_path):
 
 
 def test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag():
-    import gzip
-    import csv
     import z3
+    from .v2_historical_rpm import recover, TICK_NS
 
-    base = ROOT/"evidence/sim2sim/fast"
-    archive = Path(os.environ.get("WING_ARCHIVED_GAZEBO", Path.home()/"wing_mujoco_runs/sim2sim-01/fast-target"))
-    cases = [r for r in json.loads((base/"early-finish-audit.json").read_bytes())["rows"]
-             if r["p5_qualified"] is None]
-    assert len(cases) == 6
-    for case in cases:
-        assert case["delay_ms"] == 80 and not case["p1_qualified"]
-        assert case["p5_native_dwell_geometry_ok"] and case["p5_handoff_geometry_ok"]
-        assert case["p5_dwell_max_observed_rpm"] is None
-        raw = archive/case["native_source"]
-        assert hashlib.sha256(raw.read_bytes()).hexdigest() == case["native_sha256"]
-        with gzip.open(raw, "rt") as f:
-            native_fields = next(csv.reader(f))
-        assert not any("rpm" in field for field in native_fields)
+    for row in recover():
+        evidence = row["wheel_evidence"]
+        end = evidence["end_ns"]
+        prefix = list(range(end-500_000_000,end-80_000_000+TICK_NS,TICK_NS))
+        tail = list(range(end-60_000_000,end+TICK_NS,TICK_NS))
+        assert len(prefix) == 22 and evidence["proved_at_most_half_rpm_ns"] == prefix
+        assert evidence["missing_original_ns"] == sorted(set(tail)-set(evidence["measured_stamp_ns"]))
+        if not evidence["measured_frames"]:
+            assert evidence["rpm_qualified"] is None and evidence["observed_peak_rpm"] is None
 
-    # Observations constrained here are the stored Boolean release verdict,
-    # geometry qualifications and delayed public feedback. This is an
-    # information bound on the scoring record, not a claim about all ODE forces.
-    tail = z3.Real("peak_rpm_in_unrecorded_tail")
+    # The stop predicate bound holds on the overlap. P1 already failed, so
+    # the archived Boolean terminal also allows a P5 last tick above the cap.
+    peak = z3.Real("peak_rpm_in_unrecorded_tail")
     for candidate, p5 in [(0, True), (z3.RealVal(".501"), False)]:
         s = z3.Solver()
-        p1 = z3.BoolVal(False)
-        s.add(tail == candidate, (tail <= z3.RealVal(".5")) == p5,
-              z3.Not(z3.And(p1, tail <= z3.RealVal(".5"))))
+        s.add(peak == candidate, (peak <= z3.RealVal(".5")) == p5,
+              z3.Not(z3.And(z3.BoolVal(False), peak <= z3.RealVal(".5"))))
         assert s.check() == z3.sat
+
+
+def test_delayed_prefix_rejects_wrong_clock_identity_and_handover():
+    import copy
+    from .v2_historical_rpm import FAST, delayed_prefix
+
+    case = next(r for r in json.loads((FAST/"early-finish-audit.json").read_bytes())["rows"]
+                if r["p5_qualified"] is None)
+    archive = Path(os.environ.get("WING_ARCHIVED_GAZEBO",Path.home()/"wing_mujoco_runs/sim2sim-01/fast-target"))
+    engine = (archive/case["native_source"]).parent
+    paths = [engine.parent/"native-window.json", engine.parent/"initial.json", engine/"dr-transport.jsonl",
+             engine.parent/"terminal.json", engine.parent/"sim2sim.json"]
+    args = [json.loads(p.read_bytes()) for p in paths]
+    assert len(delayed_prefix(case,*args)) == 22
+    for which, keys, value in [
+            (1, ("generation",), ["different-world",3]),
+            (2, ("seed",), case["scenario_seed"]+1),
+            (2, ("command","pending"), 3),
+            (2, ("observation","received"), args[2]["observation"]["received"]-1),
+            (2, ("observation","max_ns"), 100_000_000),
+            (2, ("observation","last_pair_ns"), args[2]["observation"]["first_pairs_ns"][0]),
+            (2, ("delivered_commands","exit","bus_kind"), "I"),
+            (3, ("physics","owner_present"), True)]:
+        mutated = copy.deepcopy(args)
+        target = mutated[which]
+        for key in keys[:-1]:
+            target = target[key]
+        target[keys[-1]] = value
+        with pytest.raises(ValueError):
+            delayed_prefix(case,*mutated)
+
+
+def test_partial_original_receipts_do_not_supply_an_exact_peak(tmp_path):
+    import csv
+    import gzip
+    from .v2_historical_rpm import TICK_NS, STEP_NS, wheel_window
+
+    # Synthetic reader fixtures only. A discovered archive always goes through
+    # recover(), the frozen index and an actual certified handover first.
+    end = 1_000_000_000
+    stamps = list(range(end-500_000_000,end+TICK_NS,TICK_NS))
+    prefix, tail = stamps[:-4], stamps[-4:]
+    case = dict(generation=["fixture-world",3],scenario_seed=829,p5_public_dwell_complete_ns=end)
+    native = tmp_path/"contacts.csv.gz"
+    with gzip.open(native,"wt") as f:
+        writer = csv.writer(f)
+        writer.writerow(["sim_ns","x","y","z","roll","pitch","yaw"])
+        for t in stamps:
+            writer.writerow([t-STEP_NS,t*1e-9,2.,3.,0.,0.,.1])
+
+    def write(name, raw):
+        path = tmp_path/name
+        with gzip.open(path,"wt") as f:
+            for r in raw:
+                f.write(json.dumps(r)+"\n")
+        return path
+
+    def check(raw):
+        return wheel_window(case,native,[write("controls.jsonl.gz",raw)],prefix)
+
+    rows = [dict(end_s=t*1e-9,generation=3,seed=829,leg=4,true_pose=[t*1e-9,2.,3.,0.,0.,.1],
+                 measured_rpm=[.1,0.,0.,0.]) for t in tail]
+    done = check(rows)
+    assert done["missing_original_ns"] == [] and done["measured_frames"] == 4
+    assert done["rpm_qualified"] is True and done["observed_peak_rpm"] == .1 and done["max_rpm"] is None
+    partial = check(rows[:-1])
+    assert partial["missing_original_ns"] == tail[-1:] and partial["rpm_qualified"] is None
+    bad_rpm = {**rows[0],"measured_rpm":[0.,-.501,0.,0.]}
+    failed = check([bad_rpm])
+    assert failed["rpm_qualified"] is False and failed["violations_ns"] == tail[:1]
+    assert failed["missing_original_ns"] == tail[1:] and failed["max_rpm"] is None
+    failed_complete = check([bad_rpm,*rows[1:]])
+    assert failed_complete["rpm_qualified"] is False and not failed_complete["missing_original_ns"]
+    conflict = dict(bad_rpm,end_s=prefix[-1]*1e-9,true_pose=[prefix[-1]*1e-9,2.,3.,0.,0.,.1])
+    with pytest.raises(ValueError,match="contradicts the sealed"):
+        check([conflict,*rows])
+    first = write("first.jsonl.gz",[rows[0]])
+    second = write("second.jsonl.gz",[bad_rpm])
+    with pytest.raises(ValueError,match="contradictory original"):
+        wheel_window(case,native,[first,second],prefix)
+    second = write("second.jsonl.gz",rows)
+    merged = wheel_window(case,native,[first,second],prefix)
+    assert merged["measured_frames"] == 4 and merged["missing_original_ns"] == []
+    for bad in ([rows[0],rows[0]], [{**rows[0],"world_id":"another-world"}],
+                [{**rows[0],"generation":4}], [{**rows[0],"true_pose":[0.]*6}],
+                [{**rows[0],"measured_rpm":[float("nan")]*4}]):
+        with pytest.raises(ValueError):
+            check(bad)
 
 
 def test_archived_sensor_delivery_changes_a_control_decision():
@@ -360,8 +440,9 @@ def test_archived_sensor_delivery_changes_a_control_decision():
     assert delayed_acquisition(False) == 0.
 
 
-def test_original_telemetry_joins_a_sealed_native_window():
-    from .v2_historical_rpm import original_window
+def test_original_telemetry_joins_a_sealed_native_window(tmp_path):
+    import gzip
+    from .v2_historical_rpm import original_window, wheel_window
     base = ROOT/"evidence/sim2sim/fast"
     from wing_mj.fast_early import inspect
     cases = json.loads((base/"per-scenario.json").read_bytes())
@@ -371,6 +452,21 @@ def test_original_telemetry_joins_a_sealed_native_window():
     result = original_window(case,archive,archive/trial["controls"])
     assert result["frames"] == 26
     assert result["max_rpm"] == pytest.approx(case["p5_dwell_max_observed_rpm"],abs=1e-12)
+    assert result["measured_frames"] == 26 and not result["missing_original_ns"]
+    # Preserve the actual four lines byte-for-byte from a separately recorded
+    # positive control. Here the complete original already verified the prefix.
+    prefix = result["measured_stamp_ns"][:-4]
+    last_four = set(result["measured_stamp_ns"][-4:])
+    original = archive/trial["controls"]
+    subset = tmp_path/"original-subset.jsonl.gz"
+    with gzip.open(original,"rb") as source, gzip.open(subset,"wb") as dest:
+        for line in source:
+            if round(json.loads(line)["end_s"]*1e9) in last_four:
+                dest.write(line)
+    partial = wheel_window(case,archive/case["native_source"],[subset],prefix)
+    assert partial["rpm_qualified"] == result["rpm_qualified"]
+    assert partial["measured_frames"] == 4 and partial["max_rpm"] is None
+    assert partial["missing_original_ns"] == [] and partial["measured_stamp_ns"] == sorted(last_four)
 
 
 def test_golden_startup_preserves_sensor_phase_after_a_late_release():

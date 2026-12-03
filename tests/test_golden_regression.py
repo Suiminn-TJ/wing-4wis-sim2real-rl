@@ -43,5 +43,8 @@ def test_original_delayed_terminal_windows(replay_dir):
     from .v2_historical_rpm import recover
     rows = recover()
     save(replay_dir/"original-delayed-rpm.json",rows)
-    missing = [r["expected_original"] for r in rows if r["native_window"] is None]
-    assert not missing, f"{len(missing)}/6 original RPM windows missing. See {replay_dir}/original-delayed-rpm.json"
+    missing = {r["expected_original"]: r["wheel_evidence"]["missing_original_ns"]
+               for r in rows if r["native_window"] is None}
+    assert not missing, (f"{len(missing)}/6 original RPM windows incomplete, "
+                         f"{sum(map(len, missing.values()))} original wheel frames missing. "
+                         f"See {replay_dir}/original-delayed-rpm.json")
