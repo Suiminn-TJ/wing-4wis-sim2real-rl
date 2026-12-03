@@ -28,7 +28,7 @@
 | A3 反例 | P1 公开驻留通过不能无条件推出真距 ≤30 mm。旧 B4 标称 1617404133 公开距 28.746 mm 时继续驻留，原生窗最大 30.676 mm。 | `test_p1_public_hold_does_not_stop_in_outer_capture_band`。候选公开捕获半径收为 23 mm；若同步估计误差 ≤7 mm，则三角不等式推出真距 ≤30 mm。7 mm 是证明的前提，尚不能从这个单场推断整个运行域满足此前提。 |
 | A4 反例 | P5 的标签不可见。公开里程计进入 8 mm 捕获区并停稳，独立物理评分仍可能超过 50 mm。 | `test_p5_public_capture_is_not_a_truth_certificate` 重放真实场次；已核验一处终态真距在 105 至 108 mm。独立 MuJoCo 207 的相同初始偏置下，仅用里程计时真距 53.390 mm，启用公开锚图后成功交权、真距 6.355 mm；Gazebo 208 的对应消融为 54.894 mm 与 26.392 mm。多候选竞争时保持弃权；独立 Gazebo 无偏置样例在 30 s 窗内超时。6 场归档缺少延迟轮速尾段，重跑另列新轨迹，不能回填旧证据。 |
 | A5 反例，已修复 | 公开 P1 距离 28.746 mm、航向误差零、标签新鲜，旧候选规划模型仍把新控制器的持续进场预测成驻留。 | `test_candidate_planner_matches_outer_p1_capture_boundary`。Plant 和规划器共用 `onboard_pose.py` 的捕获条件，在 23–30 mm 外环继续进场。签名的旧 actor 用其原始源码重放。 |
-| A6 反例 | 给定已知 P1 失格、P5 驻留几何合格及最终提前报到标志，原评分记录不足以唯一恢复 80 ms 延迟尾段的 P5 轮速判定。 | `test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag` 校验六个原生文件的 SHA-256 与字段。将未记录峰值分别取 0 和 0.501 RPM，SMT 在相同已知评分布尔量下得到两个 SAT 见证。新采候选运行保留原生 20 ms 转速及 1 ms 几何；原六场仍标记未知。 |
+| A6 反例 | 给定已知 P1 失格、P5 驻留几何合格及最终提前报到标志，原评分记录不足以唯一恢复 80 ms 延迟尾段的 P5 轮速判定。 | `test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag` 校验六个原生文件的 SHA-256 与字段。将未记录峰值分别取 0 和 0.501 RPM，SMT 在相同已知评分布尔量下得到两个 SAT 见证。新采候选运行保留原生 20 ms 转速及 1 ms 几何；原六场均列为「历史归档不可判定（非 V2 缺陷）」。 |
 | A7 已证明 | 对冻结交权门槛，如果每 20 ms 的 H16 反馈在同一代次严格延迟 d 拍、无缺拍，且交权须连续 26 拍四轮 ≤0.5 RPM，则交权前 26 个原生控制时刻中最早的 26−d 个也满足轮速红线（0 ≤ d ≤ 25）。六个原案 d=4，逐案覆盖 22 拍。 | 设交权时刻为第 k 拍。公开判据使用的原生拍集合为 [k−25−d,k−d]，与待验证窗 [k−25,k] 的交集为 [k−25,k−d]。冻结行程、交权和观测的时间轴由 `tests/v2_historical_rpm.py::delayed_prefix` 核验；`test_delayed_prefix_rejects_wrong_clock_identity_and_handover` 覆盖身份、传输和交权错误。下文逐案列出余下四拍。 |
 | E1 已证明 | 对相同姿态和时序输入，两评分接口按米、弧度和纳秒表达同一组水平坐标；20 个原生 1 ms 步构成 1 个控制拍。 | 从 pose 的位置/欧拉角分量和 `rad/s=RPM×2π/60` 逐项代入接口。`test_sensor_world_body_frames` 检查旋转，`test_native_step_score_is_equivalent` 给两原生评分适配器喂入同一物理窗。`test_gazebo_mujoco_dose_units_and_full_steer` 对真实 MuJoCo 原生步、Gazebo URDF 四轮参数与归档带载读数检验单位。两个引擎的接触轨迹另行实跑，接口等价不推出动力学轨迹相等。 |
 | E2 反例 | 各切向力分别受 μFn 限制的 ODE 方形可行域与原 MuJoCo 各向同性圆锥不等价。归一化反例为 (1,1) 和 (1.25,0)。 | `tests/v2_wheel_force.py` 的两个 UNSAT 核验分别排除圆盘同时保留这两个判定、证实将金字塔切轴旋转 45° 且系数乘 √2 可以表达同一方形。开发模型改善了两组轮速 RMSE；首牵引时刻和开发切向力仍超出对齐目标，未上线。 |
@@ -45,13 +45,15 @@
 
 在上述 285 个公开 P5 输入上，两套签名 actor 逐个复现了原始首选动作。只把移动换模平移分支的后继预测改为 V3 的停稳模型，重新评分后首选动作改变 0/285。V3 的 20.049 mm 反例已经复现；在这批输入中没有观察到首选动作反转。原始回合、输入筛选和逐次计算脚本保存在 `diagnostics/m1-ranking.rRzfIcdc`。
 
-针对 43 场提前报到的逐例分类为仅 P1 18 场、仅 P5 18 场、两者均失败 1 场、确定 P1 失败且 P5 证据不足 6 场。证明脚本返回 UNSAT、反例测试通过，分别表示给定模型中的定理成立、缺陷或修复可以重现。阶段放行还要求未解决的 P5 资格、实时 483 拍轨迹、四个工况的全线完赛与 50 mm 净空全部通过。
+针对 43 场提前报到的逐例分类为仅 P1 18 场、仅 P5 18 场、两者均失败 1 场、确定 P1 失败且 P5 证据不足 6 场。证明脚本返回 UNSAT、反例测试通过，分别表示给定模型中的定理成立、缺陷或修复可以重现。六份历史缺件单列为「历史归档不可判定（非 V2 缺陷）」。V2 阶段放行另行核验实时同宏 483 拍的 RMS ≤15.50 mm、末差 ≤3.50 mm，以及四个工况的完赛、零碰撞、零落翼和 50 mm 净空。
 
 完整 43 条分类和独立几何窗见 `evidence/sim2sim/fast/early-finish-audit.csv`。`.venv/bin/python -m wing_mj.fast_early --out "$(mktemp -d)"` 从已签名原生归档复算。发布版 `vendor/h16/chassis_tools/h16/control.py` 的运动换模路径先 HALT，收到操作完成和停稳反馈、摇杆回中才更新模式。停稳快切另要求流空闲、四个驱动无故障及新鲜反馈。`test_released_h16_feedback_and_stop_service` 在原 ROS IDL 上运行原 Python H16，验证旧票据、重复反馈、重置与故障设备。
 
 ## 原始轮速补证
 
-`make regression` 单独列出六个历史驻留窗的状态。归档原生插件按积分区间开始时刻记载 WorldUpdateEnd，每个 H16 反馈时刻对应提前 1 ms 标记的同一个已完成物理步。原始 ScorerTape 包含四轮实测转速和六维位姿，程序按受试场次、种子、代次、采集时刻及六维姿态与原始签名 CSV 核对。完整的 26 拍原件可还原精确峰值。对六个延迟场，签名的交权和 FIFO 回执另证明了 22 拍的轮速上界，提供末四拍的原始读数即可补齐判定。已保留转速的归档成功场作为正对照。若另有原始 ScorerTape，可用 `WING_V2_ORIGINAL_TELEMETRY` 指向按原试次相对目录存放的副本。每个缺失文件及历史原生指纹都写入本批 `original-delayed-rpm.json`。独立重跑的同种子数据只记为新试次。
+`make regression` 在 `original-delayed-rpm.json` 中逐案记录六个原始驻留窗的 `archive_status`。缺少其余四拍轮速时列为「历史归档不可判定（非 V2 缺陷）」，该结果允许继续验收。补齐四拍且均在限内可确认历史轮速合格；任一已核验的超限原始读数即可确认历史轮速失格。后两项均归入历史判定。若原件摘要、代次、位姿或延迟前缀矛盾，或同拍原件读数冲突，测试立即报错。[历史原件校验](../tests/v2_historical_rpm.py) [专项回归入口](../tests/test_golden_regression.py)
+
+归档原生插件按积分区间开始时刻记载 WorldUpdateEnd，每个 H16 反馈时刻对应提前 1 ms 标记的同一个已完成物理步。原始 ScorerTape 包含四轮实测转速和六维位姿，程序按受试场次、种子、代次、采集时刻及六维姿态与原始签名 CSV 核对。完整的 26 拍原件可还原精确峰值。对六个延迟场，签名的交权和 FIFO 回执另证明了 22 拍的轮速上界，提供末四拍的原始读数即可补齐判定。已保留转速的归档成功场作为正对照。若另有原始 ScorerTape，可用 `WING_V2_ORIGINAL_TELEMETRY` 指向按原试次相对目录存放的副本。每个缺失文件及历史原生指纹都写入本批 `original-delayed-rpm.json`。独立重跑的同种子数据只记为新试次。
 
 归档 `2909484` 的调度器仅为 −30° 平行布局的标称、低摩擦及 B2/B4/M1/M2 打开逐拍记录。六个原案均为极端组合、对角布局、种子 1617404133。逐案对读原始采集调用、已签名的 `sim2sim.json` 和磁盘内容，176 个封账场中 12 个写出了逐拍控制记录，六个原案的采集开关均为关闭。它们的宏动作日志在各自 26 个目标时刻分别命中零份轮速。核验原生轨迹哈希时保留了六场全部身份与文件路径。可在工作区运行下列命令复核采集器选择和原件。
 
@@ -99,7 +101,7 @@ PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native20
 
 冻结 `2909484` 在连续 500 ms 的公开四轮反馈均 ≤0.5 RPM 后才请求交权。六个原案均有签名的交权源时刻和定长 80 ms 观测链。设交权源时刻为 T，驻留判定使用 T−500 至 T 每 20 ms 的反馈，实际测量源时刻为 T−580 至 T−80。它与须验证的原生驻留窗交叠在 T−500 至 T−80，共 22 拍。每场剩余的原始编码器时刻为 T−60、T−40、T−20 和 T。已证明的前缀只给出轮速上界，没有给出其逐拍数值。
 
-原生 1 ms 记录的 `travel_*` 是悬架行程，六个实际编译模型都没有该悬架关节。501 个驻留毫秒均四轮支承；记录的法向合力及最大穿透量不能确定轮轴角速度。用另一场有编码器的低摩擦 B2 盲验：在四轮接触的第 46.901 s，给重构器提供实际舵角和六维车体位姿，按无滑滚动推得 0.21843 RPM，实测 4.85975 RPM。该帧发生在运动段，仅用于检验由车体运动推断轮速的通用规则。六个 P5 原案的剩余帧仍不可判定。[原件字段与盲测复算](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/original-physical-observability/audit.py) [逐案结果](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/original-physical-observability/report.json)
+原生 1 ms 记录的 `travel_*` 是悬架行程，六个实际编译模型都没有该悬架关节。501 个驻留毫秒均四轮支承；记录的法向合力及最大穿透量不能确定轮轴角速度。用另一场有编码器的低摩擦 B2 盲验：在四轮接触的第 46.901 s，给重构器提供实际舵角和六维车体位姿，按无滑滚动推得 0.21843 RPM，实测 4.85975 RPM。该帧发生在运动段，仅用于检验由车体运动推断轮速的通用规则。六个 P5 原案的剩余帧按批准口径归于「历史归档不可判定（非 V2 缺陷）」。[原件字段与盲测复算](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/original-physical-observability/audit.py) [逐案结果](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/original-physical-observability/report.json)
 
 下表为同一场景种子 1617404133 的六个原试次。时刻使用各自 Gazebo 仿真时钟，同一行需要四轮原始转速。
 

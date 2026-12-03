@@ -21,7 +21,29 @@ def report(run):
               for p in sorted((run/"smoke").glob("*/*/*/result.json"))]
     expected_cases = {(e, c) for e in ("mujoco", "gazebo") for c in ("nominal", "friction", "steer", "extreme")}
     full = len(routes) == len(expected_cases) and {(c["engine"], c["condition"]) for c in routes} == expected_cases
-    passed = sum(c["reason"] == "success" and c["observed_hits"] == 0 and c["min_clearance_m"] >= .050
+    method = receipt.get("route_method", "B2")
+    periods = 0
+    wheel_trials = 0
+    if method == "M1":
+        from tests.v2_route_dwell import wheel_feedback
+        from tests.test_four_conditions import selected_m1
+        _, model = selected_m1(ROOT)
+        for case in routes:
+            folder = (run / case["file"]).parent
+            if "wheel_feedback" not in case:
+                continue
+            initial = read(folder/"initial.json")
+            identity = read(folder/"deployment.json")["identity"]
+            if (identity["manifest_sha256"] != model["manifest_sha256"]
+                    or any(case.get(key) != value for key, value in model.items())):
+                raise ValueError(f"wrong frozen M1 actor in {folder}")
+            clocks = wheel_feedback(folder, case["engine"], round(initial["time"]*1e9),
+                                    case["native_steps"], initial["seed"], initial["generation"])
+            if clocks != case["wheel_feedback"]:
+                raise ValueError(f"wheel-feedback receipt differs from sensor records in {folder}")
+            periods += clocks["frames"]
+            wheel_trials += 1
+    passed = sum(c["method"] == method and c["reason"] == "success" and c["observed_hits"] == 0 and c["min_clearance_m"] >= .050
                  and set(c.get("native_dwells") or {}) == {"P1", "P5"}
                  and all(w["qualified"] for w in c["native_dwells"].values()) for c in routes)
     tests = ET.parse(run/"pytest.xml").findall(".//testcase")
@@ -29,22 +51,25 @@ def report(run):
     executed = sorted(t.attrib["classname"].replace(".", "/")+".py::"+t.attrib["name"] for t in tests)
     failed = [t.attrib["name"] for t in tests if t.find("failure") is not None or t.find("error") is not None]
     skipped = [t.attrib["name"] for t in tests if t.find("skipped") is not None]
-    official = (receipt["stage_1_tests_passed"] and full and passed == len(expected_cases) and same and valid
+    official = (method == "M1" and wheel_trials == 8 and receipt["stage_1_tests_passed"] and full and passed == len(expected_cases) and same and valid
                 and receipt["routes"] == routes and executed == registered and len(set(registered)) == len(tests)
                 and not failed and not skipped)
     result = "通过" if official else "未通过"
+    pairs = sorted((run/"golden").glob("*/trajectory-regression.json"))
+    limits = read(pairs[0]).get("limits_mm", {"rms": 15.04, "endpoint": 2.88}) if pairs else {}
+    limits_text = (f"RMS ≤{limits['rms']:.2f} mm，末差 ≤{limits['endpoint']:.2f} mm" if limits else "缺少轨迹回执")
     lines = ["# V2 工程验收", "", f"实测提交 `{receipt['head']}`，证据目录 `{run}`。",
              f"登记回执 {len(routes)}/8。源码指纹{'一致' if same else '有差异'}，"
              f"原生证据哈希{'已核对' if valid else '未核准'}。", "",
              "| 目标 | 归档基线 | 本批实测 |", "|---|---|---|",
-             f"| 黄金回归和不变量 | 483 拍，RMS ≤15.04 mm，末差 ≤2.88 mm | 阶段一{result}。"
+             f"| 黄金回归和不变量 | 483 拍，{limits_text} | 阶段一{result}。"
              f"登记 {len(registered)} 项，实跑 {len(tests)} 项，{len(tests)-len(failed)-len(skipped)} 项通过、"
-             f"{len(failed)} 项失败、{len(skipped)} 项跳过。B2 完赛 {passed}/{len(routes)} |",
+             f"{len(failed)} 项失败、{len(skipped)} 项跳过。{method} 完赛 {passed}/{len(routes)} |",
              "| 维护 LOC | 重构前初估 24,091 行，正式分母待按用途复核 | 阶段二未启动，尚无验收降幅 |",
              "| 训练 | 2,850 局，1,585,238 次有效决策，313,004.1 仿真秒，累计 51.7762 工人小时 | "
              "阶段三未启动。200 局切片、2,565 局向量化、285 局原生 3D、同质量收敛及端到端耗时均待实测 |",
              "| 路线速度 | 原 M1 的逐工况全尝试 IQM 见下表 | 阶段四未启动。M1 耗时倍率、冻结与快速包络的物理下界均待实测或计算 |"]
-    for p in sorted((run/"golden").glob("*/trajectory-regression.json")):
+    for p in pairs:
         pair = read(p)
         for k,label in (("archive_common_window","归档"),("replay","本批")):
             a = pair[k]
@@ -52,7 +77,7 @@ def report(run):
                 lines += ["", f"{label}未形成 483 拍同宏轨迹。共同时间网格有 {a['common_ticks']} 拍，"
                           f"其前缀 RMS / 末差为 {a['rms_mm']:.8f} / {a['endpoint_mm']:.8f} mm。"]
                 continue
-            lines += ["", f"{label}共同轨迹 {a['common_ticks']} 拍，RMS {a['rms_mm']:.8f} mm，末差 {a['endpoint_mm']:.8f} mm。"]
+            lines += ["", f"{label}共同轨迹 {a['common_ticks']} 拍，RMS {a['rms_mm']!r} mm，末差 {a['endpoint_mm']!r} mm。"]
     for p in sorted((run/"golden").glob("*/h16-intervals-ns.json")):
         for engine,times in read(p).items():
             ms = [times[k]/1e6 for k in ("fast","switch_while_moving","exit_center")]
@@ -67,8 +92,12 @@ def report(run):
             measured = sum(w["measured_frames"] for w in windows)
             missing = sum(len(w["missing_original_ns"]) for w in windows)
             lines.append(f"由原交权及传输时标证明达标 {proved} 拍，原始四轮实测覆盖 {measured} 拍，"
-                         f"仍缺 {missing} 个原始时刻。独立重测单列。")
-    lines += ["","## B2 同源码八场烟测","","| 引擎 | 工况 | 结局 | 耗时 s | 原生毫秒 | 最小净空 mm | P5 真距 mm |",
+                         f"仍缺 {missing} 个原始时刻。")
+            if missing and method == "M1":
+                lines.append("缺件结论为「历史归档不可判定（非 V2 缺陷）」，按裁定独立列报。")
+    if method == "M1":
+        lines += ["", f"全程 H16 四轮实测完成 {wheel_trials}/8 场复核，共 {periods:,} 组带源时戳读数。"]
+    lines += ["",f"## {method} 同源码八场烟测","","| 引擎 | 工况 | 结局 | 耗时 s | 原生毫秒 | 最小净空 mm | P5 真距 mm |",
               "|---|---|---|---:|---:|---:|---:|"]
     for c in sorted(routes,key=lambda r:(r["engine"],list(("nominal","friction","steer","extreme")).index(r["condition"]))):
         lines.append(f"| {c['engine']} | {c['condition']} | {c['reason']} | {c['elapsed_s']:.3f} | "
@@ -92,7 +121,7 @@ def report(run):
                      f"{min(r['min_clearance_m'] for r in trials)*1000:.3f} | {min(distances):.3f}–{max(distances):.3f} |")
     if failed or skipped:
         lines += ["","## 未通过的测试","",*["- `"+item+"`" for item in [*failed,*skipped]]]
-    lines += ["","归档 M1 与本次 B2 对应不同策略和样本，路线提速倍率留待阶段四同场配对。"
+    lines += ["","归档 M1 与本批采用不同试次，路线提速倍率留待阶段四同场配对。"
               "不变量逐条判定及复现命令见仓库 `docs/invariants_report.md`。"]
     path = run/"acceptance.md"
     path.write_text("\n".join(lines)+"\n")

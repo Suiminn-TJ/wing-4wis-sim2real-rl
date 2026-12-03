@@ -1,5 +1,6 @@
-"""Fresh full-route B2 smoke tests, with public pre-braking and native evidence."""
+"""Fresh full-route M1 and B2 smoke tests, with public pre-braking and native evidence."""
 import csv
+from contextlib import ExitStack
 import hashlib
 import gzip
 import math
@@ -21,13 +22,17 @@ FLOOR_M = .050
 
 class NativeTape:
     """Retain the source's actual 20 native poses at every H16 tick."""
-    def __init__(self, start, pose):
+    def __init__(self, start, pose, seed, generation):
+        self.seed = seed
+        self.world_id, self.generation = generation
         self.start_pose = np.array(pose, dtype=np.float64)
         self.start_ns = round(start * 1e9)
         self.stamps, self.poses, self.mask, self.hits, self.rpm, self.leg = [], [], [], [], [], []
 
     def tick(self, plant, *_):
         frame = plant.sim.socket.frame
+        if plant.seed != self.seed or list(plant.generation(plant.row.generation)) != [self.world_id, self.generation]:
+            raise ValueError("MuJoCo native sample came from a different episode")
         stamp = round(plant.row.t * 1e9)
         if stamp != self.start_ns + (len(self.stamps) + 1) * 20_000_000:
             raise ValueError("missing source control tick")
@@ -41,7 +46,8 @@ class NativeTape:
         self.hits.append([bool(frame.post_contact), bool(frame.body_contact)])
 
     def save(self, path):
-        np.savez_compressed(path, start_pose=self.start_pose, stamps=np.asarray(self.stamps, dtype=np.int64),
+        np.savez_compressed(path, seed=np.int64(self.seed), world_id=self.world_id, generation=np.int64(self.generation),
+                            start_pose=self.start_pose, stamps=np.asarray(self.stamps, dtype=np.int64),
                             poses=np.asarray(self.poses).reshape(-1,20,6), masks=np.asarray(self.mask, dtype=np.uint8).reshape(-1,20),
                             hits=np.asarray(self.hits, dtype=bool).reshape(-1,2), rpm=np.asarray(self.rpm).reshape(-1,4),
                             leg=np.asarray(self.leg, dtype=np.uint8))
@@ -116,19 +122,67 @@ def target_score(area, slot, initial, terminal):
             geometry, geometry["terminal_p5"]["true_p5_mm"])
 
 
+def selected_m1(repo):
+    from gate_b.tournament_eval.bundle import locate, sha, verify
+
+    base = repo/"evidence/sim2sim"
+    freeze = json.loads((base/"fast/source-freeze.json").read_bytes())
+    release = base/"fast-target-release.json"
+    if sha(release) != freeze["target_release_sha256"]:
+        raise ValueError("frozen M1 source-validation release changed")
+    fit = freeze["source_selected"]["M1"]
+    manifest = locate(base/"fast-bundles", "M1", fit)
+    digest = sha(manifest)
+    if digest != json.loads(release.read_bytes())["artifacts"]["M1"][str(fit)]["manifest_sha256"]:
+        raise ValueError("selected M1 manifest differs from the frozen release")
+    spec = verify(manifest, "M1", fit)
+    return manifest, dict(train_seed=fit, abi=spec["abi"], manifest_sha256=digest, payload_sha256=spec["files"])
+
+
+def save_result(area, initial, result):
+    from .v2_route_dwell import verify_dwells, wheel_feedback
+
+    try:
+        result["wheel_feedback"] = wheel_feedback(
+            area,result["engine"],round(initial["time"]*1e9),result["native_steps"],result["seed"],initial["generation"])
+        if result.get("reason") == "success":
+            result["native_dwells"] = verify_dwells(area,result["engine"],result["angle"])
+    except Exception as exc:
+        key = "native_dwell_error" if "wheel_feedback" in result else "wheel_feedback_error"
+        result[key] = repr(exc)
+        raise
+    finally:
+        (area/"result.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+
+
 @pytest.mark.parametrize("condition", CASES)
 @pytest.mark.parametrize("engine", ["mujoco", "gazebo"])
 def test_four_condition_full_route(engine, condition, monkeypatch):
+    run_four_condition("M1",engine,condition,monkeypatch)
+
+
+@pytest.mark.parametrize("condition", CASES)
+@pytest.mark.parametrize("engine", ["mujoco", "gazebo"])
+def test_b2_four_condition_full_route(engine, condition, monkeypatch):
+    run_four_condition("B2",engine,condition,monkeypatch)
+
+
+def run_four_condition(method, engine, condition, monkeypatch):
     mu, rpm, delay = CASES[condition]
     output = Path(os.environ.get("WING_SMOKE_ROOT",
                   Path.home() / "wing_mujoco_runs/v2-fast-minimal-verified/smoke"))
+    if method == "B2":
+        output = output/"B2"
     area = output / engine / condition / uuid4().hex
     area.mkdir(parents=True, exist_ok=False)
     slot = 2 if condition in ("nominal", "friction") else 3
-    registration = dict(engine=engine, condition=condition, seed=SEED, method="B2",
+    registration = dict(engine=engine, condition=condition, seed=SEED, method=method,
                         angle=-30, layout="parallel", mu=mu, steer_rpm=rpm, delay_ms=delay,
                         braking_monitor=True, independent_exam=True, timeout_s=135., clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
+    if method == "M1":
+        manifest, model = selected_m1(repo)
+        registration.update(model)
     registration["source_sha256"] = {
         name: hashlib.sha256((repo/name).read_bytes()).hexdigest() for name in
         ("gate_b/plant.py", "gate_b/motion_guard.py", "gate_b/exam_stop.py", "gate_b/exam_geometry.h", "gate_b/scan.py",
@@ -149,30 +203,49 @@ def test_four_condition_full_route(engine, condition, monkeypatch):
     if engine=="gazebo":
         monkeypatch.setenv("WING_EXAM_CONFIG",str(geometry_file))
     tape = None
+    options = dict(training=False, fixed_action=5 if method == "B2" else None, limit_s=135.)
     try:
         if engine == "gazebo":
             from wing_mj.fast_gazebo import make_env
             from wing_mj.v2_plugin import build_manifest
             monkeypatch.setenv("WING_V2_GAZEBO_MANIFEST", str(build_manifest()))
-            env = make_env(slot, -30, area, training=False, fixed_action=5)
+            env = make_env(slot, -30, area, **options)
         else:
             from wing_mj.env import make_env
-            env = make_env(training=False, fixed_action=5, archive=area,
-                           mu=mu, steer_rpm=rpm, delay_ms=delay)
-        with env:
-            env.reset(seed=SEED, options={"layout": "parallel", "braking_monitor": True, "independent_exam": True})
-            initial = dict(time=env.packet["public"]["t"], generation=env.packet["generation"])
+            env = make_env(archive=area, mu=mu, steer_rpm=rpm, delay_ms=delay, **options)
+        with env, ExitStack() as stack:
+            from gate_b.tournament_eval.run import event
+
+            actor = None
+            if method == "M1":
+                from gate_b.tournament_eval.deployment import TournamentActor, abi_negatives
+                actor = stack.enter_context(TournamentActor(manifest,method,registration["train_seed"]))
+                deployment = dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor))
+                (area/"deployment.json").write_text(json.dumps(deployment,indent=2,allow_nan=False))
+            obs, _ = env.reset(seed=SEED, options={"layout":"parallel","braking_monitor":True,"independent_exam":True})
+            initial = dict(time=env.packet["public"]["t"],generation=env.packet["generation"],seed=SEED)
+            (area/"initial.json").write_text(json.dumps(initial,indent=2))
             if engine == "mujoco":
-                env.driver.scorer_tape = tape = NativeTape(initial["time"], env.driver.row.pose)
+                env.driver.scorer_tape = tape = NativeTape(initial["time"],env.driver.row.pose,SEED,initial["generation"])
+            decisions = stack.enter_context((area/"decisions.jsonl").open("x"))
             with (area / "decisions.csv").open("x", newline="") as out:
                 writer = csv.writer(out)
                 writer.writerow(["phase", "time_s", "action", "tau_s", "native_min_m", "reason"])
                 while not env.done:
-                    mask = env.action_masks()
-                    action = 5 if mask[5] else 6
+                    assert not obs["critic"].any()
+                    public, mask = obs["actor"], env.action_masks()
+                    if actor is None:
+                        action = 5 if mask[5] else 6
+                    else:
+                        action = actor.act(public, mask)
                     assert mask[action]
-                    _, _, _, truncated, info = env.step(action)
-                    assert not truncated
+                    event(decisions,dict(op="request",sim_t=env.packet["public"]["t"],public=public.tolist(),
+                                         masks=mask.tolist(),requested=action,executing=action))
+                    obs, reward, _, truncated, info = env.step(action)
+                    assert not truncated and info["executed_action"] == action
+                    event(decisions,dict(op="transition",sim_t=env.packet["public"]["t"],requested=action,
+                                         executing=info["executed_action"],tau=info["tau_s"],reward=reward,
+                                         reason=info["reason"],phase=env.packet["public"]["phase"]))
                     writer.writerow([env.packet["public"]["phase"], info["elapsed_s"], action,
                                      info["tau_s"], info["physics"]["min_clearance_m"], info["reason"]])
             terminal = dict(info, true_p5_mm=env.packet["score"]["true_p5_mm"])
@@ -195,10 +268,7 @@ def test_four_condition_full_route(engine, condition, monkeypatch):
                       caution_ticks=info["physics"]["public_caution_ticks"],
                       braking_holds=info["physics"]["braking_holds"],
                       safety_stop=info["physics"]["safety_stop"])
-        if info["reason"] == "success":
-            from .v2_route_dwell import verify_dwells
-            result["native_dwells"] = verify_dwells(area, engine, registration["angle"])
-        (area / "result.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+        save_result(area,initial,result)
         if info["reason"] == "safety_stop":
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result
@@ -229,8 +299,7 @@ def test_four_condition_full_route(engine, condition, monkeypatch):
                            preferred_clearance_pass=minimum >= .070, true_p5_mm=p5,
                            max_center_mps=geometry["max_center_mps"], max_corner_step_m=geometry["max_corner_step_m"],
                            teardown_tail_ms=geometry.get("teardown_tail_ms", 0.))
-            (area / "result.json").write_text(json.dumps(dict(registration, **receipt,
-                      success=False, complete_route=False), indent=2, allow_nan=False))
+            save_result(area,initial,{**registration, **receipt, "success":False, "complete_route":False})
             assert steps == round(receipt["elapsed_s"]*1000), area
             assert hits == 0 and minimum >= FLOOR_M and geometry["max_corner_step_m"] <= CORNER_STEP_M, area
             assert receipt["teardown_tail_ms"] == 0., area

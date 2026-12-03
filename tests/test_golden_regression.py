@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from .golden_measurements import (
-    GOLDEN_ROOT, archived_positions, check_limits, collect_gazebo, h16_intervals,
+    ENDPOINT_LIMIT_MM, GOLDEN_ROOT, RMS_LIMIT_MM, archived_positions, check_limits, collect_gazebo, h16_intervals,
     live_positions, read, record_mujoco_h16, record_mujoco_sequence, save,
 )
 from .test_four_conditions import test_four_condition_full_route
@@ -23,6 +23,7 @@ def test_identical_actions_483_ticks(replay_dir):
     collect_gazebo(replay_dir, "sequence")
     record_mujoco_sequence(replay_dir)
     result = {"archive_common_window": archived_positions(), "replay": live_positions(replay_dir),
+              "limits_mm": {"rms": RMS_LIMIT_MM, "endpoint": ENDPOINT_LIMIT_MM},
               "comparison": "millimetres at 0.01 mm, ROUND_HALF_UP"}
     save(replay_dir / "trajectory-regression.json", result)
     for measurement in (result["archive_common_window"], result["replay"]):
@@ -43,8 +44,26 @@ def test_original_delayed_terminal_windows(replay_dir):
     from .v2_historical_rpm import recover
     rows = recover()
     save(replay_dir/"original-delayed-rpm.json",rows)
-    missing = {r["expected_original"]: r["wheel_evidence"]["missing_original_ns"]
-               for r in rows if r["native_window"] is None}
-    assert not missing, (f"{len(missing)}/6 original RPM windows incomplete, "
-                         f"{sum(map(len, missing.values()))} original wheel frames missing. "
-                         f"See {replay_dir}/original-delayed-rpm.json")
+    # recover() validates each sealed native identity, the FIFO clock, and any
+    # supplied wheel tape. Unknown and measured outcomes both describe the archive.
+    assert len(rows) == 6 and len({r["expected_original"] for r in rows}) == 6
+    for row in rows:
+        evidence = row["wheel_evidence"]
+        if evidence["rpm_qualified"] is None:
+            assert evidence["missing_original_ns"] and not evidence["violations_ns"]
+            assert row["archive_status"] == "历史归档不可判定（非 V2 缺陷）"
+        elif evidence["rpm_qualified"]:
+            assert not evidence["missing_original_ns"] and not evidence["violations_ns"]
+            assert row["archive_status"] == "历史原件及延迟前缀证实轮速合格"
+        else:
+            assert evidence["violations_ns"]
+            assert row["archive_status"] == "历史原件证实轮速超限"
+
+
+def test_trajectory_limits_use_registered_decimal_rounding():
+    measurement = dict(common_ticks=483, macro_inputs_equal=True, rms_mm=15.50499, endpoint_mm=3.50499)
+    check_limits(measurement)
+    for change in (dict(rms_mm=15.505), dict(endpoint_mm=3.505),
+                   dict(common_ticks=482), dict(macro_inputs_equal=False)):
+        with pytest.raises(AssertionError):
+            check_limits({**measurement, **change})

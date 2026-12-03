@@ -16,6 +16,52 @@ SUBSTEPS = TICK // NATIVE_NS
 GAZEBO_POSE_ATOL = 5.01e-9
 
 
+def wheel_feedback(area, engine, start_ns, native_steps, seed, generation):
+    """Verify all completed H16 feedback periods on the original sensor clock."""
+    expected = native_steps // SUBSTEPS
+    if native_steps <= 0 or not isinstance(start_ns, int):
+        raise ValueError("invalid evaluation window")
+    if engine == "mujoco":
+        with np.load(area / "native.npz", allow_pickle=False) as raw:
+            if (raw["seed"].item() != seed or raw["world_id"].item() != generation[0]
+                    or raw["generation"].item() != generation[-1]):
+                raise ValueError("wrong MuJoCo wheel-feedback episode")
+            stamps, rpm = raw["stamps"], raw["rpm"]
+            if stamps.dtype.kind not in "iu" or stamps.shape != (expected,):
+                raise ValueError("incomplete native H16 timestamp array")
+            if not np.array_equal(stamps, start_ns + np.arange(1, expected + 1) * TICK):
+                raise ValueError("MuJoCo measured wheel timestamp discontinuity")
+            if rpm.shape != (expected, 4) or not np.isfinite(rpm).all():
+                raise ValueError("invalid MuJoCo measured wheel channels")
+    elif engine == "gazebo":
+        # Match the tape to the same world/epoch used by the 1 ms examiner.
+        window = json.loads((area / "native-window.json").read_bytes())
+        if (window["epoch"] != list(generation) or window["start_exclusive_ns"] != start_ns
+                or window["counted_steps"] != native_steps):
+            raise ValueError("wrong native scoring window for wheel feedback")
+        path = (area / window["source"]).with_name("controls.jsonl.gz")
+        count = 0
+        with gzip.open(path, "rt") as stream:
+            for count, line in enumerate(stream, 1):
+                row = json.loads(line)
+                at = start_ns + count * TICK
+                if (row["seed"] != seed or row["generation"] != generation[-1]
+                        or round(row["start_s"] * 1e9) != at - TICK
+                        or round(row["end_s"] * 1e9) != at):
+                    raise ValueError(f"Gazebo feedback clock or epoch mismatch at {at}")
+                values = row["measured_rpm"]
+                if len(values) != 4 or not all(map(math.isfinite, values)):
+                    raise ValueError(f"invalid four-wheel measurement at {at}")
+        if count != expected:
+            raise ValueError(f"expected {expected} native H16 feedback frames, found {count}")
+    else:
+        raise ValueError(f"unknown wheel-feedback source {engine}")
+    return dict(frames=expected, wheels=4, sample_period_ns=TICK, start_ns=start_ns,
+                first_ns=start_ns+TICK if expected else None,
+                last_ns=start_ns+expected*TICK if expected else None,
+                native_tail_ms=native_steps % SUBSTEPS)
+
+
 def _legacy_ingress_end(area, observation):
     # Early tapes have the native pose/RPM arrays but stored the leg only in
     # the public pose tap. Its stamp is source time; the leg is recorded at

@@ -110,15 +110,19 @@ def wheel_window(case, native, tapes, proved=(), proof=None):
         with gzip.open(tape, "rt") as source:
             for row in map(json.loads, source):
                 stamp = round(row["end_s"]*1e9)
-                if stamp not in wanted:
-                    continue
-                # The original ScorerTape wrote an integer generation. Bind that
-                # field to its indexed world/attempt by the six native pose values.
+                # Verify the identity of a supplied tape even when none of its
+                # timestamps happen to fall inside the missing dwell window.
                 generation = case["generation"]
-                if (stamp in seen or row["seed"] != case["scenario_seed"] or row["leg"] != 4 or
+                if (row["seed"] != case["scenario_seed"] or
                         row["generation"] not in (generation,generation[-1]) or
                         row.get("world_id",generation[0]) != generation[0]):
+                    raise ValueError("wrong original mission sample identity")
+                if stamp not in wanted:
+                    continue
+                if stamp in seen or row["leg"] != 4:
                     raise ValueError("wrong or duplicate original terminal sample")
+                # ScorerTape stored only the generation number. The original six
+                # native pose values at this time bind the row to the indexed world.
                 pose = row["true_pose"]
                 if (len(pose) != 6 or not all(map(math.isfinite,pose)) or
                         max(abs(a-b) for a,b in zip(poses[stamp],pose)) > 6e-9):
@@ -144,6 +148,14 @@ def wheel_window(case, native, tapes, proved=(), proof=None):
                 max_rpm=observed_peak if readings.keys()==wanted else None,
                 missing_original_ns=missing,violations_ns=violations,
                 rpm_qualified=False if violations else (None if missing else True),sources=sources)
+
+
+def archive_status(evidence):
+    if evidence["rpm_qualified"] is False:
+        return "历史原件证实轮速超限"
+    if evidence["rpm_qualified"] is True:
+        return "历史原件及延迟前缀证实轮速合格"
+    return "历史归档不可判定（非 V2 缺陷）"
 
 
 def original_window(case, archive, tape):
@@ -192,7 +204,8 @@ def recover():
             result.update(source=str(tapes[0]),sha256=result["sources"][str(tapes[0])])
         rows.append(dict(method=case["method"],train_seed=case["train_seed"],scenario_seed=case["scenario_seed"],
                          generation=case["generation"],native_sha256=case["native_sha256"],expected_original=str(relative),
-                         wheel_evidence=result,native_window=None if result["missing_original_ns"] else result))
+                         archive_status=archive_status(result),wheel_evidence=result,
+                         native_window=None if result["missing_original_ns"] else result))
     if len(rows) != 6:
         raise ValueError("frozen historical cohort identity mismatch")
     return rows

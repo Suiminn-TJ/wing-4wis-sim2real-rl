@@ -23,7 +23,7 @@ def candidates():
 
 
 def evidence_digests(out):
-    names = {"case.json","result.json","native.npz","exam-native-tail.npz","contacts.csv.gz",
+    names = {"case.json","result.json","initial.json","decisions.csv","decisions.jsonl","deployment.json","native.npz","exam-native-tail.npz","contacts.csv.gz",
              "controls.jsonl.gz","dr-transport.jsonl","native-window.json","pytest.xml",
              "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json"}
     result = {}
@@ -97,11 +97,11 @@ def run():
     conditions = {(c["engine"],c["condition"]) for c in cases}
     expected = {(e,c) for e in ("mujoco","gazebo") for c in ("nominal","friction","steer","extreme")}
     unchanged = sources == candidates()
-    complete = len(cases)==8 and conditions==expected
+    complete = len(cases)==8 and conditions==expected and all(c["method"]=="M1" for c in cases)
     gates_pass = not any(status.values()) and not failures and complete and unchanged and len(items)==len(nodes)
     (out/"native-sha256.json").write_text(json.dumps(evidence_digests(out),indent=2)+"\n")
     receipt = dict(head=revision,collected=len(items),registered=len(nodes),failed_or_skipped=failures,
-                   shard_returncodes=status,pytest_returncode=max(status.values()),source_unchanged_throughout=unchanged,
+                   shard_returncodes=status,pytest_returncode=max(status.values()),route_method="M1",source_unchanged_throughout=unchanged,
                    eight_route_receipts=complete,stage_1_tests_passed=gates_pass,routes=cases)
     (out/"regression.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
     print(f"{out}/regression.json",flush=True)

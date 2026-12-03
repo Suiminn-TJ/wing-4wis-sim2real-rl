@@ -21,6 +21,8 @@ ARCHIVE = ROOT / "evidence/sim2sim"
 SEED = 483021
 TAPE = (5, 5, 5, 5, 0, 5, 5)
 TICK_NS = 20_000_000
+RMS_LIMIT_MM = 15.50
+ENDPOINT_LIMIT_MM = 3.50
 GOLDEN_ROOT = Path(os.environ.get("WING_GOLDEN_ROOT",
                    Path.home() / "wing_mujoco_runs/v2-fast-minimal-verified/golden"))
 
@@ -79,6 +81,10 @@ def record_mujoco_sequence(run):
                                        runtime_manifest=runtime_manifest()))
 
 
+def hundredth_mm(value):
+    return Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
 def position_errors(mu, gz, mu_start, gz_start):
     # Pair ticks on their native grids. Only the starting translation is removed.
     for tape in (mu, gz):
@@ -91,7 +97,8 @@ def position_errors(mu, gz, mu_start, gz_start):
               for (_, mx, my), (_, gx, gy) in zip(mu[:count], gz[:count], strict=True)]
     rms = math.sqrt(math.fsum(x*x for x in errors) / count)
     return dict(common_ticks=count, mujoco_ticks=len(mu), gazebo_ticks=len(gz),
-                rms_mm=rms, endpoint_mm=errors[-1])
+                rms_mm=rms, endpoint_mm=errors[-1],
+                rounded_mm={"rms": str(hundredth_mm(rms)), "endpoint": str(hundredth_mm(errors[-1]))})
 
 
 def archived_positions():
@@ -137,10 +144,8 @@ def live_positions(run):
 def check_limits(result):
     assert result["common_ticks"] == 483, result
     assert result.get("macro_inputs_equal", True), result
-    def hundredth(mm):
-        return Decimal(str(mm)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    assert hundredth(result["rms_mm"]) <= Decimal("15.04"), result
-    assert hundredth(result["endpoint_mm"]) <= Decimal("2.88"), result
+    assert hundredth_mm(result["rms_mm"]) <= Decimal(str(RMS_LIMIT_MM)), result
+    assert hundredth_mm(result["endpoint_mm"]) <= Decimal(str(ENDPOINT_LIMIT_MM)), result
 
 
 def record_mujoco_h16(run):

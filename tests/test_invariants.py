@@ -379,7 +379,7 @@ def test_delayed_prefix_rejects_wrong_clock_identity_and_handover():
 def test_partial_original_receipts_do_not_supply_an_exact_peak(tmp_path):
     import csv
     import gzip
-    from .v2_historical_rpm import TICK_NS, STEP_NS, wheel_window
+    from .v2_historical_rpm import TICK_NS, STEP_NS, archive_status, wheel_window
 
     # Synthetic reader fixtures only. A discovered archive always goes through
     # recover(), the frozen index and an actual certified handover first.
@@ -409,17 +409,23 @@ def test_partial_original_receipts_do_not_supply_an_exact_peak(tmp_path):
     done = check(rows)
     assert done["missing_original_ns"] == [] and done["measured_frames"] == 4
     assert done["rpm_qualified"] is True and done["observed_peak_rpm"] == .1 and done["max_rpm"] is None
+    assert archive_status(done) == "历史原件及延迟前缀证实轮速合格"
     partial = check(rows[:-1])
+    assert archive_status(partial) == "历史归档不可判定（非 V2 缺陷）"
     assert partial["missing_original_ns"] == tail[-1:] and partial["rpm_qualified"] is None
     bad_rpm = {**rows[0],"measured_rpm":[0.,-.501,0.,0.]}
     failed = check([bad_rpm])
     assert failed["rpm_qualified"] is False and failed["violations_ns"] == tail[:1]
     assert failed["missing_original_ns"] == tail[1:] and failed["max_rpm"] is None
+    assert archive_status(failed) == "历史原件证实轮速超限"
     failed_complete = check([bad_rpm,*rows[1:]])
+    assert archive_status(failed_complete) == archive_status(failed)
     assert failed_complete["rpm_qualified"] is False and not failed_complete["missing_original_ns"]
     conflict = dict(bad_rpm,end_s=prefix[-1]*1e-9,true_pose=[prefix[-1]*1e-9,2.,3.,0.,0.,.1])
     with pytest.raises(ValueError,match="contradicts the sealed"):
         check([conflict,*rows])
+    with pytest.raises(ValueError,match="original mission sample identity"):
+        check([{**rows[0],"end_s":(stamps[0]-TICK_NS)*1e-9,"seed":830}])
     first = write("first.jsonl.gz",[rows[0]])
     second = write("second.jsonl.gz",[bad_rpm])
     with pytest.raises(ValueError,match="contradictory original"):
@@ -473,3 +479,35 @@ def test_golden_startup_preserves_sensor_phase_after_a_late_release():
     from .golden_stimulus import placement_tick
     assert placement_tick(2_081_000_000) == placement_tick(1_761_000_000) == 2_081_000_000
     assert placement_tick(2_501_000_000) == 2_581_000_000
+
+
+@pytest.mark.parametrize("engine", ["mujoco", "gazebo"])
+def test_full_route_wheel_feedback_detects_missing_frames_and_foreign_runs(tmp_path, engine):
+    import gzip
+    from .v2_route_dwell import wheel_feedback
+
+    seed, epoch, t0 = 27, ["world-a", 2], 3_000_000_000
+    times = t0 + np.arange(1, 4) * 20_000_000
+    (tmp_path / "native-window.json").write_text(json.dumps({
+        "source": "contacts.csv.gz", "epoch": epoch, "start_exclusive_ns": t0, "counted_steps": 60}))
+
+    def write(stamps, speeds, trial_seed):
+        if engine == "mujoco":
+            np.savez(tmp_path / "native.npz", stamps=stamps, rpm=speeds,
+                     seed=trial_seed, world_id=epoch[0], generation=epoch[1])
+        else:
+            with gzip.open(tmp_path / "controls.jsonl.gz", "wt") as stream:
+                for stamp, values in zip(stamps, speeds, strict=True):
+                    row = dict(start_s=(stamp-20_000_000)/1e9, end_s=stamp/1e9, seed=trial_seed,
+                               generation=epoch[1], measured_rpm=values.tolist())
+                    print(json.dumps(row), file=stream)
+
+    rpm = np.arange(12).reshape(3, 4).astype(float)
+    write(times, rpm, seed)
+    assert wheel_feedback(tmp_path, engine, t0, 60, seed, epoch)["frames"] == 3
+    for stamps, values, identity in ((times[[0, 2]], rpm[[0, 2]], seed),
+                                     (times[[0, 0, 2]], rpm, seed),
+                                     (times, rpm[:, :3], seed), (times, rpm, 99)):
+        write(stamps, values, identity)
+        with pytest.raises(ValueError):
+            wheel_feedback(tmp_path, engine, t0, 60, seed, epoch)
