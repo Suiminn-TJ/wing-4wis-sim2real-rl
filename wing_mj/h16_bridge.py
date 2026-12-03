@@ -80,6 +80,7 @@ class LocalWire:
         self.discrete = self.fault = self.braking = False
         self.stationary_since = None
         self.confirmed = False
+        self.wheel_fault_mask = 0
         self.angle_ref, self.drive_ref = tuple(self.frame.angles), ZERO4
         self.lib.wing_stream_reset(self.handle, Four(*self.frame.angles), Four(*self.frame.rpm), 0)
 
@@ -89,8 +90,16 @@ class LocalWire:
     def recv(self, _size):
         f = self.frame
         self.seq += 1
-        still = max(map(abs,f.rpm)) <= .5
-        quiet = still and (not self.braking or not any(self.drive_ref))
+        # Bits 0..3 identify the steering devices, 4..7 the drive devices,
+        # matching Gazebo GateProfile's per-wheel feedback contract.
+        self.wheel_fault_mask = 0
+        for i, (angle, rpm) in enumerate(zip(f.angles, f.rpm, strict=True)):
+            if not math.isfinite(angle) or abs(angle) > 1.7453292521 + 1e-6:
+                self.wheel_fault_mask |= 1 << i
+            if not math.isfinite(rpm):
+                self.wheel_fault_mask |= 1 << (4+i)
+        still = all(math.isfinite(rpm) and abs(rpm) <= .5 for rpm in f.rpm)
+        quiet = still and (not self.braking or (not any(self.drive_ref) and not self.wheel_fault_mask))
         if not quiet:
             self.stationary_since = None
         elif self.stationary_since is None:
@@ -104,7 +113,7 @@ class LocalWire:
         masks = "".join(format(v,"x") for v in f.contact_masks) or "-"
         values = (self.generation,self.seq,self.now,int(self.fault),int(self.confirmed),
                   self.owner,self.op,masks,*f.angles,*f.rpm,*f.pose,*f.steer_rates,
-                  int(self.discrete),*self.drive_ref,*self.angle_ref,0)
+                  int(self.discrete),*self.drive_ref,*self.angle_ref,self.wheel_fault_mask)
         return " ".join(map(str, values)).encode("ascii")
 
     def sendall(self, data):
@@ -133,9 +142,9 @@ class LocalWire:
                 self.fault |= kind == "L"
                 self.lib.wing_stream_reset(self.handle,Four(*f.angles),Four(*f.rpm),int(not self.fault))
         elif kind == "C":
-            if not self.owner and self.fresh_ticket(owner) and (not self.braking or self.confirmed) and max(map(abs,f.rpm))<=.5:
+            if not self.owner and self.fresh_ticket(owner) and (not self.braking or self.confirmed) and (not self.fault or self.confirmed) and all(math.isfinite(v) and abs(v)<=.5 for v in f.rpm):
                 self.owner, self.braking = owner, False
-        elif kind == "X" and self.fault and owner and owner == self.owner and self.confirmed and self.fresh_ticket(ticket):
+        elif kind == "X" and self.fault and owner and owner == self.owner and self.confirmed and not self.wheel_fault_mask and self.fresh_ticket(ticket):
             self.braking, self.stop_ticket, self.op = kind, ticket, ticket
             self.stationary_since = None
             self.lib.wing_stream_reset(self.handle,Four(*f.angles),Four(*f.rpm),0)

@@ -19,7 +19,7 @@ public:
     targets_ = {};
     targets_.angle_rad = angles;
     motion_ = {};
-    stationary_seconds_ = 0;
+    stationary_since_ = -1.;
     progress_ = {};
     last_sample_ = -1.;
   }
@@ -52,7 +52,13 @@ public:
       stop_with_error(path.message);
       return path;
     }
-    stationary_seconds_ = stationary ? stationary_seconds_ + dt : 0;
+    // Only consecutive physical samples witness a standstill. A duplicate
+    // timestamp cannot buy another planning tick or advance a wheel reference.
+    if (!stationary) stationary_since_ = -1.;
+    if (sample_time == last_sample_) return {};
+    const double period = config_.stream_period.count() / 1000.;
+    if (stationary && (stationary_since_ < 0. || sample_time - last_sample_ > period + 1e-9))
+      stationary_since_ = sample_time;
 
     // 偏航限幅与 SDK 的四轮同比限速一样保持 vx/vy/wz 比例。
     const double yaw = std::abs(desired.velocity.yaw_rate_radps);
@@ -66,16 +72,15 @@ public:
     // 零牵引之后必须取得真实关节停稳反馈，才允许摆轮或重新牵引。
     const bool at_rest = std::all_of(targets_.motor_rpm.begin(), targets_.motor_rpm.end(),
                                    [](double rpm) { return rpm == 0; });
-    const bool fresh = sample_time > last_sample_;
     last_sample_ = sample_time;
-    if (at_rest && stationary_seconds_ < 0.2) {
+    if (at_rest && (stationary_since_ < 0. || sample_time - stationary_since_ < 0.2 - 1e-9)) {
       progress_ = {};
       return {};
     }
     // The released SDK samples before planning. A withdrawn/reversed goal at
     // the timeout boundary must not fault on the superseded request.
     const double timeout = config_.steering_tracking_timeout.count() / 1000.;
-    for (std::size_t i = 0; fresh && i < progress_.size(); ++i) {
+    for (std::size_t i = 0; i < progress_.size(); ++i) {
       auto &wheel = progress_[i];
       if (!wheel.direction) continue;
       const double directed = wheel.direction * angles[i];
@@ -99,14 +104,8 @@ public:
     }
     targets_ = step.value->targets;
     motion_ = step.value->motion;
-    const bool traction = std::any_of(targets_.motor_rpm.begin(), targets_.motor_rpm.end(), [](double v){ return v != 0.; });
     for (std::size_t i = 0; i < progress_.size(); ++i) {
       auto &wheel = progress_[i];
-      if (!fresh) {
-        if (wheel.direction && (traction || !goal_ahead(desired, i, wheel.direction, wheel.direction * wheel.best)))
-          wheel = {};
-        continue;
-      }
       const auto &intent = step.value->steering_intent[i];
       if (intent.direction != wheel.direction) {
         wheel.direction = intent.limited ? intent.direction : 0;
@@ -132,7 +131,7 @@ private:
   sdk::Result stop_with_error(const std::string &message) {
     targets_.motor_rpm = {};
     motion_ = {};
-    stationary_seconds_ = 0;
+    stationary_since_ = -1.;
     return {sdk::Error::invalid_argument, message};
   }
 
@@ -140,7 +139,7 @@ private:
   double max_yaw_radps_;
   sdk::Motion motion_;
   sdk::WheelTargets targets_;
-  double stationary_seconds_ = 0;
+  double stationary_since_ = -1.;
   std::array<WheelProgress,4> progress_{};
   double last_sample_ = -1.;
 };
