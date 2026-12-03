@@ -105,3 +105,9 @@ T="$HOME/wing_mujoco_runs/v2-fast-minimal-verified/terminal"
 "$PY" -m tests.v2_terminal_replay --source "$T/archive-2909484" --output "$O/rpm" --slot 4
 "$PY" -m gate_b.exit_check "$O/handoff" --slot 1
 ```
+
+## P5 交权时的实际回正
+
+MuJoCo 412 在提出退出后的 2.90 s，轮速峰值为 0.409898 RPM。2.92 s，四舵角仍约为 28.860°、20.066°、23.047°、8.503°，峰值轮速升至 0.544217 RPM。冻结 H16 的停稳保护转入 `control_lost`。开发记录 `terminal/mujoco-412-h16-minimal-wire.jsonl` 保留 145 拍实际指令和反馈。
+
+修复使用冻结速度流，在终点 12 mm 内且实际舵角尚超过 2° 时，让所选平移原语沿车体纵轴向目标请求 9 mm/s。完成对正后仍需 500 ms 公开驻留、四轮 ≤0.5 RPM 及原 H16 交权。MuJoCo 412 改为成功，2.40 s、3.523 mm，MuJoCo 310 成功，2.10 s、1.158 mm，Gazebo 208 成功，13.54 s、26.544 mm。这三项独立终端样例的净空分别为 719.743、680.197 和 673.633 mm。完整路线沿用原有 135 s 截止。

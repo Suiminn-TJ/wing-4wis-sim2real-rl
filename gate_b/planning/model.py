@@ -9,7 +9,7 @@ import yaml
 from ..actions import MODE, _sweep, pivot_candidates, progress_mask
 from ..native import ROOT, allocate
 from ..onboard_pose import (CAPTURE_M, MODE1_TRANSLATION_DEADBAND_M, P5_CONTROL_M, capture_geometry,
-                           endpoint_captured, marker_in_capture_band, primitive_velocity)
+                           endpoint_captured, exit_wheels_straight, marker_in_capture_band, primitive_velocity)
 from ..observations import ANGLE_LIMIT
 from .fsm import goal
 
@@ -60,7 +60,7 @@ def reference(x, a, pivot):
     last=bool(x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001)
     patrol=bool(x[27]>.5)
     valid=patrol or marker_in_capture_band(math.hypot(dx,dy),x[32]>.5)
-    vx,vy,w=primitive_velocity(a,int(patrol),dx,dy,e,last,valid)
+    vx,vy,w=primitive_velocity(a,int(patrol),dx,dy,e,last,valid,x[:4].astype(float)*ANGLE_LIMIT)
     _,_,hx,hy=tuning()
     return vx,vy,w,hx*pivot[0],hy*pivot[1]
 
@@ -156,7 +156,14 @@ def one_option(x,a,pivot):
         active=1.5
     else:
         active=min(1.5,servo_time(d,capture,max(.001,math.hypot(vx,vy)),.85)) if vx or vy else 1.5
-    docking=(last or x[27]<.5) and endpoint_captured(d,e,x[27]<.5,x[32]>.5)
+    at_endpoint=(last or x[27]<.5) and endpoint_captured(d,e,x[27]<.5,x[32]>.5)
+    docking=at_endpoint and (not last or exit_wheels_straight(actual))
+    if at_endpoint and not docking and not any((vx,vy,w)):
+        mode=old_mode
+        pivot=tuple(map(int,x[17:19]))
+        fast=slow=False
+        steer=0.
+        targets=actual.copy()
     if docking:
         active=0.;mode=old_mode;pivot=tuple(map(int,x[17:19]))
         fast=slow=False
@@ -248,14 +255,18 @@ def terminal_drive(x,opt,tau):
     dx=dy=yaw=0.
     # Switching time is included in SMDP duration, not commanded displacement.
     left=min(opt.physical[1],max(0.,tau-opt.physical[3]-opt.physical[4]-(DT if opt.physical[3] else 0.)))
+    angles=x[:4].astype(float)*ANGLE_LIMIT
+    spin=tuning()[0]
     if opt.physical[2] or opt.physical[3] or x[19]>.5:
         left=max(0.,left-opt.physical[5])
+        angles += np.clip(opt.targets-angles,-spin*opt.physical[5],spin*opt.physical[5])
     initial=reference(x,opt.action,(0,0))
     caution=ordinary_scale(x,*initial[:3])<1.-1.e-9 or not x[43:51].any()
     while left>1.e-9:
         dt=min(DT,left)
         bx,by=rotate(gx-dx,gy-dy,-yaw)
-        vx,vy,wz=primitive_velocity(opt.action,1,bx,by,wrap(start_err-yaw),True,True)
+        vx,vy,wz=primitive_velocity(opt.action,1,bx,by,wrap(start_err-yaw),True,True,angles)
+        angles += np.clip(opt.targets-angles,-spin*dt,spin*dt)
         if caution:
             scale=min(1.,.08/max(1.e-12,math.hypot(vx,vy)),.12/max(1.e-12,abs(wz)))
             vx,vy,wz=vx*scale,vy*scale,wz*scale

@@ -30,22 +30,22 @@ from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
 from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
-from .onboard_pose import endpoint_captured, marker_in_capture_band
+from .onboard_pose import endpoint_captured, exit_wheels_straight, marker_in_capture_band
 from .terminal_localization import EndpointLocalization
 
 
 from wing_mj.p1 import tag_fresh
 
 
-def primitives(a,p,pivot,units,gear=HIGH_GEAR):
+def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,align_exit=True):
     """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
     valid=bool(phase or marker_in_capture_band(math.hypot(gx, gy), p["p1"][3]))
-    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid)
+    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid, p.get("angles") if align_exit else None)
     mode=MODE[a] or p["mode"]
-    if a==6 or (last or not phase) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
+    if a==6 or (last or not phase) and not (f or l or w) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
         mode=p["mode"]
         pivot=p["pivot"]
     bearing_stick_rad=0.
@@ -489,7 +489,7 @@ class Plant:
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public()
-            cmd=primitives(action,p,pivot,self.units)
+            cmd=primitives(action,p,pivot,self.units,align_exit=not self.local_p5_fixture)
             public_hold=False
             guard=None
             if action!=6 and not self.exiting and self.dwell is None:
@@ -684,7 +684,8 @@ class Plant:
                 reached=endpoint_captured(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
                 localized=(self.leg==0 or self.local_p5_fixture
                            or self.endpoint_location.ready(row.t,self.xy[:2],(gx,gy)))
-                held=reached and localized and max(map(abs,p["rpm"]))<=.5
+                straight=(self.leg==0 or self.local_p5_fixture or exit_wheels_straight(p["angles"]))
+                held=reached and localized and straight and max(map(abs,p["rpm"]))<=.5
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
                 true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
                                                 yawgoal-row.pose[5],p1=self.leg==0)

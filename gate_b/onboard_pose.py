@@ -31,9 +31,18 @@ def endpoint_captured(distance, yaw_error, ingress, tag_fresh):
     return capture_geometry(distance, yaw_error, ingress, valid)
 
 
-def primitive_velocity(a,phase,dx,dy,err,last,tag_valid):
+def exit_wheels_straight(angles):
+    return max(map(abs,angles)) <= math.radians(2.)
+
+
+def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None):
     """Body twist at the selected reference point; consumes published geometry only."""
     d=math.hypot(dx,dy)
+    if (last and a in (0,1,5) and d<=.012 and abs(err)<=math.radians(3.)
+            and align_angles is not None and not exit_wheels_straight(align_angles)):
+        # A short longitudinal request aligns the wheels through the normal
+        # velocity stream before requesting standstill and the frozen H16 exit.
+        return math.copysign(.009,dx),0.,0.
     if (last or not phase) and capture_geometry(d,err,not phase,tag_valid):
         return 0.,0.,0.
     speed=min(.22 if phase else .16,.85*d)

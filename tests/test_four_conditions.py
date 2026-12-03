@@ -61,6 +61,7 @@ def source_score(area, initial, terminal):
         assert raw["rpm"].shape == (shape[0], 4) and np.isfinite(raw["rpm"]).all()
         np.testing.assert_array_equal(raw["stamps"], start + np.arange(1, shape[0]+1)*20_000_000)
         poses=raw["poses"].reshape(-1,6)
+        supported = int(np.count_nonzero(raw["masks"] == 15))
         contacts=int(np.count_nonzero(raw["hits"]))
         tail_path=area/"exam-native-tail.npz"
         if tail_path.exists():
@@ -69,6 +70,7 @@ def source_score(area, initial, terminal):
                         tail["masks"].shape!=(len(tail["poses"]),)):
                     raise ValueError("bad terminal 1 ms source samples")
                 poses=np.vstack((poses,tail["poses"]))
+                supported += int(np.count_nonzero(tail["masks"] == 15))
                 contacts+=int(np.count_nonzero(tail["hits"]))
         if len(poses)!=expected:
             raise ValueError("incomplete terminal 1 ms source window")
@@ -80,7 +82,7 @@ def source_score(area, initial, terminal):
         from gate_scene.geometry import route
         p5_mm = 1000 * math.dist(poses[-1, :2], route(-30)[-1])
         assert p5_mm == pytest.approx(terminal["true_p5_mm"], abs=.001)
-        return expected, contacts, dict(trace.result(),**audit), p5_mm
+        return expected, contacts, dict(trace.result(),four_wheel_steps=supported,**audit), p5_mm
 
 
 def target_score(area, slot, initial, terminal):
@@ -108,7 +110,7 @@ def target_score(area, slot, initial, terminal):
                 poses.append(tuple(float(row[k]) for k in ("x","y","z","roll","pitch","yaw")))
     if len(poses) != proof["expected_steps"]+1:
         raise ValueError("incomplete corner-displacement window")
-    geometry.update(**motion_audit(poses,surface()), teardown_tail_ms=(last_ns-proof["end_inclusive_ns"])/1e6)
+    geometry.update(**motion_audit(poses,surface()), four_wheel_steps=proof["four_wheel_steps"], teardown_tail_ms=(last_ns-proof["end_inclusive_ns"])/1e6)
     (area / "native-window.json").write_text(json.dumps(dict(proof, clearance=geometry)))
     return (proof["counted_steps"], sum(proof["contact_pairs_by_step"].values()),
             geometry, geometry["terminal_p5"]["true_p5_mm"])
@@ -185,6 +187,8 @@ def test_four_condition_full_route(engine, condition, monkeypatch):
         minimum = min(geometry["edge_min_bracket_m"][0], geometry["post_min_m"])
         result = dict(**registration, reason=info["reason"], elapsed_s=info["elapsed_s"],
                       native_steps=steps, observed_hits=hits, min_clearance_m=minimum,
+                      min_post_m=geometry["post_min_m"], min_edge_m=geometry["edge_min_bracket_m"][0],
+                      four_wheel_support_fraction=geometry["four_wheel_steps"]/steps,
                       max_center_mps=geometry["max_center_mps"], max_corner_step_m=geometry["max_corner_step_m"],
                       preferred_clearance_pass=minimum >= .070, true_p5_mm=p5,
                       ordinary_guard_holds=info["physics"]["public_guard_holds"],
@@ -220,6 +224,8 @@ def test_four_condition_full_route(engine, condition, monkeypatch):
                 steps, hits, geometry, p5 = source_score(area, initial, receipt)
             minimum = min(geometry["edge_min_bracket_m"][0], geometry["post_min_m"])
             receipt.update(native_steps=steps, observed_hits=hits, min_clearance_m=minimum,
+                      min_post_m=geometry["post_min_m"], min_edge_m=geometry["edge_min_bracket_m"][0],
+                      four_wheel_support_fraction=geometry["four_wheel_steps"]/steps,
                            preferred_clearance_pass=minimum >= .070, true_p5_mm=p5,
                            max_center_mps=geometry["max_center_mps"], max_corner_step_m=geometry["max_corner_step_m"],
                            teardown_tail_ms=geometry.get("teardown_tail_ms", 0.))

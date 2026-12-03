@@ -19,6 +19,9 @@ from .v2_braking import (
     test_measured_braking_is_checked_even_for_neutral_and_exit,
     test_one_blind_cell_has_two_clearance_outcomes,
 )
+from .v2_exit_alignment import (
+    test_actor_request_and_candidate_planner_agree_at_p5, test_seed412_uses_public_run_in_before_frozen_exit,
+)
 from .v2_terminal import (
     test_early_finish_audit_composition, test_fixed_no_mask_and_terminal_reset,
     test_mask_totality_and_terminal_exclusion,
@@ -287,3 +290,22 @@ def test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag():
         s.add(tail == candidate, (tail <= z3.RealVal(".5")) == p5,
               z3.Not(z3.And(p1, tail <= z3.RealVal(".5"))))
         assert s.check() == z3.sat
+
+
+def test_archived_sensor_delivery_changes_a_control_decision():
+    from .golden_timing_probe import delayed_acquisition
+    assert delayed_acquisition(True) == pytest.approx(.000012, abs=1e-12)
+    assert delayed_acquisition(False) == 0.
+
+
+def test_original_telemetry_joins_a_sealed_native_window():
+    from .v2_historical_rpm import original_window
+    base = ROOT/"evidence/sim2sim/fast"
+    from wing_mj.fast_early import inspect
+    cases = json.loads((base/"per-scenario.json").read_bytes())
+    trial = next(c for c in cases if c["controls"] and c["reason"] == "success")
+    archive = Path(os.environ.get("WING_ARCHIVED_GAZEBO",Path.home()/"wing_mujoco_runs/sim2sim-01/fast-target"))
+    case = inspect(archive,trial)
+    result = original_window(case,archive,archive/trial["controls"])
+    assert result["frames"] == 26
+    assert result["max_rpm"] == pytest.approx(case["p5_dwell_max_observed_rpm"],abs=1e-12)

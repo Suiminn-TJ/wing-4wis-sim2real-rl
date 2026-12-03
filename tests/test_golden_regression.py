@@ -37,3 +37,11 @@ def test_h16_feedback_switch_and_release(replay_dir):
     save(replay_dir / "h16-intervals-ns.json", observed)
     expected = {"fast": 20_000_000, "switch_while_moving": 300_000_000, "exit_center": 1_020_000_000}
     assert observed["gazebo"] == observed["mujoco"] == expected
+
+
+def test_original_delayed_terminal_windows(replay_dir):
+    from .v2_historical_rpm import recover
+    rows = recover()
+    save(replay_dir/"original-delayed-rpm.json",rows)
+    missing = [r["expected_original"] for r in rows if r["native_window"] is None]
+    assert not missing, f"{len(missing)}/6 original RPM windows missing. See {replay_dir}/original-delayed-rpm.json"
