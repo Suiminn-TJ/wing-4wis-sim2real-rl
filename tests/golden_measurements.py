@@ -66,10 +66,12 @@ def collect_gazebo(run, scenario):
     assert actual["validated"] and actual["candidate_plugin"] == binary
     assert actual["runtime_sha256"][binary] == read(manifest)["binary_sha256"]
     if scenario == "sequence":
-        from .golden_clock.audit import audit_clock
+        from .golden_clock.audit import audit_clock, audit_joints
         clock = Path(env["WING_GOLDEN_NATIVE_CLOCK"])
+        timeline = audit_clock(receipt.parent)
+        joints = audit_joints(receipt.parent, timeline["start_ns"], timeline["end_ns"])
         save(run / "sensor-clock-attestation.json",
-             {**audit_clock(receipt.parent), "build": read(clock / "manifest.json"),
+             {**timeline, **joints, "build": read(clock / "manifest.json"),
               "mapped": [n for n in read(receipt.parent / "runtime.json")["library_maps"] if Path(n).parent == clock]})
 
 

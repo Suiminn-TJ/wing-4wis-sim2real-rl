@@ -122,7 +122,11 @@ class Sensors(SensorWindow):
             self.put("imu",source_t,info["source_timestamp"],(wz,pitch,roll,yaw_rate))
 
         def joints(m, info):
-            self.put("joints",stamp(m),info["source_timestamp"],joint_count(m))
+            count = joint_count(m)
+            if source_clock is not None:
+                source_clock.joints.write(f"{m.header.stamp.sec * 1_000_000_000 + m.header.stamp.nanosec},"
+                                          f"{info['source_timestamp']},{time.time_ns()},{count}\n")
+            self.put("joints",stamp(m),info["source_timestamp"],count)
 
         def cloud(m, info):
             fields={f.name:f for f in m.fields}
@@ -145,9 +149,29 @@ class Sensors(SensorWindow):
             self.put("cloud",stamp(m),info["source_timestamp"],
                      (int(ok.sum()),np.column_stack([a[local] for a in axes])))
 
-        self.node.create_subscription(Imu,"/robot1/imu",imu,qos_profile_sensor_data)
-        self.node.create_subscription(JointState,"/robot1/joint_states",joints,qos_profile_sensor_data)
-        self.node.create_subscription(PointCloud2,"/robot1/velodyne_points",cloud,qos_profile_sensor_data)
+        def subscribe(message_type, topic, callback):
+            qos = qos_profile_sensor_data
+            if source_clock is not None:
+                from rclpy.qos import QoSProfile, ReliabilityPolicy
+                deadline = time.monotonic() + 5.
+                while not (writers := self.node.get_publishers_info_by_topic(topic)):
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError(f"no golden publisher on {topic} before world release")
+                    time.sleep(.01)
+                if len(writers) != 1:
+                    raise ValueError(f"golden topic {topic} has multiple publishers")
+                offered = writers[0].qos_profile
+                if topic.endswith("/joint_states") and offered.reliability != ReliabilityPolicy.RELIABLE:
+                    raise ValueError("the registered chassis must offer reliable joint states")
+                # Room for an entire acquisition cohort while the host is descheduled.
+                qos = QoSProfile(depth=max(10, offered.depth), reliability=offered.reliability)
+                with (source_clock.path.parent / "ros-offers.txt").open("a") as proof:
+                    print(topic, offered.reliability.name, offered.depth, qos.depth, file=proof)
+            self.node.create_subscription(message_type,topic,callback,qos)
+
+        subscribe(Imu, "/robot1/imu", imu)
+        subscribe(JointState, "/robot1/joint_states", joints)
+        subscribe(PointCloud2, "/robot1/velodyne_points", cloud)
         # Humble's Python executor discards the writer timestamp from take_message().
         # Keep that metadata for these three subscriptions so rewind cannot revive old packets.
         class SensorExecutor(rclpy.executors.SingleThreadedExecutor):

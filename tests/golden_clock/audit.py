@@ -43,3 +43,21 @@ def audit_clock(engine):
         raise ValueError("ROS did not deliver all native IMU messages in the scored interval")
     return {"start_ns": start, "end_ns": end, "native_imu": len(seen_imu), "ros_matched": len(delivered),
             "native_scans": len(seen_ray), "imu_acquisition_to_header_ns": 1_000_000}
+
+
+def audit_joints(engine, start, end):
+    """At wire time t, the chassis has published the completed t−20ms joints."""
+    period = 20_000_000
+    expected = set(range(start-period, end, period))
+    received = set()
+    with (engine / "ros-joint-receipts.csv").open() as stream:
+        for stamp, writer_ns, reader_ns, joints in csv.reader(stream):
+            stamp = int(stamp)
+            if stamp in expected:
+                if stamp in received or int(joints) != 8 or min(int(writer_ns),int(reader_ns)) <= 0:
+                    raise ValueError(f"invalid actual joint cohort at {stamp}")
+                received.add(stamp)
+    if received != expected:
+        raise ValueError("missing completed joint-state acquisitions on the real H16 grid")
+    return {"joint_receipts": len(received), "required_joint_lag_ns": period,
+            "ros_offers": (engine / "ros-offers.txt").read_text().splitlines()}

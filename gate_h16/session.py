@@ -18,8 +18,20 @@ class Session:
         self.socket.connect(str(path))
         import os
         if os.environ.get("WING_GOLDEN_NATIVE_CLOCK"):
+            import select
             import subprocess
-            subprocess.run(["gz","world","-p","0"],check=True,timeout=8)
+            import time
+            # gz world publishes a one-way transport command. A zero exit status
+            # does not prove that the paused world received it. The first actual
+            # H16 frame is the acknowledgement; leave it queued for read().
+            deadline = time.monotonic() + timeout
+            while not select.select([self.socket], [], [], 0)[0]:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("paused Gazebo never produced its first real H16 sample")
+                subprocess.run(["gz", "world", "-p", "0"], check=True, timeout=min(8, remaining))
+                if select.select([self.socket], [], [], min(.25, remaining))[0]:
+                    break
         self.clock = SimClock()
         self.namespace, self.module, self.controller_type, self.sticks_type = frozen_modules(self.clock)
         self.generation = None

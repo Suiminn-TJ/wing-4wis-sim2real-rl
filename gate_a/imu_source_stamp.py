@@ -9,6 +9,7 @@ class ImuSourceStamp:
         self.tail=b''
         self.by_key={}
         self.log=(Path(root)/'ros-imu-link.jsonl').open('a')
+        self.joints=(Path(root)/'ros-joint-receipts.csv').open('a', buffering=1)
     def read(self):
         if self.source is None:
             if not self.path.is_file():

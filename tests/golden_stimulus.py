@@ -85,28 +85,32 @@ if __name__ == "__main__":
         observe = Plant._observe
 
         def observe_after_publication(plant):
-            if plant.control_ticks < 60:
-                now_ns = round(plant.row.t*1e9)
-                deadline = time.monotonic() + .25
-                while True:
-                    with plant.sensors.lock:
-                        stamps={name:sorted(round(t*1e9) for t,_ in seq if round(t*1e9)<=now_ns)
-                                for name,seq in plant.sensors.data.items()}
-                    imu=stamps["imu"]
-                    joints=stamps["joints"]
-                    complete=(imu and 0 <= now_ns-imu[-1] < 5_000_000
-                              and joints and 0 <= now_ns-joints[-1] <= 20_000_000)
-                    if plant.control_ticks==1:
-                        clouds=stamps["cloud"]
-                        complete=complete and clouds and clouds[-1]>=now_ns-20_000_000
-                    if complete or time.monotonic() >= deadline:
-                        break
-                    time.sleep(.001)
-                with (plant.archive/"startup-public.jsonl").open("a") as trace:
-                    trace.write(json.dumps(dict(tick=plant.control_ticks, at=now_ns,
-                            sufficient=bool(complete), stamps={k:v[-5:] for k,v in stamps.items()}))+"\n")
-                if not complete:
-                    raise TimeoutError(f"incomplete public startup cohort at {now_ns}: {stamps}")
+            now_ns = round(plant.row.t*1e9)
+            # Native H16 blocks publication of now's joints until this client replies.
+            # DDS retransmits only the already-completed, preceding sample while waiting.
+            deadline = time.monotonic() + 2.
+            while True:
+                with plant.sensors.lock:
+                    stamps={name:sorted(round(t*1e9) for t,_ in seq if round(t*1e9)<=now_ns)
+                            for name,seq in plant.sensors.data.items()}
+                imu=stamps["imu"]
+                joints=stamps["joints"]
+                # The physical 200 Hz IMU measures the completed 1 ms ODE
+                # step before each actual callback. Require all four messages.
+                expected_imu = range(now_ns-16_000_000, now_ns, 5_000_000)
+                complete=(all(t in imu for t in expected_imu)
+                          and joints and 0 <= now_ns-joints[-1] <= 20_000_000)
+                if plant.control_ticks==1:
+                    clouds=stamps["cloud"]
+                    complete=complete and clouds and clouds[-1]>=now_ns-20_000_000
+                if complete or time.monotonic() >= deadline:
+                    break
+                time.sleep(.001)
+            with (plant.archive/"startup-public.jsonl").open("a") as trace:
+                trace.write(json.dumps(dict(tick=plant.control_ticks, at=now_ns,
+                        sufficient=bool(complete), stamps={k:v[-5:] for k,v in stamps.items()}))+"\n")
+            if not complete:
+                raise TimeoutError(f"incomplete public startup cohort at {now_ns}: {stamps}")
             return observe(plant)
 
         with (archived_capture(), patch.object(ActuatorSession, "reset_pose", reset_on_fixture_clock),

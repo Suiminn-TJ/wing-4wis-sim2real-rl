@@ -42,3 +42,15 @@ def test_every_native_source_must_reach_the_wire_interval(tmp_path):
     messages.write_text("".join([*good, good[0]]))
     with pytest.raises(ValueError, match="unique"):
         audit_clock(tmp_path)
+
+
+def test_the_current_wire_packet_cannot_substitute_for_unreceived_previous_joints(tmp_path):
+    from .golden_clock.audit import audit_joints
+
+    (tmp_path / "ros-offers.txt").write_text("/robot1/joint_states RELIABLE 0 10\n")
+    file = tmp_path / "ros-joint-receipts.csv"
+    file.write_text("1000000000,1000,1001,8\n1020000000,1020,1021,8\n")
+    with pytest.raises(ValueError, match="missing completed"):
+        audit_joints(tmp_path, 1_000_000_000, 1_020_000_000)
+    file.write_text("980000000,980,981,8\n" + file.read_text())
+    assert audit_joints(tmp_path, 1_000_000_000, 1_020_000_000)["joint_receipts"] == 2
