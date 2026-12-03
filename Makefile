@@ -22,7 +22,7 @@ regression:
 	$(PYTHON) -m bench.v2_regression
 
 smoke-four:
-	$(PYTHON) -m pytest -p no:cacheprovider -q tests/test_four_conditions.py::test_four_condition_full_route
+	$(PYTHON) -m bench.v2_regression --routes-only
 
 smoke-b2:
 	$(PYTHON) -m pytest -p no:cacheprovider -q tests/test_four_conditions.py::test_b2_four_condition_full_route

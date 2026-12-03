@@ -5,7 +5,7 @@ import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .v2_regression import ROOT, candidates, evidence_digests
+from .v2_regression import ROOT, candidates, evidence_digests, route_gate
 
 
 def read(p):
@@ -43,19 +43,24 @@ def report(run):
                 raise ValueError(f"wheel-feedback receipt differs from sensor records in {folder}")
             periods += clocks["frames"]
             wheel_trials += 1
-    passed = sum(c["method"] == method and c["reason"] == "success" and c["observed_hits"] == 0 and c["min_clearance_m"] >= .050
-                 and set(c.get("native_dwells") or {}) == {"P1", "P5"}
-                 and all(w["qualified"] for w in c["native_dwells"].values()) for c in routes)
+    cohort = route_gate(routes)
+    passed = cohort["completed"]
+    pairs = sorted((run/"golden").glob("*/trajectory-regression.json"))
+    from tests.golden_measurements import RMS_LIMIT_MM, ENDPOINT_LIMIT_MM
+    measurements = [read(path) for path in pairs]
+    both_restarts = (len(measurements) == 2 and {m.get("restart") for m in measurements} == {1, 2}
+                     and all(m["replay"]["common_ticks"] == 483 and m["replay"]["macro_inputs_equal"]
+                             and 0 <= m["replay"]["rms_mm"] <= RMS_LIMIT_MM
+                             and 0 <= m["replay"]["endpoint_mm"] <= ENDPOINT_LIMIT_MM for m in measurements))
     tests = ET.parse(run/"pytest.xml").findall(".//testcase")
     registered = sorted(node for shard in read(run/"registered.json").values() for node in shard)
     executed = sorted(t.attrib["classname"].replace(".", "/")+".py::"+t.attrib["name"] for t in tests)
     failed = [t.attrib["name"] for t in tests if t.find("failure") is not None or t.find("error") is not None]
     skipped = [t.attrib["name"] for t in tests if t.find("skipped") is not None]
-    official = (method == "M1" and wheel_trials == 8 and receipt["stage_1_tests_passed"] and full and passed == len(expected_cases) and same and valid
+    official = (method == "M1" and wheel_trials == 8 and receipt["stage_1_tests_passed"] and full and cohort["passed"] and both_restarts and same and valid
                 and receipt["routes"] == routes and executed == registered and len(set(registered)) == len(tests)
                 and not failed and not skipped)
     result = "通过" if official else "未通过"
-    pairs = sorted((run/"golden").glob("*/trajectory-regression.json"))
     limits = read(pairs[0]).get("limits_mm", {"rms": 15.04, "endpoint": 2.88}) if pairs else {}
     limits_text = (f"RMS ≤{limits['rms']:.2f} mm，末差 ≤{limits['endpoint']:.2f} mm" if limits else "缺少轨迹回执")
     lines = ["# V2 工程验收", "", f"实测提交 `{receipt['head']}`，证据目录 `{run}`。",

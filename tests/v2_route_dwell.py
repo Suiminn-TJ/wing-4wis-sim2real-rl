@@ -193,3 +193,47 @@ def verify_dwells(area, engine, angle):
                             first_pose_component_delta=float(delta[0]), last_pose_component_delta=float(delta[-1]),
                             qualified=bool(control_tick_score["ok"] and native_score["ok"] and peak <= .5))
     return result
+
+
+def remaining_handoff_windows(area, case, start_ns):
+    """Count eligible P5 dwells with time for the frozen 1.020 s exit, offline."""
+    steps = case["native_steps"]
+    if case["reason"] != "timeout" or steps != round(case["timeout_s"] * 1000):
+        raise ValueError("requires a complete timed-out route")
+    if case["engine"] == "mujoco":
+        with np.load(area / "native.npz", allow_pickle=False) as raw:
+            poses = np.vstack((raw["start_pose"], raw["poses"].reshape(-1, 6)))
+            rpm = raw["rpm"]
+        offset = 0
+    else:
+        window = json.loads((area / "native-window.json").read_bytes())
+        file = area / window["source"]
+        poses = np.full((steps + 1, 6), np.nan)
+        with gzip.open(file, "rt") as stream:
+            for row in csv.DictReader(stream):
+                elapsed = int(row["sim_ns"]) - start_ns
+                if 0 <= elapsed <= steps * NATIVE_NS:
+                    ix, residual = divmod(elapsed, NATIVE_NS)
+                    if residual or np.isfinite(poses[ix, 0]):
+                        raise ValueError("invalid native Gazebo sample clock")
+                    poses[ix] = [float(row[k]) for k in ("x", "y", "z", "roll", "pitch", "yaw")]
+        with gzip.open(file.with_name("controls.jsonl.gz"), "rt") as stream:
+            rpm = np.array([json.loads(line)["measured_rpm"] for line in stream])
+        offset = -1  # same integration boundary as verify_dwells()
+    if (poses.shape != (steps+1, 6) or rpm.shape != (steps//SUBSTEPS, 4)
+            or not np.isfinite(poses).all() or not np.isfinite(rpm).all()):
+        raise ValueError("incomplete physical dwell series")
+    from gate_b.terminal_score import P5_TRUTH_M, TRUTH_YAW_RAD
+    goal = route(case["angle"])[-1]
+    yaw = poses[:, 5] - math.radians(case["angle"])
+    inside = ((np.linalg.norm(poses[:, :2]-goal, axis=1) <= P5_TRUTH_M)
+              & (np.abs(np.arctan2(np.sin(yaw), np.cos(yaw))) <= TRUTH_YAW_RAD))
+    slow = np.max(np.abs(rpm), axis=1) <= .5
+    # 501 native poses and 26 control receipts include both dwell endpoints.
+    pose_misses = np.r_[0, np.cumsum(~inside)]
+    rpm_misses = np.r_[0, np.cumsum(~slow)]
+    ends = np.arange(DWELL//TICK+1, len(rpm)+1)
+    ends = ends[ends*TICK+1_020_000_000 <= steps*NATIVE_NS]
+    native = ends*SUBSTEPS+offset
+    return int(np.count_nonzero((pose_misses[native+1] == pose_misses[native-DWELL//NATIVE_NS])
+                                & (rpm_misses[ends] == rpm_misses[ends-DWELL//TICK-1])))

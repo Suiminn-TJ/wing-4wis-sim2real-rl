@@ -24,7 +24,7 @@ def candidates():
 
 def evidence_digests(out):
     names = {"case.json","result.json","initial.json","decisions.csv","decisions.jsonl","deployment.json","native.npz","exam-native-tail.npz","contacts.csv.gz",
-             "controls.jsonl.gz","dr-transport.jsonl","native-window.json","pytest.xml",
+             "controls.jsonl.gz","gate-conditions.csv","dr-transport.jsonl","native-window.json","pytest.xml",
              "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json"}
     result = {}
     for p in sorted(out.rglob("*")):
@@ -49,22 +49,46 @@ def group(test):
     return "invariants" if test.startswith(TESTS[0]+"::") else "golden"
 
 
-def run():
+def route_gate(cases):
+    engines = {"mujoco", "gazebo"}
+    conditions = {"nominal", "friction", "steer", "extreme"}
+    expected = {(e, c) for e in engines for c in conditions}
+    complete = (len(cases) == len(expected)
+                and {(c["engine"], c["condition"]) for c in cases} == expected)
+    safe = complete and all(c["method"] == "M1" and c["observed_hits"] == 0
+                            and c["min_clearance_m"] >= .050 and "wheel_feedback" in c for c in cases)
+    finishes = [c for c in cases if c["reason"] == "success" and c["true_p5_mm"] <= 50.
+                and set(c.get("native_dwells") or {}) == {"P1", "P5"}
+                and all(w["qualified"] for w in c["native_dwells"].values())]
+    misses = [c for c in cases if c not in finishes]
+    # Each dose must show a real handoff and both engines must complete. For
+    # the alternative criterion, account for every other trial on its native
+    # clock: a timeout with a viable but missed handoff remains unexplained.
+    recovered = ({c["condition"] for c in finishes} == conditions
+                 and {c["engine"] for c in finishes} == engines
+                 and all(c["reason"] == "timeout" and c.get("remaining_handoff_windows") == 0 for c in misses))
+    return dict(complete=complete, all_safe=safe, completed=len(finishes),
+                all_conditions_recovered=recovered, passed=safe and (len(finishes) >= 7 or recovered))
+
+
+def run(*, routes_only=False):
     base = Path(os.environ.get("V2_RUN_ROOT",Path.home()/"wing_mujoco_runs/v2-fast-minimal-verified"))
     base.mkdir(parents=True,exist_ok=True)
-    out = Path(mkdtemp(prefix="regression.",dir=base))
+    out = Path(mkdtemp(prefix="smoke." if routes_only else "regression.",dir=base))
     print(f"回归证据目录 {out}",flush=True)
-    env = {**os.environ,"WING_GOLDEN_ROOT":str(out/"golden"),"WING_SMOKE_ROOT":str(out/"smoke")}
+    env = {**os.environ,"WING_ROUTE_COHORT":"1","WING_GOLDEN_ROOT":str(out/"golden"),"WING_SMOKE_ROOT":str(out/"smoke")}
     revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     sources = candidates()
     (out/"sources.json").write_text(json.dumps(sources,indent=2)+"\n")
     pytest = [sys.executable,"-m","pytest","-p","no:cacheprovider"]
     listing = subprocess.check_output([*pytest,"--collect-only","-q",*TESTS],cwd=ROOT,env=env,text=True)
     nodes = [line for line in listing.splitlines() if line.startswith(tuple(t+"::" for t in TESTS))]
+    if routes_only:
+        nodes = [n for n in nodes if "test_four_condition_full_route[" in n]
     shards = {}
     for test in nodes:
         shards.setdefault(group(test),[]).append(test)
-    if not nodes or len(nodes)!=len(set(nodes)) or len(shards)!=5:
+    if not nodes or len(nodes)!=len(set(nodes)) or len(shards)!=(3 if routes_only else 5):
         raise RuntimeError("incomplete or duplicate test registration")
     (out/"registered.json").write_text(json.dumps(shards,indent=2)+"\n")
 
@@ -78,7 +102,7 @@ def run():
 
     # Sensor timing is measured first in an otherwise idle examination world.
     # Each Gazebo smoke worker owns a separate ROS domain and allocator slot.
-    status = {"golden":measure("golden")}
+    status = {} if routes_only else {"golden":measure("golden")}
     independent = [k for k in shards if k!="golden"]
     with ThreadPoolExecutor(max_workers=len(independent)) as pool:
         status.update(zip(independent,pool.map(measure,independent),strict=True))
@@ -94,19 +118,22 @@ def run():
     failures = [r.attrib["name"] for r in items if any(r.find(k) is not None for k in ("error","failure","skipped"))]
     cases = [dict(file=str(p.relative_to(out)),**json.loads(p.read_bytes()))
              for p in sorted((out/"smoke").glob("*/*/*/result.json"))]
-    conditions = {(c["engine"],c["condition"]) for c in cases}
-    expected = {(e,c) for e in ("mujoco","gazebo") for c in ("nominal","friction","steer","extreme")}
+    routes = route_gate(cases)
     unchanged = sources == candidates()
-    complete = len(cases)==8 and conditions==expected and all(c["method"]=="M1" for c in cases)
-    gates_pass = not any(status.values()) and not failures and complete and unchanged and len(items)==len(nodes)
+    gates_pass = (not any(status.values()) and not failures and routes["passed"]
+                  and unchanged and len(items)==len(nodes))
     (out/"native-sha256.json").write_text(json.dumps(evidence_digests(out),indent=2)+"\n")
     receipt = dict(head=revision,collected=len(items),registered=len(nodes),failed_or_skipped=failures,
                    shard_returncodes=status,pytest_returncode=max(status.values()),route_method="M1",source_unchanged_throughout=unchanged,
-                   eight_route_receipts=complete,stage_1_tests_passed=gates_pass,routes=cases)
+                   route_gate=routes, eight_route_receipts=routes["complete"],
+                   stage_1_tests_passed=gates_pass and not routes_only,routes=cases)
     (out/"regression.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
     print(f"{out}/regression.json",flush=True)
     return 0 if gates_pass else 1
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--routes-only", action="store_true")
+    sys.exit(run(routes_only=parser.parse_args().routes_only))

@@ -20,10 +20,13 @@ def replay_dir():
     return path
 
 
-def test_identical_actions_483_ticks(replay_dir):
+@pytest.mark.parametrize("restart", (1, 2))
+def test_identical_actions_483_ticks(restart):
+    GOLDEN_ROOT.mkdir(parents=True, exist_ok=True)
+    replay_dir = Path(tempfile.mkdtemp(prefix=f"restart-{restart}.", dir=GOLDEN_ROOT))
     collect_gazebo(replay_dir, "sequence")
     record_mujoco_sequence(replay_dir)
-    result = {"archive_common_window": archived_positions(), "replay": live_positions(replay_dir),
+    result = {"restart": restart, "archive_common_window": archived_positions(), "replay": live_positions(replay_dir),
               "limits_mm": {"rms": RMS_LIMIT_MM, "endpoint": ENDPOINT_LIMIT_MM},
               "comparison": "full-precision millimetres, inclusive upper bounds"}
     save(replay_dir / "trajectory-regression.json", result)
@@ -70,3 +73,27 @@ def test_trajectory_limits_compare_unrounded_measurements():
                    dict(common_ticks=482), dict(macro_inputs_equal=False)):
         with pytest.raises(AssertionError):
             check_limits({**measurement, **change})
+
+
+def test_route_quorum_counts_verified_handoffs_and_every_safety_result():
+    from bench.v2_regression import route_gate
+    from .test_four_conditions import CASES
+
+    cases = [dict(engine=e, condition=c, method="M1", reason="success", observed_hits=0,
+                  min_clearance_m=.075, true_p5_mm=12., wheel_feedback={"wheels": 4},
+                  native_dwells={"P1": {"qualified": True}, "P5": {"qualified": True}})
+             for e in ("gazebo", "mujoco") for c in CASES]
+    def miss(ix, windows):
+        cases[ix].update(reason="timeout", remaining_handoff_windows=windows)
+    miss(0, 1)
+    assert route_gate(cases)["passed"] and route_gate(cases)["completed"] == 7
+    cases[0]["min_clearance_m"] = .049
+    assert not route_gate(cases)["passed"]
+    cases[0]["min_clearance_m"] = .075
+    miss(5, 0)
+    assert not route_gate(cases)["passed"]
+    miss(0, 0)
+    assert route_gate(cases)["all_conditions_recovered"] and route_gate(cases)["passed"]
+    assert not route_gate(cases[:-1])["passed"]
+    miss(4, 0)
+    assert not route_gate(cases)["passed"]

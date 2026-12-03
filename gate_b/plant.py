@@ -115,6 +115,7 @@ class Plant:
         self.units=H16Units.from_session(session)
         self.steering_trace=None
         self.scorer_tape=None
+        self.gate_trace=None
         self.public_cloud_archive=None
         self.public_pose_trace=None
         self.public_guard_trace=None
@@ -239,6 +240,12 @@ class Plant:
             self.steering_trace.record(self.row)
         self.native.begin(self.row.t)
         self.independent_exam = bool(options.get("independent_exam"))
+        if self.gate_trace is not None:
+            self.gate_trace.close()
+            self.gate_trace=None
+        if self.independent_exam:
+            from .gate_trace import GateTrace
+            self.gate_trace=GateTrace(self.archive/"gate-conditions.csv")
         if self.independent_exam:
             self.map.negative_witness = {}
             self.public_cloud_archive = self.archive/"public-clouds"
@@ -650,6 +657,8 @@ class Plant:
             if selected:
                 active_s+=row.t-prior["t"]
             p=self.public()
+            if self.gate_trace is not None:
+                self.gate_trace.tick(self,p,row,action,deadline)
             if max(map(abs,row.rpm))>.5:self.was_moving=True
             elif self.was_moving and self.settled_from is not None and row.t-self.settled_from>=.2:
                 if self.dwell is None and not self.exiting and p["corner_m"]>.03:self.extra_stops+=1
@@ -735,6 +744,9 @@ class Plant:
                         scorer_native_last_ns=self.native.last)
             with (self.archive/"dr-transport.jsonl").open("a") as stream:
                 stream.write(json.dumps(record,allow_nan=False)+"\n")
+        if outcome is not None and self.gate_trace is not None:
+            self.gate_trace.close()
+            self.gate_trace=None
         packet=self.packet(outcome,accepted,minimum)
         packet["metrics"].update(option_active_s=active_s,option_end=outcome or event,
                                  local_p5_fixture=self.local_p5_fixture,
