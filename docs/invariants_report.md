@@ -20,6 +20,7 @@
 | S6 反例，已修复 | 已在 P5 驻留并满足位置要求，仍可能在 H16 回正时超过 0.5 RPM。MuJoCo 412 的终点真距为 1.783 mm，回正中单轮达到 0.544217 RPM，冻结 H16 撤销控制。 | `tests/v2_exit_alignment.py` 从实际采集的公开扫描重跑。修复位于 `gate_b/onboard_pose.py` 与 `gate_b/planning/model.py`。平移原语在公开终点邻域先对正后驻留，原 H16 与轮速门槛照常生效。独立开发试次成功交权，2.40 s，真距 3.523 mm、最低净空 719.743 mm。 |
 | S7 反例，已修复 | 上一版原生停止票据只检查首尾时差。仅在 t=1.000 和 1.200 s 收到四轮静止、零牵引且健康反馈，旧票据便可放行下一 owner。MuJoCo 在中间 200 个真实物理步不出反馈，也给出相同错误确认。 | `tests/test_interlock_native.cpp` 与 `test_stop_ticket_needs_contiguous_native_receipts`。修复 `gate_interlock.hpp`、`gate_profile.hpp`、`wing_mj/h16_bridge.py`。缺一拍重建起点，补足十个连续 20 ms 间隔才允许交权。Z3 `ticket.consecutive-stop-receipts` 核验保留起点的归纳步骤。两个原生入口的修复前失败和修复后通过记录位于 `diagnostics/wire-gap.cuPutZHr`。 |
 | S8 反例，已修复 | 轮子已经测出静止但仍有非零牵引参考时，此前的静止历史可能被用来批准换向。最小输入为 200 ms 正向 2.5 RPM、220 ms 首次写零、240 ms 反向请求，全程四轮测量均为零。旧控制器在 240 ms 即送出 −2.5 RPM；按冻结 SDK 的先写零再测量顺序，首个合格反馈为 240 ms，最早可在 440 ms 放行。 | `ChassisSimControl::update` 在非零牵引参考降至全零时清除先前起点。`tests/test_interlock_native.cpp` 同时验证 420 ms 前仍为零，以及 440 ms 真正恢复反牵引。冻结发行源码 `5d324254` 的 `src/chassis.cpp` 和 `src/chassis_runtime.cpp` 分别记录静止确认及零写事件。两引擎既有同源指令 966 拍回执上单独启用此修复，逐拍参考没有改变。独立试验证据为 `golden/fresh-time.OiagJAOM`。 |
+| S9 反例，已修复 | Gazebo 的失控票据立即请求四舵四驱零速度。旧 MuJoCo 桥在 25 RPM 带载摆舵时接收同一类票据，四轮牵引归零，但位置保持环仍允许 2.617994 rad/s 的舵速；角度因惯性改变后会主动回摆。 | `test_control_loss_commands_zero_servo_velocity` 通过实际 `LocalWire.sendall` 发出票据并截取传给原生解算器的速限。修复 `wing_mj/h16_bridge.py`、`wing_mj/physics.py`；故障当拍和下一拍的四舵四驱都请求零速度，保留有限制动扭矩和真实惯性。`diagnostics/fault-actuation.BQkPs2bo` 保存修复前失败及同初态物理诊断。 |
 | T1 已证明 | 同代次 FIFO 包按原顺序送达，提前、暂停或代次复位均不能提前交付旧包。 | `gate_b/transport_delay.py` 任意时刻仅弹出队首满足 `source_ns+delay_ns<=now_ns` 的元素；入队严格递增、reset 创建空队列、代次不符即拒绝。`delay.fifo` 与双链 Hypothesis 测试。 |
 | A1 已证明 | 每个完成 reset 的非终止状态至少有一个合法动作。非终止时若前六项均不可行则开 A6；A6 存在本身不保证前进。 | `gate_b/actions.py::progress_mask` 及 `tests/v2_terminal.py::test_mask_totality_and_terminal_exclusion`。归档 176 场 58,651 个实际决策请求也未见空掩码或执行禁用项。 |
 | A2 反例，已修复 | 旧环境在终止后仍返回非空动作掩码；固定模式禁用策略掩码时，回退也可能选中物理禁用项。 | `test_fixed_no_mask_and_terminal_reset`。修复 `gate_b/env.py`。终止态返回全假；非终止回退只在物理许可集中选取；reset 开始新代次。 |
@@ -50,6 +51,15 @@
 
 `make regression` 单独列出六个历史驻留窗的状态。归档原生插件按积分区间开始时刻记载 WorldUpdateEnd，每个 H16 反馈时刻对应提前 1 ms 标记的同一个已完成物理步。原始 ScorerTape 包含四轮实测转速和六维位姿，程序按受试场次、种子、代次、26 个完整时刻及六维姿态与原始签名 CSV 核对。已保留转速的归档成功场作为正对照。若另有原始 ScorerTape，可用 `WING_V2_ORIGINAL_TELEMETRY` 指向按原试次相对目录存放的副本。每个缺失文件及历史原生指纹都写入本批 `original-delayed-rpm.json`。独立重跑的同种子数据只记为新试次。
 
+归档 `2909484` 的调度器仅为 −30° 平行布局的标称、低摩擦及 B2/B4/M1/M2 打开逐拍记录。六个原案均为极端组合、对角布局、种子 1617404133。逐案对读原始采集调用、已签名的 `sim2sim.json` 和磁盘内容，176 个封账场中 12 个写出了逐拍控制记录，六个原案的采集开关均为关闭。它们的宏动作日志在各自 26 个目标时刻分别命中零份轮速。核验原生轨迹哈希时保留了六场全部身份与文件路径。可在工作区运行下列命令复核采集器选择和原件。
+
+```bash
+base="$HOME/wing_mujoco_runs/v2-fast-minimal-verified"
+.venv/bin/python "$base/diagnostics/original-recorder.mOhjelgu/verify.py"
+git show 2909484:wing_mj/fast_campaign.py | sed -n '95,99p;139,144p'
+git show 2909484:gate_b/plant.py | sed -n '109,111p;511,514p;605,607p'
+```
+
 ## 停稳反例的原生物理后果
 
 在 μ=0.30、25 RPM 舵机的真实 MuJoCo 翼面上，经过 80 ms 的反馈 FIFO，在同一个物理瞬间向控制器提交 12 次同一个静止样本，仅将末次参考发往执行器，然后恢复每拍一次的正常更新。归档原生库在第 11 份副本开始给直行牵引，第 12 份达到 5 RPM。候选库保持零牵引。改为横移请求时，旧库在这一瞬间将原始近零参考推进到 8.594°，候选保持原角。横移后 1,000 个原生毫秒中，归档／候选的四轮支承分别为 990／1,000 步，任意连续 100 ms 内的最少四轮支承为 94／100 步。直行两端均为 1,000／1,000。四场均无碰撞，最低净空 2.56 m。两次独立运行得到相同汇总。这是共享控制器入口处的故障注入，归档竞赛现场是否发生过相同重复调用仍取决于原始收发记录。
@@ -67,3 +77,12 @@ PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 .venv/bin/python -B "$HOME/wing_mujoco_
 预登记的四个原工况及四对新种子试验中，完赛从 3/8 升到 4/8，唯一新增完赛为原种子 MuJoCo 低摩擦，135 s 超时变为 132.34 s 完赛。共 539 个采用该方案的控制拍都保存公开路径证书、制动结论和实际送达期间的原生位姿。两个新种子的 Gazebo 仍均超时：净空分别从 166.740 降至 156.182 mm、152.964 降至 124.354 mm。第一对实际使用新规则 0 拍，第二对使用 329 拍。16 次试验都保持零碰撞和至少 91.709 mm 净空。带记录的程序与独立产品补丁在原低摩擦场的 132,340 个原生步逐位相同。逐场结果位于证据根 `diagnostics/narrow-fcb-comparison.json`。
 
 完整候选批 `regression.0_wz0fk4` 的 Gazebo 慢舵场使用了 108 拍短段通行。首次执行后实体净空 145.679 mm，末次执行后 119.639 mm。5.924 s 后，公开监护处于 `unknown_hull`，1 ms 考场在任务 76.104 s、实体净空 52.993 mm 时中止。后续原生帧为零。这些证据确定了指令的实际顺序，单次非确定性 Gazebo 对照无法证明触停的唯一原因。
+
+## 20 ms 停稳读数与原生步的差别
+
+S2 与 S8 约束控制器实际收到的四轮采样。在 Gazebo 开发台架的同一真实回合，首次牵引前 200 ms 的 11 组公开轮速最大为 0.204282 RPM。两组反馈之间，右后轮在相对第 1,172 ms 的原生值为 −7.481689 RPM；201 个毫秒中有 18 帧至少一轮超过 0.5 RPM。独立 MuJoCo 留出回合在第 200 和 220 ms 之间，右前轮第 201 ms 达 +3.439529 RPM；其 11 组公开采样最大 0.158371 RPM，原生 60 帧至少一轮超过 0.5 RPM。每个峰与两侧公开采样均来自同一回合；数据不足以断言真实车辆有同样的瞬时轮动。逐轮原生证据的离线复现命令如下。
+
+```bash
+base="$HOME/wing_mujoco_runs/v2-fast-minimal-verified"
+PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native200.py"
+```

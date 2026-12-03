@@ -182,7 +182,7 @@ class LocalWire:
                                            Four(*f.rpm), self.now,angle,drive)
             self.fault = bool(rc)
             self.angle_ref, self.drive_ref = tuple(angle), tuple(drive) if not rc else ZERO4
-        self.frame = self.physics.step(self.angle_ref,self.drive_ref,centering=self.discrete)
+        self.frame = self.physics.step(self.angle_ref,self.drive_ref,centering=self.discrete, faulted=self.fault)
         self.now = round(self.now + .020,9)
 
     def close(self):

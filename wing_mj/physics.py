@@ -222,13 +222,18 @@ class ChassisPhysics:
         d.time=0.
         return self.frame()
 
-    def step(self,target_angles,drive_rpm,centering=False):
+    def step(self,target_angles,drive_rpm,centering=False,*,faulted=False):
         self._select_tile(*self.data.qpos[:2])
         target=np.ascontiguousarray(target_angles,dtype=np.float64)
         wheel=np.ascontiguousarray(drive_rpm,dtype=np.float64)*RPM
         if target.shape!=(4,) or wheel.shape!=(4,):
             raise ValueError('Expected four wheel commands in FL FR RL RR order')
         rate=.5 if centering else self.steer_rpm*RPM
+        if faulted:
+            # Match the physical stop: all eight velocity motors brake at zero.
+            # Holding a sampled steering angle would drive it back after inertia moves it.
+            rate=0.
+            wheel.fill(0.)
         if self.exam and self.exam.native.stop:
             raise RuntimeError("exam-interrupted world cannot advance")
         count=self._advance(self.model._address,self.data._address,self.ids.ctypes.data,

@@ -277,6 +277,34 @@ def test_stop_ticket_needs_contiguous_native_receipts():
         assert wire.owner == stop + 1
 
 
+def test_control_loss_commands_zero_servo_velocity(monkeypatch):
+    from wing_mj.env import make_env
+
+    with make_env(training=False, mu=.30, steer_rpm=25, delay_ms=80) as env:
+        env.reset(seed=483021, options={"layout": "parallel"})
+        wire = env.driver.sim.socket
+        for _ in range(2):
+            wire.frame = wire.physics.step((.45,)*4, (0.,)*4)
+            wire.now = round(wire.now + .020, 9)
+        assert min(map(abs, wire.frame.steer_rates)) > 2.
+        wire.recv(8192)
+        stop = max(wire.generation << 32, wire.stop_ticket, wire.op, wire.owner) + 1
+
+        # Read the actual steering velocity bound handed to the native solver
+        # on the same tick that loses control and on the following faulted tick.
+        native = wire.physics._advance
+        rates = []
+        def capture(model, data, ids, targets, wheels, rate, *remaining):
+            rates.append(rate)
+            return native(model, data, ids, targets, wheels, rate, *remaining)
+        monkeypatch.setattr(wire.physics, "_advance", capture)
+        wire.sendall(f"{wire.generation} {wire.seq} 0 {stop} L".encode())
+        wire.recv(8192)
+        wire.sendall(f"{wire.generation} {wire.seq} 0 {stop} I".encode())
+        assert wire.fault and not any(wire.drive_ref)
+        assert rates == [0., 0.]
+
+
 def test_released_h16_feedback_and_stop_service(tmp_path):
     # Exercise the actual generated ROS service types and the frozen Python H16.
     # The simulation prefix and ROS overlay are the same ones used by Gazebo.
