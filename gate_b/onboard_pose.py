@@ -35,7 +35,19 @@ def exit_wheels_straight(angles):
     return max(map(abs,angles)) <= math.radians(2.)
 
 
-def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None):
+def terminal_run_in(dx, dy, yaw_error, following=False):
+    if math.hypot(dx, dy) > DOCK_RADIUS_M:
+        return False
+    if abs(dy) <= LINE_LATERAL_M and abs(yaw_error) <= LINE_YAW:
+        return True
+    # Keep the acquired straight approach only while the remaining lateral
+    # displacement, including correction toward the requested heading, fits
+    # the unchanged capture disk. Recheck on every public control sample.
+    lateral_budget = abs(dy) + abs(dx) * abs(math.sin(yaw_error))
+    return following and abs(yaw_error) <= math.radians(3.) and lateral_budget <= P5_CONTROL_M
+
+
+def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None,*,following_line=False):
     """Body twist at the selected reference point; consumes published geometry only."""
     d=math.hypot(dx,dy)
     if (last and a in (0,1,5) and d<=.012 and abs(err)<=math.radians(3.)
@@ -65,7 +77,7 @@ def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None):
     if last and d<=DOCK_RADIUS_M:
         # Hold a longitudinal reserve until the final run can be straight. The
         # reserve is contained in the docking disk even on side-on arrivals.
-        if abs(dy)<=LINE_LATERAL_M and abs(err)<=LINE_YAW:
+        if terminal_run_in(dx, dy, err, following_line):
             return max(-.22,min(.22,.85*dx)),0.,0.
         reserve=min(RUN_IN_M,math.sqrt(max(0.,DOCK_RADIUS_M**2-dy*dy)))
         dx-=math.copysign(reserve,dx)

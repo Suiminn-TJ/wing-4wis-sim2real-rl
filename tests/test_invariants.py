@@ -22,6 +22,7 @@ from .v2_braking import (
 )
 from .v2_exit_alignment import (
     test_actor_request_and_candidate_planner_agree_at_p5, test_seed412_uses_public_run_in_before_frozen_exit,
+    test_dock_line_acquisition_and_release,
 )
 from .v2_terminal import (
     test_early_finish_audit_composition, test_fixed_no_mask_and_terminal_reset,

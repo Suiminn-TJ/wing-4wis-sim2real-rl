@@ -30,7 +30,7 @@ from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
 from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
-from .onboard_pose import endpoint_captured, exit_wheels_straight, marker_in_capture_band
+from .onboard_pose import endpoint_captured, exit_wheels_straight, marker_in_capture_band, terminal_run_in
 from .terminal_localization import EndpointLocalization
 
 
@@ -43,7 +43,8 @@ def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,align_exit=True):
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
     valid=bool(phase or marker_in_capture_band(math.hypot(gx, gy), p["p1"][3]))
-    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid, p.get("angles") if align_exit else None)
+    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid, p.get("angles") if align_exit else None,
+                                 following_line=p.get("following_line", False))
     mode=MODE[a] or p["mode"]
     if a==6 or (last or not phase) and not (f or l or w) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
         mode=p["mode"]
@@ -204,6 +205,7 @@ class Plant:
         self.switched=self.row.t
         self.settled_from=self.row.t
         self.dwell=self.true_dwell=None
+        self.following_dock_line=False
         self.p1_true=local_exit  # isolated P5 fixture supplies the completed prior-stage flag
         self.exiting=False
         self.modes=self.extra_stops=self.public_guard_holds=0
@@ -489,6 +491,7 @@ class Plant:
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public()
+            p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
             cmd=primitives(action,p,pivot,self.units,align_exit=not self.local_p5_fixture)
             public_hold=False
             guard=None
@@ -612,6 +615,9 @@ class Plant:
                 if self.safety_stop is not None:
                     cmd = dict(mode=p["mode"], pivot=p["pivot"], forward=0., left=0., turn=0., safety_stop=True)
                     guard = self.safety_stop["reason"]
+            self.following_dock_line = bool(
+                self.leg == 4 and action == 5 and cmd["forward"] and not (cmd["left"] or cmd["turn"])
+                and terminal_run_in(*p["lookahead"][:2], p["heading_rad"], p["following_line"]))
             actual=self.row.angles
             phase0=self.sim.control.phase
             selection0=self.sim.control.selection

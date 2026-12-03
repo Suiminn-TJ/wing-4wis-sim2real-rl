@@ -1,10 +1,12 @@
 """Frozen H16 release requires a centered, stationary physical chassis."""
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
 
 import numpy as np
+import pytest
 
 
 def test_actor_request_and_candidate_planner_agree_at_p5():
@@ -69,3 +71,23 @@ def test_seed412_uses_public_run_in_before_frozen_exit(tmp_path):
     assert p["h16_centered"] and p["h16_phase"] == "idle" and not p["owner_present"]
     assert j["min_clearance_m"] >= .05 and p["native_four_wheel_steps"] == p["native_scored_steps"]
     assert p["post_contact_control_ticks"] == 0 and p["body_contact_control_ticks"] == 0
+
+
+@pytest.mark.parametrize("sign", (-1., 1.))
+def test_dock_line_acquisition_and_release(sign):
+    from gate_b.onboard_pose import primitive_velocity, terminal_run_in
+
+    dx = sign * .060
+    assert terminal_run_in(dx, .003, math.radians(.99))
+    assert not terminal_run_in(dx, .003, math.radians(1.08))
+    for lateral in (-.003, .003):
+        for yaw in (-1.08, 1.08):
+            err = math.radians(yaw)
+            assert terminal_run_in(dx, lateral, err, following=True)
+            vx, vy, wz = primitive_velocity(5, 1, dx, lateral, err, True, True, following_line=True)
+            assert vx * sign > 0 and vy == wz == 0
+    for lateral, err in ((.009, math.radians(1.08)), (.003, math.radians(3.01))):
+        assert not terminal_run_in(dx, lateral, err, following=True)
+        vx, vy, wz = primitive_velocity(5, 1, dx, lateral, err, True, True, following_line=True)
+        assert vy * lateral > 0 and wz * err > 0
+    assert not terminal_run_in(sign * .221, 0, 0, following=True)
