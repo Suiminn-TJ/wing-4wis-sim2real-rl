@@ -103,6 +103,10 @@ public:
       return step.result;
     }
     targets_ = step.value->targets;
+    // Confirm a new stop from measurements obtained after the first zero write.
+    if (!at_rest && std::all_of(targets_.motor_rpm.begin(), targets_.motor_rpm.end(),
+                                [](double rpm) { return rpm == 0.; }))
+      stationary_since_ = -1.;
     motion_ = step.value->motion;
     for (std::size_t i = 0; i < progress_.size(); ++i) {
       auto &wheel = progress_[i];

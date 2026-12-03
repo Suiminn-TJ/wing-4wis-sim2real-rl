@@ -71,5 +71,22 @@ int main() {
   }
   for (int tick = 1; tick <= 10; ++tick)
     if (brake.observe(1.2 + tick*.02, true, true, true) != (tick == 10)) return 13;
-  return turned ? 0 : 9;
+  if (!turned) return 9;
+
+  // A loaded wheel can remain at measured zero while its drive target is positive.
+  plant.reset({});
+  const sdk::Motion reverse{{-.12, 0., 0.}, 0., 0.};
+  for (int tick = 0; tick <= 10; ++tick) {
+    if (plant.update(tick == 10 ? forward : sdk::Motion{}, {}, {}, .02, tick * .02).error != sdk::Error::none)
+      return 14;
+  }
+  if (plant.targets().motor_rpm[0] <= 0.) return 15;
+  if (plant.update({}, {}, {}, .02, .22).error != sdk::Error::none ||
+      plant.targets().motor_rpm != sdk::WheelValues{}) return 16;
+  // First fresh post-write sample at .24 s, so reverse can only start at .44 s.
+  for (int tick = 12; tick <= 22; ++tick) {
+    if (plant.update(reverse, {}, {}, .02, tick * .02).error != sdk::Error::none) return 17;
+    if (tick < 22 && plant.targets().motor_rpm != sdk::WheelValues{}) return 18;
+  }
+  return plant.targets().motor_rpm[0] < 0. ? 0 : 19;
 }
