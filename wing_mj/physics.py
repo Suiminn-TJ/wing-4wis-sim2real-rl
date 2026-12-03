@@ -104,7 +104,8 @@ def native():
     src=Path(__file__).with_name('physics_step.c')
     pkg=Path(mujoco.__file__).parent
     lib=next(pkg.glob('libmujoco.so.*'))
-    tag=hashlib.sha256(src.read_bytes()+lib.name.encode()).hexdigest()[:16]
+    header=src.parents[1]/"gate_b/exam_geometry.h"
+    tag=hashlib.sha256(src.read_bytes()+header.read_bytes()+lib.name.encode()).hexdigest()[:16]
     build=src.parents[1]/'build'/'wing_mj'
     build.mkdir(parents=True,exist_ok=True)
     so=build/f'physics-{tag}.so'
@@ -116,10 +117,14 @@ def native():
             subprocess.run([compiler,'-O3','-std=c11','-shared','-fPIC','-I'+str(pkg/'include'),
                             str(src),str(lib),'-Wl,-rpath,'+str(pkg),'-lm','-o',str(tmp)],check=True)
             os.replace(tmp,so)
-    fn=ctypes.CDLL(str(so)).advance
-    fn.argtypes=[ctypes.c_void_p]*5+[ctypes.c_double]+[ctypes.c_void_p]*4+[ctypes.c_int,ctypes.c_void_p]
-    fn.restype=None
-    return fn
+    lib=ctypes.CDLL(str(so))
+    fn=lib.advance
+    fn.argtypes=[ctypes.c_void_p]*5+[ctypes.c_double]+[ctypes.c_void_p]*4+[ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p]
+    fn.restype=ctypes.c_int
+    arm=lib.wing_mj_exam_arm
+    arm.argtypes=[ctypes.c_void_p,ctypes.c_void_p]
+    arm.restype=None
+    return fn,arm
 
 
 @lru_cache(maxsize=40)
@@ -141,7 +146,8 @@ class ChassisPhysics:
         self.tile=tuple(map(math.floor,entry(angle))) if self.tiled else None
         self.model=copy.copy(_compiled(angle,flat,tc,imp,self.tile))
         self.data=mujoco.MjData(self.model)
-        self._advance=native()
+        self._advance,self._arm_exam=native()
+        self.exam=None
         m=self.model
         addr=lambda names,kind: [getattr(m,kind)[m.joint(name).id] for name in names]
         steer=[p+'_steer' for p in NAMES]
@@ -223,10 +229,15 @@ class ChassisPhysics:
         if target.shape!=(4,) or wheel.shape!=(4,):
             raise ValueError('Expected four wheel commands in FL FR RL RR order')
         rate=.5 if centering else self.steer_rpm*RPM
-        self._advance(self.model._address,self.data._address,self.ids.ctypes.data,
+        if self.exam and self.exam.native.stop:
+            raise RuntimeError("exam-interrupted world cannot advance")
+        count=self._advance(self.model._address,self.data._address,self.ids.ctypes.data,
                       target.ctypes.data,wheel.ctypes.data,rate,self.masks.ctypes.data,
                       self.poses.ctypes.data,self.hits.ctypes.data,self.samples.ctypes.data,
-                      int(self.tow_probe and self.flat),self.tire.ctypes.data)
+                      int(self.tow_probe and self.flat),self.tire.ctypes.data,
+                      ctypes.byref(self.exam.native) if self.exam else None)
+        if self.exam:
+            self.exam.record(count, self.poses, self.masks, self.hits,self.data.time)
         return self.frame()
 
     def frame(self):

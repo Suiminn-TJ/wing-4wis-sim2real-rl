@@ -179,8 +179,11 @@ def load_policy(manifest_path):
             raise ValueError(f"planner payload changed: {name}")
     source=meta.get("public_source")
     if source is not None or meta.get("probe") is not True:
-        if not isinstance(source,dict) or set(source)!=set(PUBLIC_SOURCE) or any(sha(ROOT/k)!=v for k,v in source.items()):
-            raise ValueError("public planner implementation hash mismatch")
+        if not isinstance(source,dict) or set(source)!=set(PUBLIC_SOURCE):
+            raise ValueError("invalid public planner source manifest")
+        if any(sha(ROOT/k)!=v for k,v in source.items()):
+            from ..archived_planner import load_frozen
+            return load_frozen(file, meta)
     if method=="B3":
         return Hysteresis()
     if set(meta["runtime"])!=set(RUNTIME) or any(sha(ROOT/p)!=v for p,v in meta["runtime"].items()):
@@ -206,7 +209,7 @@ def load_policy(manifest_path):
 
 def load_expert(path):
     model=load_policy(path)
-    if not isinstance(model,Planner) or model.method!="B4":
+    if getattr(model,"method",None)!="B4":
         raise ValueError("DAgger teacher must be the calibrated three-step B4")
     return model.act
 

@@ -8,7 +8,8 @@ import yaml
 
 from ..actions import MODE, _sweep, pivot_candidates, progress_mask
 from ..native import ROOT, allocate
-from ..onboard_pose import CAPTURE_M, P5_CONTROL_M, capture_geometry, primitive_velocity
+from ..onboard_pose import (CAPTURE_M, MODE1_TRANSLATION_DEADBAND_M, P5_CONTROL_M, capture_geometry,
+                           endpoint_captured, marker_in_capture_band, primitive_velocity)
 from ..observations import ANGLE_LIMIT
 from .fsm import goal
 
@@ -57,7 +58,9 @@ def turned(error, active_s, cap):
 def reference(x, a, pivot):
     dx,dy,e=goal(x)
     last=bool(x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001)
-    vx,vy,w=primitive_velocity(a,int(x[27]>.5),dx,dy,e,last,x[32]>.5)
+    patrol=bool(x[27]>.5)
+    valid=patrol or marker_in_capture_band(math.hypot(dx,dy),x[32]>.5)
+    vx,vy,w=primitive_velocity(a,int(patrol),dx,dy,e,last,valid)
     _,_,hx,hy=tuning()
     return vx,vy,w,hx*pivot[0],hy*pivot[1]
 
@@ -153,7 +156,7 @@ def one_option(x,a,pivot):
         active=1.5
     else:
         active=min(1.5,servo_time(d,capture,max(.001,math.hypot(vx,vy)),.85)) if vx or vy else 1.5
-    docking=(last or x[27]<.5) and capture_geometry(d,e,x[27]<.5,x[32]>.5)
+    docking=(last or x[27]<.5) and endpoint_captured(d,e,x[27]<.5,x[32]>.5)
     if docking:
         active=0.;mode=old_mode;pivot=tuple(map(int,x[17:19]))
         fast=slow=False
@@ -224,6 +227,8 @@ class PublicHorizon:
 
     @property
     def capture_m(self):
+        if self.phase == 0:
+            return MODE1_TRANSLATION_DEADBAND_M
         return P5_CONTROL_M if self.final else CAPTURE_M
 
     def remaining_m(self,x):
@@ -242,7 +247,7 @@ def terminal_drive(x,opt,tau):
     gx,gy,start_err=goal(x)
     dx=dy=yaw=0.
     # Switching time is included in SMDP duration, not commanded displacement.
-    left=min(opt.physical[1],max(0.,tau-opt.physical[3]-opt.physical[4]))
+    left=min(opt.physical[1],max(0.,tau-opt.physical[3]-opt.physical[4]-(DT if opt.physical[3] else 0.)))
     if opt.physical[2] or opt.physical[3] or x[19]>.5:
         left=max(0.,left-opt.physical[5])
     initial=reference(x,opt.action,(0,0))
@@ -263,14 +268,19 @@ def terminal_drive(x,opt,tau):
 def project(x,m,opt,tau):
     y=x.copy()
     vx,vy,w,px,py=opt.motion
-    active=min(opt.physical[1],tau)
-    # Rigid body centre velocity when command is specified at the pivot.
+    # Moving mode changes cannot earn displacement from the new option
+    # before the command tick, measured braking and standstill confirmation.
+    wait = sum(opt.physical[[0, 3, 4]]) if opt.physical[3] else 0.
+    active=min(opt.physical[1],max(0.,tau-wait))
+    holding = wait > 0. and tau <= wait
+    if holding:
+        vx=vy=w=0.
     u,v=vx+w*py,vy-w*px
     theta=w*active
     rpm=opt.rpm
     if opt.action in (2,3,4):
-        # A deadline can cut off HALT or swing before the first tractive frame.
-        active=min(opt.physical[1],max(0.,tau-opt.physical[3]-opt.physical[4]))
+        if not wait:
+            active=min(active,max(0.,tau-opt.physical[4]))
         tractive=max(0.,active-opt.rotation_setup_s)
         theta=turned(goal(x)[2],tractive,abs(w))
         final_w=math.copysign(min(abs(w),1.6*abs(goal(x)[2]-theta)),w) if tractive>0. else 0.
@@ -282,7 +292,7 @@ def project(x,m,opt,tau):
         tx,ty=u*active,v*active
     dx,dy,err=goal(x)
     is_final=x[27]>.5 and np.max(abs(x[34:36]-x[36:38]))<.001
-    if is_final and opt.action in (0,1,5) and not opt.terminal_exit:
+    if is_final and opt.action in (0,1,5) and not opt.terminal_exit and not holding:
         # Track the public ordinary command as the local error changes. In
         # particular a Mode 1 shim can spend the whole event rotating in place.
         tx,ty,theta = terminal_drive(x,opt,tau)
@@ -302,22 +312,29 @@ def project(x,m,opt,tau):
         available=tau-opt.physical[0]-opt.physical[4]-opt.physical[6]-.4
         turn_limit=.5*max(0.,available)
     else:
-        turn_limit=tuning()[0]*tau
+        turn_limit=tuning()[0]*max(0.,tau-wait)
     angles=x[:4]*ANGLE_LIMIT
     actual=angles+np.clip(opt.targets-angles,-turn_limit,turn_limit)
     y[:4]=actual/ANGLE_LIMIT
     y[4:8]=1.-np.abs(y[:4])
+    if holding:
+        brake_s = opt.physical[4]
+        fraction = max(0., 1. - max(0., tau - DT) / brake_s) if brake_s else 0.
+        rpm = x[8:12].astype(float) * 450. * fraction
     y[8:12]=rpm/450.
     y[12:17]=0.
-    y[11+opt.mode]=1.
-    y[17:19]=opt.pivot
+    if holding:
+        y[12:19]=x[12:19]
+    else:
+        y[11+opt.mode]=1.
+        y[17:19]=opt.pivot
     y[19]=np.max(np.abs(rpm))<=.5
     changed=bool(opt.physical[2] or opt.physical[3])
     continuing=bool(x[20]>.5 and not changed)
     starts=any(opt.motion[:3]) and (opt.physical[1]>0. or not changed)
     # A neutral A6 command on an existing VelocityStream keeps its handle alive.
     # A subsequent switch still requires HALT even after measured standstill.
-    y[20]=not opt.terminal_exit and (continuing or starts)
+    y[20]=not holding and not opt.terminal_exit and (continuing or starts)
     y[21]=min(1.,tau/10 if opt.physical[2] or opt.physical[3] else x[21]+tau/10)
     if opt.action in (2,3,4):
         u,v,w=final_w*py,-final_w*px,final_w

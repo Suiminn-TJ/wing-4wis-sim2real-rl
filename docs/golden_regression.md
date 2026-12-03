@@ -1,0 +1,85 @@
+# 黄金回归的跨引擎实测
+
+本次 483 拍门禁仍为红灯。两端候选 H16 的三个耗时均为 20、300、1020 ms。测量使用同向 0.5° 初态，由原始反馈时戳重算。20 ms 对应停稳快切后的第一份反馈。退出还须实测已停稳、已释放、已回正。
+
+## 两种输入契约
+
+归档种子 483021 的 −30° 进场使用七个相同宏动作 `5 5 5 5 0 5 5`。两端在各自公开观测上闭环计算 H16 摇杆输入。黄金测试在试验进程内固定归档的公开 P1 捕获条件，并加载 V2 原生控制器。每次运行保存两端的 20 ms 请求、实际送达内容、真实姿态与时戳。四工况完整路线使用 V2 公开控制器。给两端逐拍送入相同数值的 H16 摇杆轨迹是另一项独立诊断。两种契约的成绩应分别报告。
+
+| 测试 | 共同拍数 | RMS / 末差 mm | 证据子目录 |
+|---|---:|---:|---|
+| 归档原始配对位置独立复算 | 483 | 15.04162450 / 2.88415722 | 仓库 `evidence/sim2sim` |
+| 本次修复前原生组件、原七宏 | 483 | 15.03701531 / 2.86684978 | `run.7krGuopK` |
+| 候选原生组件、原公开 P1、原七宏 | 483 | 30.49462041 / 2.02415146 | `run.voyqiu5b` |
+| 候选七宏与公开传感开局同步重放 | 483 | 15.08048427 / 2.88930940 | `run.3mnqkzs6` |
+| 候选两端逐拍同源 H16，第一次 | 483 | 32.62694792 / 33.01712096 | `wire.yFRztGNC` |
+| 候选两端逐拍同源 H16，第二次 | 483 | 16.10097415 / 14.95867781 | `paired-wire.R0aqYvyK/repeat` |
+
+RMS 为两端各自减去起始 XY 后的逐拍欧氏距离均方根。归档共同时间窗截至 9.66 s，MuJoCo / Gazebo 各有 483 / 485 个样本。报告保留未舍入实值，门禁按毫米四舍五入至两位小数与 15.04 / 2.88 比较。候选原七宏中的 483 个动作编号和序号全部相同，只有 9 拍的完整 H16 输入字典相同。时钟固定实验 `run.kqpz3rj_` 复现两次放置的 2.101 / 2.941 s 时刻，ROS 传感就绪仍晚 20 ms。该次前五宏被陈旧点云保护提前结束，只取得 156 个共同拍，按失败计入。
+
+`factorial.gf7cQf8U` 中，MuJoCo 以同一七宏分别组合旧/新原生库与旧/新 P1。两种原生库在同一种 P1 设置下的轨迹逐点相同。两种 P1 的首次可见差异在第 457 拍，第七宏结束分别为 483 / 485 拍。这些诊断保留在同一个证据根目录，任何一次较短复现均须如实标注实际样本量。
+
+### 两次固定放置种子的首次分岔
+
+`run.bjyi3b17` 和 `run.5n_fhci_` 使用同一候选原生库、同一 URDF/SDF 和种子 483021。放置回执逐字相同，两次在 4.101 s 开始。自首次放置指令 2.081 s 至 4.137 s（含）的 2057 行原生评分器记录逐字相同。MuJoCo 全部解压后的 20 ms 输入输出记录也逐字相同。两次候选七宏的 RMS / 末差分别为 30.46183204 / 2.00155863 mm、15.09856242 / 2.90472974 mm。
+
+两份 Gazebo 就绪回执在同一 4.021 s 报告 IMU 采集时戳分别为 4.017 / 4.016 s；业务起点的 IMU 时戳分别为 4.097 / 4.101 s。同为 4.001 s 的点云均有 10319 个有效点，但最近点分别为 0.945278 / 0.931559 m。第一拍发送的 H16 均为零，真姿态、反馈轮速与舵角完全相同，仅公开航向相差 6.514×10⁻⁹ rad。第二拍三个摇杆分量分别相差 −5.315×10⁻¹²、+2.067×10⁻¹⁰、+1.659×10⁻⁹。第一个可见原生积分分歧在 4.138 s，已经在第二拍的不同输入之后；停稳标志首次分歧为第 36 拍。两份回执缺少逐个原始 IMU 采样值，无法单凭这对子运行恢复造成微小航向差的唯一消息。该诊断不把该差异归于 ODE 在同输入下的随机性。
+
+`placement-audit.DwcmXbLy` 保存原生前缀核验和归档执行结果。独立最小反例用归档的 `SensorWindow`、`RelativeHeading`，把同一时戳 4.117 s 的同一 IMU 样本分别安排在 4.121 s 的控制决策前和决策后送达，在同一个 20 ms 间隔得到 1.2×10⁻⁵ rad 与 0。该反例说明公开观测的到达时序可单独改变控制积分。
+
+## 独立摆舵台架
+
+独立种子 483099 使用 −40° 工况、四轮起始 90°、120 拍 0.10 m/s 直行请求。两端逐拍的 H16 输入、实际 SDK 速度包、阶段和模式一致。第 10 拍仍为零驱动目标，Gazebo 右后轮实测 15.019 RPM，MuJoCo 四轮均低于 0.002 RPM。该拍停稳判定分岔，第 11 拍目标舵角相差约 6°。首个非零牵引目标分别为 MuJoCo 第 16 拍和 Gazebo 第 71 拍。两端在前 71 拍的 1420 个物理毫秒均四轮接触。该台架的 RMS / 末差为 80.552 / 108.782 mm。`paired-wire.R0aqYvyK/bench` 保存完整时序。
+
+两端名义车轮半径、轮宽、舵伺服增益、舵/驱动力矩限幅与阻尼相符。MuJoCo 使用经标定的胎冠和有界摩擦驱动约束，Gazebo 使用 ODE 圆柱接触与有限力矩关节电机。冻结 Gazebo 独立平板压陷的四轮中位为 4.93461 mm。按该值计算法向时间常数后，圆柱与胎冠都通过三档牵引系数、带载转舵速度验收。独立摆舵台架上，圆柱在 120 拍内仍未牵引，胎冠在第 16 拍牵引。另在 0–20 mm 胎冠半平宽的九个几何样本上重复独立台架。10 mm 对应第 82 拍，12.5 mm 对应第 116 拍，15–20 mm 均未在 120 拍内牵引。平板压陷无法同时确定被动滚转的时序和峰值。`shape-bench.QE52pNRf` 保存原始结果、参数及复算脚本。
+
+### 原生毫秒测量与留出验证
+
+`native-wheel-frames.xOBjvllC` 保存两引擎、两个工况各 2400 ms × 4 轮原始记录。开发工况为平行舵角、纵向 0.10 m/s，种子 483099。预留工况为对角舵角、30° 方向 0.10 m/s，种子 483101。两次均从 −40° 路线入口开始。每个控制间隔的四轮反馈与区间末端原生轮速逐项校验，最大偏差 5.01×10⁻¹³ RPM。Gazebo 的 WorldUpdateEnd 回调报告步首时刻，业务反馈取前一毫秒已结束的步，MuJoCo 的 `d->time` 在积分后已增加。计量器按轮连杆姿态，将 ODE 内部保存的接触力和力矩旋转至世界系，然后投影至法向或轮轴。 [Gazebo 11 ODE 原始实现](https://github.com/gazebosim/gazebo-classic/blob/gazebo11/gazebo/physics/ode/ODEPhysics.cc#L407-L422)
+
+开发第 200 ms 的右后轮，两端 H16 请求均为零驱动。Gazebo 轮速 +15.1603 RPM、法向载荷 160.423 N、切力 222.001 N、接触轴力矩 +2.34661 Nm、驱动反力矩 −1.99281 Nm，接触流有 8 个候选点。MuJoCo 分别为 −0.000219 RPM、37.975 N、37.975 N、−0.19105 Nm、+0.19079 Nm，有 2 个正载点。两端驱动限矩均为 2 Nm。ODE 切力读数为各接触点切力模之和，MuJoCo 还计入 gross-slip 分支施加的显式力。
+
+只用开发首次 200 ms 的四轮轮速 RMSE 选择九个胎形，另用独立平板数据定法向柔度。选出 0 mm 半平宽、66.322 ms 时间常数。开发误差由 1.01995 降至 0.79581 RPM，留出由 0.95298 增至 1.70254 RPM。开发首次牵引仍在第 16 拍，Gazebo 在第 60 拍，留出分别为 43 与 87 拍。各次独立试验保存原始时序与牵引时间，观察到 Gazebo 停稳释放拍有波动。
+
+### 切向可行域与方形力帽
+
+取 μFn=1，ODE 默认两切轴独立限制允许 (1,1)，禁止 (5/4,0)。设圆盘半径平方为 r²，前者要求 r²≥2，后者要求 r²<25/16，两条件不可同时满足。把 MuJoCo 金字塔的切轴相对 ODE 的 `dPlaneSpace` 切轴旋转 45°，切向系数换成 √2μ，则 |x+y|+|y−x|≤2a 等价于 max(|x|,|y|)≤a。`tests/v2_wheel_force.py` 对两条结论各给出一项 Z3 UNSAT 检验。开发前 200 ms，Gazebo 699/800 个轮毫秒的切力模和超过 μFn，MuJoCo 为 2/800。留出分别为 127/800 和 0/800。MuJoCo 的 gross-slip 使用前一物理步的负载，在瞬时载荷下降时可超过本步 μFn。 [Gazebo 接触轴定义](https://github.com/gazebosim/gazebo-classic/blob/gazebo11/deps/opende/src/joints/contact.cpp#L242-L265)
+
+`square-pad` 在独立原生 MuJoCo 求解器中实现方形约束，同一物理步求解切向与法向力，以平板 4.93461 mm 压陷标定法向时间常数 82.417 ms，实测 4.93560 mm。四轮轮速 RMSE 开发从 1.01995 降至 0.85547 RPM，留出从 0.95298 降至 0.62229 RPM。仍有三项失败。开发切向力 RMSE 从 34.085 增至 41.466 N，首次牵引仍为 16/21 拍（Gazebo 两场为 60/87 拍），三档侧向牵引四轮支承占比仅 18.18% / 12.40% / 18.18%，低于原有 95% 门槛。原法向参数下的直接替换保存在 `square` 中。该实验限于台架。候选法向载荷、动态支承与黄金轨迹门禁仍待通过。
+
+### 冻结材料与法向支承
+
+按 SDF 车轮 kp=4050 N/m、kd=550 N·s/m、接触层 0.1 mm、最大修正速度 0.1 m/s，以及静态皮肤默认 kp=10¹²、kd=1，得到串联法向刚度 K=4049.999984 N/m、阻尼 C=551 N·s/m。单步长 h=1 ms 时 ERP=hK/(hK+C)=0.007296640，CFM=1/(hK+C)=0.0018016395。MuJoCo 的法向力行用 R=CFM/h=1.8016395 kg⁻¹、D=1/R 和 (v排深−Jv)/h；排深仅计超过接触层的部分，并钳至 0.1 m/s。实验同时更新 island 内的 R/D 与正则化摩擦系数。独立单元试验若只改全局缓存，求解器仍会读取已复制的旧岛内柔度；该次诊断保存在 `ode-normal-v1`，不作材料识别结果。 [Gazebo 材料组合](https://github.com/gazebosim/gazebo-classic/blob/gazebo11/gazebo/physics/ode/ODEPhysics.cc#L1031-L1041) [ODE 接触层与排深](https://github.com/gazebosim/gazebo-classic/blob/gazebo11/deps/opende/src/joints/contact.cpp#L116-L149)
+
+冻结平板左前轮中位垂向载荷约 39.076 N、最大压陷约 4.935 mm，用 F/[K(δ−0.1 mm)] 反推有效并联接触数为 2.00。原 MuJoCo 胎冠稳定后每轮有四个正载点，每点约 9.6–9.9 N。按原生质量矩阵与法向雅可比算得四点有效质量为 4.48–5.09 kg，与柔度质量 D=6.87 kg 有别。直接映射材料并保留胎冠只压 2.594 mm，未达 3 mm。换用冻结 URDF 的圆柱后，稳定时每轮两点各承担 19.735 N，左前两点有效质量 4.496 / 5.465 kg。压陷 4.97265 mm，对照 Gazebo 的 4.93461 mm。μ / RPM 五组平板（1/50、0.55/35、0.30/25、0.30/50、1/25）均通过既有牵引、舵速与四轮接触门槛。
+
+该方案先写入 `ode-normal-cylinder/registered.json`，再测开发与留出。开发法向轮载 RMSE 从 22.625 降至 15.858 N，留出从 22.342 降至 10.758 N；轮速 RMSE 则分别从 1.01995 增至 1.04984 RPM，从 0.95298 增至 2.20301 RPM。首个牵引为 27/21 拍，与 Gazebo 的 60/87 拍有差距。该模型只通过了静态标定，未进入生产。有载动态仍须联合表示法向柔度与两个独立切向力帽。四射线金字塔的四个独立对角惩罚无法精确表示同一合力的 ODE 法向柔度，因为同一单位法向、零切力有多种射线分配，两组相反射线成对分担与四条均分所得对角二次型不同；第三项 Z3 检验给出 UNSAT。精确联合模型需要对射线合力耦合正则化，或直接求解独立法向与两条受法向限幅的切向约束。
+
+最后固定三项条件共同验证，使用冻结圆柱、同一材料常数和旋转 45° 的方形摩擦域。四条原生接触射线均选 Rᵢ=4×CFM/h，在纯法向且四条射线均摊时保留目标柔度。开发与留出前均已登记，未读取黄金轨迹。`ode-normal-cylinder-square` 的平板压陷为 4.97265 mm。五种牵引/舵速下四轮支承率仅为 20.66%、10.74%、13.22%、13.22%、20.66%。开发 / 留出轮速 RMSE 为 0.90511 / 1.77197 RPM，法向载荷 RMSE 为 17.876 / 10.800 N。首次牵引在 16 / 32 拍，对照 Gazebo 的 60 / 87 拍，各差 44 / 55 拍。联合替换亦未通过硬门禁。
+
+### 原生考场中止
+
+冻结 ODE 评分插件与独立考试插件并行加载，在末次 WorldUpdateEnd 各自写完后，下次 WorldUpdateBegin 在物理积分前结束该试次。`native-exam.ReXNygX7/test-post` 使用声明的虚拟障碍作独立动态故障注入。初始净空 67.000 mm，连续 1,578 个原生毫秒后在 52.923244 mm 处中止。最大逐毫秒角点位移 0.100381 mm，四轮持续支承，零碰撞。两个评分 CSV 的 4,278 帧完全一致，SHA-256 均为 `1767c5d66d0d2d2eaa3f0b37e957ca7d346592fdacd5dd99dfbbe6c9f8e38d62`。文件含放置过程；业务起点后有 1,578 帧，中止后新增帧数为零。此证据检验的是考场停止机制，四工况完赛结果另行验收。
+
+## 复现
+
+在 WSL `WingModeRL-22.04` 的 `~/wing_mujoco_ws` 运行。候选 Gazebo 插件由当前源码外置构建，记录中保存已加载二进制的路径、SHA-256 及归档插件指纹。各脚本均新建运行目录。
+
+```bash
+cd ~/wing_mujoco_ws
+make golden
+PYTHONPATH="$HOME/wing_tournament" .venv/bin/python -B "$PWD/tests/golden_timing_probe.py"
+base="$HOME/wing_mujoco_runs/v2-fast-minimal-verified/golden"
+run=$(mktemp -d "$base/diagnosis.XXXXXXXX")
+.venv/bin/python -B -m tests.golden_wire_probe --out "$run/identical-wire"
+.venv/bin/python -B -m tests.golden_wire_probe --independent --wheel-meter --out "$run/development"
+.venv/bin/python -B -m tests.golden_wire_probe --independent --validation --wheel-meter --out "$run/validation"
+.venv/bin/python -B -m tests.wheel_identification --bench "$run" --out "$run/identification"
+.venv/bin/python -B -m tests.wheel_square_probe --fit-pad --bench "$run" --out "$run/square-pad"
+.venv/bin/python -B -m tests.wheel_normal_probe --urdf-cylinder --bench "$run" --out "$run/ode-normal-cylinder"
+.venv/bin/python -B -m tests.wheel_normal_probe --urdf-cylinder --ode-square --bench "$run" --out "$run/ode-normal-cylinder-square"
+.venv/bin/python -B -m tests.native_exam_probe --out "$run/exam-failstop"
+PYTHONPATH="$HOME/wing_mujoco_runs/v2-fast-minimal-verified/test-libs:$PWD" .venv/bin/python -B -m pytest -q tests/v2_wheel_force.py
+```
+
+两项线控诊断输出各自的 `comparison.json` 和原始 `wire.json.gz`。诊断命令成功退出表示采样、输入一致性及时间网格验证完成，数值通过情况另按上表门槛判定。

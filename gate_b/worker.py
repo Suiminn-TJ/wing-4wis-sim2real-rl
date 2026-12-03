@@ -64,6 +64,7 @@ def guard(read_end, marker):
 
 
 class RemotePlant:
+    entry_point = "gate_b.plant"
     requires_sweep_options=True
 
     def __init__(self,slot,angle,run_root,*,steering_trace=False):
@@ -102,7 +103,7 @@ class RemotePlant:
                 os.close(read_end)
             self.proc=subprocess.Popen(cmd,cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                 stderr=self.log,bufsize=0,start_new_session=True,
-                env={**os.environ,"WING_SIM_ENTRY":"gate_b.plant",OWNER:self.out.name})
+                env={**os.environ,"WING_SIM_ENTRY":self.entry_point,OWNER:self.out.name})
             if self._reply(100)!={"ready":True}:
                 raise ValueError("invalid simulator handshake")
         except BaseException:

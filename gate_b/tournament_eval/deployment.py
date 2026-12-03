@@ -30,14 +30,17 @@ class TournamentActor(JailedActor):
             verify(bundle/"manifest.json",method,train,allow_probe=allow_probe)
             shutil.copyfile(HERE/"server.py",app/"server.py")
             allowed=[]
+            planner_root=ROOT
             if spec["kind"]=="planning":
                 allowed=["gate_b/planning/__init__.py","gate_b/planning/model.py","gate_b/planning/policy.py","gate_b/planning/fsm.py",
                          "gate_b/native.py","gate_b/observations.py","gate_b/actions.py","gate_b/onboard_pose.py",
                          "build/gate-b/libgate_allocator.so","vendor/chassis_sdk/config/chassis.rk3588.yaml"]
+                from gate_b.archived_planner import public_tree
+                planner_root=public_tree(json.loads((bundle/spec["entry"]).read_bytes()))
                 for name in allowed:
                     dest=app/name
                     dest.parent.mkdir(parents=True,exist_ok=True)
-                    shutil.copyfile(ROOT/name,dest)
+                    shutil.copyfile(planner_root/name,dest)
             if probe is not None:
                 (app/"probe.json").write_text(json.dumps(probe)+"\n")
                 shutil.copyfile(ROOT/"gate_a/isolation_probe.py",app/"probe.py")
@@ -51,7 +54,7 @@ class TournamentActor(JailedActor):
             if (self.ready.get("method")!=method or self.ready.get("kind")!=spec["kind"] or not self.ready["read_only"]
                     or self.ready["net"]==os.readlink("/proc/self/ns/net") or self.ready["ipc"]==os.readlink("/proc/self/ns/ipc")):
                 raise RuntimeError("policy isolation handshake did not match release")
-            self.identity=dict(manifest_sha256=sha(manifest),source_sha256={p:sha(ROOT/p) for p in allowed},
+            self.identity=dict(manifest_sha256=sha(manifest),source_sha256={p:sha(planner_root/p) for p in allowed},
                                jail_sha256=sha(HERE/"jail.sh"),server_sha256=sha(HERE/"server.py"))
         except BaseException:
             self.close()

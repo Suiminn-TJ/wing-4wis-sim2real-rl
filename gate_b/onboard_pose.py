@@ -19,6 +19,18 @@ def capture_geometry(distance, yaw, ingress, tag_valid=True):
             and (not ingress or tag_valid))
 
 
+def marker_in_capture_band(distance, tag_fresh):
+    # The marker-relative business gate is 30 mm. Reserve its outer 7 mm
+    # for estimation error without asking the fixed Ackermann primitive to
+    # translate inside its 23 mm deadband.
+    return tag_fresh and distance <= MODE1_TRANSLATION_DEADBAND_M
+
+
+def endpoint_captured(distance, yaw_error, ingress, tag_fresh):
+    valid = marker_in_capture_band(distance, tag_fresh) if ingress else True
+    return capture_geometry(distance, yaw_error, ingress, valid)
+
+
 def primitive_velocity(a,phase,dx,dy,err,last,tag_valid):
     """Body twist at the selected reference point; consumes published geometry only."""
     d=math.hypot(dx,dy)

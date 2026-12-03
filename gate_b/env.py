@@ -67,6 +67,8 @@ class GateBEnv(gym.Env):
         self.done=True
         env_seed=int(self.np_random.integers(2**31-1)) if seed is None else int(seed)
         opts=dict(options or {})
+        if self.training and opts.get("independent_exam"):
+            raise ValueError("the private examiner is evaluation-only")
         if self.automatic_limit:
             local=opts.get("diagnostic_p4",False) or opts.get("diagnostic_p5",False)
             self.limit_s=LOCAL_LIMIT_S if local else ROUTE_LIMIT_S
@@ -90,6 +92,8 @@ class GateBEnv(gym.Env):
     def action_masks(self):
         if self.packet is None:
             raise RuntimeError("reset before mask lookup")
+        if self.done:
+            return np.zeros(7,dtype=bool)
         if not self.use_mask:
             return np.ones(7,dtype=bool)
         return self.physical_mask()
@@ -110,7 +114,8 @@ class GateBEnv(gym.Env):
                 raise ValueError(f"masked action {action}")
             # A no-mask ablation removes the policy prior while preserving the same
             # deployment shield and H16 stop/steer protections in every experiment.
-            action=6 if legal[6] else 5
+            # Fixed-mode controllers can exclude omni as well as hold.
+            action=next(i for i in (6, 5, 0, 1, 2, 3, 4) if legal[i])
         pivot=pivot_and_margin(onboard,action,options)[0] if action in (3,4) else (0,0)
         p=self.driver.advance(action,pivot,self.deadline)
         self._verify_map_options(p)

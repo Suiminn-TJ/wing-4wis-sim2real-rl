@@ -28,8 +28,10 @@ from .reward import route_terms
 from .safety import SteeringSafety
 from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
-from .motion_guard import ObstacleBypass, guarded_command, in_entry_corridor
+from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
+from .onboard_pose import endpoint_captured, marker_in_capture_band
+from .terminal_localization import EndpointLocalization
 
 
 from wing_mj.p1 import tag_fresh
@@ -40,7 +42,7 @@ def primitives(a,p,pivot,units,gear=HIGH_GEAR):
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
-    valid=bool(phase or p["p1"][3])
+    valid=bool(phase or marker_in_capture_band(math.hypot(gx, gy), p["p1"][3]))
     f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid)
     mode=MODE[a] or p["mode"]
     if a==6 or (last or not phase) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
@@ -108,6 +110,7 @@ class Plant:
         self.units=H16Units.from_session(session)
         self.steering_trace=None
         self.scorer_tape=None
+        self.public_cloud_archive=None
         self.public_pose_trace=None
         self.public_guard_trace=None
         self.missing_trace=None
@@ -128,12 +131,16 @@ class Plant:
         return [self.world_id,native]
 
     def reset(self,seed,options):
+        if getattr(self, "independent_exam", False):
+            raise RuntimeError("an armed independent exam is single-use")
         self.sim.reset_deadline_meter()
         if self.has_row:
             self.sim.tick(switch="stop")
         self.points=route(self.angle)
         self.diag=bool(options.get("diagnostic_p4",False))
         local_exit=bool(options.get("diagnostic_p5",False))
+        # This isolated H16 test starts at the registered P5 fixture with P1 precompleted.
+        self.local_p5_fixture=local_exit
         if local_exit and self.diag:raise ValueError("choose one diagnostic fixture")
         if self.diag:
             design=json.loads((Path(__file__).resolve().parents[1]/"evidence/gate-a/mission/design.json").read_text())
@@ -158,6 +165,9 @@ class Plant:
         self.epoch=(self.world_id,self.row.generation)
         self.command_link.reset(self.epoch)
         self.observation_link.reset(self.epoch)
+        self.braking_monitor = options.get("braking_monitor", False)
+        self.braking_holds = {}
+        self.safety_stop = None
         self.option_serial=0
         self.actuator_serial=None
         self.drive_ticks=0
@@ -177,6 +187,7 @@ class Plant:
                   tag=list(TAG),prior=[start[0]+prior.uniform(-.012,.012),start[1]+prior.uniform(-.012,.012),
                                       start[2]+prior.uniform(-math.radians(1),math.radians(1))])
         self.nav=Navigation(spec)
+        self.endpoint_location=EndpointLocalization()
         self.local_odom=Navigation(spec)
         self.heading=RelativeHeading()
         self.camera=TagCamera(seed)
@@ -221,6 +232,24 @@ class Plant:
         if self.steering_trace:
             self.steering_trace.record(self.row)
         self.native.begin(self.row.t)
+        self.independent_exam = bool(options.get("independent_exam"))
+        if self.independent_exam:
+            self.map.negative_witness = {}
+            self.public_cloud_archive = self.archive/"public-clouds"
+            self.public_cloud_archive.mkdir(exist_ok=True)
+            self.cloud_archive_stamp = -math.inf
+        if self.independent_exam:
+            from .exam_stop import MuJoCoExam, arm
+            if self.clearance <= .053:
+                raise RuntimeError("unsafe initial examination geometry")
+            if hasattr(self, "physics"):
+                self.physics.exam = MuJoCoExam(self.archive,self.row.t,self.row.pose,self.surface,
+                                              self.angle,self.physics._arm_exam,self.physics.data.time)
+            else:
+                config = Path(os.environ["WING_EXAM_CONFIG"])
+                if not config.is_file():
+                    raise RuntimeError("missing independent exam configuration")
+                arm(config.parent,self.row.t,self.row.pose)
         pkt=self.packet(None,False,self.clearance)
         stamp,cloud=self.board["scan"]
         point_range=None
@@ -285,6 +314,30 @@ class Plant:
                       tag_samples=frame["camera"])
         self.nav.estimate(snapshot)
         self.local_odom.estimate({**snapshot,"tag_samples":[]})
+        stamp,cloud=frame["scan"]
+        imu_stamp,imu=frame["cloud_att"]
+        if (cloud is not None and cloud[1] is not None and imu is not None
+                and 0 <= stamp-imu_stamp <= .025 and 0 <= now-stamp <= .25):
+            pose=captured_pose(self.nav.history,stamp)
+            if (self.public_cloud_archive is not None and self.leg in (0,4)
+                    and stamp-self.cloud_archive_stamp>=.5-1e-8):
+                import numpy as np
+                local=captured_pose(self.local_odom.history,stamp)
+                if pose is not None and local is not None:
+                    np.savez_compressed(self.public_cloud_archive/f"{round(stamp*1e9)}.npz",
+                            stamp=stamp,leg=self.leg,xyz=cloud[1],nav_at_capture=pose,
+                            odom_at_capture=local,imu=imu,wheel_rpm=frame["rpm"],
+                            imu_stamp=imu_stamp,marker_fresh=tag_fresh(t,self.nav.last_tag))
+                    self.cloud_archive_stamp=stamp
+            shift=self.endpoint_location.sample(stamp,cloud[1],pose,imu,leg=self.leg,
+                goal=self.points[self.leg],marker_fresh=tag_fresh(t,self.nav.last_tag),
+                stopped=max(map(abs,frame["rpm"]))<=.5)
+            if shift is not None:
+                dx,dy=map(float,shift)
+                self.nav.x+=dx
+                self.nav.y+=dy
+                self.nav.history=type(self.nav.history)(
+                    ((s,x+dx,y+dy,yaw) for s,x,y,yaw in self.nav.history), maxlen=self.nav.history.maxlen)
         self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
         self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
         if self.public_pose_trace is not None:
@@ -352,6 +405,8 @@ class Plant:
                              "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
                              "public_caution_ticks":dict(self.caution_ticks),
                              "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
+                             "braking_monitor":self.braking_monitor, "braking_holds":dict(self.braking_holds),
+                             "safety_stop":self.safety_stop,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
                              "fresh_imu_ticks":self.fresh_imu_ticks,"control_ticks":self.control_ticks,"p5_exit_in_progress":self.exiting,
                              "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
@@ -395,6 +450,14 @@ class Plant:
         if self.scorer_tape is not None:
             self.delivery_trace=dict(serial=serial,action=applied_action,mode=applied["mode"],
                 pivot=applied["pivot"],exiting=exit_request,axes=[applied[k] for k in ("forward","left","turn")])
+        if applied.get("safety_stop"):
+            # The emergency request took the same command FIFO as the motion it cancels.
+            # Suppress cached traction at the local H16 wire as it enters stop.
+            self.sim.cap_velocity = True
+            self.sim.tick(switch="stop")
+            self.safety_stop.setdefault("actuator_received_s", self.row.t)
+            self.dispatched_in_drive = False
+            return serial
         if exit_request:
             self.sim.tick(mode=applied["mode"],pivot=applied["pivot"],exiting=True)
         else:
@@ -440,20 +503,52 @@ class Plant:
                         err=turn_error(p)
                         remaining=max(0.,ROTATION_LIMIT_S-active_s)
                         angle=math.copysign(min(abs(err),OMEGA_MAX*remaining),err)
+                    # Plan any alternate before the final wire check so B2 can
+                    # actually steer around a measured 50 mm exclusion.
+                    guard_limits = {"min_obstacle_m": .050} if self.braking_monitor else {}
                     check=self.map.sweep(self.row.t,self.map_pose,cmd["pivot"],angle,
-                                         dx=vx*horizon,dy=vy*horizon)
+                                         dx=vx*horizon,dy=vy*horizon, **guard_limits)
                     ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
                     cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
                     bypass_cert = None
                     if action==5 and p["phase"]==1:
+                        avoidance = check
+                        if self.braking_monitor:
+                            # Far lookahead selects an alternate or reduces speed.
+                            # An obstacle beyond the current stopping range must not
+                            # cancel a nearer clear movement on the same course.
+                            avoidance = self.map.sweep(self.row.t, self.map_pose, cmd["pivot"], wz*1.50,
+                                                       dx=vx*1.50, dy=vy*1.50, min_obstacle_m=.070)
+                        preferred = {"min_obstacle_m": .070} if self.braking_monitor else {}
                         alternate=self.obstacle_bypass.select(self.row.t,self.leg,self.map_pose,p["lookahead"][:2],
-                            (vx,vy,wz),check,lambda dx,dy,angle: self.map.sweep(
-                                self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy),transit=self.leg<len(self.points)-1)
+                            (vx,vy,wz),avoidance,lambda dx,dy,angle: self.map.sweep(
+                                self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy, **preferred),
+                            transit=self.leg<len(self.points)-1, avoid_drop=self.braking_monitor)
                         if alternate is not None:
                             dx,dy,bypass_cert=alternate
                             cmd=self.units.encode(5,(0,0),forward_mps=dx,left_mps=dy,gear=cmd["gear"])
                             guard="obstacle_bypass"
                             self.bypass_ticks+=1
+                        elif self.braking_monitor and (avoidance["obstacle_cells"] or avoidance["drop_cells"]):
+                            # A final stopping sweep below still checks this command
+                            # and measured momentum independently of the long preview.
+                            from .motion_guard import partial_witness
+                            speed = math.hypot(vx, vy)
+                            ratio = 0.
+                            for cap in (.06,.03,.015):
+                                scale = min(1.,cap/max(speed,1e-12))
+                                # While a detour is unavailable, advance only if
+                                # a full scan/transport/braking horizon remains
+                                # inside the preferred publicly witnessed clearance.
+                                probe = self.map.sweep(self.row.t,self.map_pose,cmd["pivot"],wz*scale,
+                                    dx=vx*scale,dy=vy*scale,**preferred)
+                                if probe["authorized"] or partial_witness(probe):
+                                    ratio=scale
+                                    break
+                            cmd = dict(cmd, forward=cmd["forward"]*ratio, left=cmd["left"]*ratio,
+                                       turn=cmd["turn"]*ratio)
+                            if guard == "clear":
+                                guard = "caution_preview" if ratio else "preview_hold"
                     if self.public_guard_trace is not None:
                         actual_request = requested_motion(cmd, self.units)
                         self.public_guard_trace.writerow((self.row.t, self.leg, action, guard, check["reason"],
@@ -486,6 +581,37 @@ class Plant:
             # Deterministic standstill and finite dwell once the public endpoint is inside tolerance.
             if self.dwell is not None or self.exiting:
                 cmd=dict(mode=p["mode"],pivot=p["pivot"],forward=0.,left=0.,turn=0.)
+            if self.braking_monitor:
+                if self.safety_stop is None:
+                    axes = any(cmd[k] for k in ("forward", "left", "turn"))
+                    request = requested_motion(cmd, self.units) if axes else (0., 0., 0.)
+                    # For neutral/exit there is still a stopping sweep while measured
+                    # wheels are moving. A settled chassis has no momentum to extrapolate.
+                    measured = p["twist"] if max(map(abs, p["rpm"])) > .5 else (0., 0., 0.)
+                    cmd, veto, evidence = braking_sweep(self.map, self.row.t, self.map_pose, cmd,
+                                              request, measured,
+                                              entry_prior=(*self.xy, entry(self.angle), self.points[0]),
+                                              entering=self.leg == 0 and action not in (3,4),
+                                              ordinary=action not in (3,4))
+                    if veto == "caution_braking":
+                        self.caution_ticks[veto] = self.caution_ticks.get(veto, 0) + 1
+                        guard = veto
+                    elif veto and evidence["measured_or_requested"] == "requested":
+                        # The current trajectory can stop safely. Hold this command
+                        # and allow the public planner to try a different direction.
+                        guard = "request_"+veto
+                        public_hold = True
+                        self.public_guard_holds += 1
+                        self.public_guard_reasons[guard] = self.public_guard_reasons.get(guard,0)+1
+                    elif veto:
+                        self.safety_stop = dict(reason=veto, evidence=evidence, request_s=self.row.t, leg=self.leg,
+                                                requested=list(request), measured=list(measured),
+                                                public_pose=list(self.xy), scan_s=self.map.last
+                                                if math.isfinite(self.map.last) else None)
+                        self.braking_holds[veto] = 1
+                if self.safety_stop is not None:
+                    cmd = dict(mode=p["mode"], pivot=p["pivot"], forward=0., left=0., turn=0., safety_stop=True)
+                    guard = self.safety_stop["reason"]
             actual=self.row.angles
             phase0=self.sim.control.phase
             selection0=self.sim.control.selection
@@ -525,6 +651,17 @@ class Plant:
             elif min(physical.edge_lower,self.clearances["edge_m"])<=0:outcome="off_wing"
             elif row.fault or self.sim.control.phase in ("blocked","fault_hold","control_lost"):outcome="h16_fault"
             if outcome:break
+            if self.safety_stop is not None:
+                ack = self.safety_stop.get("actuator_received_s")
+                # All older motion frames have been delivered before the stop
+                # acknowledgement. Require an entire public standstill window after it.
+                if (ack is not None and p["settled"] and self.public_settled_from is not None
+                        and row.t-max(ack, self.public_settled_from) >= .2-1e-8):
+                    self.safety_stop["settled_s"] = row.t
+                    outcome = "safety_stop"
+                    break
+                if row.t < deadline-1e-8:
+                    continue
             if row.t>=deadline-1e-8:
                 outcome="timeout"
                 break
@@ -544,8 +681,10 @@ class Plant:
             yawgoal=TAG_YAW if self.leg==0 else self.patrol_heading
             yawerr=wrap(yawgoal-self.nav.yaw)
             if self.leg in (0,4):
-                reached=capture_geometry(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
-                held=reached and max(map(abs,p["rpm"]))<=.5
+                reached=endpoint_captured(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
+                localized=(self.leg==0 or self.local_p5_fixture
+                           or self.endpoint_location.ready(row.t,self.xy[:2],(gx,gy)))
+                held=reached and localized and max(map(abs,p["rpm"]))<=.5
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
                 true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
                                                 yawgoal-row.pose[5],p1=self.leg==0)
@@ -586,7 +725,10 @@ class Plant:
             with (self.archive/"dr-transport.jsonl").open("a") as stream:
                 stream.write(json.dumps(record,allow_nan=False)+"\n")
         packet=self.packet(outcome,accepted,minimum)
-        packet["metrics"].update(option_active_s=active_s,option_end=outcome or event)
+        packet["metrics"].update(option_active_s=active_s,option_end=outcome or event,
+                                 local_p5_fixture=self.local_p5_fixture,
+                                 p5_location_fixes=self.endpoint_location.accepted,
+                                 p5_location_abstentions=self.endpoint_location.rejected)
         return packet
 
 
@@ -649,10 +791,14 @@ def serve(args):
             print(json.dumps(result,allow_nan=False,separators=(",",":")),flush=True)
 
 
-if __name__=="__main__":
+def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",required=True)
     parser.add_argument("--domain",type=int,required=True)
     parser.add_argument("--angle",type=int,choices=(-30,-40),required=True)
     parser.add_argument("--steering-trace",action="store_true")
     serve(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()

@@ -54,6 +54,8 @@ class MuJoCoPlant(Plant):
         self.runtime_manifest=runtime_manifest()
         super().__init__(session,sensors,surface,angle)
         self.last_outcome=None
+        self.public_pose_file=None
+        self.public_guard_file=None
         self.default_dr=(mu,steer_rpm,delay_ms)
         self.native=NativeScore(session)
         self.tmp=TemporaryDirectory(prefix="wing-mujoco-") if archive is None else None
@@ -98,11 +100,26 @@ class MuJoCoPlant(Plant):
             self.sim.socket.next_domain=(mu,rpm)
             packet=super().reset(seed,options)
         self.last_outcome=None
+        if options.get("independent_exam"):
+            import csv
+            self.public_pose_file=(self.archive/"public-pose.csv").open("x",newline="")
+            self.public_pose_trace=csv.writer(self.public_pose_file)
+            self.public_pose_trace.writerow(("sim_s","leg","nav_x","nav_y","nav_yaw","wheel_x","wheel_y","wheel_yaw"))
+            self.public_guard_file=(self.archive/"public-guard.csv").open("x",newline="")
+            self.public_guard_trace=csv.writer(self.public_guard_file)
+            self.public_guard_trace.writerow(("sim_s","leg","action","guard","reason","x","y","yaw",
+                "vx_request","vy_request","w_request","vx_effective","vy_effective","w_effective",
+                "support_required","support_missing","hull_required","hull_missing","obstacles","drops",
+                "margin_m","bypass_certified_margin_m","bypass_goal_x","bypass_goal_y","bypass_side","bypass_replans"))
         # Plant asks for sectors before and after each event on the same sensor sample.
         self.map.distances = lru_cache(maxsize=1)(self.map.distances)
         return packet
 
     def close(self):
+        if self.public_pose_file:
+            self.public_pose_file.close()
+        if self.public_guard_file:
+            self.public_guard_file.close()
         self.sim.close()
         if self.tmp: self.tmp.cleanup()
 

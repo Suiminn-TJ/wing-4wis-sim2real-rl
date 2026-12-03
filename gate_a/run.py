@@ -45,10 +45,18 @@ def world(args,run_dir, *, chassis_launch=None, calibration_world=None):
         world_file=ARCHIVE/f"build/gate-scene/gate-minus{abs(args.angle)}.world"
         if calibration_world is not None:
             world_file = calibration_world
+        exam_so = None
+        if "WING_EXAM_CONFIG" in os.environ:
+            from wing_mj.v2_exam import exam_world
+            world_file,exam_so=exam_world(world_file,run_dir)
         launch = [str(chassis_launch)] if chassis_launch else ["wing_nav_chassis_sim","chassis.launch.py"]
         cmd=["ros2","launch",*launch,"gui:=false",
              f"world:={world_file}","enable_lidar:=true",f"chassis_config:={ARCHIVE}/vendor/chassis_sdk/config/chassis.rk3588.yaml",
              "x:=-42.49","y:=-94.54","z:=4.255","yaw:=0.4"]
+        if "WING_V2_GAZEBO_SEED" in os.environ:
+            cmd.append(f"seed:={int(os.environ['WING_V2_GAZEBO_SEED'])}")
+        if os.environ.get("WING_V2_GAZEBO_LOCKSTEP") == "1":
+            cmd.append("lockstep:=true")
         with (run_dir/"launch.log").open("x") as output:
             proc=subprocess.Popen(cmd,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)
             try:
@@ -62,7 +70,12 @@ def world(args,run_dir, *, chassis_launch=None, calibration_world=None):
                 if not match: raise RuntimeError("missing server PID")
                 libs=sorted({line.split()[-1] for line in Path("/proc",match[1],"maps").read_text().splitlines()
                             if any(v in line for v in ("libwing_nav","libgate_scene","libgazebo_ros_state","velodyne"))})
-                dump(run_dir/"runtime.json",dict(launch=cmd,library_maps=libs,domain=args.domain,
+                if exam_so is not None and str(exam_so) not in libs:
+                    raise RuntimeError("native exam plugin is missing from the actual Gazebo process")
+                server_argv=Path("/proc",match[1],"cmdline").read_bytes().rstrip(b"\0").decode().split("\0")
+                if "lockstep:=true" in cmd and "--lockstep" not in server_argv:
+                    raise RuntimeError("Gazebo did not enable sensor lockstep")
+                dump(run_dir/"runtime.json",dict(launch=cmd,server_argv=server_argv,library_maps=libs,domain=args.domain,
                                                  port=port,world=str(world_file),server_pid=int(match[1])))
                 if not any("gate-h16" in v and "libwing_nav" in v for v in libs):
                     raise RuntimeError("unexpected chassis plugin loaded")

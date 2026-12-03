@@ -57,10 +57,11 @@ def inspect_sdf(raw, definition):
     mass = sum(float(m.text) for m in model.findall("link/inertial/mass"))
     if len(springs) != definition["suspension_joints"] or not math.isclose(mass, definition["model_mass_kg"]):
         raise ValueError(f"spring joints {springs} or chassis mass {mass} differs")
-    checksum = digest(raw)
+    from gate_m3.physical import frozen_description
+    checksum = digest(frozen_description(raw, definition))
     if checksum != definition["compiled_sdf_sha256"]:
         raise ValueError(f"expanded SDF {checksum} differs from frozen {definition['compiled_sdf_sha256']}")
-    return dict(wheels=wheels, springs=springs, mass_kg=mass, compiled_sdf_sha256=checksum)
+    return dict(wheels=wheels, springs=springs, mass_kg=mass, compiled_sdf_sha256=digest(raw))
 
 
 def inspect_world(path, definition):
@@ -148,7 +149,10 @@ def profiled_world(args, run_dir, *, calibration_world=None):
             urdf, publishers = read_spawn_description()
             record.update(publishers=publishers, urdf_sha256=digest(urdf.encode()),
                           server_pid=runtime["server_pid"], engine_process=os.getpid())
-            if record["urdf_sha256"] != definition["urdf_sha256"]:
+            if "candidate_plugin" in definition:
+                record.update({key: definition[key] for key in
+                               ("candidate_plugin", "candidate_manifest_sha256", "archived_plugin_sha256")})
+            if digest(physical.frozen_description(urdf.encode(), definition)) != definition["urdf_sha256"]:
                 raise ValueError(f"published URDF {record['urdf_sha256']} differs from expected {definition['urdf_sha256']}")
             loaded = {Path(name).name: Path(name) for name in runtime["library_maps"]}
             record["runtime_sha256"] = {}

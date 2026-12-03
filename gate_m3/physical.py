@@ -3,6 +3,7 @@ import csv
 import json
 import math
 import os
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from gate_b.tournament_profile import ROOT, digest
@@ -12,6 +13,22 @@ LIBRARY = BUILD / "libwing_nav_chassis_sim.so"
 LOCK = ROOT / "evidence/milestone3/physical-models.json"
 PROFILES = ((1., 50.), (.55, 50.), (.30, 50.), (1., 35.), (1., 25.), (.30, 25.))
 WHEELS = ("fl", "fr", "rl", "rr")
+
+
+def selected_library():
+    manifest = os.environ.get("WING_V2_GAZEBO_MANIFEST")
+    return Path(manifest).resolve().parent / LIBRARY.name if manifest else LIBRARY
+
+
+def frozen_description(data, definition):
+    """Normalize only the attested plugin path before checking the archived model bytes."""
+    path = definition.get("candidate_plugin")
+    if path is None:
+        return data
+    selected = path.encode()
+    if data.count(selected) != 1:
+        raise ValueError("candidate Gazebo model must name the selected plugin exactly once")
+    return data.replace(selected, str(LIBRARY).encode(), 1)
 
 
 def settings(environ=None):
@@ -52,7 +69,7 @@ def transform_model(nominal, pair=None):
             float(plugin.findtext("steering_rate")), math.tau * 50 / 60):
         raise ValueError("nominal actuator reference changed")
     # Use the absolute library path: the nominal plugin shares its basename.
-    plugin.set("filename", str(LIBRARY))
+    plugin.set("filename", str(selected_library()))
     ET.SubElement(plugin, "physical_steering_rpm").text = str(rpm)
     return ET.tostring(model, encoding="unicode")
 
@@ -68,8 +85,17 @@ def locked_definition(base, pair):
             raise ValueError(f"DR model input changed: {name}")
     original = "build/gate-h16/install/wing_nav_chassis_sim/lib/libwing_nav_chassis_sim.so"
     artifacts = {f: h for f, h in base["runtime_artifacts"].items() if f != original}
-    artifacts[str(LIBRARY.relative_to(ROOT))] = lock["plugin_sha256"]
-    return {**base, **item, "profile": "rubber-4050/" + key(*pair),
+    identity = {}
+    if (manifest := os.environ.get("WING_V2_GAZEBO_MANIFEST")):
+        from wing_mj.v2_plugin import checked_manifest
+        witness = checked_manifest(manifest)
+        candidate = str(selected_library())
+        artifacts[candidate] = witness["binary_sha256"]
+        identity.update(candidate_plugin=candidate, candidate_manifest_sha256=digest(Path(manifest).read_bytes()),
+                        archived_plugin_sha256=lock["plugin_sha256"])
+    else:
+        artifacts[str(LIBRARY.relative_to(ROOT))] = lock["plugin_sha256"]
+    return {**base, **item, **identity, "profile": "rubber-4050/" + key(*pair),
             "wheel_friction": {"mu": mu, "mu2": mu}, "runtime_artifacts": artifacts,
             "physical_steering_rpm": rpm, "physical_lock_sha256": digest(LOCK.read_bytes())}
 
@@ -79,7 +105,7 @@ def inspect_actuator(sdf, definition):
     plugin = model.find("plugin[@name='wing_nav_chassis']")
     rpm = float(plugin.findtext("physical_steering_rpm"))
     reference = float(plugin.findtext("steering_rate")) * 60 / math.tau
-    if (plugin.get("filename") != str(LIBRARY) or rpm != definition["physical_steering_rpm"]
+    if (plugin.get("filename") != str(selected_library()) or rpm != definition["physical_steering_rpm"]
             or not math.isclose(reference, 50., abs_tol=1e-9)):
         raise ValueError("incorrect running motor limits or SDK reference")
     return dict(sdk_reference_rpm=reference, ode_motor_rpm=rpm,

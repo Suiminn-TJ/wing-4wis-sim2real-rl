@@ -1,5 +1,10 @@
 {
   "base": "2909484220a583eaacd1f59dcf8429ec097eaf23",
+  "frozen_workspace_h16": {
+    "path": "build/wing-mj/h16-stream.so",
+    "sha256": "e7b06026a3790d9004b2bae2b5232f1e28f346bd5c47ec4b9c83df3cec12d129",
+    "source": "evidence/sim2sim/belt-calibration/active-loaded-libraries.json"
+  },
   "gazebo": "f5b92390c29ddd800c200f8929e4251906992ee9",
   "released_sdk_sha256": {
     ".gitattributes": "ff339e6b684cd4d0038c8477050c5822becae510a966c21808db144a64378b25",

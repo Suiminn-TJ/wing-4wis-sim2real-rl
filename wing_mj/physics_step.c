@@ -1,11 +1,28 @@
 #include <mujoco/mujoco.h>
 #include <math.h>
 #include <stdint.h>
+#include <string.h>
+#include "../gate_b/exam_geometry.h"
+
+typedef struct {
+  double post[3];
+  const double *edge;
+  int n;
+  double corners[8], clearance, peak;
+  int stop;
+} Exam;
+
+void wing_mj_exam_arm(Exam *exam, const double *pose) {
+  exam->clearance = wing_exam_clearance(pose, exam->post[0], exam->post[1],
+    exam->post[2], exam->edge, exam->n, exam->corners);
+  exam->peak = 0.;
+  exam->stop = !isfinite(exam->clearance) || exam->clearance <= WING_EXAM_FLOOR_M + WING_EXAM_CORNER_STEP_M;
+}
 
 // Layout: steer qpos and qvel addresses, wheel geom IDs, floor, flex, post, hull.
-void advance(mjModel *m, mjData *d, const int *id, const double *target,
+int advance(mjModel *m, mjData *d, const int *id, const double *target,
              const double *wheel_radps, double rate, uint8_t *mask, double *poses,
-             uint8_t *hits, double *samples, int tow_probe, double *tire) {
+             uint8_t *hits, double *samples, int tow_probe, double *tire, Exam *exam) {
   const double dt=m->opt.timestep;
   hits[0]=hits[1]=0;
   for (int k=0; k<20; k++) {
@@ -156,5 +173,19 @@ void advance(mjModel *m, mjData *d, const int *id, const double *target,
     p[3]=atan2(2*(w*x+y*z),1-2*(x*x+y*y));
     p[4]=asin(fmax(-1.0,fmin(1.0,2*(w*y-z*x))));
     p[5]=atan2(2*(w*z+x*y),1-2*(y*y+z*z));
+    if (exam) {
+      double corners[8];
+      exam->clearance = wing_exam_clearance(p, exam->post[0], exam->post[1],
+        exam->post[2], exam->edge, exam->n, corners);
+      double movement = wing_exam_corner_delta(exam->corners, corners);
+      memcpy(exam->corners, corners, sizeof(corners));
+      exam->peak = fmax(exam->peak, movement);
+      if (!isfinite(exam->clearance) || !isfinite(movement) || movement > WING_EXAM_CORNER_STEP_M)
+        exam->stop = 2;
+      else if (exam->clearance <= WING_EXAM_FLOOR_M + WING_EXAM_CORNER_STEP_M)
+        exam->stop = 1;
+      if (exam->stop) return k+1;
+    }
   }
+  return 20;
 }

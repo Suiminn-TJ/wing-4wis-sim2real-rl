@@ -52,7 +52,9 @@ def parity():
     fn=next(v for v in plant.body if isinstance(v,ast.FunctionDef) and v.name=="primitives")
     tree=ast.Module(body=[fn],type_ignores=[])
     from gate_b.onboard_pose import capture_geometry, primitive_velocity
+    from gate_b.onboard_pose import marker_in_capture_band
     ns=dict(math=math,primitive_velocity=primitive_velocity,capture_geometry=capture_geometry,
+            marker_in_capture_band=marker_in_capture_band,
             MODE=(1,2,3,4,4,5,None),HIGH_GEAR=2,wrap=wrap,
             limit=lambda x,limit:max(-limit,min(limit,x)))
     exec(compile(tree,"public-primitives","exec"),ns)

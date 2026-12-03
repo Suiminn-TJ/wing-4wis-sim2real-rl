@@ -41,6 +41,7 @@ class SectorMap:
         self.obstacle_margin = math.inf
         self.stats = {}
         self.witness_trace = None
+        self.negative_witness = None
         self.occupied_history = deque()
         self.motion_history = deque()
         self.travel = 0.
@@ -106,6 +107,8 @@ class SectorMap:
                 self.layers.fill(-np.inf)
                 if self.witness_trace is not None:self.witness_trace.fill(-np.inf)
                 self.occupied_history.clear()
+                if self.negative_witness is not None:
+                    self.negative_witness.clear()
                 self.motion_history.clear()
                 self.travel=0.
             else:
@@ -212,6 +215,17 @@ class SectorMap:
         self._mark(0,xy[support],stamp)
         self._mark(2,xy[high],stamp)
         self._mark(3,xy[low],stamp)
+        if self.negative_witness is not None and low.any():
+            indices=np.flatnonzero(low)
+            keys=np.floor(xy[indices]/self.cell).astype(int)
+            unique,first=np.unique(keys,axis=0,return_index=True)
+            for key,i in zip(unique,indices[first]):
+                self.negative_witness[tuple(key)]=dict(
+                    t=float(stamp), range_m=float(radius[i]), residual_m=float(residual[i]),
+                    band_m=float(band[i]), within_fit_radius=bool(radius[i]<=2.),
+                    slope_prediction_m=float(radius[i]*slope[bins[i]]) if math.isfinite(slope[bins[i]]) else None,
+                    measured_height_m=float(height[i]), ring=int(rings[i]), beam=int(slots[i]))
+
         # A newly measured positive return occludes older evidence strictly behind it.
         # Carve no free space behind the endpoint. Fresh measurements from a later
         # viewpoint can establish visibility again. Keep this independent of drop vetoes.
@@ -339,7 +353,7 @@ class SectorMap:
         self.cached = (key,margins)
         return margins
 
-    def sweep(self, now, pose, pivot, angle_rad, *, dx=0., dy=0., uncertainty_m=NOISE_PAD, debug=False, witness_debug=False):
+    def sweep(self, now, pose, pivot, angle_rad, *, dx=0., dy=0., uncertainty_m=NOISE_PAD, debug=False, witness_debug=False, min_obstacle_m=MIN_OBSTACLE_MARGIN, surveyed_entry=None):
         """Sweep chassis + four rolling patches; pivot is the H16 normalised axis code.
 
         dx/dy are in the current body axes, in addition to rotation about the
@@ -348,8 +362,17 @@ class SectorMap:
         """
         if (len(pose)!=3 or len(pivot)!=2 or any(v not in (-1,0,1) for v in pivot)
                 or not np.isfinite((now,*pose,angle_rad,dx,dy,uncertainty_m)).all()
-                or uncertainty_m<0 or math.hypot(dx,dy)>2.7 or abs(angle_rad)>math.pi):
+                or not math.isfinite(min_obstacle_m) or min_obstacle_m<0 or uncertainty_m<0 or math.hypot(dx,dy)>2.7 or abs(angle_rad)>math.pi):
             raise ValueError("invalid public sweep")
+        if min_obstacle_m >= .05 and "imu_roll_pitch_rad" in self.stats:
+            # The flat chassis rectangle shrinks the public forecast on slopes.
+            # Enclose its actual tilted collision envelope using measured attitude.
+            roll,pitch=self.stats["imu_roll_pitch_rad"]
+            sr,cr,sp,cp=math.sin(roll),math.cos(roll),math.sin(pitch),math.cos(pitch)
+            center_shift=.0425*math.hypot(sp*cr,sr)
+            hx=abs(cp)*.25+abs(sp*sr)*.20+abs(sp*cr)*.096
+            hy=abs(cr)*.20+abs(sr)*.096
+            uncertainty_m+=center_shift+math.hypot(max(hx-.25,0.),max(hy-.20,0.))
         report = dict(authorized=False,observable=False,reason="stale_cloud",covered_fraction=0.,
                       support_known=0,support_required=0,hull_known=0,hull_required=0,
                       unknown_support=0,unknown_hull=0,obstacle_cells=0,drop_cells=0,
@@ -386,7 +409,7 @@ class SectorMap:
         ex,ey = abs(qx)-BODY_HALF[0],abs(qy)-BODY_HALF[1]
         hull = np.hypot(np.maximum(0,ex),np.maximum(0,ey))+np.minimum(0,np.maximum(ex,ey))
         nearest = hull.min(axis=1)
-        hull_cells = ((nearest <= pad+MIN_OBSTACLE_MARGIN) &
+        hull_cells = ((nearest <= pad+min_obstacle_m) &
                       (hull[:,0] >= -self.cell/math.sqrt(2)) & (nearest<hull[:,0]-1e-10))
         per_wheel = []
         support_cells = np.zeros(len(ix),dtype=bool)
@@ -402,6 +425,27 @@ class SectorMap:
             report["reason"]="unregistered_pose"
             return report
         support,free,obstacle,drop = self._samples(now,xy,cutoff,motion=self._motion_at(pose))
+        prior_support = np.zeros(len(ix), dtype=bool)
+        if surveyed_entry is not None:
+            # The entry survey is fixed in route coordinates. Use only cells wholly
+            # inside its swept footprint after accounting for cell size and pose error.
+            # Do not inject prior evidence into a sensor layer or erase a newer hazard.
+            nav_x, nav_y, nav_yaw, entry, marker = surveyed_entry
+            vx, vy = marker[0]-entry[0], marker[1]-entry[1]
+            length = math.hypot(vx, vy)
+            ex, ey = vx/length, vy/length
+            c, s = math.cos(nav_yaw), math.sin(nav_yaw)
+            wx = nav_x-entry[0] + bx*c - by*s
+            wy = nav_y-entry[1] + bx*s + by*c
+            along, across = ex*wx + ey*wy, ex*wy - ey*wx
+            inset = NOISE_PAD + self.cell/math.sqrt(2)
+            from .motion_guard import ENTRY_END_MARGIN_M, ENTRY_HALF_WIDTH_M
+            end_margin = ENTRY_END_MARGIN_M + BODY_HALF[0] + .050 - inset
+            width = ENTRY_HALF_WIDTH_M + BODY_HALF[1] + .050 - inset
+            prior_support = ((along >= -end_margin) & (along <= length+end_margin)
+                             & (abs(across) <= width) & ~obstacle & ~drop)
+            report["new_support_from_entry"] = int((support_cells & ~support & prior_support).sum())
+            support = support | prior_support
         safe=np.clip(ix,0,self.size-1)
         in_map=((ix>=0)&(ix<self.size)).all(axis=1)
         stamps=self.layers[:,safe[:,0],safe[:,1]]
@@ -430,8 +474,17 @@ class SectorMap:
             dist = np.hypot(np.maximum(0,ax),np.maximum(0,ay))+np.minimum(0,np.maximum(ax,ay))
             conservative = dist.min(axis=1)-uncertainty_m-.004/math.sqrt(2)-travel/(2*fine_count)
             margin = float(conservative.min())
-            block_count = int((conservative<=MIN_OBSTACLE_MARGIN).sum())
-        hole = drop & support_cells
+            block_count = int((conservative<=min_obstacle_m).sum())
+        if min_obstacle_m >= .05:
+            approaching = drop & (nearest<hull[:,0]-1e-10)
+            report["min_drop_m"] = float(nearest[approaching].min()-pad) if approaching.any() else None
+        hole = drop & (support_cells | hull_cells) if min_obstacle_m >= .05 else drop & support_cells
+        if min_obstacle_m >= .05 and hole.any():
+            report["drop_witnesses"] = [
+                {"body_xy": [float(bx[i]), float(by[i])], "drop_s": float(stamps[3, i]),
+                 "last_support_s": float(stamps[0, i]) if np.isfinite(stamps[0, i]) else None,
+                 "raw_negative_witness": (self.negative_witness or {}).get(tuple(ix[i]+self.origin))}
+                for i in np.flatnonzero(hole)]
         ns,nh = int(support_cells.sum()),int(hull_cells.sum())
         missing_s = int((support_cells&~support&~drop).sum())
         missing_h = int((hull_cells&~free).sum())
@@ -454,7 +507,7 @@ class SectorMap:
         if witness_debug and self.witness_trace is None:
             raise ValueError("per-cell witness diagnostics require collection from reset")
         if debug or witness_debug:
-            report["blocked_4mm_xy"]=ox[conservative<=MIN_OBSTACLE_MARGIN].tolist() if len(ox) else []
+            report["blocked_4mm_xy"]=ox[conservative<=min_obstacle_m].tolist() if len(ox) else []
             for name,missing,layer in (("support",support_cells&~support,0),("hull",hull_cells&~free,1)):
                 unknown = []
                 for k in np.flatnonzero(missing):

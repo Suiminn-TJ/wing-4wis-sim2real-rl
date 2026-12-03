@@ -15,12 +15,12 @@ def digest(data):return hashlib.sha256(data).hexdigest()
 
 @lru_cache(maxsize=1)
 def runtime_manifest():
-    paths=[Path(physics.__file__),Path(terrain.__file__),ROOT/"wing_mj/physics_step.c",
+    paths=[Path(physics.__file__),Path(terrain.__file__),ROOT/"wing_mj/physics_step.c", ROOT/"gate_b/exam_geometry.h",
            ROOT/"wing_mj/sensors.py",ROOT/"wing_mj/h16_bridge.py",ROOT/"wing_mj/h16_stream.cpp",
            ROOT/"wing_mj/env.py",ROOT/"gate_b/plant.py"]
     files={str(f.relative_to(ROOT)):digest(f.read_bytes()) for f in paths}
     libraries=sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines()
-                      if "/build/wing_mj/physics-" in line or "/build/wing-mj/h16-stream.so" in line})
+                      if "/build/wing_mj/physics-" in line or ("/build/wing-mj/" in line and line.rstrip().endswith("/h16-stream.so"))})
     native={str(Path(f).relative_to(ROOT)):digest(Path(f).read_bytes()) for f in libraries}
     code={}
     for label,fn in vars(physics).items():

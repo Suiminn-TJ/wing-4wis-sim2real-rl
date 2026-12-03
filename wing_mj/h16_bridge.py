@@ -21,20 +21,24 @@ ZERO5 = (0.,) * 5
 @lru_cache(maxsize=1)
 def stream_library():
     import fcntl
+    import hashlib
     import os
     import subprocess
     from shutil import which
     compiler = which("c++") or str(Path.home()/".local/wing-sim/bin/x86_64-conda-linux-gnu-c++")
-    folder = ROOT / "build/wing-mj"
-    folder.mkdir(parents=True, exist_ok=True)
-    so = folder / "h16-stream.so"
     sdk = ROOT / "vendor/chassis_sdk"
     sim = ROOT / "src/wing_nav_chassis_sim/src"
     src = [Path(__file__).with_name("h16_stream.cpp"), sdk / "src/kinematics.cpp", sdk / "src/stream.cpp"]
     deps = [sim / "chassis_sim_control.hpp", *src, *(sdk / "include/chassis_sdk").glob("*.hpp")]
+    identity = hashlib.sha256(subprocess.check_output([compiler, "--version"]))
+    for dep in sorted(deps):
+        identity.update(str(dep.relative_to(ROOT)).encode()+b"\0"+dep.read_bytes())
+    folder = ROOT / "build/wing-mj/v2" / identity.hexdigest()
+    folder.mkdir(parents=True, exist_ok=True)
+    so = folder / "h16-stream.so"
     with (folder / "h16-stream.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if not so.exists() or any(p.stat().st_mtime_ns > so.stat().st_mtime_ns for p in deps):
+        if not so.exists():
             temp = so.with_suffix(f".{os.getpid()}.so")
             try:
                 subprocess.run([compiler,"-std=c++17","-O2","-fPIC","-shared","-I",str(sdk/"include"),

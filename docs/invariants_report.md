@@ -1,0 +1,39 @@
+# V2 不变量核验
+
+对象为 WingModeRL-22.04 中的候选仿真控制器、两个原生后端和归档 M1 的公开接口。归档基线为 `2909484220a583eaacd1f59dcf8429ec097eaf23`，Gazebo 对照为 `f5b92390c29ddd800c200c8929e4251906992ee9`。监护与控制只读取公开传感数据。本文把模型结论、实现在正常接口上的反例和原生物理观测分别记录。
+
+## 适用域与证据
+
+控制周期 20 ms，单向附加延迟 0、20、40、60、80 ms，已注册物理剂量覆盖 μ=0.30 至 1.00、带载舵速 25 至 50 RPM。数值网络只对表列的两组签名权重及已校验的公开输入成立。真实车辆、未建模的地形与未知轮胎参数不在本次仿真证明域中。解析与 SMT 证明均在下表写明前提。可用 `make invariants` 从实际加载的库、归档数据和源码重算。单独运行 `python -m tests.v2_proofs` 输出各公式与两个模型的界。
+
+| 编号 | 结论与前提 | 证明、反例与复现位置 |
+|---|---|---|
+| K1 已证明 | 运动学分配成功返回的四个绝对舵角各在车轮配置区间内，配置区间包含于 ±100°。支点线速度为零时保持该轮角与零转速。 | `vendor/chassis_sdk/src/kinematics.cpp` 中 `allocate_motion` 先检查范围，仅从范围内选角，返回前再调用 `validate_steering_path`。轮速符号与半周角共同反向，轮缘矢量不变。`test_four_wheel_allocator` 调用真实 C++ 分配器检验。 |
+| K2 已证明 | 车体刚性运动从任一参考点换算到轮心与经车体原点换算等价。 | `tests/v2_proofs.py` 的 `body.reference-offset`。对两个坐标分量直接展开，所有实数平面 twist 均成立。 |
+| K3 反例 | 原始最近解选角可瞬时翻号。前向速度从 +1e−8 变为 −1e−8 m/s，横向速度 0.12 m/s，四轮初始角为零时，原始解相差接近 180°。 | `test_raw_branch_cut_is_not_an_actuated_reference`。此处是等价运动学解的分支切换。控制约束作用于真实下发参考。归档全场原始／下发／实测峰值为 182.62°／6.00°／6.04°。 |
+| K4 已证明 | 停稳插值的一拍位移不超过该拍角速度限额，且不越过初始角与目标角构成的合法区间。运动中的制动比例保持轮速符号，单拍减量不超过制动增量。 | `steer.stationary`、`traction.brake` 为实数转移的 UNSAT。移动时新候选由 `bounded` 逐轮核验，制动保持旧轮角。C++ 另处理浮点越步舍入，物理关节反馈独立记录。 |
+| S1 反例，已修复 | 重复一条 80 ms 的静止反馈，旧的共享仿真控制器在第 11 次调用时产生正向牵引。此前未经过 200 ms 的新物理样本。 | `tests/test_interlock_native.cpp`。修复 `ChassisSimControl::update`，相同采样时刻停止推进，间断或不合格反馈重新起算；新鲜连续样本恢复合法运动。修复前日志为 `interlock-before.log`。该调用反例不能单独归因于归档物理支承率下降。 |
+| S2 已证明 | 停稳放行要求连续新物理样本、四轮均不超过 0.5 RPM，并满足 200 ms 的停稳间隔。 | `standstill.fresh-dwell-ms` 证明整数毫秒转移的必要条件；控制器采用纳秒量级的数值比较容差。归纳基为 reset 清空起点。离开停稳态或缺拍清空连续区间；重复时刻不推进。原生 `test_interlock_native.cpp` 在 25 RPM 舵速、先 80 ms 有残余轮速再漏一拍的输入上检查无牵引摆轮。原生 `release_interlock.cpp` 验证制动、故障、陈旧票据和交权。 |
+| S3 反例，已修复 | MuJoCo 反馈适配器原先固定上报零故障位。静止车辆单个右前舵角为 101° 时，已发零牵引的停稳确认可能被错误放行；单个非首轮的 NaN 转速也可能被 Python 的 max 忽略。 | `test_mujoco_fault_mask_blocks_unhealthy_release` 用真实 LocalWire 并注入一个错误读数，核对 Gazebo 所用的八个故障位及停稳反馈。修于 `wing_mj/h16_bridge.py`。非有限数在上层 Session 另有拒收，故障位缺失则在本层已可复现。 |
+| S4 已证明（条件域） | 在每个 1 ms 原生步，若车体投影盒的四对对应角点位移各 ≤3 mm，则任一凸组合点的位移也 ≤3 mm。因此两个盒的 Hausdorff 距离 ≤3 mm，到固定柱体或翼缘的净空单步降幅 ≤3 mm。在此域中，以 53 mm 中止可以守住 50 mm。 | 证明取对应凸组合后应用三角不等式。`gate_b/exam_geometry.h` 与 `gate_b/exam_stop.py`。首个 46.20712 mm 反例的实测四角单步最大位移 0.254 mm，1 ms 考场在 52.97043 mm 截停，比历史首次越线提前 99 ms。原生两引擎每个 1 ms 另验角点速度域。该 3 mm 是资格前提，不能外推为任意故障状态的无条件物理上界。 |
+| T1 已证明 | 同代次 FIFO 包按原顺序送达，提前、暂停或代次复位均不能提前交付旧包。 | `gate_b/transport_delay.py` 任意时刻仅弹出队首满足 `source_ns+delay_ns<=now_ns` 的元素；入队严格递增、reset 创建空队列、代次不符即拒绝。`delay.fifo` 与双链 Hypothesis 测试。 |
+| A1 已证明 | 每个完成 reset 的非终止状态至少有一个合法动作。非终止时若前六项均不可行则开 A6；A6 存在本身不保证前进。 | `gate_b/actions.py::progress_mask` 及 `tests/v2_terminal.py::test_mask_totality_and_terminal_exclusion`。归档 176 场 58,651 个实际决策请求也未见空掩码或执行禁用项。 |
+| A2 反例，已修复 | 旧环境在终止后仍返回非空动作掩码；固定模式禁用策略掩码时，回退也可能选中物理禁用项。 | `test_fixed_no_mask_and_terminal_reset`。修复 `gate_b/env.py`。终止态返回全假；非终止回退只在物理许可集中选取；reset 开始新代次。 |
+| A3 反例 | P1 公开驻留通过不能无条件推出真距 ≤30 mm。旧 B4 标称 1617404133 公开距 28.746 mm 时继续驻留，原生窗最大 30.676 mm。 | `test_p1_public_hold_does_not_stop_in_outer_capture_band`。候选公开捕获半径收为 23 mm；若同步估计误差 ≤7 mm，则三角不等式推出真距 ≤30 mm。7 mm 是证明的前提，尚不能从这个单场推断整个运行域满足此前提。 |
+| A4 反例 | P5 的标签不可见。公开里程计进入 8 mm 捕获区并停稳，独立物理评分仍可能超过 50 mm。 | `test_p5_public_capture_is_not_a_truth_certificate` 重放真实场次；已核验一处终态真距在 105 至 108 mm。独立 MuJoCo 207 的相同初始偏置下，仅用里程计时真距 53.390 mm，启用公开锚图后成功交权、真距 6.355 mm；Gazebo 208 的对应消融为 54.894 mm 与 26.392 mm。多候选竞争时保持弃权；独立 Gazebo 无偏置样例在 30 s 窗内超时。6 场归档缺少延迟轮速尾段，重跑另列新轨迹，不能回填旧证据。 |
+| A5 反例，已修复 | 公开 P1 距离 28.746 mm、航向误差零、标签新鲜，旧候选规划模型仍把新控制器的持续进场预测成驻留。 | `test_candidate_planner_matches_outer_p1_capture_boundary`。Plant 和规划器共用 `onboard_pose.py` 的捕获条件，在 23–30 mm 外环继续进场。签名的旧 actor 用其原始源码重放。 |
+| A6 反例 | 给定已知 P1 失格、P5 驻留几何合格及最终提前报到标志，原评分记录不足以唯一恢复 80 ms 延迟尾段的 P5 轮速判定。 | `test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag` 校验六个原生文件的 SHA-256 与字段。将未记录峰值分别取 0 和 0.501 RPM，SMT 在相同已知评分布尔量下得到两个 SAT 见证。新采候选运行保留原生 20 ms 转速及 1 ms 几何；原六场仍标记未知。 |
+| E1 已证明 | 对相同姿态和时序输入，两评分接口按米、弧度和纳秒表达同一组水平坐标；20 个原生 1 ms 步构成 1 个控制拍。 | 从 pose 的位置/欧拉角分量和 `rad/s=RPM×2π/60` 逐项代入接口。`test_sensor_world_body_frames` 检查旋转，`test_native_step_score_is_equivalent` 给两原生评分适配器喂入同一物理窗。`test_gazebo_mujoco_dose_units_and_full_steer` 对真实 MuJoCo 原生步、Gazebo URDF 四轮参数与归档带载读数检验单位。两个引擎的接触轨迹另行实跑，接口等价不推出动力学轨迹相等。 |
+| E2 反例 | 各切向力分别受 μFn 限制的 ODE 方形可行域与原 MuJoCo 各向同性圆锥不等价。归一化反例为 (1,1) 和 (1.25,0)。 | `tests/v2_wheel_force.py` 的两个 UNSAT 核验分别排除圆盘同时保留这两个判定、证实将金字塔切轴旋转 45° 且系数乘 √2 可以表达同一方形。开发模型改善了两组轮速 RMSE；首牵引时刻和开发切向力仍超出对齐目标，未上线。 |
+| V1 已证明 | 归档两个 M1 的原始价值头绝对值上界分别为 142、151，时间残差上界为 286、268 s。 | `tests/v2_proofs.py::network_bounds`。对每个已签名 FP32 仿射层用绝对权重传播区间，ReLU 不增大绝对值；每层最多 100 项，按 1.001 倍和绝对下溢余量向外包络。输入上界 1.000002 涵盖公开接口校验容差。实际叶价值另含 20 倍缩放及几何势函数。 |
+| V2 已证明 | 残差裁剪后的非终止预测时长为正且不超过剩余时长。实际引擎每次成功推进至少消耗一个物理控制拍，任务硬截止给出有限的决策次数。 | `m1.clamped-duration`、`episode.deadline-rank`。保持仿真时钟推进时，135 s 内最多 6,750 个 20 ms 决策。此命题允许有限次无效切换及超时。 |
+| V3 反例，已修复 | 在一个实际可达的切换边界，旧 M1 模型在新动作仍处于强制停稳窗时给它记入 20.049 mm 位移。该误差会进入候选动作排序。 | `tests/v2_m1.py::test_no_translation_inside_compulsory_halt`。权重 591832，固定源验证回合 00006，第 4508 号决策，合法候选 A5 的 0.22 s 窗。修复 `gate_b/planning/model.py::project`，新动作只在交权可完成后贡献运动。冻结 M1 同一输入仍通过原哈希源码和隔离 actor 复现原动作。此反例证明预测错误，未声称该拍实际选择了 A5。 |
+| V4 已证明 | M1 几何叶势函数在公开状态域有界。两坐标分量各至多 8Q m，两个路标之差的向量范数至多 16√2 Q m，航向误差绝对值至多 π。 | 取 Q=1.000002。由 `PublicHorizon.remaining_m/phi`，势函数绝对值 ≤24√2 Q/0.22+π/0.30 <166；结合 V1，两个签名模型的叶价值绝对值分别 ≤3,006、3,186。 |
+
+## 有限样本搜索与门禁
+
+`python -m tests.v2_m1_audit` 验证原始决策记录的 SHA-256，再搜索全部 32 场 M1。8,839 个决策中，285 个位于公开 P5 半米邻域；最长两动作交替为 A5 → A6 → A5，同一段公开距离从 399 mm 减至 232 mm。全局最优性不能从这些样本推出。
+
+针对 43 场提前报到的逐例分类为仅 P1 18 场、仅 P5 18 场、两者均失败 1 场、确定 P1 失败且 P5 证据不足 6 场。证明脚本返回 UNSAT、反例测试通过，分别表示给定模型中的定理成立、缺陷或修复可以重现。阶段放行还要求未解决的 P5 资格、实时 483 拍轨迹、四个工况的全线完赛与 50 mm 净空全部通过。
+
+完整 43 条分类和独立几何窗见 `evidence/sim2sim/fast/early-finish-audit.csv`。`.venv/bin/python -m wing_mj.fast_early --out "$(mktemp -d)"` 从已签名原生归档复算。发布版 `vendor/h16/chassis_tools/h16/control.py` 的运动换模路径先 HALT，收到操作完成和停稳反馈、摇杆回中才更新模式。停稳快切另要求流空闲、四个驱动无故障及新鲜反馈。`test_released_h16_feedback_and_stop_service` 在原 ROS IDL 上运行原 Python H16，验证旧票据、重复反馈、重置与故障设备。

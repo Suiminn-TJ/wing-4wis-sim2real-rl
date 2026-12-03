@@ -7,6 +7,9 @@
 #include <gazebo/physics/ContactManager.hh>
 #include <gazebo/physics/physics.hh>
 #include <atomic>
+#include <charconv>
+#include <cstdlib>
+#include <cstring>
 #include <iomanip>
 #include <sstream>
 
@@ -154,6 +157,17 @@ public:
       Values init{};
       if (!(in >> x >> y >> z >> yaw) || !std::isfinite(x) || !std::isfinite(y)
           || !std::isfinite(z) || !std::isfinite(yaw) || !read_angles(in,init)) return;
+      // A reproducible fixture starts the solver RNG at placement, after any
+      // variable number of pre-spawn world steps. The command line seed alone
+      // only controls process startup. Ordinary driving never resets the RNG.
+      if (const char *seed_text = std::getenv("WING_V2_PLACEMENT_SEED")) {
+        std::uint32_t seed = 0;
+        const char *end = seed_text + std::strlen(seed_text);
+        const auto parse = std::from_chars(seed_text, end, seed);
+        if (parse.ec != std::errc{} || parse.ptr != end)
+          throw std::invalid_argument("invalid deterministic fixture seed");
+        model_->GetWorld()->Physics()->SetSeed(seed);
+      }
       model_->SetLinkWorldPose({x,y,z,0.,0.,yaw},base_);
       for (size_t i = 0; i < 4; ++i) {
         steering_[i]->SetPosition(0, init[i]); wheels_[i]->SetPosition(0, 0);
