@@ -28,7 +28,7 @@ from .reward import route_terms
 from .safety import SteeringSafety
 from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
-from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor
+from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor, obstacle_preview
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
 from .onboard_pose import endpoint_captured, exit_wheels_straight, marker_in_capture_band, terminal_run_in
 from .terminal_localization import EndpointLocalization
@@ -531,8 +531,9 @@ class Plant:
                             # Far lookahead selects an alternate or reduces speed.
                             # An obstacle beyond the current stopping range must not
                             # cancel a nearer clear movement on the same course.
-                            avoidance = self.map.sweep(self.row.t, self.map_pose, cmd["pivot"], wz*1.50,
-                                                       dx=vx*1.50, dy=vy*1.50, min_obstacle_m=.070)
+                            avoidance = obstacle_preview(
+                                self.map.sweep, self.row.t, self.map_pose, cmd["pivot"], (vx,vy,wz),
+                                p["lookahead"][:2], horizon, check, transit=self.leg<len(self.points)-1)
                         preferred = {"min_obstacle_m": .070} if self.braking_monitor else {}
                         alternate=self.obstacle_bypass.select(self.row.t,self.leg,self.map_pose,p["lookahead"][:2],
                             (vx,vy,wz),avoidance,lambda dx,dy,angle: self.map.sweep(

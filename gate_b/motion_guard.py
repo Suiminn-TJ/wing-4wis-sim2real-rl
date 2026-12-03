@@ -121,6 +121,22 @@ def rotate(x, y, yaw):
     return c*x-s*y,s*x+c*y
 
 
+def obstacle_preview(sweep, now, pose, pivot, motion, goal, horizon, stopping, *, transit):
+    """Use the stopping sweep when it visibly reaches a transit gate at preferred clearance."""
+    vx, vy, wz = motion
+
+    def preferred(seconds):
+        return sweep(now, pose, pivot, wz*seconds, dx=vx*seconds, dy=vy*seconds, min_obstacle_m=.070)
+
+    if transit and stopping["authorized"] and stopping["observable"]:
+        remaining = math.hypot(goal[0]-vx*horizon, goal[1]-vy*horizon)
+        if remaining <= .028:
+            near = preferred(horizon)
+            if near["authorized"] and near["observable"]:
+                return near
+    return preferred(1.50)
+
+
 class ObstacleBypass:
     """Follow a latched waypoint in wheel odometry while rechecking the real stopping sweep."""
     def __init__(self):

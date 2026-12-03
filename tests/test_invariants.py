@@ -526,3 +526,35 @@ def test_public_detour_translation_preserves_selected_mode_and_direction():
                 cmd = encode_body_velocity(units, mode, (0,0), vx, vy, 0., 2)
                 assert cmd["mode"] == mode
                 np.testing.assert_allclose(units.reference(cmd)[:3], [vx, vy, 0.], atol=1e-12)
+
+
+@pytest.mark.parametrize("transit, dx, stopping, preferred, horizons", [
+    (True, .04, (True, True), (True, True), [.30]),
+    (True, .07, (True, True), (True, True), [1.50]),
+    (False, .04, (True, True), (True, True), [1.50]),
+    (True, .04, (False, True), (True, True), [1.50]),
+    (True, .04, (True, False), (True, True), [1.50]),
+    (True, .04, (True, True), (False, True), [.30, 1.50]),
+    (True, .04, (True, True), (True, False), [.30, 1.50]),
+])
+def test_transit_preview_requires_a_visible_preferred_stopping_sweep(transit, dx, stopping, preferred, horizons):
+    from gate_b.motion_guard import obstacle_preview
+
+    now, pose, pivot = 42., (1., 2., .7), (.1, .2)
+    motion = (.1, .02, -.03)
+    receipts = []
+
+    def evidence(pair):
+        return dict(authorized=pair[0], observable=pair[1])
+
+    def sweep(stamp, origin, center, angle, *, dx, dy, min_obstacle_m):
+        assert (stamp, origin, center, min_obstacle_m) == (now, pose, pivot, .070)
+        seconds = horizons[len(receipts)]
+        assert (dx, dy, angle) == pytest.approx(tuple(v*seconds for v in motion))
+        receipt = evidence(preferred if seconds == .30 else (False, False))
+        receipts.append(receipt)
+        return receipt
+
+    result = obstacle_preview(sweep, now, pose, pivot, motion, (dx, .006),
+                              .30, evidence(stopping), transit=transit)
+    assert len(receipts) == len(horizons) and result is receipts[-1]
