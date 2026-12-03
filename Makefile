@@ -16,7 +16,7 @@ invariants:
 	$(PYTHON) -m pytest -p no:cacheprovider -q tests/test_invariants.py
 
 golden:
-	$(PYTHON) -m pytest -p no:cacheprovider -q tests/test_golden_regression.py
+	$(PYTHON) -m pytest -p no:cacheprovider -q tests/test_golden_regression.py tests/test_golden_sensor_clock.py
 
 regression:
 	$(PYTHON) -m bench.v2_regression

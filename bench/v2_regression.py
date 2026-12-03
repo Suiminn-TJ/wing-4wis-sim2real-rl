@@ -10,7 +10,7 @@ from tempfile import mkdtemp
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ["tests/test_invariants.py","tests/test_golden_regression.py"]
+TESTS = ["tests/test_invariants.py", "tests/test_golden_regression.py", "tests/test_golden_sensor_clock.py"]
 
 
 def candidates():
@@ -25,7 +25,9 @@ def candidates():
 def evidence_digests(out):
     names = {"case.json","result.json","initial.json","decisions.csv","decisions.jsonl","deployment.json","native.npz","exam-native-tail.npz","contacts.csv.gz",
              "controls.jsonl.gz","gate-conditions.csv","dr-transport.jsonl","native-window.json","pytest.xml",
-             "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json"}
+             "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json",
+             "sensor-clock-attestation.json","native-sensor-clock.csv","native-imu.bin","ros-imu-link.jsonl",
+             "startup-public.jsonl","physics-attestation.json"}
     result = {}
     for p in sorted(out.rglob("*")):
         if p.name in names and p.is_file():
@@ -128,6 +130,8 @@ def run(*, routes_only=False):
                    route_gate=routes, eight_route_receipts=routes["complete"],
                    stage_1_tests_passed=gates_pass and not routes_only,routes=cases)
     (out/"regression.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
+    print(f"M1 八场安全合格 {routes['all_safe']}，有效完赛 {routes['completed']}/8，"
+          f"路线门禁{'通过' if routes['passed'] else '未通过'}", flush=True)
     print(f"{out}/regression.json",flush=True)
     return 0 if gates_pass else 1
 
