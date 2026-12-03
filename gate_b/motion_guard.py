@@ -76,18 +76,18 @@ def braking_sweep(grid, now, pose, cmd, requested, measured, *, entry_prior, ent
         if check["authorized"] and check["observable"]:
             return None
         partial = check["reason"] in ("unknown_hull", "unknown_support", "unresolved_sweep")
+        capped = (math.hypot(vx, vy) <= UNKNOWN_SPEED_M_S+1e-9
+                  and abs(yaw_rate) <= UNKNOWN_YAW_RAD_S+1e-9)
         if ordinary and partial:
             # Existing registered ordinary-motion protocol permits *capped*
             # exploration with fresh partial sensor evidence. Surveyed cells do
             # not count as sensor hits. The enlarged shell/stopping sweep still
             # vetoes every measured obstacle, drop and occlusion.
-            capped = math.hypot(vx, vy) <= UNKNOWN_SPEED_M_S+1e-9 and abs(yaw_rate) <= UNKNOWN_YAW_RAD_S+1e-9
             if partial_witness(check) and (momentum or capped):
                 return None
-        if entering and partial:
-            # The public registration permits incomplete entry scans at capped
-            # motion. Both ends of the braking segment must lie inside the
-            # registered convex entry corridor. Measured hazards remain vetoes.
+        if entering and partial and capped:
+            # With only the entry survey, both measured momentum and the
+            # requested motion must be capped and stop inside the corridor.
             x, y, heading, start, end = entry_prior
             dx, dy = rotate(vx*horizon, vy*horizon, heading)
             if (math.hypot(*requested[:2]) <= UNKNOWN_SPEED_M_S+1e-9 and

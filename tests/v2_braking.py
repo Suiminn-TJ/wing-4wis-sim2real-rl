@@ -50,6 +50,37 @@ def test_measured_braking_is_checked_even_for_neutral_and_exit():
     assert detail["measured_or_requested"] == "measured"
 
 
+def test_entry_prior_checks_actual_momentum_before_issuing_a_capped_request():
+    from pathlib import Path
+    import yaml
+    from gate_h16.units import H16Units
+    from vendor.h16.chassis_tools.h16 import input as sticks
+    from gate_b.motion_guard import UNKNOWN_SPEED_M_S, UNKNOWN_YAW_RAD_S, partial_witness
+    from gate_b.scan import SectorMap
+
+    pose = (0., 0., 0.)
+    prior = (*pose, (0., 0.), (.60, 0.))
+    grid = SectorMap()
+    # One fresh rear return. The entry survey can support the tyres but
+    # contributes no sensor witness to the forward braking envelope.
+    assert grid.observe(1., [[-2., 0., -.03]], pose, (0., 0.))
+    config = Path(__file__).resolve().parents[1] / "vendor/chassis_sdk/config/chassis.rk3588.yaml"
+    units = H16Units.from_config(yaml.safe_load(config.read_text()), sticks)
+    cmd = units.encode(5, forward_mps=.04)
+    request = units.reference(cmd)[:3]
+    for measured in ((.12, 0., 0.), (.04, 0., .18)):
+        stopped, reason, detail = braking_sweep(
+            grid, 1., pose, cmd, request, measured, entry_prior=prior, entering=True)
+        assert stopped["forward"] == 0. and reason in ("braking_unknown_hull", "braking_unknown_support")
+        assert detail["measured_or_requested"] == "measured"
+        assert not partial_witness(detail)
+
+    for measured in ((UNKNOWN_SPEED_M_S, 0., 0.), (.04, 0., UNKNOWN_YAW_RAD_S)):
+        allowed, reason, detail = braking_sweep(
+            grid, 1., pose, cmd, request, measured, entry_prior=prior, entering=True)
+        assert (allowed, reason, detail) == (cmd, None, None)
+
+
 def test_private_exam_missing_frame_and_latched_world(tmp_path):
     import ctypes
     import json

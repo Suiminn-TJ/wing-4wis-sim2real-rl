@@ -17,6 +17,7 @@ from gate_b.transport_delay import DelayLink
 from .v2_braking import (
     test_private_exam_missing_frame_and_latched_world, test_mujoco_exam_ends_inside_a_control_tick,
     test_measured_braking_is_checked_even_for_neutral_and_exit,
+    test_entry_prior_checks_actual_momentum_before_issuing_a_capped_request,
     test_one_blind_cell_has_two_clearance_outcomes,
 )
 from .v2_exit_alignment import (
