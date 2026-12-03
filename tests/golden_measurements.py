@@ -49,6 +49,8 @@ def collect_gazebo(run, scenario):
            "WING_M3_STEER_RPM": "50", "WING_GATE_DELAY_MS": "0", "WING_SIM2SIM_TRACE": "1",
            "WING_SIM_ENTRY": "wing_mj.gazebo_h16", "PYTHONPATH": str(ROOT)}
     if scenario == "sequence":
+        from .golden_clock import build_clock
+        env["WING_GOLDEN_NATIVE_CLOCK"] = str(build_clock())
         env["WING_V2_GAZEBO_SEED"] = str(SEED)
         env["WING_V2_GAZEBO_LOCKSTEP"] = "1"
         env["WING_V2_PLACEMENT_SEED"] = str(SEED)
@@ -63,6 +65,12 @@ def collect_gazebo(run, scenario):
     binary = str(manifest.parent / "libwing_nav_chassis_sim.so")
     assert actual["validated"] and actual["candidate_plugin"] == binary
     assert actual["runtime_sha256"][binary] == read(manifest)["binary_sha256"]
+    if scenario == "sequence":
+        from .golden_clock.audit import audit_clock
+        clock = Path(env["WING_GOLDEN_NATIVE_CLOCK"])
+        save(run / "sensor-clock-attestation.json",
+             {**audit_clock(receipt.parent), "build": read(clock / "manifest.json"),
+              "mapped": [n for n in read(receipt.parent / "runtime.json")["library_maps"] if Path(n).parent == clock]})
 
 
 def record_mujoco_sequence(run):

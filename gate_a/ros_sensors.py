@@ -53,8 +53,8 @@ class SensorWindow:
                 self.valid_points = value[0]
 
     def _last(self, key, now, age):
-        return next(((t,v) for t,v in reversed(self.data[key])
-                     if -1e-8 <= now-t <= age+1e-8), (None,None))
+        return max(((t,v) for t,v in reversed(self.data[key]) if -1e-8 <= now-t <= age+1e-8),
+                   key=lambda sample:sample[0], default=(None,None))
 
     def gyro(self, now):
         with self.lock:
@@ -100,7 +100,16 @@ class Sensors(SensorWindow):
         rclpy.init(context=self.context)
         self.node=rclpy.create_node("gate_onboard_receiver",context=self.context)
 
+        import os
+        source_clock=None
+        if folder:=os.environ.get("WING_GOLDEN_IMU_DIR"):
+            from .imu_source_stamp import ImuSourceStamp
+            source_clock=ImuSourceStamp(folder)
+
         def imu(m, info):
+            source_t=source_clock.match(m) if source_clock is not None else stamp(m)
+            if source_t is None:
+                return
             x,y,z,w = (getattr(m.orientation,k) for k in ("x","y","z","w"))
             wz = float(m.angular_velocity.z)
             norm = math.sqrt(x*x+y*y+z*z+w*w)
@@ -110,7 +119,7 @@ class Sensors(SensorWindow):
             pitch = math.asin(max(-1.,min(1.,2*(w*y-z*x))))
             roll = math.atan2(2*(w*x+y*z),1-2*(x*x+y*y))
             yaw_rate = euler_yaw_rate(pitch,roll,float(m.angular_velocity.y),wz)
-            self.put("imu",stamp(m),info["source_timestamp"],(wz,pitch,roll,yaw_rate))
+            self.put("imu",source_t,info["source_timestamp"],(wz,pitch,roll,yaw_rate))
 
         def joints(m, info):
             self.put("joints",stamp(m),info["source_timestamp"],joint_count(m))

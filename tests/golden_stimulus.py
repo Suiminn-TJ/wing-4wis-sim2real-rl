@@ -5,6 +5,7 @@ its measured sensors to commands and runs the candidate simulator and real H16.
 """
 from contextlib import contextmanager
 import time
+import json
 from unittest.mock import patch
 
 
@@ -44,7 +45,16 @@ if __name__ == "__main__":
         def reset_on_fixture_clock(session, *args):
             if session.generation == 1:
                 first_ns = round(session.row.t*1e9)
-                target_ns = placement_tick(first_ns)
+                import os
+                from pathlib import Path
+                offset=0
+                if os.environ.get("WING_GOLDEN_PHASE_FILE"):
+                    offset=(first_ns-2_081_000_000+10_000_000)%20_000_000-10_000_000
+                    path=Path(os.environ["WING_GOLDEN_PHASE_FILE"])
+                    pending=path.with_suffix(".tmp")
+                    pending.write_text(str(offset))
+                    pending.replace(path)
+                target_ns = placement_tick(first_ns-offset)+offset
                 print(f"Golden placement, first stopped frame {first_ns}, chosen same-phase frame {target_ns}",
                       file=sys.stderr,flush=True)
                 while round(session.row.t * 1e9) < target_ns:
@@ -64,7 +74,7 @@ if __name__ == "__main__":
                 deadline = time.monotonic() + .05
                 while time.monotonic() < deadline:
                     ready = sensors.ready(row.generation, row.t)
-                    if ready is not None and 0 <= row.t - ready["cloud_stamp"] < .02:
+                    if ready is not None and 0 < round(row.t*1e9)-round(ready["cloud_stamp"]*1e9) < 20_000_000:
                         sensors.reset_proof = ready
                         return row
                     time.sleep(.001)
@@ -75,14 +85,28 @@ if __name__ == "__main__":
         observe = Plant._observe
 
         def observe_after_publication(plant):
-            if plant.control_ticks == 1:
-                initial_scan = plant.board["scan"][0]
+            if plant.control_ticks < 60:
+                now_ns = round(plant.row.t*1e9)
                 deadline = time.monotonic() + .25
-                while time.monotonic() < deadline:
-                    stamp, cloud = plant.sensors.scan(plant.row.t)
-                    if cloud is not None and stamp > initial_scan:
+                while True:
+                    with plant.sensors.lock:
+                        stamps={name:sorted(round(t*1e9) for t,_ in seq if round(t*1e9)<=now_ns)
+                                for name,seq in plant.sensors.data.items()}
+                    imu=stamps["imu"]
+                    joints=stamps["joints"]
+                    complete=(imu and 0 <= now_ns-imu[-1] < 5_000_000
+                              and joints and 0 <= now_ns-joints[-1] <= 20_000_000)
+                    if plant.control_ticks==1:
+                        clouds=stamps["cloud"]
+                        complete=complete and clouds and clouds[-1]>=now_ns-20_000_000
+                    if complete or time.monotonic() >= deadline:
                         break
                     time.sleep(.001)
+                with (plant.archive/"startup-public.jsonl").open("a") as trace:
+                    trace.write(json.dumps(dict(tick=plant.control_ticks, at=now_ns,
+                            sufficient=bool(complete), stamps={k:v[-5:] for k,v in stamps.items()}))+"\n")
+                if not complete:
+                    raise TimeoutError(f"incomplete public startup cohort at {now_ns}: {stamps}")
             return observe(plant)
 
         with (archived_capture(), patch.object(ActuatorSession, "reset_pose", reset_on_fixture_clock),

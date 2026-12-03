@@ -16,6 +16,10 @@ class Session:
         self.socket = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         self.socket.settimeout(timeout)
         self.socket.connect(str(path))
+        import os
+        if os.environ.get("WING_GOLDEN_NATIVE_CLOCK"):
+            import subprocess
+            subprocess.run(["gz","world","-p","0"],check=True,timeout=8)
         self.clock = SimClock()
         self.namespace, self.module, self.controller_type, self.sticks_type = frozen_modules(self.clock)
         self.generation = None
