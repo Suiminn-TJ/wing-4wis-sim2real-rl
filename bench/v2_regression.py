@@ -27,7 +27,7 @@ def evidence_digests(out):
              "controls.jsonl.gz","gate-conditions.csv","dr-transport.jsonl","native-window.json","pytest.xml",
              "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json",
              "sensor-clock-attestation.json","native-sensor-clock.csv","native-imu.bin","ros-imu-link.jsonl",
-             "startup-public.jsonl","physics-attestation.json"}
+             "startup-public.jsonl","physics-attestation.json","ros-joint-receipts.csv","ros-offers.txt"}
     result = {}
     for p in sorted(out.rglob("*")):
         if p.name in names and p.is_file():
