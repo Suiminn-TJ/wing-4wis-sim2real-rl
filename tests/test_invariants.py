@@ -309,3 +309,9 @@ def test_original_telemetry_joins_a_sealed_native_window():
     result = original_window(case,archive,archive/trial["controls"])
     assert result["frames"] == 26
     assert result["max_rpm"] == pytest.approx(case["p5_dwell_max_observed_rpm"],abs=1e-12)
+
+
+def test_golden_startup_preserves_sensor_phase_after_a_late_release():
+    from .golden_stimulus import placement_tick
+    assert placement_tick(2_081_000_000) == placement_tick(1_761_000_000) == 2_081_000_000
+    assert placement_tick(2_501_000_000) == 2_581_000_000

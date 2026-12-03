@@ -16,6 +16,14 @@ def archived_capture():
         yield
 
 
+def placement_tick(now_ns):
+    # Preserve the common phase of the 10 Hz lidar, 200 Hz IMU and 50 Hz
+    # wire even if startup releases its first stopped sample later.
+    archive, period = 2_081_000_000, 100_000_000
+    cycles = max(0, (now_ns-archive+period-1)//period)
+    return archive+cycles*period
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["--sequence"]:
@@ -35,12 +43,15 @@ if __name__ == "__main__":
 
         def reset_on_fixture_clock(session, *args):
             if session.generation == 1:
-                target_ns = 2_081_000_000
+                first_ns = round(session.row.t*1e9)
+                target_ns = placement_tick(first_ns)
+                print(f"Golden placement, first stopped frame {first_ns}, chosen same-phase frame {target_ns}",
+                      file=sys.stderr,flush=True)
                 while round(session.row.t * 1e9) < target_ns:
                     session.tick(switch="stop")
                     session.read()
                 if round(session.row.t * 1e9) != target_ns:
-                    raise RuntimeError(f"late first fixture sample {session.row.t}, expected 2.081 s")
+                    raise RuntimeError(f"incompatible first fixture grid {session.row.t}, expected 2.081 s")
             return reset_pose(session, *args)
 
         # The original first scan after ingress falls in the first 20 ms.
