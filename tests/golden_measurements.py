@@ -144,8 +144,8 @@ def live_positions(run):
 def check_limits(result):
     assert result["common_ticks"] == 483, result
     assert result.get("macro_inputs_equal", True), result
-    assert hundredth_mm(result["rms_mm"]) <= Decimal(str(RMS_LIMIT_MM)), result
-    assert hundredth_mm(result["endpoint_mm"]) <= Decimal(str(ENDPOINT_LIMIT_MM)), result
+    assert 0 <= result["rms_mm"] <= RMS_LIMIT_MM, result
+    assert 0 <= result["endpoint_mm"] <= ENDPOINT_LIMIT_MM, result
 
 
 def record_mujoco_h16(run):

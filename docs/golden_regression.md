@@ -1,6 +1,6 @@
 # 黄金回归的跨引擎实测
 
-当前 483 拍门限为 **RMS ≤15.50 mm、末差 ≤3.50 mm**。每个量用原始毫米值按 `ROUND_HALF_UP` 保留两位后比较。两端须在共同的 483 个原生 20 ms 控制拍逐拍使用相同宏序号和动作。每批 `trajectory-regression.json` 同时记录数值门限 `limits_mm`、全精度原值 `rms_mm` 和 `endpoint_mm` 以及实际参与比较的 `rounded_mm`。[测量与断言实现](../tests/golden_measurements.py) [黄金回归入口](../tests/test_golden_regression.py)
+当前 483 拍门限为 **RMS ≤15.50 mm、末差 ≤3.50 mm**。用未经舍入的毫米原值作包含边界的比较。两端须在共同的 483 个原生 20 ms 控制拍逐拍使用相同宏序号和动作。每批 `trajectory-regression.json` 同时记录数值门限 `limits_mm`、全精度原值 `rms_mm` 和 `endpoint_mm` 以及供阅读的两位小数 `rounded_mm`。[测量与断言实现](../tests/golden_measurements.py) [黄金回归入口](../tests/test_golden_regression.py)
 
 旧批 `regression.nxvtzxf1` 的 483 拍同宏实测为 15.067218665671371 / 2.870603083460577 mm，按新门限判读为 15.07 / 2.87 mm，满足数值条件。`regression.ix_6wfxo` 只形成 81 个共同拍，且宏序号发生分歧，仍不满足配对条件。两批原回执均使用当时的 15.04 / 2.88 mm 判据；当前修订的正式放行以对应提交的新鲜双引擎回执为准。
 

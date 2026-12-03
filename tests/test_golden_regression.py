@@ -1,4 +1,5 @@
 """Fresh, two-engine regression against the frozen seven-action and H16 fixtures."""
+import math
 import tempfile
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def test_identical_actions_483_ticks(replay_dir):
     record_mujoco_sequence(replay_dir)
     result = {"archive_common_window": archived_positions(), "replay": live_positions(replay_dir),
               "limits_mm": {"rms": RMS_LIMIT_MM, "endpoint": ENDPOINT_LIMIT_MM},
-              "comparison": "millimetres at 0.01 mm, ROUND_HALF_UP"}
+              "comparison": "full-precision millimetres, inclusive upper bounds"}
     save(replay_dir / "trajectory-regression.json", result)
     for measurement in (result["archive_common_window"], result["replay"]):
         check_limits(measurement)
@@ -60,10 +61,12 @@ def test_original_delayed_terminal_windows(replay_dir):
             assert row["archive_status"] == "历史原件证实轮速超限"
 
 
-def test_trajectory_limits_use_registered_decimal_rounding():
-    measurement = dict(common_ticks=483, macro_inputs_equal=True, rms_mm=15.50499, endpoint_mm=3.50499)
+def test_trajectory_limits_compare_unrounded_measurements():
+    measurement = dict(common_ticks=483, macro_inputs_equal=True, rms_mm=RMS_LIMIT_MM, endpoint_mm=ENDPOINT_LIMIT_MM)
     check_limits(measurement)
-    for change in (dict(rms_mm=15.505), dict(endpoint_mm=3.505),
+    for change in (dict(rms_mm=math.nextafter(RMS_LIMIT_MM, math.inf)),
+                   dict(endpoint_mm=math.nextafter(ENDPOINT_LIMIT_MM, math.inf)),
+                   dict(rms_mm=math.nan), dict(endpoint_mm=-1.),
                    dict(common_ticks=482), dict(macro_inputs_equal=False)):
         with pytest.raises(AssertionError):
             check_limits({**measurement, **change})
