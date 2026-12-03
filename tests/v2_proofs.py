@@ -29,6 +29,12 @@ def contracts():
     vx, vy, w, rx, ry, wx, wy = z.Reals("vx vy w rx ry wx wy")
     yield "body.reference-offset", [], z.And(vx-w*(wy-ry) == (vx+w*ry)-w*wy,
                                               vy+w*(wx-rx) == (vy-w*rx)+w*wx)
+    dx, dy, sine, cosine = z.Reals("dock_dx dock_dy dock_sin dock_cos")
+    lateral = z.Abs(dx*sine + dy*cosine)
+    acquired = z.And(z.Abs(dx) <= z.RealVal(".22"), z.Abs(dy) <= z.RealVal(".004"),
+                     z.Abs(sine) <= z.RealVal(".018"))
+    retained = z.Abs(dy) + z.Abs(dx) * z.Abs(sine) <= z.RealVal(".008")
+    yield "dock.run-in-lateral-budget", [z.Abs(cosine) <= 1, z.Or(acquired, retained)], lateral <= z.RealVal(".008")
     t, since, last, period, delay = z.Ints("t since last period delay")
     still, duplicate = z.Bools("still duplicate")
     start = z.If(z.Not(still), -1, z.If(z.Or(since < 0, t-last > period), t, since))
