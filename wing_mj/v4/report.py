@@ -87,7 +87,8 @@ def read_matrix(folder):
                             row["source_fingerprint"]) != (family, condition, seed, method, fit, fixture.fingerprint):
                         raise ValueError(f"incorrect paired identity in {path}")
                     if (not math.isclose(row["elapsed_s"] * 1000, row["examiner_steps"], abs_tol=1e-7)
-                            or row["elapsed_s"] <= 0 or row["switches"] != len(row["switch_events"])):
+                            or row["elapsed_s"] <= 0 or row["max_corner_step_m"] > .003
+                            or row["switches"] != len(row["switch_events"])):
                         raise ValueError(f"invalid 1 ms or switch ledger at {path}")
                     if not math.isclose(sum(row[f"mode_{mode}_fraction"] for mode in (1, 2, 3, 5)), 1.):
                         raise ValueError(f"incomplete confirmed mode accounting at {path}")
@@ -116,25 +117,51 @@ def _trace_path(folder, family, method, fit, condition):
     return folder / f"{family}-{REPRESENTATIVE_SEED}-{condition}-{method}-{fit}.csv"
 
 
+def representative(index, family):
+    ordered = (index[family, condition, "V4-RL", fit]
+               for condition in ("nominal", "extreme") for fit in FIT_SEEDS)
+    return next((row for row in ordered if row["outcome"] == "success"),
+                index[family, "nominal", "V4-RL", FIT_SEEDS[0]])
+
+
 def _paint(axis, fixture, trace, row, *, annotate):
     axis.add_collection(LineCollection(fixture.deck, colors="#bd353b", linewidths=1.15, zorder=2))
     for obstacle in fixture.obstacles:
         axis.add_patch(Polygon(obstacle, color="#565b61", alpha=.85, zorder=2))
     samples = fixture.sample(np.linspace(0, fixture.station[-1], 22))
-    axis.plot(samples[:, 0], samples[:, 1], ":", c=POSE_GUIDE, lw=1.1, zorder=1)
+    axis.plot(fixture.knots[:, 0], fixture.knots[:, 1], ":", c=POSE_GUIDE, lw=1.1, zorder=1)
     axis.quiver(samples[:, 0], samples[:, 1], .104 * np.cos(samples[:, 2]), .104 * np.sin(samples[:, 2]),
                 color=POSE_GUIDE, angles="xy", scale_units="xy", scale=1, width=.0027, zorder=3)
     xy = np.column_stack((trace["x_m"], trace["y_m"]))
     mode = trace["confirmed_mode"].astype(int)
     lines = np.stack((xy[:-1], xy[1:]), axis=1)
     axis.add_collection(LineCollection(lines, colors=[COLORS[i] for i in mode[1:]], linewidths=2.4, zorder=4))
+    spin = np.flatnonzero(mode == 3)
+    for section in np.split(spin, np.flatnonzero(np.diff(spin) > 1) + 1):
+        if len(section) < 3:
+            continue
+        center = np.mean(xy[section], axis=0)
+        yaw = trace["yaw_rad"][section]
+        arc = center + .15 * np.column_stack((np.cos(yaw), np.sin(yaw)))
+        axis.plot(*arc.T, c=COLORS[3], lw=1.25, zorder=5)
+        if np.linalg.norm(arc[-1] - arc[0]) > .04:
+            axis.annotate("", xy=arc[-1], xytext=arc[max(0, len(arc) - 18)],
+                          arrowprops=dict(arrowstyle="-|>", color=COLORS[3], lw=1.), zorder=5)
     axis.scatter(*xy[0], marker="o", edgecolor="white", c="#081d38", s=38, zorder=6)
     axis.scatter(*fixture.knots[-1, :2], marker="x", c="#c34626", s=44, zorder=6)
+    clusters = []
     for number, event in enumerate(row["switch_events"], 1):
-        x, y = event["x_m"], event["y_m"]
-        axis.scatter(x, y, marker="D", s=24, c=COLORS[event["to_mode"]], edgecolors="white", zorder=7)
-        if annotate:
-            axis.annotate(str(number), (x, y), xytext=(4, 5 if number % 2 else -10), textcoords="offset points",
+        x, y = event["x"], event["y"]
+        axis.scatter(x, y, marker="D", s=24, c=COLORS[event["after"]], edgecolors="white", zorder=7)
+        nearby = next((items for anchor, items in clusters if math.dist((x, y), anchor) < .095), None)
+        if nearby is None:
+            clusters.append(((x, y), [number]))
+        else:
+            nearby.append(number)
+    if annotate:
+        for (x, y), numbers in clusters:
+            axis.annotate(",".join(map(str, numbers)), (x, y), xytext=(4, 5 if numbers[0] % 2 else -10),
+                          textcoords="offset points",
                           fontsize=6, color="#232326", zorder=8)
     axis.set_aspect("equal")
     axis.autoscale()
@@ -157,12 +184,9 @@ def figures(raw, destination, rows):
                 Line2D([0], [0], color="#435263", ls="", marker="D", ms=4, label="Confirmed switch")]
     for family in FAMILIES:
         scene = heldout_fixture(family, REPRESENTATIVE_SEED)
-        condition = "nominal"
-        learned = index[family, condition, "V4-RL", FIT_SEEDS[0]]
-        if learned["outcome"] != "success" and index[family, "extreme", "V4-RL", FIT_SEEDS[0]]["outcome"] == "success":
-            condition = "extreme"
-            learned = index[family, condition, "V4-RL", FIT_SEEDS[0]]
-        plans = [("V4-RL", FIT_SEEDS[0], learned)]
+        learned = representative(index, family)
+        condition = learned["condition"]
+        plans = [("V4-RL", learned["fit_seed"], learned)]
         if family in ("W4", "W5"):
             plans.insert(0, ("Mode-1-Shuffle", 0, index[family, condition, "Mode-1-Shuffle", 0]))
         for panels in ([plans[-1:]] if len(plans) == 1 else [plans[-1:], plans]):
@@ -171,7 +195,8 @@ def figures(raw, destination, rows):
                 trace = np.genfromtxt(_trace_path(raw, family, method, fit, condition), delimiter=",", names=True,
                                       dtype=None, encoding="utf-8")
                 _paint(axis, scene, trace, row, annotate=True)
-            fig.suptitle(f"{family}   |   {condition} holdout {REPRESENTATIVE_SEED}", fontsize=13, x=.055, ha="left")
+            fig.suptitle(f"{family}   |   {condition} holdout {REPRESENTATIVE_SEED}   |   fit {learned['fit_seed']}",
+                         fontsize=13, x=.055, ha="left")
             fig.legend(handles=handles, loc="lower center", frameon=False, ncols=4, fontsize=8)
             fig.tight_layout(rect=(0., .12, 1., .90))
             fig.savefig(destination / f"{family}{'-comparison' if len(panels) == 2 else ''}.png", dpi=300)
@@ -195,9 +220,9 @@ def write_report(raw, training, destination, report, verification):
               _cohorts(rows))
     events = [(row, event) for row in rows for event in row["switch_events"]]
     key = ("family", "condition", "seed", "method", "fit_seed", "source_fingerprint")
-    event_key = ("t_s", "x_m", "y_m", "decision_s", "decision_leg", "decision_station_m", "leg",
+    event_key = ("sim_s", "x", "y", "decision_s", "decision_leg", "decision_station_m", "leg",
                  "action", "requested", "decision_decoupling_deg", "decision_wing_clearance_m", "wing_clearance_m",
-                 "channel_width_m", "decoupling_deg", "from_mode", "to_mode", "ordinary")
+                 "corridor_width_m", "decoupling_deg", "before", "after", "ordinary")
     for family in FAMILIES:
         _save_csv(destination / f"{family}-switches.csv", key + event_key,
                   ([row[k] for k in key] + [event[k] for k in event_key] for row, event in events if row["family"] == family))
@@ -217,7 +242,7 @@ def write_report(raw, training, destination, report, verification):
     copyfile(verification, destination / "verification.json")
     figures(raw, destination, rows)
     for case in sorted(raw.glob(f"*-{REPRESENTATIVE_SEED}-*.csv")):
-        if "-Mode-1-Shuffle-" in case.name or f"-V4-RL-{FIT_SEEDS[0]}" in case.name:
+        if "-Mode-1-Shuffle-" in case.name or "-V4-RL-" in case.name:
             copyfile(case, destination / case.name)
     _save_csv(destination / "sha256.csv", ("path", "sha256"),
               ((p.name, hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(destination.iterdir())
@@ -282,7 +307,8 @@ def reports(rows, absolute, paired, destination, report, receipt):
              f"V4 {receipt['v4_passed']} 项通过，发布版 SDK {receipt['sdk_verified']}/40。", "",
              "## 完赛、净空与位姿", "",
              "每格列出点估计及 95% CI。全程误差按原生运行时长积分。原地旋转段使用独立的角度里程并持续测量平移漂移。"
-             "末端测量要求静止且在 50 mm 和 3° 内连续保持至少 0.52 s。未完赛尝试均计入分母，耗时以 135 s 封顶。", "",
+             "末端测量要求静止且在 50 mm 和 3° 内连续保持至少 0.52 s。未完赛尝试均计入分母，耗时以 135 s 封顶。"
+             "耗时采用仿真时钟，主机规划与推理耗时在该指标之外。", "",
              "| 方法 | 完赛次数 | 完赛率 % | 封顶 IQM s | 最小净空 mm | 横向 RMS mm | 航向 RMS ° | 碰撞 / 落翼 / 监护触停 |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for method, group in by_method.items():
@@ -306,11 +332,23 @@ def reports(rows, absolute, paired, destination, report, receipt):
     for family in FAMILIES:
         lines += [f"- {family} [轨迹]({link(f'{family}.png')}) · [逐次确认换模日志]({link(f'{family}-switches.csv')})"]
     lines += [f"- [W4 正常转向揉库与 V4-RL 并排]({link('W4-comparison.png')})",
-              f"- [W5 正常转向揉库与 V4-RL 并排]({link('W5-comparison.png')})", "",
-              "日志同时给出发起请求与确认换模的时间和地点，并记录当时的净空及解耦角。这些是状态与决策回执，"
+              f"- [W5 正常转向揉库与 V4-RL 并排]({link('W5-comparison.png')})", ""]
+    examples = {(r["family"], r["condition"], r["method"], r["fit_seed"]): r for r in rows
+                if r["seed"] == REPRESENTATIVE_SEED}
+    for family in ("W4", "W5"):
+        rl = representative(examples, family)
+        left = examples[family, rl["condition"], "Mode-1-Shuffle", 0]
+        left_reason = "完赛" if left["finish"] else "未完赛"
+        learned_reason = "完赛" if rl["finish"] else "未完赛"
+        lines.append(f"- {family} `{rl['condition']}` 中，Mode-1-Shuffle {left_reason}，实际运行 "
+                     f"{left['elapsed_s']:.2f} s、换向 {left['reversals']} 次。V4-RL {learned_reason}，"
+                     f"运行 {rl['elapsed_s']:.2f} s、换向 {rl['reversals']} 次，终点误差 "
+                     f"{rl['terminal_position_m'] * 1000:.1f} mm 和 {rl['terminal_heading_deg']:.2f}°。")
+    lines += ["",
+              "日志记录请求时刻和沿路径里程，以及确认时刻、真值位置、净空和解耦角。这些是状态与决策回执，"
               "单次日志不足以识别反事实因果关系。图例中的原地旋转对应发布控制器 Mode 3。"
-              f"示例固定使用场景种子 {REPRESENTATIVE_SEED} 和拟合种子 {FIT_SEEDS[0]}，"
-              "标称未完赛且极端条件完赛时显示极端条件。并排图的两侧使用同一条件。", "",
+              f"示例固定使用场景种子 {REPRESENTATIVE_SEED}，按标称、极端及拟合种子的顺序选择首个完赛示例。"
+              "并排图两侧使用同一场景和扰动，完整统计包含所有模型、场景与扰动。", "",
               "## 协议与复现", "",
               "- 留出几何为 W1–W5 × 6 种子。每个几何运行标称、μ=0.30、25 RPM 和 μ=0.30 / 25 RPM / 80 ms 四条件。"
               "每个 RL 拟合种子与同一个场景、条件和基线配对。",

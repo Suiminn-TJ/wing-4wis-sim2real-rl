@@ -12,20 +12,22 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _tests(path, expected=None):
+def _tests(path, expected=None, *, suites=None):
     cases = ET.parse(path).getroot().findall(".//testcase")
     if not cases or any(case.find(mark) is not None for case in cases for mark in ("failure", "error", "skipped")):
         raise ValueError(f"test failures, skips or missing cases in {path}")
     if expected is not None and len(cases) != expected:
         raise ValueError(f"expected {expected} registered cases in {path}, found {len(cases)}")
+    if suites is not None and {case.attrib["classname"].removeprefix("tests.") for case in cases} != suites:
+        raise ValueError(f"unexpected regression suites in {path}")
     return len(cases)
 
 
-def verification(v2, v3, v4, lock, sdk=None):
+def verification(v2, v2_extra, v3, v4, lock, sdk=None):
     base_receipt = json.loads((v2 / "regression.json").read_text(encoding="utf-8"))
     if (base_receipt["pytest_returncode"] or base_receipt["failed_or_skipped"]
             or not base_receipt["source_unchanged_throughout"] or not base_receipt["route_gate"]["passed"]
-            or base_receipt["registered"] != 82 or base_receipt["collected"] != 82):
+            or base_receipt["registered"] != 75 or base_receipt["collected"] != 75):
         raise ValueError("V2 regression fails a frozen gate")
     v2_head = base_receipt["head"]
     subprocess.run(["git", "merge-base", "--is-ancestor", v2_head, "HEAD"], check=True)
@@ -47,8 +49,11 @@ def verification(v2, v3, v4, lock, sdk=None):
         oid = subprocess.check_output(["git", "rev-parse", f"{revision}^{{commit}}"], text=True).strip()
         subprocess.run(["git", "merge-base", "--is-ancestor", oid, "HEAD"], check=True)
         identifiers[revision] = oid
-    return dict(v2_passed=_tests(v2 / "pytest.xml", 82), v2_head=v2_head,
+    formal = _tests(v2 / "pytest.xml", 75)
+    extra = _tests(v2_extra, 7, suites={"test_fast_envelope", "test_vector_env"})
+    return dict(v2_passed=formal + extra, v2_formal=formal, v2_extra=extra, v2_head=v2_head,
                 v2_pytest_sha256=sha(v2 / "pytest.xml"), v2_route_gate=base_receipt["route_gate"],
+                v2_extra_sha256=sha(v2_extra),
                 v3_passed=_tests(v3, 8), v3_pytest_sha256=sha(v3),
                 v4_passed=_tests(v4), v4_pytest_sha256=sha(v4),
                 sdk_verified=len(sdk_files), sdk_lock_sha256=sha(lock), archive_revisions=identifiers)
@@ -57,12 +62,13 @@ def verification(v2, v3, v4, lock, sdk=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("v2_regression", type=Path)
+    parser.add_argument("v2_extra_xml", type=Path)
     parser.add_argument("v3_xml", type=Path)
     parser.add_argument("v4_xml", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--sdk", type=Path)
     args = parser.parse_args()
-    result = verification(args.v2_regression, args.v3_xml, args.v4_xml,
+    result = verification(args.v2_regression, args.v2_extra_xml, args.v3_xml, args.v4_xml,
                           Path("tests/v2_archive_lock.json"), args.sdk)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
