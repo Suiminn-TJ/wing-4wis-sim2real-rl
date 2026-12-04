@@ -11,7 +11,8 @@ from wing_mj.v3.route import CONDITIONS, body, wrap
 
 FAMILIES = ("W1", "W2", "W3", "W4", "W5")
 FIT_SEEDS = (41001, 41002, 41003)
-HOLDOUT_SEEDS = tuple(range(94001, 94007))
+HOLDOUT_SEEDS = tuple(range(94101, 94107))
+RESERVED_SEEDS = range(94000, 95000)
 LEVELS = (0, 1, 2)
 HALF = np.array([.25, .20])
 FOOTPRINT_RADIUS = float(np.linalg.norm(HALF))
@@ -178,8 +179,9 @@ def _wing(family, seed, level):
             if lane:
                 path.append((x, path[-1][1], 0))
             path.append((x, edge if lane % 2 == 0 else -edge, 0))
-        path.append((path[-1][0] + 1.12, path[-1][1], 0))
-        deck = [(-.55, -edge - .32 - pad, path[-1][0] + .62, edge + .32 + pad)]
+        far_x, final_lane, _ = path[-1]
+        path.append((.42, final_lane, 0))
+        deck = [(-.55, -edge - .32 - pad, far_x + .62, edge + .32 + pad)]
     elif family == "W2":
         path = [(0, 0, 0), (start, 0, 0), (start, 0, yaw), (start, 1.50, yaw)]
         deck = [(-.55, -h, start, h), (start - pocket, -pocket, start + pocket, pocket),
@@ -224,7 +226,7 @@ def _wing(family, seed, level):
 
 
 def source_fixture(family, seed, level):
-    if family not in FAMILIES or seed < 0 or seed in HOLDOUT_SEEDS or level not in LEVELS:
+    if family not in FAMILIES or seed < 0 or seed in RESERVED_SEEDS or level not in LEVELS:
         raise ValueError("fixture is outside the registered training distribution")
     return _wing(family, seed, level)
 
@@ -236,7 +238,7 @@ def heldout_fixture(family, seed):
 
 
 def source_domain(seed, level):
-    if seed < 0 or seed in HOLDOUT_SEEDS or level not in LEVELS:
+    if seed < 0 or seed in RESERVED_SEEDS or level not in LEVELS:
         raise ValueError("domain is outside the registered training distribution")
     rng = np.random.default_rng(seed)
     lo_mu, lo_rpm, max_delay = ((.65, 42, 20), (.44, 32, 40), (.30, 25, 80))[level]

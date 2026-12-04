@@ -159,7 +159,7 @@ class NativeWing:
             self.direction = direction
         self.last_pose = actual
         self.mode_steps[self.mode] += round(duration / .001)
-        self.truth_leg = advance_leg(f, actual, self.truth_leg)
+        self.truth_leg = advance_leg(f, actual, self.truth_leg, tolerance=POSITION_TOLERANCE)
         _, lateral, yaw, station, _ = reference_error(f, actual, self.truth_leg)
         self.distance_sq += duration * lateral ** 2
         self.yaw_sq += duration * yaw ** 2

@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import csv
+from functools import lru_cache
 import hashlib
 import json
 import multiprocessing as mp
@@ -27,6 +28,7 @@ def _atomic_json(path, data):
     temp.replace(path)
 
 
+@lru_cache(maxsize=len(FIT_SEEDS))
 def _onnx(path):
     import onnxruntime as ort
 

@@ -8,6 +8,7 @@ import numpy as np
 from wing_mj.v3.route import Public, body, telemetry_row, wrap
 from .control import CAPTURE_POS, CAPTURE_YAW, MODES, integrate, safe_twist, twist
 from .observation import advance_leg, observation, reference_error, reward
+from .route import POSITION_TOLERANCE
 
 DT = .046
 WHEEL_X = np.array([.185, .185, -.185, -.185])
@@ -78,7 +79,7 @@ class PlanarWing:
             self.elapsed += DT
             self.snapshots.append(self._public())
             self.leg = advance_leg(fixture, self.current.pose, self.leg)
-            self.truth_leg = advance_leg(fixture, self.pose, self.truth_leg)
+            self.truth_leg = advance_leg(fixture, self.pose, self.truth_leg, tolerance=POSITION_TOLERANCE)
             self.gap = fixture.clearance(self.pose)
             self.minimum = min(self.minimum, self.gap)
             _, distance, yaw, next_station, _ = reference_error(fixture, self.pose, self.truth_leg)

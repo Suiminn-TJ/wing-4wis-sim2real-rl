@@ -12,14 +12,14 @@ ADVANCE_M = .035
 SPEED_LIMIT = .62
 
 
-def advance_leg(fixture, pose, leg):
+def advance_leg(fixture, pose, leg, *, tolerance=ADVANCE_M):
     end = fixture.knots[leg + 1]
     if leg == len(fixture.deltas) - 1:
         return leg
     if fixture.travel[leg] > 0:
-        if math.dist(pose[:2], end[:2]) < ADVANCE_M:
+        if math.dist(pose[:2], end[:2]) <= tolerance:
             return leg + 1
-    elif abs(wrap(pose[2] - end[2])) < YAW_TOLERANCE and math.dist(pose[:2], end[:2]) < ADVANCE_M:
+    elif abs(wrap(pose[2] - end[2])) < YAW_TOLERANCE and math.dist(pose[:2], end[:2]) <= tolerance:
         return leg + 1
     return leg
 

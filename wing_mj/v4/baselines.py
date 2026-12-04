@@ -17,9 +17,10 @@ STEER = np.array([-1., -.55, 0., .55, 1.]) / TURN_RADIUS
 PLAN_MARGIN = .078
 
 
-def _keys(poses, directions):
-    xy = np.rint(poses[:, :2] / .047).astype(np.int32)
-    angle = np.rint(poses[:, 2] / math.radians(7.5)).astype(np.int32) % 48
+def _keys(poses, directions, step):
+    bins = 48 if step >= ARC else 96
+    xy = np.rint(poses[:, :2] / (.47 * step)).astype(np.int32)
+    angle = np.rint(poses[:, 2] / (2 * math.pi / bins)).astype(np.int32) % bins
     return [(*p, t, d) for p, t, d in zip(xy, angle, directions, strict=True)]
 
 
@@ -32,30 +33,32 @@ def _clearances(poses, points):
     return np.min(local_x ** 2 + local_y ** 2, axis=1)
 
 
-def shuffle_path(fixture, start, goal, *, expansion_limit=18000, margin=PLAN_MARGIN):
+def shuffle_path(fixture, start, goal, *, expansion_limit=18000, margin=PLAN_MARGIN, step=ARC):
     """Hybrid A* with reverse arcs, bounded curvature and an inflated swept box."""
     controls = np.array([(direction, direction * curvature) for direction in (1, -1) for curvature in STEER])
     controls = controls[:, [0, 0, 1]]
     controls[:, 1] = 0.
-    offsets = np.array([[integrate(np.zeros(3), v, ARC * t) for t in (.25, .5, .75, 1.)] for v in controls])
+    offsets = np.array([[integrate(np.zeros(3), v, step * t) for t in (.25, .5, .75, 1.)] for v in controls])
     directions = controls[:, 0].astype(int)
     ticket = count()
     first = next(ticket)
     states = {first: (np.asarray(start), 0, None, 0., 0.)}
-    known = {_keys(np.asarray(start)[None], [0])[0]: 0.}
+    known = {_keys(np.asarray(start)[None], [0], step)[0]: 0.}
     frontier = [(0., first)]
+    position_goal = .033 if step >= ARC else .018
+    heading_goal = math.radians(3.5 if step >= ARC else 1.7)
     for _ in range(expansion_limit):
         if not frontier:
             break
         _, current = heappop(frontier)
         pose, direction, parent, travelled, _ = states[current]
-        if travelled > known[_keys(pose[None], [direction])[0]] + 1e-9:
+        if travelled > known[_keys(pose[None], [direction], step)[0]] + 1e-9:
             continue
-        if math.dist(pose[:2], goal[:2]) < .033 and abs(wrap(pose[2] - goal[2])) < math.radians(3.5):
+        if math.dist(pose[:2], goal[:2]) < position_goal and abs(wrap(pose[2] - goal[2])) < heading_goal:
             path = []
             while parent is not None:
                 pose, direction, parent, _, curvature = states[current]
-                path.append((pose, direction, curvature))
+                path.append((pose, direction, curvature, step))
                 current = parent
                 parent = states[current][2]
             return list(reversed(path))
@@ -69,12 +72,12 @@ def shuffle_path(fixture, start, goal, *, expansion_limit=18000, margin=PLAN_MAR
         else:
             clearance_ok = np.ones(len(controls), dtype=bool)
         ends = possible[:, -1]
-        for i, key in enumerate(_keys(ends, directions)):
+        for i, key in enumerate(_keys(ends, directions, step)):
             if not clearance_ok[i]:
                 continue
             reversal = bool(direction and direction != directions[i])
             curvature = controls[i, 2] / directions[i]
-            edge = ARC + .155 * reversal + .009 * abs(curvature * TURN_RADIUS) + .008 * (directions[i] < 0)
+            edge = step + .155 * reversal + .009 * abs(curvature * TURN_RADIUS) + .008 * (directions[i] < 0)
             distance = travelled + edge
             if distance >= known.get(key, float("inf")):
                 continue
@@ -84,6 +87,38 @@ def shuffle_path(fixture, start, goal, *, expansion_limit=18000, margin=PLAN_MAR
             states[new_id] = p, directions[i], current, distance, curvature
             remaining = max(math.dist(p[:2], goal[:2]), TURN_RADIUS * abs(wrap(p[2] - goal[2])))
             heappush(frontier, (distance + 1.70 * remaining, new_id))
+    return None
+
+
+def _rotation_shuffles(fixture, start, goal):
+    """Rotate through reversible arcs whose geometric endpoint has zero translation."""
+    desired = wrap(goal[2] - start[2])
+    sign = math.copysign(1., desired)
+    if abs(desired) < math.radians(2):
+        return []
+    for n in (4, 6, 8):
+        half = abs(desired) / (2 * n)
+        side = math.asin(.5 * math.sin(half))
+        legs = [(1, sign / TURN_RADIUS, (half - side) * TURN_RADIUS),
+                (-1, -sign / TURN_RADIUS, 2 * side * TURN_RADIUS),
+                (1, sign / TURN_RADIUS, (half - side) * TURN_RADIUS)]
+        moves = []
+        for arc in legs * n:
+            if moves and moves[-1][:2] == arc[:2]:
+                moves[-1] = (*arc[:2], moves[-1][2] + arc[2])
+            else:
+                moves.append(arc)
+        path = []
+        pose = start.copy()
+        for direction, curvature, distance in moves:
+            cmd = np.array([direction, 0., direction * curvature])
+            samples = [integrate(pose, cmd, distance * t) for t in (.25, .5, .75, 1.)]
+            if min(fixture.clearance(sample) for sample in samples) < PLAN_MARGIN:
+                break
+            pose = samples[-1]
+            path.append((pose, direction, curvature, distance))
+        else:
+            return path
     return None
 
 
@@ -118,15 +153,15 @@ class Mode1Shuffle:
             return np.zeros(3)
 
         while True:
-            p, direction, curve = self.plan[self.index]
+            _, direction, curve, arc_length = self.plan[self.index]
             start = self.start if self.index == 0 else self.plan[self.index - 1][0]
             x, y = body(pose[:2] - start[:2], start[2])
             signed_arc = math.atan2(curve * x, 1. - curve * y) / curve if curve else x
             progress = direction * signed_arc
-            remaining = ARC - progress
+            remaining = arc_length - progress
             following = self.index + 1 < len(self.plan)
             cusp = following and self.plan[self.index + 1][1] != direction
-            reached = remaining < .010
+            reached = remaining < min(.009, .18 * arc_length)
             if not (following and reached and (not cusp or abs(public.twist[0]) < .030)):
                 break
             self.index += 1
@@ -136,7 +171,8 @@ class Mode1Shuffle:
             self.replans += 1
             self.stationary = 0
             margin = min(PLAN_MARGIN, max(.068, fixture.clearance(pose) - .002))
-            alternative = shuffle_path(fixture, pose, goal, expansion_limit=8500, margin=margin)
+            step = .045 if math.dist(pose[:2], goal[:2]) < .20 else ARC
+            alternative = shuffle_path(fixture, pose, goal, expansion_limit=8500, margin=margin, step=step)
             if alternative:
                 self.plan, self.start, self.index = alternative, pose.copy(), 0
                 return np.zeros(3)
@@ -144,8 +180,8 @@ class Mode1Shuffle:
         stop = cusp or not following
         if stop and reached:
             return np.zeros(3)
-        speed = min(.112, max(.030, remaining * 2.2)) if stop else .112
-        target = integrate(start, np.array([direction, 0., direction * curve]), np.clip(progress, 0., ARC))
+        speed = min(.112, max(.034, remaining * 2.2)) if stop else .112
+        target = integrate(start, np.array([direction, 0., direction * curve]), np.clip(progress, 0., arc_length))
         lateral = body(target[:2] - pose[:2], target[2])[1]
         heading = wrap(target[2] - pose[2])
         omega = direction * speed * curve + 2.0 * heading + 3.2 * direction * lateral
@@ -154,6 +190,11 @@ class Mode1Shuffle:
 
     def _plan(self, fixture, pose, goal, leg):
         nominal = fixture.knots[leg]
+        if not fixture.travel[leg] and math.dist(pose[:2], goal[:2]) < .038:
+            self.start = pose.copy()
+            path = _rotation_shuffles(fixture, pose, goal)
+            if path is not None:
+                return path
         reusable = math.dist(pose[:2], nominal[:2]) < .038 and abs(wrap(pose[2] - nominal[2])) < .027
         self.start = nominal if reusable else pose.copy()
         if reusable and leg in self.cache:

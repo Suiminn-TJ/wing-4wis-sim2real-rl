@@ -157,17 +157,21 @@ def figures(raw, destination, rows):
                 Line2D([0], [0], color="#435263", ls="", marker="D", ms=4, label="Confirmed switch")]
     for family in FAMILIES:
         scene = heldout_fixture(family, REPRESENTATIVE_SEED)
-        learned = index[family, "nominal", "V4-RL", FIT_SEEDS[0]]
+        condition = "nominal"
+        learned = index[family, condition, "V4-RL", FIT_SEEDS[0]]
+        if learned["outcome"] != "success" and index[family, "extreme", "V4-RL", FIT_SEEDS[0]]["outcome"] == "success":
+            condition = "extreme"
+            learned = index[family, condition, "V4-RL", FIT_SEEDS[0]]
         plans = [("V4-RL", FIT_SEEDS[0], learned)]
         if family in ("W4", "W5"):
-            plans.insert(0, ("Mode-1-Shuffle", 0, index[family, "nominal", "Mode-1-Shuffle", 0]))
+            plans.insert(0, ("Mode-1-Shuffle", 0, index[family, condition, "Mode-1-Shuffle", 0]))
         for panels in ([plans[-1:]] if len(plans) == 1 else [plans[-1:], plans]):
             fig, axes = plt.subplots(1, len(panels), figsize=(7.5 * len(panels), 4.8), squeeze=False)
             for axis, (method, fit, row) in zip(axes[0], panels, strict=True):
-                trace = np.genfromtxt(_trace_path(raw, family, method, fit, "nominal"), delimiter=",", names=True,
+                trace = np.genfromtxt(_trace_path(raw, family, method, fit, condition), delimiter=",", names=True,
                                       dtype=None, encoding="utf-8")
                 _paint(axis, scene, trace, row, annotate=True)
-            fig.suptitle(f"{family}   |   nominal holdout {REPRESENTATIVE_SEED}", fontsize=13, x=.055, ha="left")
+            fig.suptitle(f"{family}   |   {condition} holdout {REPRESENTATIVE_SEED}", fontsize=13, x=.055, ha="left")
             fig.legend(handles=handles, loc="lower center", frameon=False, ncols=4, fontsize=8)
             fig.tight_layout(rect=(0., .12, 1., .90))
             fig.savefig(destination / f"{family}{'-comparison' if len(panels) == 2 else ''}.png", dpi=300)
@@ -209,7 +213,7 @@ def write_report(raw, training, destination, report, verification):
     copyfile(verification, destination / "verification.json")
     figures(raw, destination, rows)
     for case in sorted(raw.glob(f"*-{REPRESENTATIVE_SEED}-*.csv")):
-        if "-nominal-" in case.name and ("-Mode-1-Shuffle-" in case.name or f"-V4-RL-{FIT_SEEDS[0]}" in case.name):
+        if "-Mode-1-Shuffle-" in case.name or f"-V4-RL-{FIT_SEEDS[0]}" in case.name:
             copyfile(case, destination / case.name)
     _save_csv(destination / "sha256.csv", ("path", "sha256"),
               ((p.name, hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(destination.iterdir())
@@ -273,7 +277,9 @@ def reports(rows, absolute, paired, destination, report, receipt):
     lines += [f"- [W4 正常转向揉库与 V4-RL 并排]({link('W4-comparison.png')})",
               f"- [W5 正常转向揉库与 V4-RL 并排]({link('W5-comparison.png')})", "",
               "日志同时给出发起请求与确认换模的时间和地点，并记录当时的净空及解耦角。这些是状态与决策回执，"
-              "单次日志不足以识别反事实因果关系。图例中的原地旋转对应发布控制器 Mode 3。", "",
+              "单次日志不足以识别反事实因果关系。图例中的原地旋转对应发布控制器 Mode 3。"
+              f"示例固定使用场景种子 {REPRESENTATIVE_SEED} 和拟合种子 {FIT_SEEDS[0]}，"
+              "标称未完赛且极端条件完赛时显示极端条件。并排图的两侧使用同一条件。", "",
               "## 协议与复现", "",
               "- 留出几何为 W1–W5 × 6 种子。每个几何运行标称、μ=0.30、25 RPM 和 μ=0.30 / 25 RPM / 80 ms 四条件。"
               "每个 RL 拟合种子与同一个场景、条件和基线配对。",

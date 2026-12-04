@@ -6,7 +6,7 @@ import pytest
 
 from wing_mj.v3.route import Public, body, telemetry_row
 from wing_mj.v4.observation import WIDTH, advance_leg, decoupling, observation, reward
-from wing_mj.v4.route import FAMILIES, FLOOR, HOLDOUT_SEEDS, heldout_fixture, source_fixture
+from wing_mj.v4.route import FAMILIES, FLOOR, HOLDOUT_SEEDS, POSITION_TOLERANCE, heldout_fixture, source_fixture
 
 
 def test_v4_holdout_geometry_and_seed_isolation():
@@ -19,6 +19,10 @@ def test_v4_holdout_geometry_and_seed_isolation():
             fingerprints.add(fixture.fingerprint)
             samples = fixture.sample(np.linspace(0, fixture.station[-1], 481))
             assert np.all(np.isfinite(fixture.width(samples)))
+            if family == "W1":
+                assert 2 <= np.count_nonzero(np.abs(fixture.deltas[:, 1]) > 0) <= 3
+                assert fixture.knots[-1, 0] < fixture.knots[1, 0]
+                assert fixture.deltas[-1, 1] == 0
             assert min(fixture.clearance(p[:3]) for p in samples) >= FLOOR + .020, (family, seed)
             assert np.any(decoupling(samples) >= math.pi / 3) == (family != "W2")
     assert len(fingerprints) == 30
@@ -59,6 +63,16 @@ def test_v4_public_observation_rigid_transform_and_feedback():
     new_pose = np.r_[body(pose[:2], -yaw) + shift, pose[2] + yaw]
     shifted = Public(new_pose, public.twist, public.angles, public.rpm, 2)
     np.testing.assert_allclose(actual, observation(transformed, shifted, 1, history), atol=1e-6)
+
+
+def test_v4_truth_gate_uses_task_tolerance_independently_of_public_precision():
+    fixture = heldout_fixture("W4", HOLDOUT_SEEDS[0])
+    checkpoint = fixture.knots[1].copy()
+    checkpoint[0] -= .041
+    assert advance_leg(fixture, checkpoint, 0) == 0
+    assert advance_leg(fixture, checkpoint, 0, tolerance=POSITION_TOLERANCE) == 1
+    checkpoint[0] -= .015
+    assert advance_leg(fixture, checkpoint, 0, tolerance=POSITION_TOLERANCE) == 0
 
 
 def test_v4_reward_prioritizes_clearance_then_fidelity():
