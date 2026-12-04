@@ -125,3 +125,13 @@ PYTHONPATH="$HOME/wing_mujoco_runs/v2-fast-minimal-verified/test-libs:$PWD" .ven
 在两个预登记的完整七宏试次中，独立候选把 H16 确认同代所有权后的三帧关节与 IMU 里程计历史保留到任务开局。首场取得 483 个同宏控制拍，跨引擎 RMS / 末差为 1.39372 / 1.58074 mm。用归档源码和原生库重建的 MuJoCo 在全部 483 拍与两场候选 MuJoCo 逐字节相同。首场 Gazebo 相对自身归档的 RMS 为 15.483 mm，首 12 拍原生 H16 摇杆仅第一拍完全一致。第二场只能配对 81 拍；其任务开局 3.901 s 和第二拍 3.921 s 都只有早于认领历史的 3.810 s 旧云，下一份被消费的云采于 4.009 s。使用更早位姿会让旧云在归档本应触发陈旧保护的首拍也获得配准。该方案两次试验的宏契约与精度未同时合格，保留在独立工作树。[两次实测、逐拍差和回放方法](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/owned-history.xuzFlhRq/REPORT.md)
 
 原试次复位回执记录的上一份云采于 3.808 s，任务 3.901 s 开始，第二拍 3.921 s 已能配准。按严格 100 ms 周期外推得到 3.908 s，原件没有保存这份云的实际源时标。两次独立原生探针在跨复位时实际测到过 193 和 195 ms 的采集间隔。检查本机 Gazebo 11.15.1 CPU RaySensor 的头文件、运行库符号和实现后，只找到设置更新周期或清零最近测量时间的接口；保留原发布者连接时，强制更新可能产生额外扫描。该方法不足以保证复现原始 10 Hz 硬件时序。[已部署实现及原始回执核查](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/native-phase-api.LljpRp7y/REPORT.md)
+
+## 连续两次独立重启
+
+在 `8af17f7` 的正式批次 `regression.32694y36`，一键入口分别重启 Gazebo 和 MuJoCo 两次。每次均保留 MuJoCo 的 483 拍、Gazebo 的 485 拍原件，在两端连续的 483 拍同宏上评分。两次未经舍入的 RMS 均为 **15.112600913130946 mm**，末差均为 **2.9254848955033275 mm**。H16 三类换模在两引擎均为 20、300、1020 ms。[两次冷启动、H16 和时钟反例的 JUnit](../../wing_mujoco_runs/v2-fast-minimal-verified/regression.32694y36/golden.xml)
+
+旧高低 RMS 分支的差异始于第二个实际控制拍。相同姿态和零指令之后，首份公开航向差约 1.48×10⁻¹⁰ rad，导致第二拍实发请求微有差别。第 36 拍右后轮实测分别约 −0.370、−1.331 RPM。0.5 RPM 停稳锁随后使首次牵引相差 11 拍。锁与同动作评分规则保持原值。[冷启动对照及首次分岔](../../wing_mujoco_runs/v2-fast-minimal-verified/golden/cold-start.jGCuR2ax/REPORT.md)
+
+新黄金台架以暂停状态启动，在首个 H16 回执可读后确认物理时钟已经前进。200 Hz IMU 逐份匹配真实 ROS 载荷和原生采集时刻，10 Hz 激光由同一物理时钟调度。八关节反馈取已完成的控制拍；现场插件在阻塞的 H16 调用返回后才发布该拍的 ROS 反馈。依据三个真实发布端提供的 QoS 接收。每次计分区间收到 1,941 份实发 IMU、97 份扫描和 486 份已完成的八关节反馈。未收齐时测试失败，保留原件。[台架实现和逐包断言](../tests/golden_clock/audit.py)
+
+修复中的中间正式批次 `regression.vamrl3me` 首场在 3.920 s 时只收到截至 3.880 s 的关节消息，因此没有生成可计分的轨迹；同批第二场为 15.11281799662579 / 2.926315103895053 mm。它不能算作连续两次成功。[中间批回执](../../wing_mujoco_runs/v2-fast-minimal-verified/regression.vamrl3me/acceptance.md)
