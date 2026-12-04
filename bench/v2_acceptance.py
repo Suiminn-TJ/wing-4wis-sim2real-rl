@@ -2,19 +2,34 @@
 import argparse
 import json
 import os
+import hashlib
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .v2_regression import ROOT, candidates, evidence_digests, route_gate
+from .v2_loc import measure
+from .v2_regression import ROOT, evidence_digests, route_gate
 
 
 def read(p):
     return json.loads(p.read_bytes())
 
 
-def report(run):
+def report(run, training=None):
     receipt = read(run/"regression.json")
-    same = read(run/"sources.json") == candidates()
+    revision = receipt["head"]
+    recorded = read(run/"sources.json")
+    tree = subprocess.check_output(["git","ls-tree","-r","-z",revision],cwd=ROOT)
+    entries = (r.split(b"\t",1) for r in tree.split(b"\0") if r)
+    expected = {os.fsdecode(path) for mode,path in entries if mode.startswith((b"100644 ",b"100755 "))
+                and path.split(b"/")[0] not in (b"evidence",b"assets",b"vendor")
+                and not path.lower().endswith(b".md")}
+    same = recorded.keys() == expected and all(
+        digest == hashlib.sha256(subprocess.check_output(["git","show",f"{revision}:{path}"],cwd=ROOT)).hexdigest()
+        for path,digest in recorded.items())
+    before_loc = measure("2d3612e")["total"]
+    current_loc = measure(revision)["total"]
+    loc_passed = current_loc * 2 <= before_loc
     manifest = run/"native-sha256.json"
     valid = manifest.is_file() and read(manifest) == evidence_digests(run)
     routes = [dict(file=str(p.relative_to(run)), **read(p))
@@ -70,9 +85,13 @@ def report(run):
              f"| 黄金回归和不变量 | 483 拍，{limits_text} | 阶段一{result}。"
              f"登记 {len(registered)} 项，实跑 {len(tests)} 项，{len(tests)-len(failed)-len(skipped)} 项通过、"
              f"{len(failed)} 项失败、{len(skipped)} 项跳过。{method} 完赛 {passed}/{len(routes)} |",
-             "| 维护 LOC | 重构前初估 24,091 行，正式分母待按用途复核 | 阶段二未启动，尚无验收降幅 |",
+             f"| 维护 LOC | {before_loc:,} 有效行 | 本批 {current_loc:,} 行，"
+             f"降幅 {(1-current_loc/before_loc):.2%}，{'达到' if loc_passed else '未达'} 50% 门禁 |",
              "| 训练 | 2,850 局，1,585,238 次有效决策，313,004.1 仿真秒，累计 51.7762 工人小时 | "
-             "阶段三未启动。200 局切片、2,565 局向量化、285 局原生 3D、同质量收敛及端到端耗时均待实测 |",
+             +(f"向量化采样 {training['vector_rollout_speedup']:.4f}×，"
+               f"端到端 {training['end_to_end_speedup']:.4f}×。"
+               f"双引擎迁移{'通过' if training['verified_transfer'] else '未通过'} |"
+               if training else "该回执未附训练对照 |"),
              "| 路线速度 | 原 M1 的逐工况全尝试 IQM 见下表 | 阶段四未启动。M1 耗时倍率、冻结与快速包络的物理下界均待实测或计算 |"]
     for p in pairs:
         pair = read(p)
@@ -131,12 +150,16 @@ def report(run):
     path = run/"acceptance.md"
     path.write_text("\n".join(lines)+"\n")
     print(path)
-    return {"regression":"passed" if official else "failed","loc":"pending","training":"pending","speed":"pending"}
+    return {"regression":"passed" if official else "failed",
+            "loc":"passed" if official and loc_passed else "pending",
+            "training":("passed" if training["passed"] else "failed") if training else "pending",
+            "speed":"pending"}
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("run",type=Path,nargs="?")
+    cli.add_argument("--training",type=Path,help="verified stage-three metrics JSON")
     args = cli.parse_args()
     base = Path(os.environ.get("V2_RUN_ROOT",Path.home()/"wing_mujoco_runs/v2-fast-minimal-verified"))
     run = args.run
@@ -147,7 +170,7 @@ def main():
         run = attempts[-1]
     if not (run/"regression.json").is_file():
         cli.exit(2,f"所选批次缺少完整回执 {run}\n")
-    gates = report(run)
+    gates = report(run, read(args.training) if args.training else None)
     (run/"gates.json").write_text(json.dumps(gates,indent=2)+"\n")
     if any(v!="passed" for v in gates.values()):
         cli.exit(1,"四阶段总验收尚未通过。\n")
