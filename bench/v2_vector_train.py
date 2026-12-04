@@ -1,0 +1,195 @@
+"""Measure and train on the planar 4WIS curriculum with whole-episode accounting."""
+import argparse
+import json
+import os
+from pathlib import Path
+import time
+
+import numpy as np
+import torch
+
+from gate_b.reward import GAMMA, LAMBDA
+from wing_mj.vector_env import VectorEnv
+from wing_mj.protocol import OUT
+
+VECTOR_EPISODES, NATIVE_EPISODES = 2565, 285
+
+
+def sync(device):
+    if device=="cuda":
+        torch.cuda.synchronize()
+
+
+def policy_output(policy, x, mask, critic, rng):
+    logits=policy.actor(x).masked_fill(~mask,-1.e9)
+    logp=torch.log_softmax(logits,dim=-1)
+    action=torch.multinomial(logp.exp(),1,generator=rng)
+    value=policy.critic(torch.cat((x,critic),-1)).squeeze(-1)
+    return action[:,0],logp.gather(1,action).squeeze(-1),value
+
+
+def learn(policy, rows, next_value, generator):
+    x,mask,critic,act,old,values,outputs,live=map(torch.stack,zip(*rows,strict=True))
+    rewards,tau,reason=outputs[:,:,:3].unbind(-1)
+    done=reason>0
+    with torch.no_grad():
+        adv=torch.zeros_like(values)
+        last=torch.zeros_like(next_value)
+        for k in reversed(range(len(rows))):
+            future=next_value if k==len(rows)-1 else values[k+1]
+            delta=rewards[k] + GAMMA**tau[k]*(~done[k])*future-values[k]
+            last=(delta+((GAMMA*LAMBDA)**tau[k])*(~done[k])*last)*live[k]
+            adv[k]=last
+        target=(adv+values)[live]
+        x,mask,critic,act,old,adv=[a[live] for a in (x,mask,critic,act,old,adv)]
+        adv=(adv-adv.mean())/adv.std(unbiased=False).clamp_min(1e-5)
+    for _ in range(4):
+        order=torch.randperm(len(act),generator=generator,device=act.device)
+        for i in order.split(4096):
+            logits=policy.actor(x[i]).masked_fill(~mask[i],-1.e9)
+            logp=torch.log_softmax(logits,dim=-1).gather(1,act[i,None])[:,0]
+            ratio=(logp-old[i]).exp()
+            score=torch.minimum(ratio*adv[i],ratio.clamp(.8,1.2)*adv[i]).mean()
+            value=policy.critic(torch.cat((x[i],critic[i]),-1))[:,0]
+            loss=-score+.5*(value-target[i]).square().mean()
+            policy.optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(policy.parameters(),.5)
+            policy.optimizer.step()
+    return float(loss.detach())
+
+
+def pretrain(args, out):
+    from gate_b.learning.training_job import publish
+    from wing_mj.train import load_checkpoint
+
+    warm=json.loads((args.warm/"selected.json").read_bytes())["artifacts"]
+    model=load_checkpoint(args.warm/warm["zip"],warm)
+    calibration=json.loads((OUT/"mujoco-physics.json").read_bytes())["independent_rolling"]
+    gain=calibration["wing"]["effective_radius_mm"]/53.5
+    env=VectorEnv(args.batch,seed=args.seed,device=args.device,threads=args.workers,gain=gain)
+    model.policy.freeze_anchor()
+    policy=model.policy.to(env.device)
+    policy.optimizer=torch.optim.Adam((p for p in policy.parameters() if p.requires_grad), lr=3.e-4)
+    active=env.idx < args.episodes
+    assigned=min(args.batch,args.episodes)
+    completed=0
+    decisions=ticks=0
+    counts=torch.zeros(5,device=env.device)
+    x,mask,critic=env.observation()
+    rows, curve = [], []
+    engine_s=optimizer_s=0.
+    sync(env.device)
+    start=time.perf_counter()
+    while completed<args.episodes:
+        begin=time.perf_counter()
+        with torch.no_grad():
+            action,logp,val=policy_output(policy,x,mask,critic,env.generator)
+        output=env.step(torch.where(active,action,-1))
+        rows.append((x,mask,critic,action,logp,val,output,active))
+        ticks+=int(output[:,5].sum().item())
+        decisions+=int(active.sum().item())
+        done=output[:,2]>0
+        end=int(done.sum().item())
+        if end:
+            counts+=torch.bincount(output[done,2].long(),minlength=5)
+            completed+=end
+            available=min(end,args.episodes-assigned)
+            active=(active&~done)|(done&(torch.cumsum(done.long(),0)<=available))
+            assigned+=available
+        x,mask,critic=env.observation()
+        sync(env.device)
+        engine_s+=time.perf_counter()-begin
+        if len(rows)==32 or completed==args.episodes:
+            begin=time.perf_counter()
+            with torch.no_grad():
+                next_value=policy.critic(torch.cat((x,critic),-1)).squeeze(-1)
+            loss=learn(policy,rows,next_value,env.generator)
+            if not np.isfinite(loss):
+                raise RuntimeError("nonfinite vector PPO objective")
+            rows.clear()
+            sync(env.device)
+            optimizer_s+=time.perf_counter()-begin
+            point=dict(completed=completed,macro_steps=decisions,physics_ticks=ticks,loss=loss,
+                       successes=int(counts[1].item()),wall_s=time.perf_counter()-start)
+            curve.append(point)
+            print(json.dumps(point),flush=True)
+    training_s=time.perf_counter()-start
+    model.policy.to("cpu")
+    for state in policy.optimizer.state.values():
+        for key,value in state.items():
+            if isinstance(value,torch.Tensor):
+                state[key]=value.cpu()
+    model.num_timesteps+=decisions
+    artifacts=publish(model,out,"vector",args.seed)
+    result=dict(device=env.device,batch=args.batch,episodes=completed,macro_steps=decisions,
+                rolling_gain=gain,rolling_calibration=calibration["wing"],
+                physics_ticks=ticks,simulated_seconds=ticks*.02,wall_s=training_s,
+                rollout_s=engine_s,optimizer_s=optimizer_s,macro_steps_per_s=decisions/engine_s,
+                end_to_end_macro_steps_per_s=decisions/training_s,termination_counts=counts.tolist(),
+                artifacts=artifacts,curve=curve)
+    (out/"vector.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    return result
+
+
+def fine_tune(args, out, vector):
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    from gate_b.learning.training_job import ppo_fit, publish
+    from wing_mj.collect import write_json
+    from wing_mj.protocol import seed_for
+    from wing_mj.train import load_checkpoint, run, tasks
+
+    art=vector["artifacts"]
+    elapsed=0.
+    reports=[]
+    start=time.perf_counter()
+    with ProcessPoolExecutor(args.workers,mp_context=multiprocessing.get_context("spawn")) as pool:
+        for first in range(0,args.native,20):
+            begin=time.perf_counter()
+            end=min(first+20,args.native)
+            jobs=tasks(out,args.seed,"M2","ppo",range(first,end),out/art["onnx"])
+            for job in jobs:
+                job["lean_ppo"]=True
+            rollouts=time.perf_counter()
+            rows=run(pool,jobs)
+            rollout_s=time.perf_counter()-rollouts
+            net=load_checkpoint(out/art["zip"],art)
+            denominator=max(1, ((args.native-1)//20)*20)
+            stats=ppo_fit(net,out,rows,end,args.native,seed_for("v2-native",args.seed,end),
+                          progress=1.-first/denominator)
+            art=publish(net,out,f"native-{end:03d}",args.seed+end)
+            wall=time.perf_counter()-begin
+            elapsed+=wall
+            reports.append(dict(episodes=end-first,steps=sum(r["steps"] for r in rows),
+                                successes=sum(r["success"] for r in rows),worker_s=sum(r["wall_s"] for r in rows),
+                                rollout_s=rollout_s,wall_s=wall,optimizer=stats,artifacts=art))
+            write_json(out/f"native-{end:03d}.json",reports[-1])
+            print(json.dumps(reports[-1]),flush=True)
+    write_json(out/"native.json",dict(episodes=args.native,waves=reports,artifacts=art,
+                                     wave_wall_s=elapsed,wall_s=time.perf_counter()-start))
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--warm",required=True,type=Path)
+    parser.add_argument("--episodes",type=int,default=VECTOR_EPISODES)
+    parser.add_argument("--native",type=int,default=NATIVE_EPISODES)
+    parser.add_argument("--batch",type=int,default=2048,choices=(2048,4096))
+    parser.add_argument("--workers",type=int,default=10,choices=(8,10,12))
+    parser.add_argument("--device",choices=("auto","cpu","cuda"),default="auto")
+    parser.add_argument("--seed",type=int,default=386761)
+    args=parser.parse_args()
+    if args.episodes<1 or not 0<=args.native<=NATIVE_EPISODES:
+        parser.error("invalid episode budget")
+    for var in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
+        os.environ[var]="1"
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    torch.manual_seed(args.seed)
+    dest=args.output.resolve()
+    dest.mkdir(parents=True,exist_ok=False)
+    vector=pretrain(args,dest)
+    if args.native:
+        fine_tune(args,dest,vector)

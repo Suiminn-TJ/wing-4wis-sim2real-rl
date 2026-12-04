@@ -339,7 +339,7 @@ class Plant:
         elif self.public_settled_from is None:
             self.public_settled_from=now
 
-    def public(self):
+    def public(self, *, sectors=True):
         row=self.row
         board=self.board
         x,y,yaw=self.xy
@@ -367,12 +367,15 @@ class Plant:
         vx=sum(.0535*math.tau/60*v*math.cos(a) for v,a in zip(board["rpm"],board["angles"]))/4
         vy=sum(.0535*math.tau/60*v*math.sin(a) for v,a in zip(board["rpm"],board["angles"]))/4
         age=min(10.,max(0.,row.t-self.nav.last_tag))
-        return dict(t=row.t,angles=board["angles"],rpm=board["rpm"],mode=mode,pivot=pivot,settled=board["stopped"],
+        packet = dict(t=row.t,angles=board["angles"],rpm=board["rpm"],mode=mode,pivot=pivot,settled=board["stopped"],
              stream_active=board["stream_active"],since_switch_s=row.t-self.switched,
              twist=[vx,vy,imu[0] if imu else 0.],attitude=list(imu[1:]) if imu else [0.,0.],
              phase=int(self.leg>0),p1=[*body(points[0]),wrap(TAG_YAW-yaw),tag_fresh(row.t,self.nav.last_tag),age],
              lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
-             corner_rad=turn,sectors=self.map.distances(row.t,self.map_pose))
+             corner_rad=turn)
+        if sectors:
+            packet["sectors"] = self.map.distances(row.t,self.map_pose)
+        return packet
 
     def endpoint_reached(self, distance, error, tag):
         capture = endpoint_captured if self.braking_monitor else capture_geometry
@@ -481,7 +484,7 @@ class Plant:
         physical=ClearanceTrace(self.surface,self.angle)
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
-            p=self.public()
+            p=self.public(sectors=False)
             p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
             cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor)
             public_hold=False
@@ -637,7 +640,7 @@ class Plant:
                 self.scorer_tape.tick(self,action,self.delivery_trace,selected,prior,phase0,selection0,guard,raw)
             if selected:
                 active_s+=row.t-prior["t"]
-            p=self.public()
+            p=self.public(sectors=False)
             if self.gate_trace is not None:
                 self.gate_trace.tick(self,p,row,action,deadline)
             if max(map(abs,row.rpm))>.5:self.was_moving=True

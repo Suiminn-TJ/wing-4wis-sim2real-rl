@@ -38,7 +38,6 @@ class SectorMap:
         self.last = -math.inf
         self.last_pose = None
         self.cached = None
-        self.obstacle_margin = math.inf
         self.stats = {}
         self.witness_trace = None
         self.negative_witness = None
@@ -331,7 +330,6 @@ class SectorMap:
     def distances(self, now, pose):
         key = (float(now),tuple(pose),self.last)
         if self.cached and self.cached[0]==key:return self.cached[1]
-        self.obstacle_margin = math.inf
         margins = [0.]*8
         if self.origin is not None and 0<=now-self.last<=SCAN_MAX_AGE:
             a = np.arange(8)[:,None,None]*math.pi/4+np.array([-.32,0,.32])[None,:,None]*math.pi/4
@@ -343,13 +341,6 @@ class SectorMap:
             support,free,occupied,drop = self._samples(now,xy,cutoff,motion=self._motion_at(pose))
             first = np.cumprod(support & free & ~occupied & ~drop,axis=-1).sum(axis=-1)
             margins = np.maximum(0.,first.min(axis=1)*self.cell-math.sqrt(2)*self.cell).tolist()
-            seen = np.argwhere(self.layers[2]>=cutoff)
-            if len(seen):
-                q = (seen+self.origin+.5)*self.cell-np.asarray(pose[:2])
-                c,s = math.cos(pose[2]),math.sin(pose[2])
-                q = np.abs(q@np.array(((c,-s),(s,c))))-BODY_HALF
-                d = np.linalg.norm(np.maximum(q,0),axis=1)+np.minimum(0,np.max(q,axis=1))
-                self.obstacle_margin = float(d.min()-self.cell/math.sqrt(2)-NOISE_PAD)
         self.cached = (key,margins)
         return margins
 

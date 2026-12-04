@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from .collect import collect, digest
-from .protocol import OUT, TEACHER, memory_kib, seed_for, training_case, validation_cases
+from .protocol import OUT, ROOT, TEACHER, memory_kib, seed_for, training_case, validation_cases
 
 def read(path):
     return json.loads(path.read_text())

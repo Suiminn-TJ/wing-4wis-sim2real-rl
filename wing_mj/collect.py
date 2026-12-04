@@ -81,9 +81,11 @@ def _episode(task):
     env=environment(case["angle"])
     obs,_=env.reset(seed=case["seed"],options={k:case[k] for k in ("layout","mu","steer_rpm","delay_ms")})
     rng=np.random.default_rng(task["policy_seed"])
-    expert=controller(str(TEACHER))
-    expert.reset()
     mode=task["mode"]
+    expert=None
+    if mode in ("dagger","m1data") or mode=="ppo" and task["prefix"]:
+        expert=controller(str(TEACHER))
+        expert.reset()
     policy=task.get("policy")
     if policy and digest(Path(policy))!=task["policy_sha256"]:
         raise ValueError("immutable behavior policy no longer matches assignment")
@@ -124,7 +126,8 @@ def _episode(task):
         if term:
             break
     tmp=folder/"trajectory.partial.npz"
-    np.savez_compressed(tmp,**{k:np.asarray(v) for k,v in fields.items()})
+    save = np.savez if task.get("lean_ppo") else np.savez_compressed
+    save(tmp,**{k:np.asarray(v) for k,v in fields.items()})
     os.replace(tmp,trajectory)
     row=dict(assignment=task,steps=steps,reason=info["reason"],elapsed_s=info["elapsed_s"],
         success=info["reason"]=="success",min_available_kib=min_mem,expert_calls=expert_calls,

@@ -169,7 +169,7 @@ def test_b2_four_condition_full_route(engine, condition, monkeypatch):
     run_four_condition("B2",engine,condition,monkeypatch)
 
 
-def run_four_condition(method, engine, condition, monkeypatch):
+def run_four_condition(method, engine, condition, monkeypatch, *, release=None, allow_failures=False):
     mu, rpm, delay = CASES[condition]
     output = Path(os.environ.get("WING_SMOKE_ROOT",
                   Path.home() / "wing_mujoco_runs/v2-fast-minimal-verified/smoke"))
@@ -184,9 +184,17 @@ def run_four_condition(method, engine, condition, monkeypatch):
                         p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030,
                         timeout_s=SMOKE["limit_s"], clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
-    if method == "M1":
+    if release is not None:
+        from gate_b.tournament_eval.bundle import sha, verify
+
+        manifest, fit = release
+        spec = verify(manifest, method, fit)
+        registration.update(train_seed=fit, abi=spec["abi"], manifest_sha256=sha(manifest), payload_sha256=spec["files"])
+    elif method == "M1":
         manifest, model = selected_m1(repo)
         registration.update(model)
+    else:
+        manifest = None
     registration["source_sha256"] = {
         name: hashlib.sha256((repo/name).read_bytes()).hexdigest() for name in
         ("gate_b/plant.py", "gate_b/gate_trace.py", "gate_b/motion_guard.py", "gate_b/exam_stop.py", "gate_b/exam_geometry.h", "gate_b/scan.py",
@@ -220,7 +228,7 @@ def run_four_condition(method, engine, condition, monkeypatch):
             env = make_env(archive=area, mu=mu, steer_rpm=rpm, delay_ms=delay, **options)
         with env, ExitStack() as stack:
             actor = None
-            if method == "M1":
+            if manifest is not None:
                 from gate_b.tournament_eval.deployment import TournamentActor, abi_negatives
                 actor = stack.enter_context(TournamentActor(manifest,method,registration["train_seed"]))
                 deployment = dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor))
@@ -273,10 +281,11 @@ def run_four_condition(method, engine, condition, monkeypatch):
         assert steps == round(info["elapsed_s"] * 1000), area
         assert hits == 0 and minimum >= FLOOR_M, result
         # The batch gate counts safe failures separately. A single-case test stays strict.
-        if method == "M1" and os.environ.get("WING_ROUTE_COHORT") == "1" and info["reason"] != "success":
-            return
+        if (allow_failures or method == "M1" and os.environ.get("WING_ROUTE_COHORT") == "1") and info["reason"] != "success":
+            return area / "result.json"
         assert info["reason"] == "success" and p5 <= 50., result
         assert all(w["qualified"] for w in result["native_dwells"].values()), result
+        return area / "result.json"
     except BaseException as exc:
         (area / "failure.txt").write_text(repr(exc))
         if tape and not (area / "native.npz").exists():
@@ -302,4 +311,6 @@ def run_four_condition(method, engine, condition, monkeypatch):
             assert steps == round(receipt["elapsed_s"]*1000), area
             assert hits == 0 and minimum >= FLOOR_M and geometry["max_corner_step_m"] <= CORNER_STEP_M, area
             assert receipt["teardown_tail_ms"] == 0., area
+            if allow_failures:
+                return area / "result.json"
         raise
