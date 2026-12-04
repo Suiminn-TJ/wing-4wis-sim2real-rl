@@ -19,7 +19,7 @@ import numpy as np
 
 from .evaluate import METHODS, REPRESENTATIVE_SEED
 from .native import TIME_CAP
-from .route import CONDITIONS, FAMILIES, FIT_SEEDS, FLOOR, HOLDOUT_SEEDS, heldout_fixture
+from .route import CONDITIONS, FAMILIES, FIT_SEEDS, FLOOR, HOLDOUT_SEEDS, LEVELS, heldout_fixture, source_fixture
 
 RESAMPLES = 10_000
 BOOTSTRAP_SEED = 42550013
@@ -201,15 +201,19 @@ def write_report(raw, training, destination, report, verification):
     for family in FAMILIES:
         _save_csv(destination / f"{family}-switches.csv", key + event_key,
                   ([row[k] for k in key] + [event[k] for k in event_key] for row, event in events if row["family"] == family))
+    receipts = []
     for seed in FIT_SEEDS:
         model = training / str(seed) / "actor.onnx"
         meta = training / str(seed) / "training.json"
-        expected = json.loads(meta.read_text(encoding="utf-8"))["onnx"]["sha256"]
+        trained = json.loads(meta.read_text(encoding="utf-8"))
+        expected = trained["onnx"]["sha256"]
         if expected != hashlib.sha256(model.read_bytes()).hexdigest() or any(
                 row["model_sha256"] != expected for row in rows if row["fit_seed"] == seed):
             raise ValueError(f"evaluated model and ONNX parity receipt differ for {seed}")
         copyfile(model, destination / f"actor-{seed}.onnx")
         copyfile(meta, destination / f"training-{seed}.json")
+        receipts.append(trained)
+    audit_split(destination, receipts)
     copyfile(verification, destination / "verification.json")
     figures(raw, destination, rows)
     for case in sorted(raw.glob(f"*-{REPRESENTATIVE_SEED}-*.csv")):
@@ -230,6 +234,33 @@ def _cohorts(rows):
                 yield (family, condition, method, len(group), reasons["success"], min(r["min_clearance_m"] for r in group),
                        sum(r["ordinary_switches"] for r in group), reasons["timeout"], sum(r["collisions"] for r in group),
                        sum(r["off_wing"] for r in group), sum(r["protection"] for r in group))
+
+
+def audit_split(destination, receipts):
+    from .train import _specs
+
+    source = set()
+    for receipt in receipts:
+        seed = receipt["seed"]
+        for level in LEVELS:
+            demos = next(d for d in receipt["sft"]["examples"] if d["level"] == level)
+            source.update(_specs(sum(demos["all_family_outcomes"].values()), seed, 1, level))
+            source.update(_specs(receipt["warmups"][level]["episodes"], seed, 2, level))
+        for i, item in enumerate(receipt["ppo"]):
+            source.update(_specs(item["episodes"], seed, 10 + i, item["level"]))
+            source.update(_specs(item["validation"]["episodes"], seed, 100 + i, item["level"]))
+        for i, item in enumerate(receipt["alignment"]):
+            source.update(_specs(item["episodes"], seed, 150 + i, LEVELS[-1]))
+        source.update(_specs(receipt["native_validation"]["episodes"], seed, 199, LEVELS[-1]))
+    trained = {source_fixture(*entry).fingerprint for entry in source}
+    evaluated = {(family, seed): heldout_fixture(family, seed).fingerprint
+                 for family in FAMILIES for seed in HOLDOUT_SEEDS}
+    if trained & set(evaluated.values()) or set(HOLDOUT_SEEDS) & {seed for _, seed, _ in source}:
+        raise ValueError("V4 paired holdout overlaps the source registry")
+    (destination / "split-audit.json").write_text(json.dumps(dict(
+        source_specs=len(source), distinct_source_fingerprints=len(trained), overlapping_scenes=0,
+        holdout=[dict(family=f, seed=s, fingerprint=key) for (f, s), key in sorted(evaluated.items())]),
+        indent=2) + "\n", encoding="utf-8")
 
 
 def reports(rows, absolute, paired, destination, report, receipt):
@@ -287,6 +318,8 @@ def reports(rows, absolute, paired, destination, report, receipt):
               " 计算 10,000 次，耗时采用中央 50% 的分数截尾均值。最小净空用原始尝试最小值，CI 同样对最小值重采样。",
               "- Mode-1-Shuffle 在曲率上限内规划前进与倒车弧，换向与绕路均计入。发布版 Mode 1 的控制输入可零前进自转。"
               "按本实验的正常转向定义，锁定 Mode 1 的基线采用 0.46 m 最小规划半径。",
+              "- Mode-1-Direct 以固定规则在末段切 Mode 2。Mode-2-Only、B2 分别持续请求 Mode 2、Mode 5。"
+              "B3 按工业滞回阈值决策，B4 用固定目标函数搜索短时前向轨迹。",
               "- MuJoCo 使用原生 3D 轮地接触和发布版控制桥。翼缘与柱体由独立监护器检查带俯仰与横滚投影的车身包络。"
               "公开位姿取自带噪声、量化与传输延迟的 10 Hz 仿真标记，以及轮速和陀螺。",
               "- 三个种子独立执行成功专家轨迹 SFT、冻结 Actor 的 Critic 预热、KL 线性退火 PPO 和原生对齐。"
@@ -295,7 +328,7 @@ def reports(rows, absolute, paired, destination, report, receipt):
               "横向误差 50 mm 或航向误差 3° 对应每秒 2.4 单位损失，时间成本为每秒 0.20，确认换模每次 0.045。", "",
               f"[逐次尝试]({link('episodes.csv')}) · [分工况结果]({link('cohorts.csv')}) · [绝对估计与 CI]({link('metrics-ci.csv')}) · "
               f"[V4-RL 与各基线配对差]({link('paired-deltas.csv')}) · [回归回执]({link('verification.json')}) · "
-              f"[证据散列]({link('sha256.csv')})", ""]
+              f"[训练与留出隔离核对]({link('split-audit.json')}) · [证据散列]({link('sha256.csv')})", ""]
     for seed in FIT_SEEDS:
         lines.append(f"- 种子 {seed} [ONNX]({link(f'actor-{seed}.onnx')}) · [训练回执]({link(f'training-{seed}.json')})")
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")

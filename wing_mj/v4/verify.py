@@ -27,6 +27,14 @@ def verification(v2, v3, v4, lock, sdk=None):
             or not base_receipt["source_unchanged_throughout"] or not base_receipt["route_gate"]["passed"]
             or base_receipt["registered"] != 82 or base_receipt["collected"] != 82):
         raise ValueError("V2 regression fails a frozen gate")
+    v2_head = base_receipt["head"]
+    subprocess.run(["git", "merge-base", "--is-ancestor", v2_head, "HEAD"], check=True)
+    protected = subprocess.check_output(
+        ["git", "diff", "--name-only", v2_head, "HEAD", "--", ".", ":(exclude)wing_mj/v4/**",
+         ":(exclude)tests/test_v4*.py", ":(exclude)artifacts/v4-wing-multimode/**",
+         ":(exclude)docs/v4_wing_multimode_report.md"], text=True)
+    if protected.strip():
+        raise ValueError(f"V2-relevant code changed after the full run: {protected}")
     frozen = json.loads(lock.read_text(encoding="utf-8"))
     sdk = sdk or Path(frozen["sdk_release_directory"])
     sdk_files = frozen["released_sdk_sha256"]
@@ -39,7 +47,7 @@ def verification(v2, v3, v4, lock, sdk=None):
         oid = subprocess.check_output(["git", "rev-parse", f"{revision}^{{commit}}"], text=True).strip()
         subprocess.run(["git", "merge-base", "--is-ancestor", oid, "HEAD"], check=True)
         identifiers[revision] = oid
-    return dict(v2_passed=_tests(v2 / "pytest.xml", 82), v2_head=base_receipt["head"],
+    return dict(v2_passed=_tests(v2 / "pytest.xml", 82), v2_head=v2_head,
                 v2_pytest_sha256=sha(v2 / "pytest.xml"), v2_route_gate=base_receipt["route_gate"],
                 v3_passed=_tests(v3, 8), v3_pytest_sha256=sha(v3),
                 v4_passed=_tests(v4), v4_pytest_sha256=sha(v4),
