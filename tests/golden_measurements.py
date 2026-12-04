@@ -12,7 +12,6 @@ from contextlib import ExitStack
 
 from wing_mj.env import make_env
 from wing_mj.gazebo_trace import ScorerTape
-from .golden_stimulus import archived_capture
 from wing_mj.env_manifest import runtime_manifest
 from wing_mj.v2_plugin import build_manifest
 
@@ -78,7 +77,7 @@ def collect_gazebo(run, scenario):
 def record_mujoco_sequence(run):
     folder = run / "mujoco-sequence"
     folder.mkdir()
-    with archived_capture(), make_env(training=False) as env, ExitStack() as handles:
+    with make_env(training=False) as env, ExitStack() as handles:
         env.reset(seed=SEED, options={"layout": "parallel"})
         plant = env.driver
         start = tuple(plant.row.pose[:2])

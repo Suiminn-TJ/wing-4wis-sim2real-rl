@@ -1,20 +1,11 @@
 """The archived comparison fixes seven macro requests and its public P1 controller.
 
-Only this fixture adopts the 2909484 public capture band. Each engine still maps
+The direct controller uses the 2909484 public capture band. Each engine still maps
 its measured sensors to commands and runs the candidate simulator and real H16.
 """
-from contextlib import contextmanager
 import time
 import json
 from unittest.mock import patch
-
-
-@contextmanager
-def archived_capture():
-    from gate_b import plant
-    with patch.object(plant, "marker_in_capture_band", lambda distance, fresh: fresh), \
-         patch.object(plant, "endpoint_captured", plant.capture_geometry):
-        yield
 
 
 def placement_tick(now_ns):
@@ -113,7 +104,7 @@ if __name__ == "__main__":
                 raise TimeoutError(f"incomplete public startup cohort at {now_ns}: {stamps}")
             return observe(plant)
 
-        with (archived_capture(), patch.object(ActuatorSession, "reset_pose", reset_on_fixture_clock),
+        with (patch.object(ActuatorSession, "reset_pose", reset_on_fixture_clock),
               patch.object(mission, "wait_after_reset", registered_readiness),
               patch.object(Plant, "_observe", observe_after_publication)):
             main()

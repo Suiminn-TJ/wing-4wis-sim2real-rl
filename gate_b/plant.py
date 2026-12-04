@@ -29,19 +29,21 @@ from .safety import SteeringSafety
 from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
 from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor, obstacle_preview
-from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
+from .onboard_pose import CAPTURE_M, MODE1_TRANSLATION_DEADBAND_M, RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
 from .onboard_pose import endpoint_captured, endpoint_feedback, marker_in_capture_band, terminal_run_in
 
 
 from wing_mj.p1 import tag_fresh
 
 
-def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,align_exit=True):
+def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,p1_reserve=False):
     """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
-    valid=bool(phase or marker_in_capture_band(math.hypot(gx, gy), p["p1"][3]))
+    valid = phase or p["p1"][3]
+    if p1_reserve and not phase:
+        valid = marker_in_capture_band(math.hypot(gx, gy), valid)
     f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid,
                                  following_line=p.get("following_line", False))
     mode=MODE[a] or p["mode"]
@@ -372,6 +374,10 @@ class Plant:
              lookahead=[*near,*following],heading_rad=wrap(self.patrol_heading-yaw),corner_m=math.hypot(*near),
              corner_rad=turn,sectors=self.map.distances(row.t,self.map_pose))
 
+    def endpoint_reached(self, distance, error, tag):
+        capture = endpoint_captured if self.braking_monitor else capture_geometry
+        return capture(distance, error, self.leg == 0, tag)
+
     def packet(self,outcome,at_p1,minimum):
         pub=self.public()
         remaining,h=route_terms(self.row.pose[:2],self.row.pose[5],self.points,self.leg,TAG_YAW,self.patrol_heading)
@@ -391,6 +397,7 @@ class Plant:
                              "route_guard":"v2_predictive" if self.braking_monitor else "archive_public",
                              "independent_exam":self.independent_exam,
                              "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
+                             "p1_public_capture_m":MODE1_TRANSLATION_DEADBAND_M if self.braking_monitor else CAPTURE_M,
                              "braking_monitor":self.braking_monitor, "braking_holds":dict(self.braking_holds),
                              "safety_stop":self.safety_stop,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
@@ -476,7 +483,7 @@ class Plant:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public()
             p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
-            cmd=primitives(action,p,pivot,self.units)
+            cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor)
             public_hold=False
             guard=None
             if action!=6 and not self.exiting and self.dwell is None:
@@ -674,7 +681,7 @@ class Plant:
             yawgoal=TAG_YAW if self.leg==0 else self.patrol_heading
             yawerr=wrap(yawgoal-self.nav.yaw)
             if self.leg in (0,4):
-                reached=endpoint_captured(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
+                reached=self.endpoint_reached(xy, yawerr, tag_fresh(row.t,self.nav.last_tag))
                 source_ns, fresh, consecutive, stopped = endpoint_feedback(
                     self.board["t"], row.t, self.observation_link.delay_ms,
                     self.endpoint_source_ns, p["rpm"])

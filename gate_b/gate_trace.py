@@ -2,7 +2,7 @@
 import csv
 import math
 
-from .onboard_pose import endpoint_captured, endpoint_feedback, exit_wheels_straight
+from .onboard_pose import endpoint_feedback, exit_wheels_straight
 from wing_mj.p1 import tag_fresh
 
 
@@ -38,7 +38,7 @@ class GateTrace:
         _, fresh, consecutive, quiet = endpoint_feedback(
             plant.board["t"], row.t, plant.observation_link.delay_ms,
             plant.endpoint_source_ns, packet["rpm"])
-        captured = endpoint_captured(distance, yaw_error, ingress, tag) if leg in (0, 4) else None
+        captured = plant.endpoint_reached(distance, yaw_error, tag) if leg in (0, 4) else None
         held = captured and fresh and quiet if captured is not None else None
         ctrl = plant.sim.control
         self.writer.writerow((plant.seed, row.generation, row.t, plant.board["t"], leg, action,

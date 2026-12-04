@@ -98,6 +98,15 @@ def test_p1_public_hold_does_not_stop_in_outer_capture_band():
     assert not endpoint_captured(distance, yaw, True, valid)
     corrected = primitive_velocity(5, 0, dx, dy, yaw, False, marker_in_capture_band(distance, valid))
     assert math.hypot(*corrected[:2]) > 0
+    from gate_b.plant import Plant
+    plant = object.__new__(Plant)
+    plant.leg = 0
+    plant.braking_monitor = True
+    assert not plant.endpoint_reached(distance, yaw, valid)
+    plant.braking_monitor = False
+    assert plant.endpoint_reached(distance, yaw, valid)
+    assert not within_truth_tolerance(math.dist(pose, route(r["route_angle"])[0]), yaw, p1=True)
+
 
 
 def test_p5_public_capture_is_not_a_truth_certificate():

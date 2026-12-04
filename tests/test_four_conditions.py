@@ -181,7 +181,7 @@ def run_four_condition(method, engine, condition, monkeypatch):
     registration = dict(engine=engine, condition=condition, seed=SEED, method=method,
                         angle=-30, layout="parallel", mu=mu, steer_rpm=rpm, delay_ms=delay,
                         route_guard="archive_public", braking_monitor=False, independent_exam=True,
-                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False,
+                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030,
                         timeout_s=135., clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
     if method == "M1":
@@ -280,7 +280,7 @@ def run_four_condition(method, engine, condition, monkeypatch):
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result
             assert stop["settled_s"] >= stop["actuator_received_s"] + .2 - 1e-8, result
-        for key in ("route_guard", "braking_monitor", "independent_exam", "p5_release_rule", "p5_localization_active"):
+        for key in ("route_guard", "braking_monitor", "independent_exam", "p5_release_rule", "p5_localization_active", "p1_public_capture_m"):
             assert info["physics"][key] == registration[key], (area, key)
         assert steps == round(info["elapsed_s"] * 1000), area
         assert hits == 0 and minimum >= FLOOR_M, result
