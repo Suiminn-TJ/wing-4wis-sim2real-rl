@@ -81,11 +81,11 @@
 
 ## P5 公开定位与真距
 
-在快速包络归档中，MuJoCo 低摩擦和极端工况交权时，公开 P5 距离为 7.920 / 2.521 mm，独立裁判真距为 173.449 / 195.124 mm。把公开姿态和原生姿态按反馈源时戳对齐后，53,992 个轮速值逐值相同。轮地平移残差模长在 MuJoCo 为 167.719 / 190.219 mm，在 Gazebo 为 38.522 / 18.367 mm。航向、跨时戳传输和坡度投影均无法解释这一差额。详细分解与可观测性反例见 [不变量报告](invariants_report.md)。
+在快速包络归档中，MuJoCo 低摩擦和极端工况交权时，公开 P5 距离为 7.920 / 2.521 mm，独立裁判真距为 173.449 / 195.124 mm。把公开姿态和原生姿态按反馈源时戳对齐后，53,992 个轮速值逐值相同。轮地平移残差模长在 MuJoCo 为 167.719 / 190.219 mm，在 Gazebo 为 38.522 / 18.367 mm。航向、跨时戳传输和坡度投影均无法解释这一差额。独立回放复现了两例全精度真距。详细分解与可观测性反例见 [不变量报告](invariants_report.md)。
 
 ## 换模仲裁、交权状态机与归档
 
-V2 统一采用 **Mode-Switch & Handover FSM**（安全互锁换模仲裁器）。上层使用 `mode_arbiter` 和 `handover_fsm`。原 IDL、SDK 类型、冻结二进制以及历史回执字段的映射在适配边界保留。验收统一标注静止快切 20 ms / 运动换模 300 ms / 终局回正交权 1,020 ms。改名后的 MuJoCo 夹具逐时间戳通过三项用时。维护源码复算为 15,107 行，相对 31,224 行基线减少 51.62%，距 15,612 行上限还有 505 行。
+V2 统一采用 **Mode-Switch & Handover FSM**（安全互锁换模仲裁器）。上层使用 `mode_arbiter` 和 `handover_fsm`。原 IDL、SDK 类型、冻结二进制以及历史回执字段的映射在适配边界保留。验收统一标注静止快切 20 ms / 运动换模 300 ms / 终局回正交权 1,020 ms。两个改名后的夹具均逐时间戳通过三项用时。空闲 Gazebo 域的两次独立冷启动均得到 483 拍同宏，RMS 为 15.112600913130946 mm，末差为 2.9254848955033275 mm。维护源码复算为 15,190 行，相对 31,224 行基线减少 51.35%，距 15,612 行上限还有 422 行。
 
 ## 复现
 
@@ -111,4 +111,27 @@ py=.venv/bin/python
 
 # 同一源码并行运行两个引擎，以六个已登记种子复现快速包络对照。
 "$py" -m bench.v2_fast_route --closure --bundles "$R/m1-bundles" --output "$R/repro-paired" --seed 4832991 544741300 354919339 193974239 1129636516 785068428
+
+# 以同样的训练种子发布两臂最后一个 3D checkpoint，再各跑八个物理场景。
+"$py" - "$R" <<'PYCODE'
+import json
+import sys
+from pathlib import Path
+from gate_b.tournament_eval.bundle import HISTORY_ABI, publish
+from wing_mj.train import verify_artifacts
+
+root=Path(sys.argv[1])
+for budget in (2850,50000):
+    run=root/f"repro-m2-{budget}"
+    native=json.loads((run/"native.json").read_bytes())
+    assert native["episodes"]==285
+    artifacts=native["artifacts"]
+    verify_artifacts(run,artifacts)
+    publish(run/"bundles","M2",386761,run/artifacts["onnx"],
+            registered_seeds=[386761],abi=HISTORY_ABI)
+PYCODE
+
+for budget in 2850 50000; do
+    "$py" -m bench.v2_fast_route --profile fast --method M2 --parallel-conditions --bundles "$R/repro-m2-$budget/bundles" --output "$R/repro-eval-$budget"
+done
 ~~~

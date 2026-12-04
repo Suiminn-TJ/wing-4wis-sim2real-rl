@@ -147,17 +147,35 @@ def fine_tune(args, out, vector):
     import multiprocessing
     from gate_b.learning.training_job import ppo_fit, publish
     from wing_mj.collect import write_json
-    from wing_mj.protocol import seed_for
-    from wing_mj.train import load_checkpoint, run, tasks
+    from wing_mj.protocol import freeze, seed_for
+    from wing_mj.train import load_checkpoint, run, tasks, verify_artifacts
 
     art=vector["artifacts"]
-    elapsed=0.
+    verify_artifacts(out,art)
+    freeze(out/"native-plan.json",dict(episodes=args.native,seed=args.seed,history=args.history,
+                                       vector_onnx_sha256=art["onnx_sha256"]))
+    elapsed=resumed=0.
     reports=[]
+    denominator=max(1, ((args.native-1)//20)*20)
     start=time.perf_counter()
     with ProcessPoolExecutor(args.workers,mp_context=multiprocessing.get_context("spawn")) as pool:
         for first in range(0,args.native,20):
             begin=time.perf_counter()
             end=min(first+20,args.native)
+            progress=1.-first/denominator
+            receipt=out/f"native-{end:03d}.json"
+            if receipt.exists():
+                previous=json.loads(receipt.read_bytes())
+                if (previous["episodes"]!=end-first or previous["optimizer"]["progress"]!=progress
+                        or previous.get("behavior_onnx_sha256",art["onnx_sha256"])!=art["onnx_sha256"]):
+                    raise ValueError(f"saved native wave does not match its training plan: {receipt}")
+                art=previous["artifacts"]
+                verify_artifacts(out,art)
+                reports.append(previous)
+                elapsed+=previous["wall_s"]
+                resumed+=previous["wall_s"]
+                continue
+            behavior=art["onnx_sha256"]
             jobs=tasks(out,args.seed,"M2","ppo",range(first,end),out/art["onnx"])
             for job in jobs:
                 job["lean_ppo"]=True
@@ -167,19 +185,18 @@ def fine_tune(args, out, vector):
             rows=run(pool,jobs)
             rollout_s=time.perf_counter()-rollouts
             net=load_checkpoint(out/art["zip"],art)
-            denominator=max(1, ((args.native-1)//20)*20)
-            stats=ppo_fit(net,out,rows,end,args.native,seed_for("v2-native",args.seed,end),
-                          progress=1.-first/denominator)
+            stats=ppo_fit(net,out,rows,end,args.native,seed_for("v2-native",args.seed,end),progress=progress)
             art=publish(net,out,f"native-{end:03d}",args.seed+end)
             wall=time.perf_counter()-begin
             elapsed+=wall
             reports.append(dict(episodes=end-first,steps=sum(r["steps"] for r in rows),
                                 successes=sum(r["success"] for r in rows),worker_s=sum(r["wall_s"] for r in rows),
-                                rollout_s=rollout_s,wall_s=wall,optimizer=stats,artifacts=art))
-            write_json(out/f"native-{end:03d}.json",reports[-1])
+                                rollout_s=rollout_s,wall_s=wall,optimizer=stats,
+                                behavior_onnx_sha256=behavior,artifacts=art))
+            write_json(receipt,reports[-1])
             print(json.dumps(reports[-1]),flush=True)
     write_json(out/"native.json",dict(episodes=args.native,waves=reports,artifacts=art,
-                                     wave_wall_s=elapsed,wall_s=time.perf_counter()-start))
+                                     wave_wall_s=elapsed,wall_s=resumed+time.perf_counter()-start))
 
 
 if __name__=="__main__":

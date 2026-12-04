@@ -154,6 +154,8 @@ PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native20
 
 标记离开视野后，设轮面速度为 $w_i$、车体平移为 $v$、角速度为 $\omega$、第 $i$ 轮位置为 $r_i$，轮地滑移为 $s_i$。在平面小区间内 $w_i=v+\omega\times r_i+s_i$。任意在物理界内的共同增量 $q$ 同时作用于 $v$ 并从四个 $s_i$ 中扣除时，四个编码器向量和陀螺角速度均保持相同，积分位置可相差 $\int q\,dt$。静止前的累积偏差也不会因 500 ms 驻留消失。这是轮速和姿态链路的可观测性反例。当前点云只提供局部安全监护，未为定位提供经过验证的绝对约束。保留直达路径及 50 mm 真距裁判。
 
+同包络独立回放在登记种子上复现了两例真距。六种子下，M1 与 B2–B5 在 MuJoCo 的标称及慢舵共 60/60 完赛。低摩和极端共 0/60 完赛，P5 真距分别为 127.212–208.944 mm 和 142.786–195.124 mm，两组全程均无接触。该边界跨越了五种方法的换模选择。
+
 复算用 `.venv/bin/python -m bench.v2_p5_drift "$B/route-v2/final-roster-summary.json"`，其中 `B="$HOME/wing_mujoco_runs/v2-fast-minimal-verified"`。输出含八场逐项分量、按航段残差、对齐时窗及真值回执。
 
 ### 直达路线的安全判定
