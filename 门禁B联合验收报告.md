@@ -51,7 +51,7 @@
 | Gym、公开观测与特权 Critic | Env 内建掩码，52 公开量加 3×16 历史共 100 维，固定量程缩放。四个 Critic 特权量经独立输入；改变它们后 Actor 不变。三进程 MaskableEvalCallback 完成短测试；真 Gazebo 域 116 私有侧收到 126 条 odom、97 条动态和 1 条静态 TF，隔离部署的 ONNX Actor 三项均零，实体查询和评分文件也受隔离。[部署权限正负控](evidence/gate-b/learning/deployment-boundary.json) |
 | 时长一致 GAE、PBRS 与硬终止 | 变时长手算 GAE 最大绝对误差 4.44×10⁻¹⁶；同姿态 P1 切换势能跳变及终态望远镜求和误差均为零。全线 135 s、局部 P4/P5 默认 35 s，另有显式 3/8/30 s 诊断覆盖，超时 terminated、−20、零自举。专家前缀排除于 PPO 梯度。真实并发压力测试另用短硬时限核对自动 reset。[数学与终态测试](evidence/gate-b/contract/checks.json) |
 | 七项原语与盲区 | A3/A4 从公开扇区选择支点，未知扇区禁用对应转法。A2/A3/A4 以契约样例验证两个转向的 <3°/3 s 主动旋转上限；2 s 换模再转 3 s 对应 5 s 的决策历时，A5 对位收口 1.5°。P5 另在本地快照实跑，提供已完成 P1 和居中舵角，单步 A5 从驻留到回正交权共 1.34 s，完成后才发 +40；此数包含 0.5 s 对位驻留。[P5 实测](evidence/gate-b/contract/local-p5-01/result.json) |
-| 舵角安全与统计脚本 | 每控制拍对已经生效的参考计算各轮与任一轮 >0.15 rad 累计时间，分开记录原始选角、下发参考和真实反馈的最大机械角跳变。跨限位、恰在阈值、多轮重合及归档 H16 轨迹均有测试。rliable 配对重采样测试在已知 +2 s 的构造样本中给出 95% 区间 [2,2]，失败按 135 s 计，缺失配对阻止排名。[控制拍复核](evidence/gate-b/contract/checks.json) · [统计自检](evidence/gate-b/contract/evaluation-checks.json) |
+| 舵角安全与统计脚本 | 每控制拍对已经生效的参考计算各轮与任一轮 >0.15 rad 累计时间，分开记录原始选角、下发参考和真实反馈的最大机械角跳变。跨限位、恰在阈值、多轮重合及归档 Mode-Switch & Handover FSM 轨迹均有测试。rliable 配对重采样测试在已知 +2 s 的构造样本中给出 95% 区间 [2,2]，失败按 135 s 计，缺失配对阻止排名。[控制拍复核](evidence/gate-b/contract/checks.json) · [统计自检](evidence/gate-b/contract/evaluation-checks.json) |
 
 ### 三实例业务闭环
 

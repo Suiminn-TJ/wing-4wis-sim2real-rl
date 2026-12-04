@@ -1,6 +1,6 @@
 # 门禁 A 联合验收报告
 
-**多实例吞吐、真值隔离和 H16 闭环已实测；翼面全线持续四轮接触未通过。** −30° 主路线两次均从进场完成 P1 对位并抵达 P5。−40° 对照两次均对位成功，其中一次在 P5 提前报到。四趟共 285,480 个有效物理步，仅 352 步四轮同时接触。当前数据支持研究换模耗时和相对排序，正式四轮支承训练的门禁仍未放行。
+**多实例吞吐、真值隔离和 Mode-Switch & Handover FSM 闭环已实测；翼面全线持续四轮接触未通过。** −30° 主路线两次均从进场完成 P1 对位并抵达 P5。−40° 对照两次均对位成功，其中一次在 P5 提前报到。四趟共 285,480 个有效物理步，仅 352 步四轮同时接触。当前数据支持研究换模耗时和相对排序，正式四轮支承训练的门禁仍未放行。
 
 **里程碑 1 观察到同一种子下的排序翻转。** P4 折返种子 202 中，几何规则选择右后支点转。四轮同向时它比中心转快 2.22 s；换成对角舵角后，它比中心转慢 1.00 s，最小净空小 0.97 mm。10 个对角种子的总体时间优势区间跨零。下文的时间均为仿真秒，RTF 的分母为墙钟秒。[预注册设计](evidence/gate-a/mission/design.json) · [逐对数据](evidence/gate-a/figures/paired-seeds.csv)
 
@@ -15,7 +15,7 @@ WSL2 发行版 `WingModeRL-22.04` 使用 6 个逻辑 CPU，工作树位于 `/hom
 | 3 实例快筛 | 6/6 | 180 / 54.120 | 3.326× | 1.074 / 1.068 / 1.069× | 6.22 | 61.9% |
 | **3 实例正式** | **50/50** | **1,500 / 438.148** | **3.424×** | **1.089 / 1.089 / 1.084×** | **6.20** | **59.5%** |
 
-由双实例增至三实例，快筛总吞吐增加 33.2%。正式三实例全部取得有效点云，swap 峰值为零，三个 gzserver 的单进程峰值各约 1.67 GiB。1.5× 总吞吐门槛及 2 GiB 可用内存门槛均通过，选 3 实例。阶段四报告的 1.458× 来自前一轮单实例正式 50 回合。本表测的是冻结裸仿真插件；业务回合另存每条 `elapsed_s`、`active_wall_s`、`episode_wall_s`，包含 H16 和策略的实际负荷。[选档决策](evidence/gate-a/throughput/decision.json) · [正式 50 回合](evidence/gate-a/throughput/formal-3/summary.json)
+由双实例增至三实例，快筛总吞吐增加 33.2%。正式三实例全部取得有效点云，swap 峰值为零，三个 gzserver 的单进程峰值各约 1.67 GiB。1.5× 总吞吐门槛及 2 GiB 可用内存门槛均通过，选 3 实例。阶段四报告的 1.458× 来自前一轮单实例正式 50 回合。本表测的是冻结裸仿真插件；业务回合另存每条 `elapsed_s`、`active_wall_s`、`episode_wall_s`，包含 安全互锁换模仲裁器 和策略的实际负荷。[选档决策](evidence/gate-a/throughput/decision.json) · [正式 50 回合](evidence/gate-a/throughput/formal-3/summary.json)
 
 对同一快筛种子另作 1/2/3 实例进程树同步采样，每档 6/6 成功。下表给出同一采样时刻的进程 RSS 之和，共享页可能重复计入；可用内存取 WSL 来宾的 MemAvailable。计时窗从共同放行起算，生命周期列包括启动及退出。这组补测独立于上面的正式 50 回合。[单实例](evidence/gate-a/throughput/resources-1/summary.json) · [双实例](evidence/gate-a/throughput/resources-2/summary.json) · [三实例](evidence/gate-a/throughput/resources-3/summary.json)
 
@@ -27,9 +27,9 @@ WSL2 发行版 `WingModeRL-22.04` 使用 6 个逻辑 CPU，工作树位于 `/hom
 
 ![多实例有效吞吐](evidence/gate-a/figures/throughput.png)
 
-## 二、支点、H16 与双时钟
+## 二、支点、安全互锁换模仲裁器 与双时钟
 
-H16 适配层直接加载冻结的 `control.py`、`input.py` 和实际 ROS 消息/服务定义。仿真插件按 20 ms 控制节拍回送四个实际舵角、驱动转速、会话代次和操作状态；物理步长为 1 ms。模式、支点与速度先经冻结的输入映射，再经 SDK 选角与仿真执行。普通模式的支点是底盘坐标系内的旋转中心。以 FL 为支点实测，FL 指令始终 0 RPM，真实轮速峰值 0.976 RPM，支点平面位移最大 0.159 mm。记录实际轮速能区分零驱动指令与轮胎被动转动。[仿真时钟注入](gate_h16/transport.py) · [插件与实际反馈](src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp) · [离散停稳流程](src/wing_nav_chassis_sim/src/gate_profile.hpp) · [适配入口](gate_h16/session.py) · [冻结配置](vendor/chassis_sdk/config/chassis.rk3588.yaml) · [支点实测](evidence/gate-a/h16/steady/results.json)
+安全互锁换模仲裁器 适配层直接加载冻结的 `control.py`、`input.py` 和实际 ROS 消息/服务定义。仿真插件按 20 ms 控制节拍回送四个实际舵角、驱动转速、会话代次和操作状态；物理步长为 1 ms。模式、支点与速度先经冻结的输入映射，再经 SDK 选角与仿真执行。普通模式的支点是底盘坐标系内的旋转中心。以 FL 为支点实测，FL 指令始终 0 RPM，真实轮速峰值 0.976 RPM，支点平面位移最大 0.159 mm。记录实际轮速能区分零驱动指令与轮胎被动转动。[仿真时钟注入](gate_h16/transport.py) · [插件与实际反馈](src/wing_nav_chassis_sim/src/chassis_sim_plugin.cpp) · [离散停稳流程](src/wing_nav_chassis_sim/src/gate_profile.hpp) · [适配入口](gate_h16/session.py) · [冻结配置](vendor/chassis_sdk/config/chassis.rk3588.yaml) · [支点实测](evidence/gate-a/h16/steady/results.json)
 
 | 分支 / 工况 | 实测时序 | 判定 |
 |---|---:|---|
@@ -41,7 +41,7 @@ H16 适配层直接加载冻结的 `control.py`、`input.py` 和实际 ROS 消�
 
 普通跟踪采用冻结 YAML 的 0.15 rad。离散回正前执行停稳确认，回正命令钳制在 0.500 rad/s；退出要求实际角度在 ±1° 内，结合 ≤0.5 RPM 与新鲜反馈确认 200 ms。单 FR +15° 时，Z 操作发出约 0.24 s 后开始实际动作；峰值驱动反馈 0.045–0.048 RPM。ODE 瞬时舵关节速度最大 0.50122 rad/s，比命令限值高 0.24%。若验收口径要求实际关节速度逐步绝不超过 0.500，则此项未达标。[实测时序与分位数](evidence/gate-a/h16/summary.json)
 
-同舵角退出矩阵的 22 次中，+0.5° 的 6 次成功，另 16 次触发保护。四舵同为 +90° 的两次试验，回正过程驱动轮被动峰值分别约 0.541、0.642 RPM；同为 +15° 时约 1.097 RPM。H16 保留保护条件，未将失败计入正常退出时间。纯左横移负对照中，四轮同为 +90° 与对角 −/+/+/− 都在 1.06 s 横移满 0.10 m、1.42 s 停稳。两组 FL/RR 指令与实测转速翻号，等效轮向指令差约 1.26 × 10⁻¹³ RPM。[各初态原始结果索引](evidence/gate-a/h16/summary.json)
+同舵角退出矩阵的 22 次中，+0.5° 的 6 次成功，另 16 次触发保护。四舵同为 +90° 的两次试验，回正过程驱动轮被动峰值分别约 0.541、0.642 RPM；同为 +15° 时约 1.097 RPM。安全互锁换模仲裁器 保留保护条件，未将失败计入正常退出时间。纯左横移负对照中，四轮同为 +90° 与对角 −/+/+/− 都在 1.06 s 横移满 0.10 m、1.42 s 停稳。两组 FL/RR 指令与实测转速翻号，等效轮向指令差约 1.26 × 10⁻¹³ RPM。[各初态原始结果索引](evidence/gate-a/h16/summary.json)
 
 控制超时、动作确认和停止计时使用同一 Gazebo 仿真时钟；墙钟仅供通信看门狗和性能测量。半速、实时和不限速运行复现了相同的仿真历时。另一次暂停 0.251 墙钟秒后，恢复首段的实际轮速 0.00194 RPM；reset 将时钟从 31.514 s 回绕至 0.381 s，代次从 7 经 8 变为 10。旧代次迟到包被拒绝，未恢复先前速度。重复包、过期请求和旧票据也有独立契约检查。[暂停与复位实测](evidence/gate-a/h16/steady/results.json) · [传输契约自检](evidence/gate-a/h16/contract.json)
 
@@ -125,11 +125,11 @@ P4 从同向切换至对角舵态后，按同一种子配对，右后支点转�
 
 ![全部种子配对节时与最小净空差](evidence/gate-a/figures/paired-effects.png)
 
-**感知审计与复验。** 初次正式采集中，P1 / 同向 / 种子 201 的全向方法在冷启动期间收到了 0 帧点云，202 个控制采样只有 9 个带新鲜陀螺。其余 95 个条件均有非空点云且至少 95% 控制采样带新鲜陀螺。复审新增独立于时间和终点的感知门槛，整对重跑这一个条件，使用相同的 H16 和物理插件，先在未接管状态等待有限 XYZ 与新鲜 IMU。原两法为 4.02 / 12.08 s，复验为 4.04 / 17.14 s；复验两法分别收到 40 / 171 帧点云，203/203 与 858/858 次控制采样带新鲜陀螺。统计使用这两条合格重测，每个条件只计一次。初次与复验的差异说明策略闭环的精确耗时也受异步传感器交付影响。原始轨迹、旧结果和替换依据均可查。[两次计数和轨迹](evidence/gate-a/mission/sensor-replay.json) · [全部条件结果图](evidence/gate-a/figures/all-attempts.png) · [预先选定的种子 201 轨迹图](evidence/gate-a/figures/paired-body-paths.png)
+**感知审计与复验。** 初次正式采集中，P1 / 同向 / 种子 201 的全向方法在冷启动期间收到了 0 帧点云，202 个控制采样只有 9 个带新鲜陀螺。其余 95 个条件均有非空点云且至少 95% 控制采样带新鲜陀螺。复审新增独立于时间和终点的感知门槛，整对重跑这一个条件，使用相同的 安全互锁换模仲裁器 和物理插件，先在未接管状态等待有限 XYZ 与新鲜 IMU。原两法为 4.02 / 12.08 s，复验为 4.04 / 17.14 s；复验两法分别收到 40 / 171 帧点云，203/203 与 858/858 次控制采样带新鲜陀螺。统计使用这两条合格重测，每个条件只计一次。初次与复验的差异说明策略闭环的精确耗时也受异步传感器交付影响。原始轨迹、旧结果和替换依据均可查。[两次计数和轨迹](evidence/gate-a/mission/sensor-replay.json) · [全部条件结果图](evidence/gate-a/figures/all-attempts.png) · [预先选定的种子 201 轨迹图](evidence/gate-a/figures/paired-body-paths.png)
 
 ## 六、归档与独立复核
 
-原档 `8a4204e` 位于 `phase2/headless-baseline`；本地分支 `phase2/gate-a` 在实验前以 `23fd411` 冻结几何选择和种子。设计文件 SHA-256 为 `36adab3152435410f0a63c773ea72896ffe5db29c43ea5a1b8d4a94d0c7ff330`。仿真适配和逐步接触评分在 `8c62b4d`。冻结 SDK 7/7、H16 11/11 文件与归档输入匹配。所有运行、构建和归档都使用 F 盘承载的 WSL ext4 开发副本；复核无需访问实车或 Windows 原工程。
+原档 `8a4204e` 位于 `phase2/headless-baseline`；本地分支 `phase2/gate-a` 在实验前以 `23fd411` 冻结几何选择和种子。设计文件 SHA-256 为 `36adab3152435410f0a63c773ea72896ffe5db29c43ea5a1b8d4a94d0c7ff330`。仿真适配和逐步接触评分在 `8c62b4d`。冻结 SDK 7/7、安全互锁换模仲裁器 11/11 文件与归档输入匹配。所有运行、构建和归档都使用 F 盘承载的 WSL ext4 开发副本；复核无需访问实车或 Windows 原工程。
 
 冻结裸插件已从同一 Git 对象重新编译并独立动态加载，两个库均为 1,332,384 字节、导出的 1,635 个符号名一致；构建路径不同，二进制 SHA-256 也不同。实测运行的库与重编库各自留有身份记录。[冻结重编核对](evidence/gate-a/throughput/frozen-rebuild.json) · [多进程同步资源复核](evidence/gate-a/throughput/group-resources.json)
 
@@ -141,7 +141,7 @@ git diff 8a4204e HEAD -- vendor
 wc -l evidence/gate-a/mission/episodes.jsonl evidence/gate-a/figures/paired-seeds.csv
 ```
 
-**在新的 WSL 工作副本重跑**。沿用现有两个 micromamba 前缀；每个运行标签和 H16 输出目录应为新名称。逐物理步取证与出图均可在仿真结束后单进程执行，以下命令从工作树根目录发起。CMake、colcon 与 BLAS 均限制并行度。
+**在新的 WSL 工作副本重跑**。沿用现有两个 micromamba 前缀；每个运行标签和 安全互锁换模仲裁器 输出目录应为新名称。逐物理步取证与出图均可在仿真结束后单进程执行，以下命令从工作树根目录发起。CMake、colcon 与 BLAS 均限制并行度。
 
 ```bash
 sim=(~/.local/bin/micromamba run -p ~/.local/wing-sim)

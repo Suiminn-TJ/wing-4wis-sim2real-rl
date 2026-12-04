@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the measured bare Gazebo package independently of the Gate A H16 overlay.
+# Reproduce the measured bare Gazebo package independently of the Gate A mode-arbiter overlay.
 set -eo pipefail
 cd "$(dirname "$0")/.."
 commit=8a4204e45063421d68053e10876ddd5f95643f69
