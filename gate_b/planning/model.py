@@ -9,7 +9,7 @@ import yaml
 from ..actions import MODE, _sweep, pivot_candidates, progress_mask
 from ..native import ROOT, allocate
 from ..onboard_pose import (CAPTURE_M, MODE1_TRANSLATION_DEADBAND_M, P5_CONTROL_M, capture_geometry,
-                           endpoint_captured, exit_wheels_straight, marker_in_capture_band, primitive_velocity)
+                           endpoint_captured, marker_in_capture_band, primitive_velocity)
 from ..observations import ANGLE_LIMIT
 from .fsm import goal
 
@@ -156,14 +156,7 @@ def one_option(x,a,pivot):
         active=1.5
     else:
         active=min(1.5,servo_time(d,capture,max(.001,math.hypot(vx,vy)),.85)) if vx or vy else 1.5
-    at_endpoint=(last or x[27]<.5) and endpoint_captured(d,e,x[27]<.5,x[32]>.5)
-    docking=at_endpoint and (not last or exit_wheels_straight(actual))
-    if at_endpoint and not docking and not any((vx,vy,w)):
-        mode=old_mode
-        pivot=tuple(map(int,x[17:19]))
-        fast=slow=False
-        steer=0.
-        targets=actual.copy()
+    docking=(last or x[27]<.5) and endpoint_captured(d,e,x[27]<.5,x[32]>.5)
     if docking:
         active=0.;mode=old_mode;pivot=tuple(map(int,x[17:19]))
         fast=slow=False

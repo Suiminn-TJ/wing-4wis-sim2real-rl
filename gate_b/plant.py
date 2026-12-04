@@ -30,8 +30,7 @@ from .transport_delay import DelayLink
 from .scan import MEMORY_DISTANCE_M, MEMORY_MAX_S, STATIC_SUPPORT_MAX_S, STATIC_SUPPORT_DISTANCE_M, SectorMap
 from .motion_guard import ObstacleBypass, braking_sweep, guarded_command, in_entry_corridor, obstacle_preview
 from .onboard_pose import RelativeHeading, capture_geometry, captured_pose, patrol_reference, primitive_velocity
-from .onboard_pose import endpoint_captured, exit_wheels_straight, marker_in_capture_band, terminal_run_in
-from .terminal_localization import EndpointLocalization
+from .onboard_pose import endpoint_captured, endpoint_feedback, marker_in_capture_band, terminal_run_in
 
 
 from wing_mj.p1 import tag_fresh
@@ -43,7 +42,7 @@ def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,align_exit=True):
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
     valid=bool(phase or marker_in_capture_band(math.hypot(gx, gy), p["p1"][3]))
-    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid, p.get("angles") if align_exit else None,
+    f,l,w=primitive_velocity(a,phase,gx,gy,err,last,valid,
                                  following_line=p.get("following_line", False))
     mode=MODE[a] or p["mode"]
     if a==6 or (last or not phase) and not (f or l or w) and capture_geometry(math.hypot(gx,gy),err,not phase,valid):
@@ -116,7 +115,6 @@ class Plant:
         self.steering_trace=None
         self.scorer_tape=None
         self.gate_trace=None
-        self.public_cloud_archive=None
         self.public_pose_trace=None
         self.public_guard_trace=None
         self.missing_trace=None
@@ -193,7 +191,6 @@ class Plant:
                   tag=list(TAG),prior=[start[0]+prior.uniform(-.012,.012),start[1]+prior.uniform(-.012,.012),
                                       start[2]+prior.uniform(-math.radians(1),math.radians(1))])
         self.nav=Navigation(spec)
-        self.endpoint_location=EndpointLocalization()
         self.local_odom=Navigation(spec)
         self.heading=RelativeHeading()
         self.camera=TagCamera(seed)
@@ -210,6 +207,7 @@ class Plant:
         self.switched=self.row.t
         self.settled_from=self.row.t
         self.dwell=self.true_dwell=None
+        self.endpoint_source_ns=None
         self.following_dock_line=False
         self.p1_true=local_exit  # isolated P5 fixture supplies the completed prior-stage flag
         self.exiting=False
@@ -248,10 +246,6 @@ class Plant:
             self.gate_trace=GateTrace(self.archive/"gate-conditions.csv")
         if self.independent_exam:
             self.map.negative_witness = {}
-            self.public_cloud_archive = self.archive/"public-clouds"
-            self.public_cloud_archive.mkdir(exist_ok=True)
-            self.cloud_archive_stamp = -math.inf
-        if self.independent_exam:
             from .exam_stop import MuJoCoExam, arm
             if self.clearance <= .053:
                 raise RuntimeError("unsafe initial examination geometry")
@@ -327,30 +321,6 @@ class Plant:
                       tag_samples=frame["camera"])
         self.nav.estimate(snapshot)
         self.local_odom.estimate({**snapshot,"tag_samples":[]})
-        stamp,cloud=frame["scan"]
-        imu_stamp,imu=frame["cloud_att"]
-        if (cloud is not None and cloud[1] is not None and imu is not None
-                and 0 <= stamp-imu_stamp <= .025 and 0 <= now-stamp <= .25):
-            pose=captured_pose(self.nav.history,stamp)
-            if (self.public_cloud_archive is not None and self.leg in (0,4)
-                    and stamp-self.cloud_archive_stamp>=.5-1e-8):
-                import numpy as np
-                local=captured_pose(self.local_odom.history,stamp)
-                if pose is not None and local is not None:
-                    np.savez_compressed(self.public_cloud_archive/f"{round(stamp*1e9)}.npz",
-                            stamp=stamp,leg=self.leg,xyz=cloud[1],nav_at_capture=pose,
-                            odom_at_capture=local,imu=imu,wheel_rpm=frame["rpm"],
-                            imu_stamp=imu_stamp,marker_fresh=tag_fresh(t,self.nav.last_tag))
-                    self.cloud_archive_stamp=stamp
-            shift=self.endpoint_location.sample(stamp,cloud[1],pose,imu,leg=self.leg,
-                goal=self.points[self.leg],marker_fresh=tag_fresh(t,self.nav.last_tag),
-                stopped=max(map(abs,frame["rpm"]))<=.5)
-            if shift is not None:
-                dx,dy=map(float,shift)
-                self.nav.x+=dx
-                self.nav.y+=dy
-                self.nav.history=type(self.nav.history)(
-                    ((s,x+dx,y+dy,yaw) for s,x,y,yaw in self.nav.history), maxlen=self.nav.history.maxlen)
         self.xy=(self.nav.x,self.nav.y,self.nav.yaw)
         self.map_pose=(self.local_odom.x,self.local_odom.y,self.local_odom.yaw)
         if self.public_pose_trace is not None:
@@ -418,6 +388,9 @@ class Plant:
                              "native_feedback_lag_ms":round(self.row.t*1000)-self.native.last//1_000_000,
                              "public_caution_ticks":dict(self.caution_ticks),
                              "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
+                             "route_guard":"v2_predictive" if self.braking_monitor else "archive_public",
+                             "independent_exam":self.independent_exam,
+                             "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
                              "braking_monitor":self.braking_monitor, "braking_holds":dict(self.braking_holds),
                              "safety_stop":self.safety_stop,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
@@ -503,7 +476,7 @@ class Plant:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public()
             p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
-            cmd=primitives(action,p,pivot,self.units,align_exit=not self.local_p5_fixture)
+            cmd=primitives(action,p,pivot,self.units)
             public_hold=False
             guard=None
             if action!=6 and not self.exiting and self.dwell is None:
@@ -702,10 +675,13 @@ class Plant:
             yawerr=wrap(yawgoal-self.nav.yaw)
             if self.leg in (0,4):
                 reached=endpoint_captured(xy,yawerr,self.leg==0,tag_fresh(row.t,self.nav.last_tag))
-                localized=(self.leg==0 or self.local_p5_fixture
-                           or self.endpoint_location.ready(row.t,self.xy[:2],(gx,gy)))
-                straight=(self.leg==0 or self.local_p5_fixture or exit_wheels_straight(p["angles"]))
-                held=reached and localized and straight and max(map(abs,p["rpm"]))<=.5
+                source_ns, fresh, consecutive, stopped = endpoint_feedback(
+                    self.board["t"], row.t, self.observation_link.delay_ms,
+                    self.endpoint_source_ns, p["rpm"])
+                self.endpoint_source_ns = source_ns
+                if not consecutive:
+                    self.dwell = None
+                held = reached and fresh and stopped
                 self.dwell=(self.dwell if self.dwell is not None else row.t) if held else None
                 true_ok=(within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),
                                                 yawgoal-row.pose[5],p1=self.leg==0)
@@ -750,9 +726,7 @@ class Plant:
             self.gate_trace=None
         packet=self.packet(outcome,accepted,minimum)
         packet["metrics"].update(option_active_s=active_s,option_end=outcome or event,
-                                 local_p5_fixture=self.local_p5_fixture,
-                                 p5_location_fixes=self.endpoint_location.accepted,
-                                 p5_location_abstentions=self.endpoint_location.rejected)
+                                 local_p5_fixture=self.local_p5_fixture)
         return packet
 
 

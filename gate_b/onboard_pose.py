@@ -35,6 +35,15 @@ def exit_wheels_straight(angles):
     return max(map(abs,angles)) <= math.radians(2.)
 
 
+def endpoint_feedback(source_s, now_s, delay_ms, previous_ns, rpm):
+    """Public wheel samples keep their source clock across the configured transport delay."""
+    source_ns = round(source_s * 1_000_000_000)
+    fresh = source_ns == round(now_s * 1_000_000_000) - delay_ms * 1_000_000
+    consecutive = previous_ns is not None and source_ns - previous_ns == 20_000_000
+    stopped = len(rpm) == 4 and all(abs(value) <= .5 for value in rpm)
+    return source_ns, fresh, consecutive, stopped
+
+
 def terminal_run_in(dx, dy, yaw_error, following=False):
     if math.hypot(dx, dy) > DOCK_RADIUS_M:
         return False
@@ -50,11 +59,6 @@ def terminal_run_in(dx, dy, yaw_error, following=False):
 def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None,*,following_line=False):
     """Body twist at the selected reference point; consumes published geometry only."""
     d=math.hypot(dx,dy)
-    if (last and a in (0,1,5) and d<=.012 and abs(err)<=math.radians(3.)
-            and align_angles is not None and not exit_wheels_straight(align_angles)):
-        # A short longitudinal request aligns the wheels through the normal
-        # velocity stream before requesting standstill and the frozen H16 exit.
-        return math.copysign(.009,dx),0.,0.
     if (last or not phase) and capture_geometry(d,err,not phase,tag_valid):
         return 0.,0.,0.
     speed=min(.22 if phase else .16,.85*d)

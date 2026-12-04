@@ -190,7 +190,7 @@ def run_four_condition(method, engine, condition, monkeypatch):
     registration["source_sha256"] = {
         name: hashlib.sha256((repo/name).read_bytes()).hexdigest() for name in
         ("gate_b/plant.py", "gate_b/gate_trace.py", "gate_b/motion_guard.py", "gate_b/exam_stop.py", "gate_b/exam_geometry.h", "gate_b/scan.py",
-         "gate_b/onboard_pose.py", "gate_b/terminal_localization.py", "gate_b/native_score.py", "gate_scene/score.py",
+         "gate_b/onboard_pose.py", "gate_h16/session.py", "gate_b/native_score.py", "gate_scene/score.py",
          "wing_mj/env.py", "wing_mj/physics_step.c", "tests/test_four_conditions.py")}
     (area / "case.json").write_text(json.dumps(registration, indent=2))
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
