@@ -172,6 +172,49 @@ def ablation_tables(lines,archive,groups,arms,seeds,short,long):
     lines.extend(f"| {name} | {inference(arm)} |" for name,arm in roster)
 
 
+def training_table(root):
+    lines=["## M2 训练成本","",
+           "| 预算 | 预训局数 / 完赛 | 宏决策 | 预训 PPO 墙钟 (s) | 3D 局数 / 完赛 | 3D 墙钟 (s) | 两段合计 (s) |",
+           "|---|---:|---:|---:|---:|---:|---:|"]
+    for budget,wanted in ((2850,2565),(50000,50000)):
+        run=root/f"m2-{budget}"
+        vec,native=(read(run/f"{stage}.json") for stage in ("vector","native"))
+        waves=native["waves"]
+        trained=sum(w["episodes"] for w in waves)
+        if (vec["episodes"],vec["history_length"],vec["warm"],trained)!=(wanted,6,False,285):
+            raise ValueError(f"training receipt does not match registered M2 budget {budget}")
+        native_ok=sum(w["successes"] for w in waves)
+        lines.append(f"| {budget:,} | {wanted:,} / {int(vec['termination_counts'][1]):,} | "
+                     f"{vec['macro_steps']:,} | {vec['wall_s']:.3f} | {trained} / {native_ok} | "
+                     f"{native['wall_s']:.3f} | {vec['wall_s']+native['wall_s']:.3f} |")
+    lines.append("\n两段墙钟采用训练循环实测，GPU 初始化、预训导出和两段之间的排队单独计。部署完赛和单步延迟以独立物理评测为准。")
+    return lines
+
+
+def regression_table(root, loc):
+    receipt=read(root/"regression.json")
+    if not receipt["stage_1_tests_passed"]:
+        raise ValueError("final full regression did not pass")
+    loc_receipt=read(loc)
+    if loc_receipt["total"]>15_612:
+        raise ValueError("final maintenance LOC gate did not pass")
+    if receipt["head"]!=loc_receipt["tree"]:
+        raise ValueError("regression and LOC refer to different code revisions")
+    samples=sorted((root/"golden").glob("*/trajectory-regression.json"))
+    if len(samples)!=2:
+        raise ValueError("exactly two independent cold starts are required")
+    lines=["## 最终回归与维护门禁","",
+           f"受试提交为 `{receipt['head'][:12]}`。"
+           f"正式回归 {receipt['collected']}/{receipt['registered']} 通过，"
+           f"冻结 M1 烟测 {receipt['route_gate']['completed']}/8 安全完赛。"
+           f"维护源码 {loc_receipt['total']:,} 行，上限 15,612 行。","",
+           "| 冷启动 | 同宏拍 | RMS (mm) | 末差 (mm) |","|---:|---:|---:|---:|"]
+    for p in samples:
+        replay=read(p)["replay"]
+        lines.append(f"| {read(p)['restart']} | {replay['common_ticks']} | {replay['rms_mm']!r} | {replay['endpoint_mm']!r} |")
+    return lines
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive",type=Path)
@@ -179,6 +222,9 @@ if __name__=="__main__":
     cli.add_argument("--seeds",type=Path)
     cli.add_argument("--short",type=Path)
     cli.add_argument("--long",type=Path)
+    cli.add_argument("--training",type=Path)
+    cli.add_argument("--regression",type=Path)
+    cli.add_argument("--loc",type=Path)
     args=cli.parse_args()
     archive=read(args.archive)["rows"]
     lines=archival(archive)
@@ -189,5 +235,11 @@ if __name__=="__main__":
         new,groups,arms=experiments(sum((cases(root) for root in args.new),[]),seeds)
         lines+=["",*new]
         ablation_tables(lines,archive,groups,arms,seeds,args.short,args.long)
+    if args.training:
+        lines+=["",*training_table(args.training)]
+    if args.regression:
+        if not args.loc:
+            cli.error("--regression requires --loc")
+        lines+=["",*regression_table(args.regression,args.loc)]
     print("\n".join(lines))
 
