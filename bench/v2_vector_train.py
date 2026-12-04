@@ -8,6 +8,7 @@ import time
 import numpy as np
 import torch
 
+from gate_b.observations import HISTORY_EXTENDED, HISTORY_N, SWITCH_COST
 from gate_b.reward import GAMMA, LAMBDA
 from wing_mj.vector_env import VectorEnv
 from wing_mj.protocol import OUT
@@ -61,14 +62,19 @@ def learn(policy, rows, next_value, generator):
 
 def pretrain(args, out):
     from gate_b.learning.training_job import publish
-    from wing_mj.train import load_checkpoint
+    from wing_mj.train import load_checkpoint, model as fresh_model
 
-    warm=json.loads((args.warm/"selected.json").read_bytes())["artifacts"]
-    model=load_checkpoint(args.warm/warm["zip"],warm)
+    length=HISTORY_EXTENDED if args.history else HISTORY_N
+    if args.warm:
+        warm=json.loads((args.warm/"selected.json").read_bytes())["artifacts"]
+        model=load_checkpoint(args.warm/warm["zip"],warm)
+    else:
+        model=fresh_model(args.seed,history_length=length)
     calibration=json.loads((OUT/"mujoco-physics.json").read_bytes())["independent_rolling"]
     gain=calibration["wing"]["effective_radius_mm"]/53.5
-    env=VectorEnv(args.batch,seed=args.seed,device=args.device,threads=args.workers,gain=gain)
-    model.policy.freeze_anchor()
+    env=VectorEnv(args.batch,seed=args.seed,device=args.device,threads=args.workers,gain=gain,history_length=length)
+    if args.warm:
+        model.policy.freeze_anchor()
     policy=model.policy.to(env.device)
     policy.optimizer=torch.optim.Adam((p for p in policy.parameters() if p.requires_grad), lr=3.e-4)
     active=env.idx < args.episodes
@@ -85,7 +91,10 @@ def pretrain(args, out):
         begin=time.perf_counter()
         with torch.no_grad():
             action,logp,val=policy_output(policy,x,mask,critic,env.generator)
+        old_mode=env.state[:,8].clone() if args.history else None
         output=env.step(torch.where(active,action,-1))
+        if args.history:
+            output[:,0]-=SWITCH_COST*((env.state[:,8]!=old_mode)&active&(output[:,2]==0))
         rows.append((x,mask,critic,action,logp,val,output,active))
         ticks+=int(output[:,5].sum().item())
         decisions+=int(active.sum().item())
@@ -123,6 +132,7 @@ def pretrain(args, out):
     model.num_timesteps+=decisions
     artifacts=publish(model,out,"vector",args.seed)
     result=dict(device=env.device,batch=args.batch,episodes=completed,macro_steps=decisions,
+                history_length=length,switch_cost=SWITCH_COST if args.history else 0.,warm=bool(args.warm),
                 rolling_gain=gain,rolling_calibration=calibration["wing"],
                 physics_ticks=ticks,simulated_seconds=ticks*.02,wall_s=training_s,
                 rollout_s=engine_s,optimizer_s=optimizer_s,macro_steps_per_s=decisions/engine_s,
@@ -151,6 +161,8 @@ def fine_tune(args, out, vector):
             jobs=tasks(out,args.seed,"M2","ppo",range(first,end),out/art["onnx"])
             for job in jobs:
                 job["lean_ppo"]=True
+                if args.history:
+                    job["history_length"]=HISTORY_EXTENDED
             rollouts=time.perf_counter()
             rows=run(pool,jobs)
             rollout_s=time.perf_counter()-rollouts
@@ -173,7 +185,9 @@ def fine_tune(args, out, vector):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",required=True,type=Path)
-    parser.add_argument("--warm",required=True,type=Path)
+    parser.add_argument("--warm",type=Path)
+    parser.add_argument("--history",action="store_true",help="train from scratch with six public-history rows")
+    parser.add_argument("--resume-native",action="store_true",help="continue an existing vector run in MuJoCo")
     parser.add_argument("--episodes",type=int,default=VECTOR_EPISODES)
     parser.add_argument("--native",type=int,default=NATIVE_EPISODES)
     parser.add_argument("--batch",type=int,default=2048,choices=(2048,4096))
@@ -183,13 +197,20 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.episodes<1 or not 0<=args.native<=NATIVE_EPISODES:
         parser.error("invalid episode budget")
+    if args.warm and args.history:
+        parser.error("history M2 starts from scratch")
     for var in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
         os.environ[var]="1"
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.manual_seed(args.seed)
     dest=args.output.resolve()
-    dest.mkdir(parents=True,exist_ok=False)
-    vector=pretrain(args,dest)
+    if args.resume_native:
+        vector=json.loads((dest/"vector.json").read_bytes())
+        if vector.get("history_length",HISTORY_N)!=(HISTORY_EXTENDED if args.history else HISTORY_N):
+            parser.error("history differs from vector checkpoint")
+    else:
+        dest.mkdir(parents=True,exist_ok=False)
+        vector=pretrain(args,dest)
     if args.native:
         fine_tune(args,dest,vector)

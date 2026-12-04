@@ -24,3 +24,4 @@ smoke:
 profiles:
   frozen: {fast_envelope: false}
   fast: {fast_envelope: true}
+  fast_hard_switch: {fast_envelope: true, soft_switch: false}

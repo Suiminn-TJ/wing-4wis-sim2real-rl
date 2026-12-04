@@ -12,7 +12,7 @@ import tempfile
 import numpy as np
 import torch
 
-from gate_b.observations import ANGLE_LIMIT, RPM_LIMIT
+from gate_b.observations import ANGLE_LIMIT, HISTORY_N, RPM_LIMIT
 from gate_scene.geometry import GRID, ROI, TAG_YAW, WingSurface, entry, obstacle, route
 
 SOURCE = Path(__file__).with_name("vector_4wis.cc")
@@ -82,13 +82,13 @@ def choose_device(requested):
 
 
 class VectorEnv:
-    def __init__(self, batch=2048, seed=386761, device="auto", threads=10, angle=-30, gain=1.):
+    def __init__(self, batch=2048, seed=386761, device="auto", threads=10, angle=-30, gain=1., history_length=HISTORY_N):
         self.device = choose_device(device)
         self.batch, self.threads, self.angle, self.gain = batch, threads, angle, gain
         self.generator = torch.Generator(device=self.device).manual_seed(seed)
         self.state = torch.zeros((batch,STATE),device=self.device)
         self.output = torch.zeros((batch,RESULT),device=self.device)
-        self.history = torch.zeros((batch,48),device=self.device)
+        self.history = torch.zeros((batch,16*history_length),device=self.device)
         self.idx = torch.arange(batch,device=self.device)
         self.scene,self.map = (torch.as_tensor(a,device=self.device) for a in geometry(angle))
         self.directions = torch.arange(8,device=self.device)*math.pi/4

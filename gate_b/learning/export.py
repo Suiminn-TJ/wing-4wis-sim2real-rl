@@ -11,8 +11,8 @@ from .policy import DeployActor
 def export_actor(policy, path, public, masks):
     import onnx
     import onnxruntime as ort
-    if public.ndim != 2 or public.shape[1] != 100 or masks.shape != (len(public),7):
-        raise ValueError("expected public[batch,100] and masks[batch,7]")
+    if public.ndim != 2 or public.shape[1:] != policy.observation_space["actor"].shape or masks.shape != (len(public),7):
+        raise ValueError("actor feature or mask shape differs from the deployment ABI")
     if not masks.any(axis=1).all():
         raise ValueError("an ONNX input row must have at least one safe action")
     path = Path(path)

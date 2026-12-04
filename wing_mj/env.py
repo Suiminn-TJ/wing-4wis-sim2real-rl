@@ -125,7 +125,7 @@ class MuJoCoPlant(Plant):
 
 
 def make_env(angle=-30,training=True,mu=1.,steer_rpm=50.,delay_ms=0,*,archive=None,
-             observe_steering=True,use_mask=True,fixed_action=None,limit_s=None):
+             observe_steering=True,use_mask=True,fixed_action=None,limit_s=None,**options):
     return GateBEnv(MuJoCoPlant(angle,mu,steer_rpm,delay_ms,archive), training=training,
                     observe_steering=observe_steering,use_mask=use_mask,
-                    fixed_action=fixed_action,limit_s=limit_s)
+                    fixed_action=fixed_action,limit_s=limit_s,**options)

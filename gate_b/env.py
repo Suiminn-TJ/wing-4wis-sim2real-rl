@@ -7,7 +7,7 @@ import gymnasium as gym
 import numpy as np
 
 from .actions import action_mask, pivot_and_margin
-from .observations import ACTOR_N, History, critic, require_ready
+from .observations import FRAME_N, HISTORY_N, HISTORY_EXTENDED, History, critic, require_ready
 from .reward import GAMMA, LOCAL_LIMIT_S, ROUTE_LIMIT_S, TERMINAL_BONUS, potential, transition_reward
 
 
@@ -22,7 +22,7 @@ class GateBEnv(gym.Env):
     metadata={"render_modes":[]}
 
     def __init__(self,driver: MacroDriver,*,training=True,limit_s=None,
-                 use_mask=True,observe_steering=True,fixed_action=None):
+                 use_mask=True,observe_steering=True,fixed_action=None,history_length=HISTORY_N):
         super().__init__()
         if limit_s is not None and (not math.isfinite(limit_s) or limit_s<=0):
             raise ValueError("invalid episode limit")
@@ -33,9 +33,12 @@ class GateBEnv(gym.Env):
         self.fixed_action=fixed_action
         self.use_mask=use_mask
         self.observe_steering=observe_steering
+        if history_length not in (HISTORY_N,HISTORY_EXTENDED):
+            raise ValueError("unsupported public history length")
+        self.history_length=history_length
         self.action_space=gym.spaces.Discrete(7)
         self.observation_space=gym.spaces.Dict({
-            "actor":gym.spaces.Box(-1.,1.,(ACTOR_N,),dtype=np.float32),
+            "actor":gym.spaces.Box(-1.,1.,(FRAME_N+16*history_length,),dtype=np.float32),
             "critic":gym.spaces.Box(-1.,1.,(4,),dtype=np.float32)})
         self.packet=None
         self.done=True
@@ -45,7 +48,7 @@ class GateBEnv(gym.Env):
         onboard=self.history.actor(p["public"],max(0.,self.deadline-p["public"]["t"]),self.limit_s)
         if not self.observe_steering:
             onboard[:8]=0.
-            for h in range(3):
+            for h in range(self.history_length):
                 onboard[52+16*h:56+16*h]=0.
         extra=critic(p["critic"]) if self.training else np.zeros(4,dtype=np.float32)
         return {"actor":onboard,"critic":extra}
@@ -81,7 +84,7 @@ class GateBEnv(gym.Env):
         self.packet=p
         self.start=now
         self.deadline=now+self.limit_s
-        self.history=History()
+        self.history=History(self.history_length)
         self.collected_p1=False
         self.done=False
         return self._obs(),{"seed":env_seed,"sim_start_s":now}

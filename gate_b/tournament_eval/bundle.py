@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from gate_b.evaluation import METHODS,ROOT,STATIC
 
 ABI="public100-mask7"
+HISTORY_ABI="public148-mask7"
 PLANNERS={"B3","B4","B4-2","M1","M1-no-residual"}
 PROTOCOL=ROOT/"evidence/tournament/protocol.json"
 PROFILE=ROOT/"evidence/tournament/physics-manifest.json"
@@ -40,7 +41,9 @@ def policy_kind(method):
 
 def verify(manifest,method,train,*,allow_probe=False):
     spec=json.loads(manifest.read_bytes())
-    mandatory=dict(method=method,train_seed=train,abi=ABI,kind=policy_kind(method),protocol_sha256=sha(PROTOCOL),
+    if spec.get("abi") not in ((ABI,HISTORY_ABI) if method=="M2" else (ABI,)):
+        raise ValueError(f"invalid public ABI: {manifest}")
+    mandatory=dict(method=method,train_seed=train,kind=policy_kind(method),protocol_sha256=sha(PROTOCOL),
                    profile_sha256=sha(PROFILE))
     if any(spec.get(k)!=v for k,v in mandatory.items()):raise ValueError(f"bundle identity differs: {manifest}")
     payload=spec["files"]
@@ -60,7 +63,7 @@ def verify(manifest,method,train,*,allow_probe=False):
     return spec
 
 
-def publish(bundles,method,train,model=None,*,allow_probe=False,registered_seeds=None):
+def publish(bundles,method,train,model=None,*,allow_probe=False,registered_seeds=None,abi=ABI):
     seeds=json.loads(PROTOCOL.read_bytes())["training"]["seeds"] if registered_seeds is None else registered_seeds
     if method not in METHODS or (method in STATIC)!=(train is None) or train is not None and train not in seeds:
         raise ValueError("invalid published method/training seed")
@@ -86,7 +89,7 @@ def publish(bundles,method,train,model=None,*,allow_probe=False,registered_seeds
                     dst.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copyfile(src,dst)
                     files[name]=h
-        spec=dict(abi=ABI,method=method,train_seed=train,kind=kind,entry=entry,files=files,
+        spec=dict(abi=abi,method=method,train_seed=train,kind=kind,entry=entry,files=files,
                   protocol_sha256=sha(PROTOCOL),profile_sha256=sha(PROFILE))
         staged=folder/"manifest.json"
         staged.write_text(json.dumps(spec,indent=2,sort_keys=True)+"\n")

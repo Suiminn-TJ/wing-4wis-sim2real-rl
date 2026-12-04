@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from gate_b.learning.deployment import JailedActor
-from .bundle import ROOT,beneath,verify,sha
+from .bundle import HISTORY_ABI,ROOT,beneath,verify,sha
 
 HERE=Path(__file__).resolve().parent
 
@@ -51,8 +51,9 @@ class TournamentActor(JailedActor):
             self.proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,
                                        env=dict(PATH="/usr/bin:/bin",LANG="C.UTF-8"))
             self.ready=self.receive()
+            self.public_width=148 if spec["abi"]==HISTORY_ABI else 100
             if (self.ready.get("method")!=method or self.ready.get("kind")!=spec["kind"] or not self.ready["read_only"]
-                    or self.ready["net"]==os.readlink("/proc/self/ns/net") or self.ready["ipc"]==os.readlink("/proc/self/ns/ipc")):
+                    or self.ready["public_width"]!=self.public_width or self.ready["net"]==os.readlink("/proc/self/ns/net") or self.ready["ipc"]==os.readlink("/proc/self/ns/ipc")):
                 raise RuntimeError("policy isolation handshake did not match release")
             self.identity=dict(manifest_sha256=sha(manifest),source_sha256={p:sha(planner_root/p) for p in allowed},
                                jail_sha256=sha(HERE/"jail.sh"),server_sha256=sha(HERE/"server.py"))
@@ -62,9 +63,10 @@ class TournamentActor(JailedActor):
 
 
 def abi_negatives(actor):
-    frame={"public":[0.]*100,"masks":[True]*7}
+    frame={"public":[0.]*actor.public_width,"masks":[True]*7}
     cases={k:"error" in actor.request({**frame,k:value}) for k,value in (("critic",[1.]*4),("score",1.),
            ("odom",[0.]*3),("dynamic_tf",{}),("leaf_score",0.),("seed",1),("layout","diagonal"),("route_angle",-30))}
     cases["empty_mask"]="error" in actor.request({**frame,"masks":[False]*7})
+    cases["wrong_history_width"]="error" in actor.request({**frame,"public":frame["public"][:-1]})
     if not all(cases.values()):raise RuntimeError("policy accepted forbidden input")
     return cases

@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from gate_b.observations import HISTORY_N
+
 from .collect import collect, digest
 from .protocol import OUT, ROOT, TEACHER, memory_kib, seed_for, training_case, validation_cases
 
@@ -41,12 +43,12 @@ def run(pool,specs):
             time.sleep(5.)
 
 
-def model(seed,warm=None):
+def model(seed,warm=None,*,history_length=HISTORY_N):
     import torch
     from gate_b.env import GateBEnv
     from gate_b.learning.smdp_ppo import TimedMaskablePPO
     torch.set_num_threads(1)
-    p=TimedMaskablePPO(env=GateBEnv(None),device="cpu",seed=seed,n_steps=64,batch_size=64,
+    p=TimedMaskablePPO(env=GateBEnv(None,history_length=history_length),device="cpu",seed=seed,n_steps=64,batch_size=64,
         n_epochs=4,gamma=.99,gae_lambda=.95,anchor_beta=.1 if warm else 0.,start_horizon=6 if warm else 0)
     if warm:
         teacher=load_checkpoint(warm,read(warm.parent/"selected.json")["artifacts"]).policy.actor

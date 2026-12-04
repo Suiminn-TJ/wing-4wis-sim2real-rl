@@ -6,7 +6,10 @@ import numpy as np
 ANGLE_LIMIT = math.radians(100)
 RPM_LIMIT = 450.
 FRAME_N, HISTORY_N, ACTION_N = 52, 3, 7
+HISTORY_EXTENDED = 6
 ACTOR_N = FRAME_N + HISTORY_N * 16
+ACTOR_HISTORY_N = FRAME_N + HISTORY_EXTENDED * 16
+SWITCH_COST = .04
 PUBLIC_KEYS = frozenset(("t","angles","rpm","mode","pivot","settled","stream_active","since_switch_s",
                          "twist","attitude","phase","p1","lookahead","heading_rad","corner_m",
                          "corner_rad","sectors"))
@@ -68,8 +71,8 @@ def critic(raw):
 
 
 class History:
-    def __init__(self):
-        self.rows=deque(maxlen=HISTORY_N)
+    def __init__(self, length=HISTORY_N):
+        self.rows=deque(maxlen=length)
 
     def append(self, old, current, action, tau, limit_s):
         if not 0<=action<ACTION_N or not 0<tau<=limit_s+1e-8:
@@ -82,7 +85,7 @@ class History:
         self.rows.append(np.clip(row,-1.,1.))
 
     def actor(self,public,remaining_s,limit_s):
-        padded=np.zeros((HISTORY_N,16),np.float32)
+        padded=np.zeros((self.rows.maxlen,16),np.float32)
         if self.rows:
             padded[-len(self.rows):]=np.stack(self.rows)
         return np.concatenate((frame(public,remaining_s,limit_s),padded.ravel()))

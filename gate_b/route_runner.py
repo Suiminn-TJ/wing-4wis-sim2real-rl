@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import time
 
 import yaml
 
@@ -27,7 +28,9 @@ def run(env, policy, obs, log, *, check=None, step=None, detailed=False, timing=
         if obs["critic"].any():
             raise RuntimeError("deployment received privileged critic features")
         public, mask = obs["actor"], env.action_masks()
+        start = time.perf_counter_ns() if timing else 0
         requested = policy(public, mask)
+        inference_ns = time.perf_counter_ns()-start if timing else None
         if not env.action_space.contains(requested) or not mask[requested]:
             raise RuntimeError("policy requested a masked action")
         requested = int(requested)
@@ -35,6 +38,8 @@ def run(env, policy, obs, log, *, check=None, step=None, detailed=False, timing=
         before = env.packet["public"]
         request = dict(op="request", sim_t=before["t"], public=public.tolist(),
                        masks=mask.tolist(), requested=requested, executing=executing)
+        if timing:
+            request["inference_ns"] = inference_ns
         if detailed:
             request.update(pivot_options=env.packet["pivot_options"], angles_before=before["angles"])
         event(log, request)

@@ -1,6 +1,8 @@
 """The deployment network has two inputs: public features and a legal-action mask."""
 import copy
 
+from ..observations import ACTOR_N, ACTOR_HISTORY_N
+
 import numpy as np
 import torch
 from torch import nn
@@ -47,10 +49,11 @@ def network(n_input, n_output, gain):
 class AsymmetricPolicy(MaskableActorCriticPolicy):
     def _build(self, lr_schedule):
         spaces = self.observation_space.spaces
-        if (spaces["actor"].shape, spaces["critic"].shape, self.action_space.n) != ((100,), (4,), 7):
-            raise ValueError("expected public vector[100], privileged vector[4], Discrete(7)")
-        self.actor = network(100, 7, .01)
-        self.critic = network(104, 1, 1.)
+        width, = spaces["actor"].shape
+        if width not in (ACTOR_N, ACTOR_HISTORY_N) or spaces["critic"].shape!=(4,) or self.action_space.n!=7:
+            raise ValueError("unsupported actor, critic or action space")
+        self.actor = network(width, 7, .01)
+        self.critic = network(width+4, 1, 1.)
         self.anchor = copy.deepcopy(self.actor).requires_grad_(False)
         self.register_buffer("anchor_ready", torch.tensor(False))
         self.optimizer = self.optimizer_class(

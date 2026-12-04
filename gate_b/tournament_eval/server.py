@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 
-def resident(method,kind):
+def resident(method,kind,width):
     if kind=="fixed":
         action=0 if method=="B1" else 5
         def actuate(public,masks):
@@ -27,7 +27,8 @@ def resident(method,kind):
     options.intra_op_num_threads=1
     options.inter_op_num_threads=1
     policy=ort.InferenceSession("/app/bundle/actor.onnx",sess_options=options,providers=["CPUExecutionProvider"])
-    if [r.name for r in policy.get_inputs()]!=["public","masks"]:
+    inputs=policy.get_inputs()
+    if [r.name for r in inputs]!=["public","masks"] or inputs[0].shape[-1]!=width or inputs[1].shape[-1]!=7:
         raise ValueError("invalid ONNX deployment ABI")
     def act(public,masks):
         probs,action=policy.run(None,{"public":public[None,:],"masks":masks[None,:]})
@@ -39,7 +40,8 @@ def resident(method,kind):
 
 def main():
     spec=json.loads(Path("/app/bundle/manifest.json").read_bytes())
-    act=resident(spec["method"],spec["kind"])
+    width=148 if spec["abi"]=="public148-mask7" else 100
+    act=resident(spec["method"],spec["kind"],width)
     path=Path("/app/bundle/manifest.json")
     try:
         with path.open("ab"):pass
@@ -47,7 +49,7 @@ def main():
     except OSError:
         pass
     ready=dict(ready=True,method=spec["method"],kind=spec["kind"],read_only=True,
-               net=os.readlink("/proc/self/ns/net"),ipc=os.readlink("/proc/self/ns/ipc"),inputs=["public","masks"])
+               public_width=width,net=os.readlink("/proc/self/ns/net"),ipc=os.readlink("/proc/self/ns/ipc"),inputs=["public","masks"])
     probe=Path("/app/probe.json")
     if probe.is_file():
         sim="/home/wingrl/.local/wing-sim"
@@ -65,7 +67,7 @@ def main():
             if set(frame)!={"public","masks"}:raise ValueError("only public and masks permitted")
             pub=np.asarray(frame["public"],dtype=np.float32)
             mask=np.asarray(frame["masks"])
-            if (pub.shape!=(100,) or not np.isfinite(pub).all() or np.any(abs(pub)>1) or mask.shape!=(7,)
+            if (pub.shape!=(width,) or not np.isfinite(pub).all() or np.any(abs(pub)>1) or mask.shape!=(7,)
                     or mask.dtype!=bool or not mask.any()):raise ValueError("invalid public inputs")
             witness={"calls":0,"attempted_private_read":False,"private_read_succeeded":False}
             def inspect_leaf(frame,event,arg):

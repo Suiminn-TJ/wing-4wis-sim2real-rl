@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from gate_b.observations import HISTORY_EXTENDED, HISTORY_N, SWITCH_COST
+
 from .protocol import TEACHER, memory_kib
 
 def digest(path):
@@ -18,9 +20,9 @@ def write_json(path, data):
     os.replace(tmp,path)
 
 @lru_cache(maxsize=1)
-def environment(angle):
+def environment(angle, history_length=HISTORY_N):
     from .env import make_env
-    return make_env(angle=angle,training=True)
+    return make_env(angle=angle,training=True,history_length=history_length)
 
 @lru_cache(maxsize=5)
 def controller(path):
@@ -78,7 +80,8 @@ def _episode(task):
     import time
     start=time.monotonic()
     case=task["case"]
-    env=environment(case["angle"])
+    history_length=task.get("history_length",HISTORY_N)
+    env=environment(case["angle"],history_length)
     obs,_=env.reset(seed=case["seed"],options={k:case[k] for k in ("layout","mu","steer_rpm","delay_ms")})
     rng=np.random.default_rng(task["policy_seed"])
     mode=task["mode"]
@@ -111,6 +114,8 @@ def _episode(task):
         else:
             action=deployed(policy,features,mask,rng,mode in ("validate","dagger"))
         obs1,r,term,trunc,info=env.step(action)
+        if history_length==HISTORY_EXTENDED and not term:
+            r-=SWITCH_COST*(x[12:17].argmax()!=obs1["actor"][12:17].argmax())
         if trunc:
             raise RuntimeError("hard mission limit must be a true terminal")
         vals=(features,obs["critic"],mask,action,label,r,info["tau_s"],prefix,

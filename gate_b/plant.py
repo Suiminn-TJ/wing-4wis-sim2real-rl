@@ -173,6 +173,7 @@ class Plant:
         self.observation_link.reset(self.epoch)
         self.braking_monitor = options.get("braking_monitor", False)
         self.fast_envelope = None
+        self.soft_switch = bool(options.get("soft_switch",True))
         if options.get("fast_envelope"):
             from .fast_envelope import FastEnvelope
             if not options.get("independent_exam"):
@@ -417,6 +418,7 @@ class Plant:
                              "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
                              "route_guard":"v2_predictive" if self.braking_monitor else "archive_public",
                              "fast_envelope":self.fast_envelope is not None,
+                             "soft_switch":self.fast_envelope is not None and self.soft_switch,
                              "fast_effective_friction_min":self.fast_envelope.minimum_friction if self.fast_envelope else None,
                              "independent_exam":self.independent_exam,
                              "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
@@ -505,14 +507,16 @@ class Plant:
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public(sectors=False)
-            motion_action=5 if self.fast_envelope and action==1 else action
+            motion_action=5 if self.fast_envelope and self.soft_switch and action==1 else action
             p["following_line"] = self.following_dock_line and motion_action == 5 and self.leg == 4
             cmd=primitives(motion_action,p,pivot,self.units,p1_reserve=self.braking_monitor or self.fast_envelope is not None)
             fast = self.fast_envelope.proposal(self.leg,self.xy,p,action) if self.fast_envelope else None
             if fast is not None:
                 # A1 and A5 share the same continuous wheel geometry in the
                 # fast profile. H16 still owns every real interlock and exit.
-                cmd=encode_body_velocity(self.units,5,(0,0),*fast[:3],cmd["gear"])
+                vx,vy,yaw=fast[:3]
+                mode=MODE[motion_action]
+                cmd=encode_body_velocity(self.units,mode,(0,0),vx,vy,yaw if mode==5 else 0.,cmd["gear"])
             public_hold=False
             guard=None
             if action!=6 and not self.exiting and self.dwell is None:
@@ -582,7 +586,7 @@ class Plant:
                             self.map.sweep(self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy,min_obstacle_m=.050))
                         if detour is not None:
                             dx,dy,bypass_cert=detour
-                            cmd=encode_body_velocity(self.units,5,(0,0),dx,dy,0.,cmd["gear"])
+                            cmd=encode_body_velocity(self.units,cmd["mode"],(0,0),dx,dy,0.,cmd["gear"])
                             guard="obstacle_bypass"
                             self.bypass_ticks+=1
                     if self.public_guard_trace is not None:

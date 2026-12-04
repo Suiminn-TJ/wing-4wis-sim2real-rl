@@ -126,7 +126,7 @@ def publish(model,out,name,rng_seed):
     path=out/(name+".zip")
     synced_replace(path,lambda f:model.save(f))
     rng=np.random.default_rng(rng_seed)
-    sample=rng.uniform(-1,1,(127,100)).astype("float32")
+    sample=rng.uniform(-1,1,(127,*model.observation_space["actor"].shape)).astype("float32")
     masks=np.asarray([[(i>>j)&1 for j in range(7)] for i in range(1,128)],dtype=bool)
     tmp=out/(name+".partial.onnx")
     proof=export_actor(model.policy,tmp,sample,masks)

@@ -16,12 +16,12 @@ def measure(jobs):
 
     results=[]
     for task in jobs:
-        method,engine,condition,model,fit,run,profile,slot=task
+        method,engine,condition,model,fit,run,profile,slot,seed=task
         with MonkeyPatch.context() as patch:
             patch.setenv("WING_SMOKE_ROOT",str(run))
             release=(model,fit) if model is not None else None
             receipt=run_four_condition(method,engine,condition,patch,release=release,
-                                       allow_failures=True,slot_override=slot,**profile)
+                                       allow_failures=True,slot_override=slot,seed=seed,inference_timing=True,**profile)
         result=json.loads(receipt.read_bytes())
         results.append(dict(receipt=str(receipt),**result))
         print(engine,condition,method,result["reason"],result["elapsed_s"],flush=True)
@@ -50,13 +50,42 @@ def evaluate(args):
     for engine,fields,slot in partitions:
         if args.engine and engine not in args.engine:
             continue
-        group=[(m,engine,field,path,fit,args.output/m,profile,slot) for m,path,fit in cases
+        group=[(m,engine,field,path,fit,args.output/str(seed)/m,profile,slot,seed) for seed in args.seed for m,path,fit in cases
                for field in fields if not args.condition or field in args.condition]
         if group:
             groups.append(group)
     with ProcessPoolExecutor(len(groups),mp_context=get_context("spawn")) as pool:
         results=[case for group in pool.map(measure,groups) for case in group]
     (args.output/"cohort.json").write_text(json.dumps(results,indent=2,allow_nan=False)+"\n")
+
+
+def closure(args):
+    config=route_config()
+    profiles=config["profiles"]
+    fit=args.fit
+    original=OUT/"fast-bundles"
+    archived=OUT.parent/"milestone3-final/bundles"
+    bundle=args.bundles
+    anchor=config["smoke"]["seed"]
+    inputs=[(m,m,locate(archived if m in ("B2","B3","B4") else original,m,
+                        None if m in ("B2","B3","B4") else fit),
+             None if m in ("B2","B3","B4") else fit,"fast",args.seed)
+            for m in ("B2","B3","B4","B5")]
+    inputs.append(("M1","M1",locate(bundle,"M1",fit),fit,"fast",args.seed))
+    if anchor in args.seed:
+        inputs.extend([(tag,method,locate(path,method,fit),fit,profile,[anchor])
+                       for tag,method,path,profile in (
+                           ("M1-old-hard","M1",original,"fast_hard_switch"),
+                           ("M1-old-soft","M1",original,"fast"),
+                           ("M1-no-residual","M1-no-residual",bundle,"fast"))])
+    args.output.mkdir(parents=True,exist_ok=False)
+    engines=args.engine or ("gazebo","mujoco")
+    groups=[[(method,engine,condition,path,train,args.output/str(seed)/tag,profiles[profile],slot,seed)
+             for tag,method,path,train,profile,seeds in inputs for seed in seeds]
+            for slot,condition in enumerate(config["smoke"]["conditions"]) for engine in engines]
+    with ProcessPoolExecutor(len(groups),mp_context=get_context("spawn")) as pool:
+        rows=[case for group in pool.map(measure,groups) for case in group]
+    (args.output/"cohort.json").write_text(json.dumps(rows,indent=2,allow_nan=False)+"\n")
 
 
 def compare(args):
@@ -73,7 +102,7 @@ def compare(args):
     groups=[]
     for slot,condition in enumerate(cfg["smoke"]["conditions"]):
         for engine in ("gazebo","mujoco"):
-            groups.append([(m,engine,condition,path,fit_seed,args.output/label,profile,slot)
+            groups.append([(m,engine,condition,path,fit_seed,args.output/label,profile,slot,cfg["smoke"]["seed"])
                            for label,m,path,fit_seed,profile in inputs])
     rows=[]
     with ProcessPoolExecutor(len(groups),mp_context=get_context("spawn")) as pool:
@@ -97,20 +126,26 @@ def compare(args):
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--profile",choices=("frozen","fast"))
-    cli.add_argument("--method",choices=("B2","B3","B4","B5","M1","M2"),nargs="+")
+    cli.add_argument("--profile",choices=("frozen","fast","fast_hard_switch"))
+    cli.add_argument("--method",choices=("B2","B3","B4","B5","M1","M1-no-residual","M2"),nargs="+")
     cli.add_argument("--output",type=Path,required=True)
     cli.add_argument("--bundles",type=Path)
+    cli.add_argument("--seed",type=int,nargs="+",default=[route_config()["smoke"]["seed"]])
     cli.add_argument("--fit",type=int,default=386761)
     cli.add_argument("--condition",choices=("nominal","friction","steer","extreme"),nargs="+")
     cli.add_argument("--engine",choices=("mujoco","gazebo"),nargs="+")
     cli.add_argument("--gazebo-slots",type=int,choices=range(5),nargs=2,default=(2,3))
     cli.add_argument("--parallel-conditions",action="store_true",help="use four independent Gazebo domains")
+    cli.add_argument("--closure",action="store_true",help="evaluate the matched fast roster and the anchor-seed M1 ablations")
     cli.add_argument("--fast-bundles",type=Path,help="run the full comparison using this fitted M1 release")
     options=cli.parse_args()
     if len(set(options.gazebo_slots))!=2:
         cli.error("Gazebo slots must be distinct")
-    if options.fast_bundles:
+    if options.closure:
+        if not options.bundles or len(set(options.seed))!=len(options.seed):
+            cli.error("closure requires fitted M1 --bundles and unique seeds")
+        closure(options)
+    elif options.fast_bundles:
         compare(options)
     elif options.method and options.profile:
         evaluate(options)
