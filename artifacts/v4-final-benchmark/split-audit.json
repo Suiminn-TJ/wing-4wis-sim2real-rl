@@ -1,0 +1,157 @@
+{
+  "source_specs": 1545,
+  "distinct_source_fingerprints": 1545,
+  "overlapping_scenes": 0,
+  "holdout": [
+    {
+      "family": "W1",
+      "seed": 94101,
+      "fingerprint": "56a8bd3fd5e548ec708a6060f7c3dc696ae67d365be185ecbdd8193d99b25328"
+    },
+    {
+      "family": "W1",
+      "seed": 94102,
+      "fingerprint": "86a8d25da6fd0e2d5ae7cfdfa2a0a929411009e726d3c33b95ed9f117013bf78"
+    },
+    {
+      "family": "W1",
+      "seed": 94103,
+      "fingerprint": "97171d63f790fce7c11b42ee2aecd51373a2ce3e12ff51a4dd07409286d12fc5"
+    },
+    {
+      "family": "W1",
+      "seed": 94104,
+      "fingerprint": "27990ad9dc6e96cfd695aa9bf7ca8568409dbad2162e2e99e56b159d5bc2ce0f"
+    },
+    {
+      "family": "W1",
+      "seed": 94105,
+      "fingerprint": "46c37f3f0fe0dd822e4945372a0ac53991441205a027fefc56c8eaf614fc118a"
+    },
+    {
+      "family": "W1",
+      "seed": 94106,
+      "fingerprint": "2b3fa963698fdee73c276e7f94955b475b8dc4afec99fb2c6c43a6eef874efdb"
+    },
+    {
+      "family": "W2",
+      "seed": 94101,
+      "fingerprint": "bc9a07be5938ed9a5f2b33a319d68cbfa74a4690fdf64c87b7a9468ad749ff6b"
+    },
+    {
+      "family": "W2",
+      "seed": 94102,
+      "fingerprint": "5fbea5a2d18abfb52522871c7dd718b48c00dbc05e50098234a5c6ae79e75730"
+    },
+    {
+      "family": "W2",
+      "seed": 94103,
+      "fingerprint": "29080e3608402cbff411327b18bee5df3b3783e4d0612455ae382ca218274753"
+    },
+    {
+      "family": "W2",
+      "seed": 94104,
+      "fingerprint": "fd042fe45569335ecd6f19121636a61d347ff53bce2ae551fe550831cca6fd2c"
+    },
+    {
+      "family": "W2",
+      "seed": 94105,
+      "fingerprint": "c9b27aacd251d3af9d225596c298f313902f75758cd7020b4223acb7b288e84b"
+    },
+    {
+      "family": "W2",
+      "seed": 94106,
+      "fingerprint": "fcc3cca07b00e51ef47dfb4a0ae7d6b3561f2f8b4c7de8c0d0466b6146275ce7"
+    },
+    {
+      "family": "W3",
+      "seed": 94101,
+      "fingerprint": "1c8023be9dbc401128d2202a2efda65100e244b317498804900ced96a9c8cf4c"
+    },
+    {
+      "family": "W3",
+      "seed": 94102,
+      "fingerprint": "77df54a744e187835b0d185b8d9f4eaa2b5341412a6ce3ee5f280a5ee569a412"
+    },
+    {
+      "family": "W3",
+      "seed": 94103,
+      "fingerprint": "b1d55f33818d199e5ee1c8bd81a8f97e8ec1ebc2408bcd11f4bcbbc0f4164de5"
+    },
+    {
+      "family": "W3",
+      "seed": 94104,
+      "fingerprint": "cbe982ea2e8232aba1db8b327e8c2b443dcbaeb8cefcf722f608641b3e8c0397"
+    },
+    {
+      "family": "W3",
+      "seed": 94105,
+      "fingerprint": "60e5b9a969f94185e3fe53398a931fca258afb5e1e85f0ebb556f37b6376e761"
+    },
+    {
+      "family": "W3",
+      "seed": 94106,
+      "fingerprint": "dd571cc91d7ec6dcde433a3990c8544eea47d428982166007d21491467112322"
+    },
+    {
+      "family": "W4",
+      "seed": 94101,
+      "fingerprint": "642fb58a988f8b40738690e8d985b331f4160f406912952397f6d5de5c31ad25"
+    },
+    {
+      "family": "W4",
+      "seed": 94102,
+      "fingerprint": "18793b149f75a62b01b0042ae83607a0c4ce016aa561cd9dff2dec8a87e77cce"
+    },
+    {
+      "family": "W4",
+      "seed": 94103,
+      "fingerprint": "2e4511f75f806caad22dd73ad0f8c00e4e6a77b98823d690519892f7c078741c"
+    },
+    {
+      "family": "W4",
+      "seed": 94104,
+      "fingerprint": "e4ea4b1fbf41bec4c9e686f5c6d86765b0945d0b52373ee3ffe8122abab8e176"
+    },
+    {
+      "family": "W4",
+      "seed": 94105,
+      "fingerprint": "71e621e55f21e10225fd0509a0344be38401bcae6d12f93c6cf1f7263c360b02"
+    },
+    {
+      "family": "W4",
+      "seed": 94106,
+      "fingerprint": "e34795d8216d32aa9da1ce812fdb3a1a045c16f8d4bad5aa433d03dd9bc4e624"
+    },
+    {
+      "family": "W5",
+      "seed": 94101,
+      "fingerprint": "a372293d9c4a38976f831a087dd8c4bc86c96502e56b7e9e820338cc2aed9351"
+    },
+    {
+      "family": "W5",
+      "seed": 94102,
+      "fingerprint": "567594f96c8ba934e8907505cd927ee09a09ca09e3cff30d04de952f9c248f39"
+    },
+    {
+      "family": "W5",
+      "seed": 94103,
+      "fingerprint": "8b961fb7045ffd759c30b022f533359e448813a65ebe5ab8894a39e7d377b9a3"
+    },
+    {
+      "family": "W5",
+      "seed": 94104,
+      "fingerprint": "d9452d0911c530f20fbdb85aeb0460012641d2b9bec0fb4233b447c13b373f79"
+    },
+    {
+      "family": "W5",
+      "seed": 94105,
+      "fingerprint": "8b05a4de87126eab93cd3f7f395ab122024937232a6efcffe8948a045eeec714"
+    },
+    {
+      "family": "W5",
+      "seed": 94106,
+      "fingerprint": "a785635e9036871aca1f9ede37b6a99523d930b32faedc7f935fd8a792cda5b4"
+    }
+  ]
+}

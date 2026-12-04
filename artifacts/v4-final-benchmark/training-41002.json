@@ -1,0 +1,548 @@
+{
+  "seed": 41002,
+  "sft": {
+    "transitions": 1694,
+    "examples": [
+      {
+        "level": 0,
+        "family": "W1",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 49.031042780967205,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 0,
+        "family": "W2",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 55.11696462624706,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 0,
+        "family": "W3",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 59.03971977850071,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 0,
+        "family": "W4",
+        "successful_episodes": 16,
+        "top_quartile_kept": 4,
+        "cutoff_return": 55.74348576714553,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 0,
+        "family": "W5",
+        "successful_episodes": 15,
+        "top_quartile_kept": 4,
+        "cutoff_return": 54.471603073109534,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 1,
+        "family": "W1",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 51.01998310910119,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 1,
+        "family": "W2",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 55.33095646278117,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 1,
+        "family": "W3",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 58.51741703861726,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 1,
+        "family": "W4",
+        "successful_episodes": 16,
+        "top_quartile_kept": 4,
+        "cutoff_return": 57.59854473193911,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 1,
+        "family": "W5",
+        "successful_episodes": 15,
+        "top_quartile_kept": 4,
+        "cutoff_return": 55.33375428992311,
+        "all_family_outcomes": {
+          "success": 55
+        }
+      },
+      {
+        "level": 2,
+        "family": "W1",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 49.47973110565106,
+        "all_family_outcomes": {
+          "success": 54,
+          "timeout": 1
+        }
+      },
+      {
+        "level": 2,
+        "family": "W2",
+        "successful_episodes": 8,
+        "top_quartile_kept": 2,
+        "cutoff_return": 55.36174130052707,
+        "all_family_outcomes": {
+          "success": 54,
+          "timeout": 1
+        }
+      },
+      {
+        "level": 2,
+        "family": "W3",
+        "successful_episodes": 7,
+        "top_quartile_kept": 2,
+        "cutoff_return": 58.897265691354,
+        "all_family_outcomes": {
+          "success": 54,
+          "timeout": 1
+        }
+      },
+      {
+        "level": 2,
+        "family": "W4",
+        "successful_episodes": 16,
+        "top_quartile_kept": 4,
+        "cutoff_return": 60.057944376739314,
+        "all_family_outcomes": {
+          "success": 54,
+          "timeout": 1
+        }
+      },
+      {
+        "level": 2,
+        "family": "W5",
+        "successful_episodes": 15,
+        "top_quartile_kept": 4,
+        "cutoff_return": 55.37816790754551,
+        "all_family_outcomes": {
+          "success": 54,
+          "timeout": 1
+        }
+      }
+    ],
+    "fit_accuracy": 0.9982290267944336,
+    "class_counts": [
+      833,
+      400,
+      199,
+      203,
+      59
+    ]
+  },
+  "warmups": [
+    {
+      "episodes": 10,
+      "outcomes": {
+        "success": 10
+      },
+      "transitions": 424,
+      "minimum_gap_m": 0.15845476831082372,
+      "confirmed_switches": 64,
+      "sum_return": 484.6219043570274,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 378.65606689453125,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      }
+    },
+    {
+      "episodes": 10,
+      "outcomes": {
+        "success": 10
+      },
+      "transitions": 394,
+      "minimum_gap_m": 0.11346004543819277,
+      "confirmed_switches": 58,
+      "sum_return": 535.2194773503,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 396.74188232421875,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      }
+    },
+    {
+      "episodes": 10,
+      "outcomes": {
+        "success": 9,
+        "timeout": 1
+      },
+      "transitions": 459,
+      "minimum_gap_m": 0.06545142614958682,
+      "confirmed_switches": 60,
+      "sum_return": 66.1639288641583,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 1769.616455078125,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      }
+    }
+  ],
+  "ppo": [
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 25
+      },
+      "transitions": 1079,
+      "minimum_gap_m": 0.15913125046444054,
+      "confirmed_switches": 156,
+      "sum_return": 1355.2328756077454,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 363.45703125,
+        "kl": 7.041586877676309e-05,
+        "beta": 0.08750000000000001,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 0,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 391,
+        "minimum_gap_m": 0.15798841815600728,
+        "confirmed_switches": 54,
+        "sum_return": 528.4487612151626,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 25
+      },
+      "transitions": 1025,
+      "minimum_gap_m": 0.10454926828205693,
+      "confirmed_switches": 146,
+      "sum_return": 1288.1371421238932,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 351.82769775390625,
+        "kl": 0.00018757302132144105,
+        "beta": 0.07500000000000001,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 1,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 413,
+        "minimum_gap_m": 0.11061605790366869,
+        "confirmed_switches": 61,
+        "sum_return": 499.6499471012532,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 24,
+        "timeout": 1
+      },
+      "transitions": 1024,
+      "minimum_gap_m": 0.07308019874813565,
+      "confirmed_switches": 149,
+      "sum_return": 1251.248511580869,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 373.3858947753906,
+        "kl": 0.0006651569274254143,
+        "beta": 0.0625,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 417,
+        "minimum_gap_m": 0.06944756848938599,
+        "confirmed_switches": 62,
+        "sum_return": 488.1929029407614,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 24,
+        "timeout": 1
+      },
+      "transitions": 1039,
+      "minimum_gap_m": 0.07201512012557709,
+      "confirmed_switches": 144,
+      "sum_return": 1255.7359865111575,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 379.06536865234375,
+        "kl": 0.00047411355626536533,
+        "beta": 0.05,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 394,
+        "minimum_gap_m": 0.06992387966967999,
+        "confirmed_switches": 57,
+        "sum_return": 548.5914641339097,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 24,
+        "timeout": 1
+      },
+      "transitions": 1031,
+      "minimum_gap_m": 0.06338123363315101,
+      "confirmed_switches": 143,
+      "sum_return": 1105.1938773213574,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 640.2147216796875,
+        "kl": 0.0008800275390967727,
+        "beta": 0.037500000000000006,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 380,
+        "minimum_gap_m": 0.07156331349385675,
+        "confirmed_switches": 54,
+        "sum_return": 568.8419932695301,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 25
+      },
+      "transitions": 1012,
+      "minimum_gap_m": 0.06814106987694302,
+      "confirmed_switches": 151,
+      "sum_return": 1356.6193061004315,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 330.0004577636719,
+        "kl": 0.0012290561280678958,
+        "beta": 0.025,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 418,
+        "minimum_gap_m": 0.07188749139452116,
+        "confirmed_switches": 63,
+        "sum_return": 507.6595976712053,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 24,
+        "timeout": 1
+      },
+      "transitions": 1001,
+      "minimum_gap_m": 0.06917726549736974,
+      "confirmed_switches": 135,
+      "sum_return": 1254.2844769942608,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 364.676513671875,
+        "kl": 0.001218611840158701,
+        "beta": 0.0125,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 396,
+        "minimum_gap_m": 0.0687348540900441,
+        "confirmed_switches": 55,
+        "sum_return": 520.318897102119,
+        "native_mode_steps": {}
+      }
+    },
+    {
+      "episodes": 25,
+      "outcomes": {
+        "success": 25
+      },
+      "transitions": 1001,
+      "minimum_gap_m": 0.07067114597887002,
+      "confirmed_switches": 145,
+      "sum_return": 1365.4399930944335,
+      "native_mode_steps": {},
+      "optimizer": {
+        "loss": 314.2217712402344,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      },
+      "level": 2,
+      "validation": {
+        "episodes": 10,
+        "outcomes": {
+          "success": 10
+        },
+        "transitions": 398,
+        "minimum_gap_m": 0.07145470000570725,
+        "confirmed_switches": 58,
+        "sum_return": 579.7441312848165,
+        "native_mode_steps": {}
+      }
+    }
+  ],
+  "alignment": [
+    {
+      "episodes": 15,
+      "outcomes": {
+        "success": 14,
+        "timeout": 1
+      },
+      "transitions": 787,
+      "minimum_gap_m": 0.06513332781430291,
+      "confirmed_switches": 94,
+      "sum_return": 235.31598075349507,
+      "native_mode_steps": {
+        "1": 184920,
+        "2": 116740,
+        "5": 76620,
+        "3": 36400
+      },
+      "optimizer": {
+        "loss": 1177.318115234375,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      }
+    },
+    {
+      "episodes": 15,
+      "outcomes": {
+        "success": 15
+      },
+      "transitions": 715,
+      "minimum_gap_m": 0.07012452221781065,
+      "confirmed_switches": 87,
+      "sum_return": 752.3159552831363,
+      "native_mode_steps": {
+        "1": 146080,
+        "2": 119840,
+        "5": 75300,
+        "3": 37160
+      },
+      "optimizer": {
+        "loss": 233.18699645996094,
+        "kl": 0.0,
+        "beta": 0.0,
+        "aux_samples": 0,
+        "aux_loss": null
+      }
+    }
+  ],
+  "native_validation": {
+    "episodes": 10,
+    "outcomes": {
+      "success": 9,
+      "timeout": 1
+    },
+    "transitions": 514,
+    "minimum_gap_m": 0.07229724198316953,
+    "confirmed_switches": 56,
+    "sum_return": 379.41453569514084,
+    "native_mode_steps": {
+      "1": 112140,
+      "2": 71100,
+      "5": 54720,
+      "3": 24120
+    }
+  },
+  "onnx": {
+    "rows": 2208,
+    "same_actions": 2208,
+    "observation_width": 270,
+    "actions": 5,
+    "sha256": "cbbfd6259b9d6a14e87d8ad06cf8c164c982ebe68f79cb1040b0b239a8b87bb3",
+    "max_probability_error": 2.384185791015625e-07
+  }
+}

@@ -277,12 +277,19 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
         group = [r for r in rows if r["family"] == "D" and r["method"] == m]
         lines.append(f"| {m} | {sum(r['finish'] for r in group)}/{len(group)} | "
                      f"{pos['D',m,'capped_s']['point']:.2f} | {pos['D',m,'min_clearance_m']['point']:.2f} |")
+    d_learned = [r for r in rows if r["family"] == "D" and r["method"] == RL]
+    d_nonfinishes = Counter(r["outcome"] for r in d_learned if not r["finish"])
     lines += ["", "D 使用原生倾斜机翼、P1/P5 交权裁判及原始 1 ms 监护。策略选项通过同一原路线执行器映射。"
-              "D 独立成层并单列结果，避免把旧路线的传感和交权约束混入 W1–W5 评分。", "",
+              "D 单独成层，以保留原路线的传感和交权约束。"
+              f"V4-RL 有 {d_nonfinishes['early_finish']} 次提前交权和 {d_nonfinishes['timeout']} 次超时。"
+              "提前交权表示原裁判在交权时未同时确认 P1、终点真实位姿驻留和执行器回中。", "",
               "## 图表与协议", ""]
-    for i, slug in enumerate(SLUGS, 1):
-        lines += [f"![图 {i}]({rel(pictures / (slug + '.png'))})",
-                  f"[图 {i} 矢量 PDF]({rel(pictures / (slug + '.pdf'))})", ""]
+    captions = ("七维能力与耗时–净空帕累托前沿", "四项主要指标的配对效应与 95% 区间",
+                "各策略在 W1–W5 和四种物理条件下的完赛率与封顶耗时", "跟踪、终点位置误差与安全净空分布",
+                "舵角跟踪、换模质量与机动效率", "W4 和 W5 同场轨迹与 W4 同步时序")
+    for i, (slug, caption) in enumerate(zip(SLUGS, captions, strict=True), 1):
+        lines += [f"![图 {i} {caption}]({rel(pictures / (slug + '.png'))})",
+                  f"图 {i} {caption} · [矢量 PDF]({rel(pictures / (slug + '.pdf'))})", ""]
     for family, pair in shown.items():
         left, right = pair
         lines += [f"- 图 6 {family} 同场轨迹 · 种子 {right['seed']}，{right['condition']}，拟合种子 {right['fit_seed']}。"
@@ -308,12 +315,24 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
         "~~~",
         "",
         f"V2 {verification['v2_passed']}/82、V3 {verification['v3_passed']}/8、V4 {verification['v4_passed']} 项通过，"
-        f"发布版 SDK SHA-256 {verification['sdk_verified']}/40。",
+        f"发布版 SDK SHA-256 {verification['sdk_verified']}/40。"
+        f" V2 由冻结源码的 {verification['v2_formal']} 项正式回归凭据与本次重跑的 "
+        f"{verification['v2_extra']} 项补充回归组成，验收时核对了 V2 相关源码和归档 SHA。",
         "",
-        "| 训练种子 | Torch–ONNX 动作一致 | 最大概率绝对误差 |",
-        "| ---: | ---: | ---: |",
+    ]
+    gazebo = verification.get("v2_gazebo_nominal_rechecks", [])
+    if gazebo:
+        details = "、".join(
+            f"{'完赛' if r['reason'] == 'success' else '保护触停' if r['reason'] == 'exam_interrupted' else r['reason']}"
+            f"（最低净空 {1000 * r['min_clearance_m']:.2f} mm）" for r in gazebo)
+        lines += [f"同一冻结 V2 Gazebo 标称路线本次额外复跑的结果依次为 {details}。"
+                  "这些复跑单独记录，V2 的 82 项口径采用上文的正式凭据和补充回归。", ""]
+    lines += [
+        "| 训练种子 | Torch–ONNX 动作一致 | 最大概率绝对误差 | 模型 |",
+        "| ---: | ---: | ---: | --- |",
         *(f"| {r['seed']} | {r['onnx']['same_actions']}/{r['onnx']['rows']} | "
-          f"{r['onnx']['max_probability_error']:.3g} |" for r in training),
+          f"{r['onnx']['max_probability_error']:.3g} | "
+          f"[ONNX]({rel(assets / ('actor-' + str(r['seed']) + '.onnx'))}) |" for r in training),
         "",
         " · ".join(f"[{label}]({rel(assets / name)})" for label, name in [
             ("逐次实测", "episodes.csv"), ("场景×工况", "cohorts.csv"), ("指标区间", "estimates.csv"),
@@ -365,7 +384,8 @@ def publish(args):
     for left, right in chosen.values():
         for r in (left, right):
             basename = tag(r["family"], r["seed"], r["condition"], r["method"], r["fit_seed"]) + ".csv"
-            copyfile((args.ppo_raw if r['method'] == RL else args.raw) / basename, args.assets / basename)
+            trace_source = (args.ppo_raw if r["method"] == RL else args.raw) / basename
+            (args.assets / basename).write_bytes(trace_source.read_bytes().replace(b"\r\n", b"\n"))
     verification = json.loads(args.verification.read_text())
     copyfile(args.verification, args.assets / "verification.json")
     protocol = dict(methods=list(METHODS), heldout_seeds=list(HOLDOUT_SEEDS), fit_seeds=list(FIT_SEEDS),

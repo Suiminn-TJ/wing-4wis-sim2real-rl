@@ -60,6 +60,16 @@ def verification(v2, v2_extra, v3, v4, lock, sdk=None):
                 sdk_verified=len(sdk_files), sdk_lock_sha256=sha(lock), archive_revisions=identifiers)
 
 
+def gazebo_recheck(path):
+    result = json.loads(path.read_text(encoding="utf-8"))
+    if (result["engine"], result["condition"], result["method"], result["independent_exam"]) != (
+            "gazebo", "nominal", "M1", True):
+        raise ValueError(f"unexpected protected V2 recheck {path}")
+    return {key: result[key] for key in ("reason", "elapsed_s", "min_clearance_m", "observed_hits")} | {
+        "result_sha256": sha(path),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("v2_regression", type=Path)
@@ -68,9 +78,12 @@ def main():
     parser.add_argument("v4_xml", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--sdk", type=Path)
+    parser.add_argument("--gazebo-recheck", type=Path, action="append", default=[])
     args = parser.parse_args()
     result = verification(args.v2_regression, args.v2_extra_xml, args.v3_xml, args.v4_xml,
                           Path("tests/v2_archive_lock.json"), args.sdk)
+    if args.gazebo_recheck:
+        result["v2_gazebo_nominal_rechecks"] = [gazebo_recheck(p) for p in args.gazebo_recheck]
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 

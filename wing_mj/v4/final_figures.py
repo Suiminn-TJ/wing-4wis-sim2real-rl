@@ -71,9 +71,12 @@ def overview(directory, absolute, scores):
                     if not any((time <= t) & (gap >= g) & ((time < t) | (gap > g)))]
     frontier = sorted(nondominated, key=lambda i: time[i])
     b.plot(time[frontier], gap[frontier], c="#65778c", ls="--", lw=1., zorder=1, label="Time–clearance front")
-    offsets = ((6, 6), (4, -13), (6, 7), (-5, 12), (-47, 6), (9, -17), (35, 10), (39, -4))
+    offsets = ((6, 6), (4, -13), (6, 7), (-5, 12), (-47, 6), (9, -17), (47, 24), (49, -6))
     for i, method in enumerate(METHODS):
-        b.scatter(time[i], gap[i], s=32 + 1.42 * radius[i], c=PALETTE[method], edgecolors="white", zorder=3, lw=1.)
+        hollow = method in ("Mode-1-Only", "B3")
+        b.scatter(time[i], gap[i], s=32 + 1.42 * radius[i], lw=1.,
+                  facecolors="none" if hollow else PALETTE[method],
+                  edgecolors=PALETTE[method] if hollow else "white", zorder=4 if hollow else 3)
         leader = (dict(arrowstyle="-", color=PALETTE[method], lw=.55, shrinkB=3.)
                   if method in ("B4", RL) else None)
         b.annotate(SHORT[method], (time[i], gap[i]), xytext=offsets[i], textcoords="offset points",

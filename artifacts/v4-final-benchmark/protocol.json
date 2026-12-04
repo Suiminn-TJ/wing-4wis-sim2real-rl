@@ -1,0 +1,77 @@
+{
+  "methods": [
+    "Mode-1-Only",
+    "Mode-1-Shuffle",
+    "Mode-2-Only",
+    "B2",
+    "Mode-1-Direct",
+    "B3",
+    "B4",
+    "V4-RL (PPO)"
+  ],
+  "heldout_seeds": [
+    94101,
+    94102,
+    94103,
+    94104,
+    94105,
+    94106
+  ],
+  "fit_seeds": [
+    41001,
+    41002,
+    41003
+  ],
+  "scenarios": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "D"
+  ],
+  "conditions": {
+    "nominal": [
+      1.0,
+      50.0,
+      0
+    ],
+    "friction": [
+      0.3,
+      50.0,
+      0
+    ],
+    "steer": [
+      1.0,
+      25.0,
+      0
+    ],
+    "extreme": [
+      0.3,
+      25.0,
+      80
+    ]
+  },
+  "safety_period_ms": 1,
+  "telemetry_period_ms": 20,
+  "floor_m": 0.05,
+  "capped_s": 135.0,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 2026120405,
+  "locked_reward": {
+    "stall_cost_per_s": 2.4,
+    "stall_grace_s": 0.75
+  },
+  "terminal_corridor_alignment": {
+    "applies_to": "deployed PPO on W1\u2013W5",
+    "surveyed_centerline_limit_m": 0.1,
+    "max_reference_alignment_deg": 5.0,
+    "forward_preview_m": 0.069
+  },
+  "rollout_budgets": {
+    "demos_per_level": 55,
+    "ppo_waves": 8,
+    "ppo_runs_per_wave": 25,
+    "native_runs_per_wave": 15
+  }
+}
