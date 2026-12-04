@@ -1,4 +1,4 @@
-"""Portable M1 value and residual heads. Enumeration, masks and H16 stay in the planner."""
+"""Portable M1 value and residual heads. Enumeration, masks and Mode-Switch & Handover FSM stay in the planner."""
 import json
 import numpy as np
 import torch

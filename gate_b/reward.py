@@ -8,7 +8,7 @@ REFERENCE_S = 1.
 ROUTE_LIMIT_S = 135.
 LOCAL_LIMIT_S = 35.
 TERMINAL_BONUS = {"success": 40., "collision": -50., "off_wing": -50.,
-                  "timeout": -20., "safety_stop": -20., "h16_fault": 0., "early_finish": 0.}
+                  "timeout": -20., "safety_stop": -20., "handover_fsm_fault": 0., "early_finish": 0.}
 
 
 def wrap(angle):

@@ -37,7 +37,8 @@ def world(args,run_dir, *, chassis_launch=None, calibration_world=None):
         if check.connect_ex(("127.0.0.1",port))==0:
             raise RuntimeError(f"Gazebo port {port} already in use")
     with tempfile.TemporaryDirectory(prefix="wing-gate-session-") as tmp:
-        name=str(Path(tmp)/"h16.sock")
+        name=str(Path(tmp)/"mode-arbiter.sock")
+        # The released service launch reads this original environment variable.
         contact_file=run_dir/"contacts.csv"
         os.environ.update(ROS_DOMAIN_ID=str(args.domain),GAZEBO_MASTER_URI=f"http://127.0.0.1:{port}",
                           ROS_LOCALHOST_ONLY="1",GAZEBO_IP="127.0.0.1",WING_H16_SOCKET=name,

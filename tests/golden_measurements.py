@@ -42,11 +42,11 @@ def collect_gazebo(run, scenario):
     else:
         command = [Path.home() / ".local/bin/micromamba", "run", "-p", Path.home() / ".local/wing-sim",
                    "bash", "gate_a/run.sh", "--domain", "109", "--angle", "-30",
-                   "--wheel-angle-deg", "0.5", "--out", run / "gazebo-h16"]
+                   "--wheel-angle-deg", "0.5", "--out", run / "gazebo-handover-fsm"]
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "OPENBLAS_NUM_THREADS": "1",
            "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "WING_M3_MU": "1",
            "WING_M3_STEER_RPM": "50", "WING_GATE_DELAY_MS": "0", "WING_SIM2SIM_TRACE": "1",
-           "WING_SIM_ENTRY": "wing_mj.gazebo_h16", "PYTHONPATH": str(ROOT)}
+           "WING_SIM_ENTRY": "wing_mj.gazebo_handover_fsm", "PYTHONPATH": str(ROOT)}
     if scenario == "sequence":
         from .golden_clock import build_clock
         env["WING_GOLDEN_NATIVE_CLOCK"] = str(build_clock())
@@ -143,9 +143,9 @@ def live_positions(run):
                  for a, b in zip(source, ticks)]
     wire = [a["delivered"] == b["delivered"] for a, b in zip(source, ticks)]
     save(run / "stimulus-comparison.json", dict(seed=SEED, macro_actions=TAPE, common_ticks=common,
-         public_p1_controller="2909484", input_layer="seven identical macro actions; closed-loop H16 axes",
-         equal_macro_request_ticks=sum(macro_ids), equal_h16_payload_ticks=sum(wire),
-         first_unequal_macro_tick=first(not v for v in macro_ids), first_unequal_h16_tick=first(not v for v in wire)))
+         public_p1_controller="2909484", input_layer="seven identical macro actions; closed-loop Mode-Switch & Handover FSM axes",
+         equal_macro_request_ticks=sum(macro_ids), equal_mode_arbiter_payload_ticks=sum(wire),
+         first_unequal_macro_tick=first(not v for v in macro_ids), first_unequal_mode_arbiter_tick=first(not v for v in wire)))
     geometry = position_errors(mu, gz, read(mj / "summary.json")["start_xy"], gz_start)
     return {**geometry, "macro_inputs_equal": all(macro_ids)}
 
@@ -157,10 +157,10 @@ def check_limits(result):
     assert 0 <= result["endpoint_mm"] <= ENDPOINT_LIMIT_MM, result
 
 
-def record_mujoco_h16(run):
+def record_mujoco_handover_fsm(run):
     from gate_h16.selftest import Run
 
-    folder = run / "mujoco-h16"
+    folder = run / "mujoco-handover-fsm"
     folder.mkdir()
     with make_env(training=False) as env:
         trial = Run(env.driver.sim, folder)
@@ -172,7 +172,7 @@ def record_mujoco_h16(run):
     save(folder / "summary.json", {**result, "runtime_manifest": runtime_manifest()})
 
 
-def h16_intervals(folder):
+def handover_fsm_intervals(folder):
     summary = read(folder / "summary.json")
     assert summary["completed"] and summary["validated"] and summary["initial_deg"] == 0.5
     with (folder / "samples.jsonl").open() as f:
@@ -187,4 +187,5 @@ def h16_intervals(folder):
         observed[stage] = stamps[-1] - stamps[0]
     last = rows[-1]
     assert last["stopped"] and not last["owner"] and not last["fault"]
-    return observed
+    from gate_h16.receipt import intervals_ns
+    return intervals_ns(observed)

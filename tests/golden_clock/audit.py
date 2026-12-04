@@ -58,6 +58,6 @@ def audit_joints(engine, start, end):
                     raise ValueError(f"invalid actual joint cohort at {stamp}")
                 received.add(stamp)
     if received != expected:
-        raise ValueError("missing completed joint-state acquisitions on the real H16 grid")
+        raise ValueError("missing completed joint-state acquisitions on the real Mode-Switch & Handover FSM grid")
     return {"joint_receipts": len(received), "required_joint_lag_ns": period,
             "ros_offers": (engine / "ros-offers.txt").read_text().splitlines()}

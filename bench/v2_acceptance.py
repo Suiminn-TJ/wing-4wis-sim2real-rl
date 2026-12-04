@@ -105,10 +105,12 @@ def report(run, training=None, speed=None):
                           f"其前缀 RMS / 末差为 {a['rms_mm']:.8f} / {a['endpoint_mm']:.8f} mm。"]
                 continue
             lines += ["", f"{label}共同轨迹 {a['common_ticks']} 拍，RMS {a['rms_mm']!r} mm，末差 {a['endpoint_mm']!r} mm。"]
-    for p in sorted((run/"golden").glob("*/h16-intervals-ns.json")):
+    from gate_h16.receipt import INTERVAL_KEYS, interval_receipts, intervals_ns
+    for p in interval_receipts(run/"golden"):
         for engine,times in read(p).items():
-            ms = [times[k]/1e6 for k in ("fast","switch_while_moving","exit_center")]
-            lines.append(f"{engine} 实测 H16 快切、运动换模、退出交权分别为 {ms[0]:g}、{ms[1]:g}、{ms[2]:g} ms。")
+            normalized=intervals_ns(times)
+            ms=[normalized[k]/1e6 for k in INTERVAL_KEYS.values()]
+            lines.append(f"{engine} Mode-Switch & Handover FSM 实测静止快切 {ms[0]:g} ms / 运动换模 {ms[1]:g} ms / 终局回正交权 {ms[2]:,.0f} ms。")
     for p in sorted((run/"golden").glob("*/original-delayed-rpm.json")):
         cases = read(p)
         complete = sum(c["native_window"] is not None for c in cases)
@@ -123,7 +125,7 @@ def report(run, training=None, speed=None):
             if missing and method == "M1":
                 lines.append("缺件结论为「历史归档不可判定（非 V2 缺陷）」，按裁定独立列报。")
     if method == "M1":
-        lines += ["", f"全程 H16 四轮实测完成 {wheel_trials}/8 场复核，共 {periods:,} 组带源时戳读数。"]
+        lines += ["", f"全程安全互锁换模仲裁器四轮实测完成 {wheel_trials}/8 场复核，共 {periods:,} 组带源时戳读数。"]
     lines += ["",f"## {method} 同源码八场烟测","","| 引擎 | 工况 | 结局 | 耗时 s | 原生毫秒 | 最小净空 mm | P5 真距 mm |",
               "|---|---|---|---:|---:|---:|---:|"]
     for c in sorted(routes,key=lambda r:(r["engine"],list(("nominal","friction","steer","extreme")).index(r["condition"]))):

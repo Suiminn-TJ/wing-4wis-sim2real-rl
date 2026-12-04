@@ -1,4 +1,4 @@
-"""Frozen H16 release requires a centered, stationary physical chassis."""
+"""Frozen Mode-Switch & Handover FSM release requires a centered, stationary physical chassis."""
 import csv
 import json
 import math
@@ -60,7 +60,7 @@ def _direct_handoff(area, delay_ms, qualified):
     assert metrics["route_guard"] == "archive_public" and metrics["independent_exam"]
     assert metrics["p5_release_rule"] == "public_capture_and_wheels" and not metrics["p5_localization_active"]
     assert not metrics["local_p5_fixture"]
-    assert metrics["h16_centered"] and metrics["h16_phase"] == "idle" and not metrics["owner_present"]
+    assert metrics["handover_fsm_centered"] and metrics["handover_fsm_phase"] == "idle" and not metrics["owner_present"]
     assert result["min_clearance_m"] >= .05
     assert metrics["post_contact_control_ticks"] == metrics["body_contact_control_ticks"] == 0
     assert result["reason"] == ("success" if qualified else "early_finish")

@@ -53,7 +53,7 @@ def test_measured_braking_is_checked_even_for_neutral_and_exit():
 def test_entry_prior_checks_actual_momentum_before_issuing_a_capped_request():
     from pathlib import Path
     import yaml
-    from gate_h16.units import H16Units
+    from gate_h16.units import ModeArbiterUnits
     from vendor.h16.chassis_tools.h16 import input as sticks
     from gate_b.motion_guard import UNKNOWN_SPEED_M_S, UNKNOWN_YAW_RAD_S, partial_witness
     from gate_b.scan import SectorMap
@@ -65,7 +65,7 @@ def test_entry_prior_checks_actual_momentum_before_issuing_a_capped_request():
     # contributes no sensor witness to the forward braking envelope.
     assert grid.observe(1., [[-2., 0., -.03]], pose, (0., 0.))
     config = Path(__file__).resolve().parents[1] / "vendor/chassis_sdk/config/chassis.rk3588.yaml"
-    units = H16Units.from_config(yaml.safe_load(config.read_text()), sticks)
+    units = ModeArbiterUnits.from_config(yaml.safe_load(config.read_text()), sticks)
     cmd = units.encode(5, forward_mps=.04)
     request = units.reference(cmd)[:3]
     for measured in ((.12, 0., 0.), (.04, 0., .18)):

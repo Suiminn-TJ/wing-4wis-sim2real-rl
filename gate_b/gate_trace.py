@@ -8,7 +8,7 @@ from wing_mj.p1 import tag_fresh
 
 class GateTrace:
     def __init__(self, path):
-        # Keep completed ticks if an independent examination terminates before H16 release.
+        # Keep completed ticks if an independent examination terminates before Mode-Switch & Handover FSM release.
         self.stream = path.open("a", newline="", buffering=1)
         self.writer = csv.writer(self.stream)
         if self.stream.tell() == 0:

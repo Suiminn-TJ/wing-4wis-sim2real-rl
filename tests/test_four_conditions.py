@@ -21,7 +21,7 @@ FLOOR_M = .050
 
 
 class NativeTape:
-    """Retain the source's actual 20 native poses at every H16 tick."""
+    """Retain the source's actual 20 native poses at every Mode-Switch & Handover FSM tick."""
     def __init__(self, start, pose, seed, generation):
         self.seed = seed
         self.world_id, self.generation = generation
@@ -275,10 +275,11 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
                       braking_holds=info["physics"]["braking_holds"],
                       safety_stop=info["physics"]["safety_stop"],
                       fast_effective_friction_min=info["physics"]["fast_effective_friction_min"])
-        result["h16"] = {key: info["physics"][key] for key in ("h16_centered", "h16_phase", "owner_present")}
+        fsm=info["physics"]
+        result["handover_fsm"]=dict(centered=fsm["handover_fsm_centered"],phase=fsm["handover_fsm_phase"],owner_present=fsm["owner_present"])
         save_result(area,initial,result)
         if info["reason"] in ("success", "early_finish"):
-            assert result["h16"] == {"h16_centered": True, "h16_phase": "idle", "owner_present": False}, result
+            assert result["handover_fsm"] == {"centered": True, "phase": "idle", "owner_present": False}, result
         if info["reason"] == "safety_stop":
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result

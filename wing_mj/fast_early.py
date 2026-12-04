@@ -68,7 +68,7 @@ def p1_bonus(row,poses,points,begin,end,angle,tau,reward):
     residual=reward+tau-(GAMMA**tau*phi[1]-phi[0])
     # The global minimum bounds this option's unknown clearance penalty from below.
     lower=-1000.*max(0.,.05-min(row["online_min_clearance_m"],row["min_clearance_m"]))**2
-    # Allow 0.10 reward units for the sub-control-period difference between ODE disk and H16 reads.
+    # Allow 0.10 reward units for the sub-control-period difference between ODE disk and Mode-Switch & Handover FSM reads.
     matches=[bonus for bonus in (0.,15.) if lower-.10 <= residual-bonus <= .10]
     if len(matches)!=1:
         raise ValueError(f"ambiguous P1 business reward {residual} given lower clearance bound {lower}")

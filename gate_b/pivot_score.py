@@ -79,7 +79,7 @@ def summarize(rows):
             if row["executed_action"]!=action:continue
             n["selected_action"]+=1
             axis=row.get("actual_pivot");active=float(row["option_active_s"])
-            if not math.isfinite(active) or active<0.:raise ValueError("invalid H16 active duration")
+            if not math.isfinite(active) or active<0.:raise ValueError("invalid Mode-Switch & Handover FSM active duration")
             if axis is None or list(axis)!=r["pivot"] or active<=0.:continue
             n["active_matched_axis"]+=1
             n["active_matched_and_cad_positive"]+=int(positive)
@@ -91,4 +91,4 @@ def summarize(rows):
                 n[f"native_{stage}_at_least_1deg"]+=int(abs(delta)>=math.radians(1.))
     return dict(decisions=decisions,decisions_with_legal_positive=any_safe,
                 decisions_with_legal_positive_target_at_least_3deg=any_nontrivial,by_action=counters,
-                source="private native pose with fixed roll/pitch; CAD grid edge and cylinder at <=0.25 degree spacing; subtract intersample footprint displacement. Whole-option net yaw can include H16 transitions; active-only yaw is reported with its own coverage.")
+                source="private native pose with fixed roll/pitch; CAD grid edge and cylinder at <=0.25 degree spacing; subtract intersample footprint displacement. Whole-option net yaw can include Mode-Switch & Handover FSM transitions; active-only yaw is reported with its own coverage.")

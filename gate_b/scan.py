@@ -345,7 +345,7 @@ class SectorMap:
         return margins
 
     def sweep(self, now, pose, pivot, angle_rad, *, dx=0., dy=0., uncertainty_m=NOISE_PAD, debug=False, witness_debug=False, min_obstacle_m=MIN_OBSTACLE_MARGIN, surveyed_entry=None):
-        """Sweep chassis + four rolling patches; pivot is the H16 normalised axis code.
+        """Sweep chassis + four rolling patches; pivot is the Mode-Switch & Handover FSM normalised axis code.
 
         dx/dy are in the current body axes, in addition to rotation about the
         pivot. Only growth beyond the starting footprint demands new evidence.

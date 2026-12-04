@@ -1,4 +1,4 @@
-"""Reproduce wire-identical H16 stimuli on two independent physical simulators."""
+"""Reproduce wire-identical Mode-Switch & Handover FSM stimuli on two independent physical simulators."""
 import argparse
 from contextlib import ExitStack
 import gzip

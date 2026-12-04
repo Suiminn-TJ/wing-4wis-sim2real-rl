@@ -1,4 +1,4 @@
-"""Run predeclared H16 closed-loop comparisons with a separate unprivileged policy."""
+"""Run predeclared Mode-Switch & Handover FSM closed-loop comparisons with a separate unprivileged policy."""
 import csv
 import gzip
 import json
@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 import time
 
-from gate_h16.units import H16Units, HIGH_GEAR
+from gate_h16.units import ModeArbiterUnits, HIGH_GEAR
 from gate_scene.camera import TagCamera
 from gate_scene.geometry import TAG, TAG_YAW, route, entry
 from .policy import wrap
@@ -15,7 +15,7 @@ from .design import shifted
 from .ros_sensors import wait_after_reset
 
 TRACE = ("t,x,y,z,roll,pitch,yaw,est_x,est_y,est_yaw,stage,waypoint,edge_m,obstacle_m,mask,"
-         "fl_rad,fr_rad,rl_rad,rr_rad,rpm_max,policy_done,truth_ok,h16_phase,mode,tag_valid,"
+         "fl_rad,fr_rad,rl_rad,rr_rad,rpm_max,policy_done,truth_ok,handover_fsm_phase,mode,tag_valid,"
          "gyro_present,dx_goal,dy_goal,yaw_err").split(",")
 
 
@@ -47,7 +47,7 @@ def claim_after_reset(sim,row,sensors,mode,log_path):
             sim.tick(switch=switch,mode=mode)
             previous_switch=switch
             row=sim.read()
-        raise RuntimeError(f"post-reset H16 claim refused: {attempts} edges, "
+        raise RuntimeError(f"post-reset Mode-Switch & Handover FSM claim refused: {attempts} edges, "
                            f"phase={sim.control.phase}, stopped={row.stopped}, rpm={row.rpm}, "
                            f"status={sim.control.status}")
     finally:
@@ -67,7 +67,7 @@ class PreviousReleaseTimeout(RuntimeError):
                            plant_owner=row.owner,bus_owner=sim.bus.owner,stopped=row.stopped,
                            wheel_rpm=row.rpm,actual_steer_rad=row.angles,intervals=len(frames))
         self.frames=frames
-        super().__init__(f"previous H16 session did not return ownership: {self.previous}")
+        super().__init__(f"previous Mode-Switch & Handover FSM session did not return ownership: {self.previous}")
 
 
 def reset_and_claim(sim,surface,start,angles,mode,sensors,rolling=False,claim_log=None,
@@ -123,7 +123,7 @@ def reset_and_claim(sim,surface,start,angles,mode,sensors,rolling=False,claim_lo
     row=wait_after_reset(sim,row,sensors,mode)
     row=claim_after_reset(sim,row,sensors,mode,claim_log)
     if rolling:
-        preroll=H16Units.from_session(sim).encode(mode,forward_mps=.06)
+        preroll=ModeArbiterUnits.from_session(sim).encode(mode,forward_mps=.06)
         for _ in range(240):
             if ((row.pose[0]-start[0])*math.cos(yaw)+(row.pose[1]-start[1])*math.sin(yaw))>=-.0005:
                 break
@@ -157,7 +157,7 @@ def tick_option(sim, action):
 
 def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg):
     wall_begin=time.monotonic()
-    units=H16Units.from_session(sim)
+    units=ModeArbiterUnits.from_session(sim)
     start,spec=spec_for(design,kind,method,deg)
     angles=list(map(math.radians,design["steer_deg"][condition]))
     # Both candidates share the same pre-existing selection and idle stream.
@@ -169,7 +169,7 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
     row=reset_and_claim(sim,surface,start,angles,5,sensors,condition=="rolling",
                         claim_log=root/"reset-claims"/(uid+".json"))
     t0=row.t
-    initial_h16=dict(phase=sim.control.phase, selection=sim.control.selection, stopped=row.stopped,
+    initial_handover_fsm=dict(phase=sim.control.phase, selection=sim.control.selection, stopped=row.stopped,
                      stream_active=sim.control.stream is not None, owner_present=bool(row.owner),generation=row.generation)
     initial_pose=row.pose
     initial_angles=row.angles
@@ -267,13 +267,13 @@ def drive(sim,policy,sensors,surface,root,design,kind,method,condition,seed,deg)
         windows.append(dict(label=previous_stage,start_t=phase_start,end_t=row.t))
     sim.tick(switch="stop")
     return dict(id=uid,kind=kind,method=method,seed=seed,condition=condition,route_angle=deg,
-                sensor_ready=sensors.reset_proof,initial_map_prior=spec["prior"],initial_h16=initial_h16,valid_start=valid,start_error_m=initial_err,start_pose=initial_pose,start_angles=initial_angles,
+                sensor_ready=sensors.reset_proof,initial_map_prior=spec["prior"],initial_handover_fsm=initial_handover_fsm,valid_start=valid,start_error_m=initial_err,start_pose=initial_pose,start_angles=initial_angles,
                 start_rpm=initial_rpm,start_t=t0,end_t=row.t,elapsed_s=row.t-t0,
                 active_wall_s=time.monotonic()-wall_active,episode_wall_s=time.monotonic()-wall_begin,
                 geometry_choice=design["cases"].get(kind,{}).get("geometry_choice","route"),
                 success=success,reason=reason,min_edge_m=minedge,min_obstacle_m=minobs,
                 min_clearance_m=min(minedge,minobs),trace=str(trace),samples=samples,tag_received=tag_count,
                 gyro_samples=gyro_count,clouds=sensors.cloud_frames-cloud0,last_cloud_xyz=sensors.valid_points,
-                scored_h16_masks=support,fault_or_breach=bad,dock_t=switch_t,dock_error=dock_error,
+                scored_mode_arbiter_masks=support,fault_or_breach=bad,dock_t=switch_t,dock_error=dock_error,
                 final_pose=row.pose,est_final=action["estimate"],final_rpm=row.rpm,phase_times=phases,
                 stages=windows,events=[event for event in sim.events[start_event:] if "completed" in event or "command" in event])

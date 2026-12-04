@@ -1,4 +1,4 @@
-"""Public short-horizon approximation of the H16 primitives, with the native SDK allocator."""
+"""Public short-horizon approximation of the Mode-Switch & Handover FSM primitives, with the native SDK allocator."""
 from dataclasses import dataclass
 from functools import lru_cache
 import math
@@ -186,7 +186,7 @@ def estimate_time(opt, coefficients):
 
 
 def exit_duration(opt):
-    """Physical lower bound including brake, business dwell, H16 travel and confirmation."""
+    """Physical lower bound including brake, business dwell, Mode-Switch & Handover FSM travel and confirmation."""
     return float(opt.physical[[0,4,6,7]].sum())
 
 
@@ -307,7 +307,7 @@ def project(x,m,opt,tau):
         # same slots for this root. The search stops at the crossing before it
         # would need a newly observed waypoint or a new map authorization.
     if opt.terminal_exit:
-        # Physical order: brake, stationary business dwell, H16 quiet/confirm
+        # Physical order: brake, stationary business dwell, Mode-Switch & Handover FSM quiet/confirm
         # windows and the rate-limited travel to the one-degree band.
         available=tau-opt.physical[0]-opt.physical[4]-opt.physical[6]-.4
         turn_limit=.5*max(0.,available)

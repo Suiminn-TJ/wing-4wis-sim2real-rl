@@ -1,4 +1,4 @@
-"""Fresh, two-engine regression against the frozen seven-action and H16 fixtures."""
+"""Fresh, two-engine regression against the frozen seven-action and Mode-Switch & Handover FSM fixtures."""
 import math
 import tempfile
 from pathlib import Path
@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 from .golden_measurements import (
-    ENDPOINT_LIMIT_MM, GOLDEN_ROOT, RMS_LIMIT_MM, archived_positions, check_limits, collect_gazebo, h16_intervals,
-    live_positions, read, record_mujoco_h16, record_mujoco_sequence, save,
+    ENDPOINT_LIMIT_MM, GOLDEN_ROOT, RMS_LIMIT_MM, archived_positions, check_limits, collect_gazebo, handover_fsm_intervals,
+    live_positions, read, record_mujoco_handover_fsm, record_mujoco_sequence, save,
 )
 from .test_four_conditions import test_four_condition_full_route
 
@@ -34,13 +34,15 @@ def test_identical_actions_483_ticks(restart):
         check_limits(measurement)
 
 
-def test_h16_feedback_switch_and_release(replay_dir):
-    collect_gazebo(replay_dir, "h16")
-    record_mujoco_h16(replay_dir)
-    assert read(replay_dir / "gazebo-h16/physics-attestation.json")["validated"]
-    observed = {engine: h16_intervals(replay_dir / f"{engine}-h16") for engine in ("gazebo", "mujoco")}
-    save(replay_dir / "h16-intervals-ns.json", observed)
-    expected = {"fast": 20_000_000, "switch_while_moving": 300_000_000, "exit_center": 1_020_000_000}
+def test_handover_fsm_feedback_switch_and_release(replay_dir):
+    collect_gazebo(replay_dir, "handover-fsm")
+    record_mujoco_handover_fsm(replay_dir)
+    assert read(replay_dir / "gazebo-handover-fsm/physics-attestation.json")["validated"]
+    observed = {engine: handover_fsm_intervals(replay_dir / f"{engine}-handover-fsm") for engine in ("gazebo", "mujoco")}
+    from gate_h16.receipt import INTERVAL_FILE
+    save(replay_dir / INTERVAL_FILE, observed)
+    expected = {"stationary_fast_switch": 20_000_000, "moving_mode_switch": 300_000_000,
+                "terminal_center_and_release": 1_020_000_000}
     assert observed["gazebo"] == observed["mujoco"] == expected
 
 

@@ -31,7 +31,7 @@ def bounds(angle,mu,steer_rpm=50):
     b=cfg["stream"]["drive_deceleration_rpmps"]*rpm_mps
     sdk=min(cfg["operator"]["max_linear_mps"],cfg["drive"]["max_motor_rpm"]*rpm_mps)
     parts=[float(length[0]),float(sum(length[1:]))]
-    # P1 and P5 must each prove 0.5 s stationary. The H16 exit duration is
+    # P1 and P5 must each prove 0.5 s stationary. The Mode-Switch & Handover FSM exit duration is
     # listed separately because it depends on measured steering at entry.
     friction=mu*9.81
     from gate_b.fast_envelope import track

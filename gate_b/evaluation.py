@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from gate_h16.receipt import canonical_reason
+
 from .reward import TERMINAL_BONUS
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,8 +22,8 @@ MEASURES=("capped_elapsed_s","success","successful_elapsed_s","min_clearance_m",
           *(f"tracking_excess_{w}_s" for w in WHEELS),"max_reference_jump_deg","max_actual_jump_deg",
           "max_raw_request_jump_deg","raw_pair_fraction","four_wheel_contact_fraction","mode_changes",
           "extra_stops","shield_interventions","public_guard_holds","public_caution_ticks",
-          "collision","off_wing","timeout","h16_fault","early_finish","p5_protected_abort")
-PROPORTIONS={"success","collision","off_wing","timeout","h16_fault","early_finish","p5_protected_abort"}
+          "collision","off_wing","timeout","handover_fsm_fault","early_finish","p5_protected_abort")
+PROPORTIONS={"success","collision","off_wing","timeout","handover_fsm_fault","early_finish","p5_protected_abort"}
 COMPARISONS=(("M1","B1"),("M1","B2"),("M1","B3"),("M1","B4"),("M1","B5"),("M1","M2"),
              ("M2","B4"),("M2","B5"),("B4","B4-2"),("B5","B5-BC"),
              ("M1","M1-no-residual"),("M2","M2-no-steer"),("M2","M2-no-mask"),("M2","M2-no-warmup"))
@@ -45,7 +47,7 @@ def validate(row):
         if not row.get("error"):
             raise ValueError("infrastructure failures require a diagnostic")
         return
-    if row["reason"] not in TERMINAL_BONUS:
+    if canonical_reason(row["reason"]) not in TERMINAL_BONUS:
         raise ValueError("unrecognized physical outcome")
     for k in (*[x for x in MEASURES[3:] if x!="max_raw_request_jump_deg" and x not in PROPORTIONS],
               "elapsed_s","raw_comparable_intervals","control_intervals"):
@@ -99,7 +101,7 @@ def metric_values(row, limit):
     ok=row["reason"]=="success"
     return (row["elapsed_s"] if ok else limit,ok,row["elapsed_s"] if ok else np.nan,
             *(row[n] if row[n] is not None else np.nan for n in MEASURES[3:] if n not in PROPORTIONS),
-            *(row["reason"]==n for n in ("collision","off_wing","timeout","h16_fault","early_finish")),
+            *(canonical_reason(row["reason"])==n for n in ("collision","off_wing","timeout","handover_fsm_fault","early_finish")),
             row.get("p5_exit_result")=="protected_abort")
 
 
@@ -148,7 +150,7 @@ def evaluate(rows,protocol,*,artifact_root=None):
     raw_coverage={}
     for j,m in enumerate(METHODS):
         these=[r for k,r in records.items() if k[0]==m]
-        outcomes[m]={reason:sum(r["reason"]==reason for r in these) for reason in TERMINAL_BONUS}
+        outcomes[m]={reason:sum(canonical_reason(r["reason"])==reason for r in these) for reason in TERMINAL_BONUS}
         protections[m]=dict(Counter(r.get("p5_exit_result","not_started") for r in these))
         raw=[r["max_raw_request_jump_deg"] for r in these if r["raw_comparable_intervals"]>0]
         raw_coverage[m]={"episodes_with_measured_pairs":len(raw),

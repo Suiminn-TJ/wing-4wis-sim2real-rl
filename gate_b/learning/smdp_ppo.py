@@ -71,7 +71,7 @@ class TimedMaskablePPO(MaskablePPO):
 
     def collect_rollouts(self, env, callback, rollout_buffer, n_rollout_steps, use_masking=True):
         if not use_masking:
-            raise ValueError("specify a mask ablation in the environment; preserve the H16 interlock")
+            raise ValueError("specify a mask ablation in the environment; preserve the Mode-Switch & Handover FSM interlock")
         self.policy.set_training_mode(False)
         buf = rollout_buffer
         buf.reset()

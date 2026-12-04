@@ -18,7 +18,7 @@ from gate_a.ros_sensors import Sensors
 from gate_scene.geometry import WingSurface, entry, route, TAG, TAG_YAW
 from gate_scene.camera import TagCamera
 from gate_h16.session import Session
-from gate_h16.units import H16Units, HIGH_GEAR
+from gate_h16.units import ModeArbiterUnits, HIGH_GEAR
 from .actions import MODE, MOVE_LIMIT_S, OMEGA_MAX, ROTATION, ROTATION_LIMIT_S, pivot_options, stop_event, turn_error
 from gate_scene.score import ClearanceTrace
 from .native_score import NativeScore
@@ -37,7 +37,7 @@ from wing_mj.p1 import tag_fresh
 
 
 def primitives(a,p,pivot,units,gear=HIGH_GEAR,*,p1_reserve=False):
-    """All speeds at the selected reference point. Convert once into calibrated H16 stick units."""
+    """All speeds at the selected reference point. Convert once into calibrated Mode-Switch & Handover FSM stick units."""
     phase=p["phase"]
     gx,gy,err=p["p1"][:3] if phase==0 else (*p["lookahead"][:2],p["heading_rad"])
     last=bool(phase and p["lookahead"][:2]==p["lookahead"][2:])
@@ -66,13 +66,13 @@ def encode_body_velocity(units, mode, pivot, vx, vy, yaw_rate, gear):
 
 
 def requested_motion(command,units):
-    """Reference-point velocity after all frozen H16 mappings, including Mode 2."""
+    """Reference-point velocity after all frozen Mode-Switch & Handover FSM mappings, including Mode 2."""
     return units.reference(command)[:3]
 
 
 
 class ActuatorSession(Session):
-    """Keep local option deadlines at the outgoing plant wire, after H16 stream filtering."""
+    """Keep local option deadlines at the outgoing plant wire, after Mode-Switch & Handover FSM stream filtering."""
     cap_velocity=False
     forwarded_velocity=None
     motion_serial=None
@@ -113,7 +113,7 @@ class ActuatorSession(Session):
 class Plant:
     def __init__(self,session,sensors,surface,angle):
         self.sim,self.sensors,self.surface,self.angle=session,sensors,surface,angle
-        self.units=H16Units.from_session(session)
+        self.units=ModeArbiterUnits.from_session(session)
         self.steering_trace=None
         self.scorer_tape=None
         self.gate_trace=None
@@ -145,7 +145,7 @@ class Plant:
         self.points=route(self.angle)
         self.diag=bool(options.get("diagnostic_p4",False))
         local_exit=bool(options.get("diagnostic_p5",False))
-        # This isolated H16 test starts at the registered P5 fixture with P1 precompleted.
+        # This isolated Mode-Switch & Handover FSM test starts at the registered P5 fixture with P1 precompleted.
         self.local_p5_fixture=local_exit
         if local_exit and self.diag:raise ValueError("choose one diagnostic fixture")
         if self.diag:
@@ -293,7 +293,7 @@ class Plant:
     def _observe(self):
         row=self.row
         # The simulated camera transducer alone uses the plant pose to generate
-        # its observation. The transport carries only sensor and H16 status.
+        # its observation. The transport carries only sensor and Mode-Switch & Handover FSM status.
         stamp,cloud=self.sensors.scan(row.t)
         cloud_att=self.sensors.inertial(stamp) if cloud is not None else (None,None)
         imu_stamp,imu=self.sensors.inertial(row.t)
@@ -314,7 +314,7 @@ class Plant:
                     self.calibration_observations[kind]=dict(source_ns=sample.source_ns,arrival_ns=sample.arrival_ns,
                         imu_stamp_s=frame["imu_stamp"],cloud_stamp_s=frame["scan"][0],
                         received_rpm=frame["rpm"],native_rpm=row.rpm)
-        # Private scoring and the feedback entering the local H16 stay on native time.
+        # Private scoring and the feedback entering the local Mode-Switch & Handover FSM stay on native time.
         self.clearances=self.surface.clearance(row.pose[0],row.pose[1],row.pose[5],self.angle,*row.pose[3:5])
         self.clearance=self.clearances["min_m"]
         self.min_clr=min(self.min_clr,self.clearance)
@@ -427,7 +427,7 @@ class Plant:
                              "safety_stop":self.safety_stop,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
                              "fresh_imu_ticks":self.fresh_imu_ticks,"control_ticks":self.control_ticks,"p5_exit_in_progress":self.exiting,
-                             "h16_centered":self.sim.control.centered, "h16_phase":self.sim.control.phase,
+                             "handover_fsm_centered":self.sim.control.centered, "handover_fsm_phase":self.sim.control.phase,
                              "owner_present":bool(self.row.owner)})
 
     def _dispatch(self,cmd,action):
@@ -435,7 +435,7 @@ class Plant:
         self.command_link.send(epoch,self.row.t,(self.option_serial,action,cmd,self.exiting))
         arrivals=self.command_link.receive(epoch,self.row.t)
         if len(arrivals)>1:
-            raise RuntimeError("command delivery skipped an H16 control tick")
+            raise RuntimeError("command delivery skipped a mode-arbiter control tick")
         self.dispatched_in_drive=False
         self.delivery_trace=None
         if not arrivals:
@@ -470,7 +470,7 @@ class Plant:
                 pivot=applied["pivot"],exiting=exit_request,axes=[applied[k] for k in ("forward","left","turn")])
         if applied.get("safety_stop"):
             # The emergency request took the same command FIFO as the motion it cancels.
-            # Suppress cached traction at the local H16 wire as it enters stop.
+            # Suppress cached traction at the local Mode-Switch & Handover FSM wire as it enters stop.
             self.sim.cap_velocity = True
             self.sim.tick(switch="stop")
             self.safety_stop.setdefault("actuator_received_s", self.row.t)
@@ -490,7 +490,7 @@ class Plant:
             kind="exit" if exit_request else ("moving" if moving and not at_limit else "neutral")
             if kind not in self.calibration_commands:
                 self.calibration_commands[kind]=dict(source_ns=delivery.source_ns,arrival_ns=delivery.arrival_ns,
-                    sim_seq=self.row.seq,h16_phase=self.sim.control.phase,bus_kind=self.sim.bus.kind,
+                    sim_seq=self.row.seq,handover_fsm_phase=self.sim.control.phase,bus_kind=self.sim.bus.kind,
                     mode=applied["mode"],pivot=applied["pivot"],axes=[applied[k] for k in ("forward","left","turn")])
         return serial
 
@@ -512,8 +512,8 @@ class Plant:
             cmd=primitives(motion_action,p,pivot,self.units,p1_reserve=self.braking_monitor or self.fast_envelope is not None)
             fast = self.fast_envelope.proposal(self.leg,self.xy,p,action) if self.fast_envelope else None
             if fast is not None:
-                # A1 and A5 share the same continuous wheel geometry in the
-                # fast profile. H16 still owns every real interlock and exit.
+                # Soft switching maps both translation options to Mode 5.
+                # The arbiter retains its physical interlocks in both profiles.
                 vx,vy,yaw=fast[:3]
                 mode=MODE[motion_action]
                 cmd=encode_body_velocity(self.units,mode,(0,0),vx,vy,yaw if mode==5 else 0.,cmd["gear"])
@@ -694,7 +694,7 @@ class Plant:
             self.min_clr=min(self.min_clr,minimum)
             if post_contact or min(physical.post_min,self.clearances["obstacle_m"])<=0:outcome="collision"
             elif min(physical.edge_lower,self.clearances["edge_m"])<=0:outcome="off_wing"
-            elif row.fault or self.sim.control.phase in ("blocked","fault_hold","control_lost"):outcome="h16_fault"
+            elif row.fault or self.sim.control.phase in ("blocked","fault_hold","control_lost"):outcome="handover_fsm_fault"
             if outcome:break
             if self.safety_stop is not None:
                 ack = self.safety_stop.get("actuator_received_s")
@@ -713,7 +713,7 @@ class Plant:
             if self.exiting:
                 if self.sim.control.phase=="idle" and not row.owner:
                     if self.sim.control.centered is not True:
-                        outcome="h16_fault"
+                        outcome="handover_fsm_fault"
                     else:
                         gx,gy=self.points[-1]
                         centered=within_truth_tolerance(math.hypot(row.pose[0]-gx,row.pose[1]-gy),

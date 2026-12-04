@@ -89,7 +89,9 @@ def finalize(run,c,slot,*,deadline_s=135.):
             raise RuntimeError("invalid decision/transition order")
     if transitions and len(requests)==len(transitions) and transitions[-1]["reason"]!=terminal["reason"]:
         raise RuntimeError("terminal transition differs from sealed outcome")
-    s=terminal["physics"]
+    from gate_h16.receipt import canonical_metrics, canonical_reason
+    s=canonical_metrics(terminal["physics"])
+    reason=canonical_reason(terminal["reason"])
     steering_csv=None
     if c["method"]=="B2":
         from gate_b.steering_trace import verify as verify_steering
@@ -99,10 +101,10 @@ def finalize(run,c,slot,*,deadline_s=135.):
     per_wheel={wheel:sum(count for mask,count in proof["wheel_mask_histogram"].items() if int(mask)&(1<<i))/proof["counted_steps"]
                for i,wheel in enumerate(WHEELS)}
     m=dict(method=c["method"],train_seed=c["train_seed"],route_angle=c["route_angle"],seed=c["seed"],layout=c["layout"],
-           source="gazebo",trace=str((run/"episode.json").relative_to(root)),reason=terminal["reason"],
-           elapsed_s=terminal["elapsed_s"],success=terminal["reason"]=="success",
-           capped_elapsed_s=terminal["elapsed_s"] if terminal["reason"]=="success" else 135.,
-           successful_elapsed_s=terminal["elapsed_s"] if terminal["reason"]=="success" else None,
+           source="gazebo",trace=str((run/"episode.json").relative_to(root)),reason=reason,
+           elapsed_s=terminal["elapsed_s"],success=reason=="success",
+           capped_elapsed_s=terminal["elapsed_s"] if reason=="success" else 135.,
+           successful_elapsed_s=terminal["elapsed_s"] if reason=="success" else None,
            min_clearance_m=min(proof["clearance"]["post_min_m"],proof["clearance"]["edge_min_bracket_m"][0]),
            true_p5_mm=proof["clearance"]["terminal_p5"]["true_p5_mm"],
            online_min_clearance_m=s["min_clearance_m"],tracking_excess_s=s["tracking_excess_s"],
@@ -117,11 +119,11 @@ def finalize(run,c,slot,*,deadline_s=135.):
            public_caution_ticks=sum(s["public_caution_ticks"].values()),
            **{f"tracking_excess_{wheel}_s":value for wheel,value in zip(WHEELS,s["tracking_excess_s_wheel"],strict=True)},
            p5_exit_result=("not_started" if not s["p5_exit_in_progress"] else
-                           "protected_abort" if terminal["reason"]=="h16_fault" or s["h16_phase"] in ("blocked","fault_hold","control_lost") else
-                           "centered_and_released" if s["h16_centered"] and not s["owner_present"] else "ended_"+terminal["reason"]),
+                           "protected_abort" if reason=="handover_fsm_fault" or s["handover_fsm_phase"] in ("blocked","fault_hold","control_lost") else
+                           "centered_and_released" if s["handover_fsm_centered"] and not s["owner_present"] else "ended_"+reason),
            decisions=len(requests),p1_reached=any(r.get("phase")==1 for r in transitions),generation=source["generation"],
            manifest_sha256=read(run/"deployment.json")["identity"]["manifest_sha256"],
-           failure_trace=None if terminal["reason"]=="success" else str((run/"decisions.jsonl").relative_to(root)),
+           failure_trace=None if reason=="success" else str((run/"decisions.jsonl").relative_to(root)),
            native_proof=str((run/"native-window.json").relative_to(root)))
     casefile=run/"case.json"
     started=read(casefile).get("wall_started_ns") if casefile.is_file() else None

@@ -54,9 +54,9 @@ def test_frozen_inputs():
     for folder, oid in LOCK["trees"].items():
         assert git("rev-parse", LOCK["base"] + ":" + folder) == oid
         assert not git("diff", "--name-only", LOCK["base"], "--", folder)
-    original_h16 = LOCK["frozen_workspace_h16"]
-    assert original_h16["sha256"] in (ROOT / original_h16["source"]).read_text()
-    assert hashlib.sha256((ROOT / original_h16["path"]).read_bytes()).hexdigest() == original_h16["sha256"]
+    original_mode_arbiter = LOCK["frozen_workspace_mode_arbiter"]
+    assert original_mode_arbiter["sha256"] in (ROOT / original_mode_arbiter["source"]).read_text()
+    assert hashlib.sha256((ROOT / original_mode_arbiter["path"]).read_bytes()).hexdigest() == original_mode_arbiter["sha256"]
     release = Path(os.environ.get("WING_RELEASE_SDK", LOCK["sdk_release_directory"]))
     assert {p.relative_to(release).as_posix() for p in release.rglob("*") if p.is_file()} == set(LOCK["released_sdk_sha256"])
     for path, expected in LOCK["released_sdk_sha256"].items():
@@ -307,10 +307,10 @@ def test_control_loss_commands_zero_servo_velocity(monkeypatch):
         assert rates == [0., 0.]
 
 
-def test_released_h16_feedback_and_stop_service(tmp_path):
-    # Exercise the actual generated ROS service types and the frozen Python H16.
+def test_released_mode_arbiter_feedback_and_stop_service(tmp_path):
+    # Exercise the actual generated ROS service types and the frozen Python Mode-Switch & Handover FSM.
     # The simulation prefix and ROS overlay are the same ones used by Gazebo.
-    output = tmp_path / "h16.json"
+    output = tmp_path / "handover-fsm.json"
     subprocess.run([str(Path.home()/".local/bin/micromamba"), "run", "-p",
                     str(Path.home()/".local/wing-sim"), "bash", "-c",
                     'set -e; source "$HOME/wing_tournament/build/gate-h16/install/local_setup.bash"; '
@@ -558,3 +558,30 @@ def test_transit_preview_requires_a_visible_preferred_stopping_sweep(transit, dx
     result = obstacle_preview(sweep, now, pose, pivot, motion, (dx, .006),
                               .30, evidence(stopping), transit=transit)
     assert len(receipts) == len(horizons) and result is receipts[-1]
+
+
+def test_extended_actor_history_uses_only_public_action_and_encoder_feedback():
+    from gate_b.observations import ACTOR_HISTORY_N, HISTORY_EXTENDED, History
+
+    extended=History(HISTORY_EXTENDED)
+    ordinary=History()
+    old={"angles":[0.]*4,"rpm":[0.]*4}
+    for action in range(7):
+        current={"angles":[.1*(action+1)]*4,"rpm":[float(action+1)]*4}
+        for history in (extended,ordinary):
+            history.append(old,current,action,.02,135.)
+        old=current
+    assert ACTOR_HISTORY_N==148 and len(extended.rows)==6
+    np.testing.assert_array_equal(np.asarray(extended.rows)[-3:],np.asarray(ordinary.rows))
+    np.testing.assert_array_equal(np.asarray(extended.rows)[:,8:15].argmax(1),np.arange(1,7))
+    assert not History(HISTORY_EXTENDED).rows
+
+
+def test_handover_fsm_archive_adapter_reads_legacy_timings_and_fault():
+    from gate_h16.receipt import canonical_metrics, canonical_reason, intervals_ns
+
+    assert intervals_ns({"fast":20_000_000,"switch_while_moving":300_000_000,"exit_center":1_020_000_000})=={
+        "stationary_fast_switch":20_000_000,"moving_mode_switch":300_000_000,"terminal_center_and_release":1_020_000_000}
+    assert canonical_reason("h16_fault")=="handover_fsm_fault"
+    assert canonical_metrics({"h16_phase":"idle","h16_centered":True,"owner_present":False})=={
+        "handover_fsm_phase":"idle","handover_fsm_centered":True,"owner_present":False}

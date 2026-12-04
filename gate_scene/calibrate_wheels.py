@@ -16,7 +16,7 @@ from bench.scene.prepare import write_xml
 from gate_a.run import world
 from gate_a.ros_sensors import Sensors
 from gate_h16.session import Session
-from gate_h16.units import H16Units
+from gate_h16.units import ModeArbiterUnits
 from gate_scene.geometry import WingSurface
 
 WHEELS=("fl","fr","rl","rr")
@@ -47,7 +47,7 @@ def place(sim,row,pose):
 
 def measure(sim,surface):
     row=sim.read()
-    units=H16Units.from_session(sim)
+    units=ModeArbiterUnits.from_session(sim)
     windows=[]
     # A distant patch of the same world's z=0 ground plane, outside the aircraft.
     # The last two held still windows use the P2 area and the independently surveyed
@@ -70,7 +70,7 @@ def measure(sim,surface):
             sim.tick(mode=5)
             row=sim.read()
         else:
-            raise RuntimeError("Calibration motion could not claim H16")
+            raise RuntimeError("Calibration motion could not claim Mode-Switch & Handover FSM")
         start=row.t
         vx,vy=body_command
         row=advance(sim,row,4.,**units.encode(5,forward_mps=vx,left_mps=vy))

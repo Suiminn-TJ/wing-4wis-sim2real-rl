@@ -1,7 +1,7 @@
 """The archived comparison fixes seven macro requests and its public P1 controller.
 
 The direct controller uses the 2909484 public capture band. Each engine still maps
-its measured sensors to commands and runs the candidate simulator and real H16.
+its measured sensors to commands and runs the candidate simulator and real Mode-Switch & Handover FSM.
 """
 import time
 import json
@@ -56,7 +56,7 @@ if __name__ == "__main__":
             return reset_pose(session, *args)
 
         # The original first scan after ingress falls in the first 20 ms.
-        # Coordinate the 80 ms H16 claim with a fresh 10 Hz lidar sample.
+        # Coordinate the 80 ms Mode-Switch & Handover FSM claim with a fresh 10 Hz lidar sample.
         # Sensor phase is established by the current Gazebo process.
         def registered_readiness(sim, row, sensors, mode):
             sensors.begin(row.generation, row.t, time.time_ns())
@@ -77,7 +77,7 @@ if __name__ == "__main__":
 
         def observe_after_publication(plant):
             now_ns = round(plant.row.t*1e9)
-            # Native H16 blocks publication of now's joints until this client replies.
+            # Native Mode-Switch & Handover FSM blocks publication of now's joints until this client replies.
             # DDS retransmits only the already-completed, preceding sample while waiting.
             deadline = time.monotonic() + 2.
             while True:

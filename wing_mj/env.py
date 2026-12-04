@@ -82,7 +82,7 @@ class MuJoCoPlant(Plant):
         mu=options.get("mu",mu)
         rpm=options.get("steer_rpm",rpm)
         delay=options.get("delay_ms",delay)
-        if self.has_row and self.last_outcome and (self.row.fault or self.last_outcome=="h16_fault"):
+        if self.has_row and self.last_outcome and (self.row.fault or self.last_outcome=="handover_fsm_fault"):
             self._retire()
         self.sim.socket.next_domain=(mu,rpm)
         self.sim.events.clear()

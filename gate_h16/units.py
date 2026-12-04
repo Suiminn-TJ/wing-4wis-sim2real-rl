@@ -7,7 +7,7 @@ MAX_INSPECTION_YAW_RAD_S = .30
 HIGH_GEAR = 2
 
 
-class H16Units:
+class ModeArbiterUnits:
     def __init__(self,tuning,input_module):
         self.tuning=tuple(tuning)
         if len(self.tuning)!=4 or not all(math.isfinite(v) and v>0 for v in self.tuning):
@@ -43,6 +43,7 @@ class H16Units:
         return dict(mode=mode,pivot=tuple(pivot),gear=gear,forward=forward_mps/scale,left=left_mps/scale,turn=turn)
 
     def reference(self,command):
+        # The released SDK still takes the original stick-frame symbol here.
         frame=self.inputs.H16Controls("control",command["mode"],command["gear"],tuple(command["pivot"]),
                                       command["forward"],command["left"],command["turn"])
         return self.inputs.velocity(frame,*self.tuning)

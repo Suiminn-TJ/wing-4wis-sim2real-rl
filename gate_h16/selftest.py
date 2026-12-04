@@ -10,7 +10,7 @@ import threading
 
 from .session import Session
 from .transport import transport_client
-from .units import H16Units
+from .units import ModeArbiterUnits
 
 SPAWN = (-42.49,-94.54,4.255,0.4)
 
@@ -67,7 +67,7 @@ class Run:
     def __init__(self, sim, out, warm_hold_s=0.):
         self.warm_hold_s=warm_hold_s
         self.sim = sim
-        self.units = H16Units.from_session(sim)
+        self.units = ModeArbiterUnits.from_session(sim)
         self.trace = (out/"samples.jsonl").open("x", encoding="utf-8")
         self.group = "setup"
         self.stage = "setup"

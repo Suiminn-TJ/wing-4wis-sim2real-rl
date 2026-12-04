@@ -1,5 +1,7 @@
 """Join the frozen P5 dwell, delayed public stop gate and any original wheel receipts."""
 import csv
+
+from gate_h16.receipt import canonical_metrics
 import gzip
 import hashlib
 import json
@@ -48,7 +50,7 @@ def delayed_prefix(case, proof, initial, transport, terminal, result):
         raise ValueError("original mission identity mismatch")
     start, end = proof["start_exclusive_ns"], proof["end_inclusive_ns"]
     intervals, remainder = divmod(end-start,TICK_NS)
-    metrics = terminal["physics"]
+    metrics = canonical_metrics(terminal["physics"])
     if (remainder or intervals <= 0 or proof["missing_steps"] != 0 or
             proof["expected_steps"] != intervals*(TICK_NS//STEP_NS) or proof["counted_steps"] != proof["expected_steps"] or
             round(initial["time"]*1e9) != start or round(transport["sim_end_s"]*1e9) != end or
@@ -58,13 +60,13 @@ def delayed_prefix(case, proof, initial, transport, terminal, result):
         raise ValueError("incomplete original episode clock")
     fixed_fifo(transport["command"],start,end-TICK_NS,intervals)
     fixed_fifo(transport["observation"],start-DELAY_NS,end,intervals+1+DELAY_NS//TICK_NS)
-    exit_receipt = transport["delivered_commands"]["exit"]
+    exit_receipt = canonical_metrics(transport["delivered_commands"]["exit"])
     dwell_end = case["p5_public_dwell_complete_ns"]
     if (case["delay_ms"] != 80 or result["delay_ms"] != 80 or
             case["reason"] != transport["outcome"] or result["reason"] != terminal["reason"] or
             terminal["reason"] != case["reason"] or result["p5_exit_result"] != "centered_and_released" or
-            not metrics["p5_exit_in_progress"] or not metrics["h16_centered"] or metrics["owner_present"] or
-            metrics["h16_phase"] != "idle" or exit_receipt["h16_phase"] != "halt" or
+            not metrics["p5_exit_in_progress"] or not metrics["handover_fsm_centered"] or metrics["owner_present"] or
+            metrics["handover_fsm_phase"] != "idle" or exit_receipt["handover_fsm_phase"] != "halt" or
             exit_receipt["bus_kind"] != "H" or exit_receipt["axes"] != [0.,0.,0.] or
             exit_receipt["source_ns"] != dwell_end or exit_receipt["arrival_ns"] != dwell_end+DELAY_NS or
             (dwell_end-start)%TICK_NS or not start+DWELL_NS+DELAY_NS <= dwell_end < end-DELAY_NS):

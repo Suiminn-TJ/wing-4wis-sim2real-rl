@@ -17,7 +17,7 @@ GAZEBO_POSE_ATOL = 5.01e-9
 
 
 def wheel_feedback(area, engine, start_ns, native_steps, seed, generation):
-    """Verify all completed H16 feedback periods on the original sensor clock."""
+    """Verify all completed Mode-Switch & Handover FSM feedback periods on the original sensor clock."""
     expected = native_steps // SUBSTEPS
     if native_steps <= 0 or not isinstance(start_ns, int):
         raise ValueError("invalid evaluation window")
@@ -28,7 +28,7 @@ def wheel_feedback(area, engine, start_ns, native_steps, seed, generation):
                 raise ValueError("wrong MuJoCo wheel-feedback episode")
             stamps, rpm = raw["stamps"], raw["rpm"]
             if stamps.dtype.kind not in "iu" or stamps.shape != (expected,):
-                raise ValueError("incomplete native H16 timestamp array")
+                raise ValueError("incomplete native Mode-Switch & Handover FSM timestamp array")
             if not np.array_equal(stamps, start_ns + np.arange(1, expected + 1) * TICK):
                 raise ValueError("MuJoCo measured wheel timestamp discontinuity")
             if rpm.shape != (expected, 4) or not np.isfinite(rpm).all():
@@ -53,7 +53,7 @@ def wheel_feedback(area, engine, start_ns, native_steps, seed, generation):
                 if len(values) != 4 or not all(map(math.isfinite, values)):
                     raise ValueError(f"invalid four-wheel measurement at {at}")
         if count != expected:
-            raise ValueError(f"expected {expected} native H16 feedback frames, found {count}")
+            raise ValueError(f"expected {expected} native Mode-Switch & Handover FSM feedback frames, found {count}")
     else:
         raise ValueError(f"unknown wheel-feedback source {engine}")
     return dict(frames=expected, wheels=4, sample_period_ns=TICK, start_ns=start_ns,
@@ -123,7 +123,7 @@ def _gazebo_windows(area, handoff):
         raise ValueError("no Gazebo P1 transition")
     ends = (last_ingress, handoff)
     # Gazebo 11 dispatches WorldUpdateEnd with the pre-increment simulation
-    # stamp. The frozen scorer records the pose reached at H16 end_ns under
+    # stamp. The frozen scorer records the pose reached at Mode-Switch & Handover FSM end_ns under
     # contacts.sim_ns = end_ns - 1 ms.
     wanted = {t-NATIVE_NS for at in ends for t in range(at-DWELL, at+NATIVE_NS, NATIVE_NS)}
     poses = {}

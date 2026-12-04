@@ -9,6 +9,8 @@ import sys
 from tempfile import mkdtemp
 import xml.etree.ElementTree as ET
 
+from gate_h16.receipt import INTERVAL_FILE, LEGACY_INTERVAL_FILE
+
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ["tests/test_invariants.py", "tests/test_golden_regression.py", "tests/test_golden_sensor_clock.py"]
 
@@ -25,7 +27,7 @@ def candidates():
 def evidence_digests(out):
     names = {"case.json","result.json","initial.json","decisions.csv","decisions.jsonl","deployment.json","native.npz","exam-native-tail.npz","contacts.csv.gz",
              "controls.jsonl.gz","gate-conditions.csv","dr-transport.jsonl","native-window.json","pytest.xml",
-             "samples.jsonl","trajectory-regression.json","h16-intervals-ns.json","original-delayed-rpm.json",
+             "samples.jsonl","trajectory-regression.json",INTERVAL_FILE,LEGACY_INTERVAL_FILE,"original-delayed-rpm.json",
              "sensor-clock-attestation.json","native-sensor-clock.csv","native-imu.bin","ros-imu-link.jsonl",
              "startup-public.jsonl","physics-attestation.json","ros-joint-receipts.csv","ros-offers.txt"}
     result = {}

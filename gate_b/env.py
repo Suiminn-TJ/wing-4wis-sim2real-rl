@@ -6,6 +6,8 @@ from typing import Protocol
 import gymnasium as gym
 import numpy as np
 
+from gate_h16.receipt import canonical_reason
+
 from .actions import action_mask, pivot_and_margin
 from .observations import FRAME_N, HISTORY_N, HISTORY_EXTENDED, History, critic, require_ready
 from .reward import GAMMA, LOCAL_LIMIT_S, ROUTE_LIMIT_S, TERMINAL_BONUS, potential, transition_reward
@@ -137,7 +139,7 @@ class GateBEnv(gym.Env):
         if p["generation"]!=old["generation"] or not 0<tau<=self.limit_s+1e-8 or now>self.deadline+1e-8:
             raise ValueError("new epoch, invalid duration or physics crossed the hard deadline")
         score=p["score"]
-        reason=score["outcome"]
+        reason=canonical_reason(score["outcome"])
         if reason is not None and reason not in TERMINAL_BONUS:
             raise ValueError(f"unknown driver outcome {reason!r}")
         if reason=="timeout" and now<self.deadline-1e-8:

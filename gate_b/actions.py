@@ -1,4 +1,4 @@
-"""Seven event-aligned H16 options. Body x forward, y left; sector 0 faces forward."""
+"""Seven event-aligned Mode-Switch & Handover FSM options. Body x forward, y left; sector 0 faces forward."""
 from functools import lru_cache
 import math
 import numpy as np
@@ -148,7 +148,7 @@ def action_mask(public,options=None,*,fixed_action=None):
 
 def stop_event(action,active_s,*,error_rad,waypoint=False,corner=False,alert=False,
                p1_qualified=False,settled_duration_s=0.,executing=True):
-    """active_s covers only execution in the selected mode. Total SMDP tau includes H16."""
+    """active_s covers only execution in the selected mode. Total SMDP tau includes Mode-Switch & Handover FSM."""
     if action not in range(7) or not math.isfinite(active_s) or active_s<0:
         raise ValueError("events require a valid option and a nonnegative active duration")
     if action==6:

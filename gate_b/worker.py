@@ -236,8 +236,8 @@ class RemotePlant:
                     or not self.episode["start_s"]<now<=deadline+1e-8
                     or reason=="timeout" and now<deadline-1e-8):
                 raise RuntimeError("inconsistent simulator business terminal")
-            protected=metrics["p5_exit_in_progress"] and metrics["h16_phase"] in ("blocked","control_lost","fault_hold")
-            latched=reason=="h16_fault" or protected
+            protected=metrics["p5_exit_in_progress"] and metrics["handover_fsm_phase"] in ("blocked","control_lost","fault_hold")
+            latched=reason=="handover_fsm_fault" or protected
             record=dict(**self.episode,slot=self.slot,engine=self.out.name,world_id=epoch[0],terminal_s=now,
                         outcome=reason,score=reply["score"],metrics=metrics,latched=latched)
             # fsync before returning to SB3, whose automatic reset can precede the

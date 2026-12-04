@@ -1,4 +1,4 @@
-"""One high-angle reference trial of the actual frozen H16 controller, in signed Gazebo."""
+"""One high-angle reference trial of the actual frozen Mode-Switch & Handover FSM controller, in signed Gazebo."""
 import argparse
 from contextlib import ExitStack
 from pathlib import Path
@@ -29,7 +29,7 @@ def main():
         row = run.measure(rate=0., angle_deg=args.wheel_angle_deg)
         dump(args.out / "summary.json", dict(**row, valid_clouds=cloud.valid_frames))
         if not row.get("validated"):
-            raise RuntimeError("physical H16 trial did not satisfy centered-handoff checks")
+            raise RuntimeError("physical Mode-Switch & Handover FSM trial did not satisfy centered-handoff checks")
 
 
 if __name__ == "__main__":

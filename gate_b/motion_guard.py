@@ -61,7 +61,7 @@ def braking_sweep(grid, now, pose, cmd, requested, measured, *, entry_prior, ent
         if max(abs(vx), abs(vy), abs(yaw_rate)) < 1e-9:
             return None
         # Scan age already includes observation transport. Charge the worst
-        # outbound delay once, plus one control tick and the H16 handover.
+        # outbound delay once, plus one control tick and the Mode-Switch & Handover FSM handover.
         # For an issued command, reserve time to acquire the next 10 Hz scan
         # in addition to the measured momentum needed to stop right now.
         radius = math.hypot(.25 + abs(pivot[0]) * .185, .20 + abs(pivot[1]) * .130)
