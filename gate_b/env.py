@@ -98,6 +98,15 @@ class GateBEnv(gym.Env):
             return np.ones(7,dtype=bool)
         return self.physical_mask()
 
+    def resolve_action(self, action):
+        legal = self.physical_mask()
+        if legal[action]:
+            return action
+        if self.use_mask:
+            raise ValueError(f"masked action {action}")
+        # The mask ablation still uses the physical deployment shield.
+        return next(i for i in (6, 5, 0, 1, 2, 3, 4) if legal[i])
+
     def step(self,action):
         if self.done:
             raise RuntimeError("reset before the next transition")
@@ -107,15 +116,8 @@ class GateBEnv(gym.Env):
         old=self.packet
         onboard=old["public"]
         options=old.get("pivot_options")
-        legal=self.physical_mask()
         requested=action
-        if not legal[action]:
-            if self.use_mask:
-                raise ValueError(f"masked action {action}")
-            # A no-mask ablation removes the policy prior while preserving the same
-            # deployment shield and H16 stop/steer protections in every experiment.
-            # Fixed-mode controllers can exclude omni as well as hold.
-            action=next(i for i in (6, 5, 0, 1, 2, 3, 4) if legal[i])
+        action=self.resolve_action(action)
         pivot=pivot_and_margin(onboard,action,options)[0] if action in (3,4) else (0,0)
         p=self.driver.advance(action,pivot,self.deadline)
         self._verify_map_options(p)

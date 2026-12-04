@@ -15,6 +15,23 @@ from .units import H16Units
 SPAWN = (-42.49,-94.54,4.255,0.4)
 
 
+def finite_points(msg):
+    import numpy as np
+    formats = {7: "f4", 8: "f8"}
+    values = []
+    fields = {f.name: f for f in msg.fields}
+    for key in ("x", "y", "z"):
+        field = fields[key]
+        fmt = (">" if msg.is_bigendian else "<") + formats[field.datatype]
+        if field.count != 1 or field.offset + np.dtype(fmt).itemsize > msg.point_step:
+            raise ValueError("invalid XYZ field " + key)
+        values.append(np.ndarray((msg.height, msg.width), dtype=fmt, buffer=msg.data,
+                                 offset=field.offset, strides=(msg.row_step, msg.point_step)))
+    x, y, z = values
+    valid = np.isfinite(x) & np.isfinite(y) & np.isfinite(z) & ((x != 0) | (y != 0) | (z != 0))
+    return int(np.count_nonzero(valid))
+
+
 class CloudObserver:
     def __init__(self):
         import rclpy
@@ -22,11 +39,6 @@ class CloudObserver:
         from rclpy.executors import SingleThreadedExecutor
         from rclpy.qos import qos_profile_sensor_data
         from sensor_msgs.msg import PointCloud2
-        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"bench"))
-        try:
-            from run_benchmark import finite_points
-        finally:
-            sys.path.pop(0)
         self.context=Context()
         rclpy.init(args=[],context=self.context)
         self.node=rclpy.create_node("gate_a_cloud_load",context=self.context)

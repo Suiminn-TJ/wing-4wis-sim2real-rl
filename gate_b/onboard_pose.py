@@ -56,7 +56,7 @@ def terminal_run_in(dx, dy, yaw_error, following=False):
     return following and abs(yaw_error) <= math.radians(3.) and lateral_budget <= P5_CONTROL_M
 
 
-def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,align_angles=None,*,following_line=False):
+def primitive_velocity(a,phase,dx,dy,err,last,tag_valid,*,following_line=False):
     """Body twist at the selected reference point; consumes published geometry only."""
     d=math.hypot(dx,dy)
     if (last or not phase) and capture_geometry(d,err,not phase,tag_valid):

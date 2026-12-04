@@ -1,22 +1,17 @@
-"""Run a resumable split of the signed tournament with at most three real Gazebo workers."""
-import argparse
-from concurrent.futures import ThreadPoolExecutor
+"""Persist and resume a signed Gazebo route evaluation."""
 from contextlib import ExitStack
-import csv
-import fcntl
 import json
 import os
-from pathlib import Path
-from queue import Empty,Queue
 import tempfile
 import time
 import traceback
 from uuid import uuid4
 
-from gate_b.evaluation import METHODS,ROOT,STATIC,WHEELS,append_attempt,evaluate,identity
+from gate_b.evaluation import WHEELS,append_attempt
 from gate_b.real_contract import archive_contacts,reset_audit
+from gate_b.route_runner import event, method_options, run as run_route
 from gate_b.verify_native import verify_window
-from .bundle import locate,verify,sha,PROTOCOL,PROFILE,SELECTION
+from .bundle import locate,sha,PROFILE
 from .deployment import TournamentActor,abi_negatives
 
 
@@ -36,27 +31,8 @@ def lines(path):
     return [json.loads(s) for s in path.read_text().splitlines() if s] if path.is_file() else []
 
 
-def conditions(split,protocol):
-    training=protocol["training"]
-    if split=="heldout":
-        angles=training["routes"];cases=training["held_out"]
-    elif split=="selection":
-        select=read(SELECTION)
-        angles=[select["route"]];cases=select["cases"]
-        if ([c["seed"] for c in cases]!=training["selection_seeds"] or set(training["selection_seeds"])&
-                {c["seed"] for c in training["held_out"]}):raise ValueError("invalid selection partition")
-    else:raise ValueError("invalid evaluation split")
-    return [dict(method=m,train_seed=train,route_angle=a,layout=case["layout"],seed=case["seed"])
-            for m in METHODS for train in ([None] if m in STATIC else training["seeds"]) for a in angles for case in cases]
-
-
 def key_slug(c):
     return f"{c['method']}-{c['train_seed'] or 'static'}-minus{abs(c['route_angle'])}-{c['layout']}-{c['seed']}"
-
-
-def event(file,obj):
-    file.write(json.dumps(obj,separators=(",",":"),allow_nan=False)+"\n")
-    file.flush()
 
 
 def simulate(run,c,slot,manifest):
@@ -66,39 +42,13 @@ def simulate(run,c,slot,manifest):
         actor=stack.enter_context(TournamentActor(manifest,method,c["train_seed"]))
         negatives=abi_negatives(actor)
         dump(run/"deployment.json",dict(identity=actor.identity,ready=actor.ready,rejected=negatives))
-        env=make_env(slot,c["route_angle"],run_root=run,training=False,use_mask=method!="M2-no-mask",
-                     fixed_action={"B1":0,"B2":5}.get(method),observe_steering=method!="M2-no-steer",steering_trace=method=="B2",limit_s=135.)
-        stack.callback(env.close)
+        env=stack.enter_context(make_env(slot,c["route_angle"],run_root=run,training=False,
+                                         limit_s=135.,**method_options(method)))
         obs,_=env.reset(seed=c["seed"],options={"layout":c["layout"]})
         dump(run/"initial.json",reset_audit(env.packet))
         with (run/"decisions.jsonl").open("x") as log:
-            while True:
-                if obs["critic"].any():raise RuntimeError("deployment received nonzero privileged features")
-                masks=env.action_masks()
-                requested=actor.act(obs["actor"],masks)
-                legal=env.physical_mask()
-                executing=requested if legal[requested] else (6 if legal[6] else 5)
-                details = {}
-                if os.environ.get("WING_REPAIR_TRACE") == "1":
-                    details["pivot_options"] = env.packet["pivot_options"]
-                    details["angles_before"] = env.packet["public"]["angles"]
-                event(log,dict(op="request",sim_t=env.packet["public"]["t"],public=obs["actor"].tolist(),
-                               masks=masks.tolist(),requested=requested,executing=executing,**details))
-                os.fsync(log.fileno())
-                obs,reward,done,trunc,info=env.step(requested)
-                if trunc or info["executed_action"]!=executing:raise RuntimeError("physical shield or terminal mismatch")
-                details = {}
-                if os.environ.get("WING_REPAIR_TRACE") == "1":
-                    details = dict(pivot_after=env.packet["public"]["pivot"],
-                                   angles_after=env.packet["public"]["angles"],
-                                   active_s=info["physics"]["option_active_s"],
-                                   option_end=info["physics"]["option_end"])
-                event(log,dict(op="transition",sim_t=env.packet["public"]["t"],requested=requested,
-                               executing=executing,reward=reward,tau=info["tau_s"],reason=info["reason"],
-                               phase=env.packet["public"]["phase"],waypoint=env.packet["public"]["lookahead"][:2],**details))
-                if done:
-                    dump(run/"terminal.json",dict(elapsed_s=info["elapsed_s"],reason=info["reason"],physics=info["physics"]))
-                    return
+            info = run_route(env, actor.act, obs, log, detailed=os.environ.get("WING_REPAIR_TRACE") == "1", sync=True)
+        dump(run/"terminal.json",dict(elapsed_s=info["elapsed_s"],reason=info["reason"],physics=info["physics"]))
 
 
 def sealed(run):
@@ -210,106 +160,3 @@ def work_case(root,c,slot,bundles):
         raise
     append_attempt(ledger,row)
     return row
-
-
-def export(root,rows,protocol,split,all_cases):
-    measured=[r for r in rows if r["reason"]!="infrastructure_error"]
-    dump(root/"per-scenario.json",measured)
-    if measured:
-        names=list(measured[0]);out=root/"per-scenario.csv";stage=out.with_suffix(".tmp")
-        with stage.open("w",newline="") as f:
-            w=csv.DictWriter(f,names);w.writeheader()
-            for row in measured:
-                w.writerow({k:json.dumps(v,allow_nan=False) if isinstance(v,(list,dict)) else v for k,v in row.items()})
-        os.replace(stage,out)
-    if split=="heldout":
-        result=evaluate(rows,protocol,artifact_root=root)
-    else:
-        groups={}
-        for name,train in {(c["method"],c["train_seed"]) for c in all_cases}:
-            used=[r for r in measured if r["method"]==name and r["train_seed"]==train]
-            if used:
-                groups[f"{name}/{train or 'static'}"]=dict(episodes=len(used),success=sum(r["reason"]=="success" for r in used),
-                    safety_failures=sum(r["reason"] in ("off_wing","collision") for r in used),
-                    mean_failure_capped_s=sum(r["elapsed_s"] if r["reason"]=="success" else 135 for r in used)/len(used))
-        result=dict(split=split,conditions=len(all_cases),physical=len(measured),groups=groups)
-    dump(root/"statistics.json",result)
-
-
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root",required=True,type=Path);p.add_argument("--bundles",required=True,type=Path)
-    p.add_argument("--split",required=True,choices=("selection","heldout"))
-    p.add_argument("--slots",nargs="+",type=int,choices=range(3),default=[0,1,2])
-    p.add_argument("--method",nargs="+",choices=METHODS);p.add_argument("--train-seed",type=int)
-    p.add_argument("--max-cases",type=int);p.add_argument("--summarize-only",action="store_true")
-    p.add_argument("--plan-only",action="store_true",help="print case counts without opening a simulator or touching a result root")
-    args=p.parse_args()
-    if len(set(args.slots))!=len(args.slots) or args.max_cases is not None and args.max_cases<1:raise ValueError("invalid batch")
-    cfg=read(PROTOCOL)
-    all_cases=conditions(args.split,cfg)
-    targets=[c for c in all_cases if (not args.method or c["method"] in args.method) and
-             (args.train_seed is None or c["train_seed"]==args.train_seed)]
-    if not targets:raise ValueError("empty requested conditions")
-    if args.plan_only:
-        print(json.dumps(dict(split=args.split,selected=len(targets),all_cases=len(all_cases))));return
-    root=args.root.resolve()
-    if not (root.is_relative_to(ROOT) or root.is_relative_to(Path.home()/"wing_tournament_runs")):
-        raise ValueError("use an isolated WSL project or run area")
-    root.mkdir(parents=True,exist_ok=True)
-    # All invocations, even across different result roots, share this triple of physical domains.
-    with (Path(tempfile.gettempdir())/"wing-real-tournament-evaluation.lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        roles=root/"partition.json"
-        old=read(roles) if roles.is_file() else {}
-        catalog=old.get("bundles",{}).copy()
-        if args.split=="heldout":
-            from gate_b.tournament_selection import verify_freeze
-            verify_freeze(args.bundles.resolve().parent)
-        entries=all_cases if args.split=="heldout" else targets
-        for method,seed in sorted({(c["method"],c["train_seed"]) for c in entries},key=str):
-            path=locate(args.bundles,method,seed)
-            verify(path,method,seed)
-            key=f"{method}/{seed or 'static'}";h=sha(path)
-            if key in catalog and catalog[key]!=h:raise ValueError("bundle changed during the same evaluation")
-            catalog[key]=h
-        shared=("gate_b/env.py","gate_b/actions.py","gate_b/observations.py","gate_b/onboard_pose.py","gate_b/plant.py","gate_b/scan.py",
-                "gate_b/motion_guard.py","gate_b/native_score.py","gate_b/steering_trace.py","gate_b/safety.py","gate_b/worker.py","gate_h16/units.py",
-                "gate_b/tournament_eval/server.py","gate_b/tournament_eval/deployment.py","gate_b/tournament_eval/jail.sh",
-                "gate_b/planning/fsm.py","gate_b/planning/model.py","gate_b/planning/policy.py","gate_b/native.py")
-        role=dict(split=args.split,execution_sha256={name:sha(ROOT/name) for name in shared},protocol_sha256=sha(PROTOCOL),profile_sha256=sha(PROFILE),
-                  selection_sha256=sha(SELECTION),bundles=catalog)
-        if old and any(old.get(k)!=v for k,v in role.items() if k!="bundles"):
-            raise ValueError("result root belongs to a different experiment")
-        dump(roles,role)
-        ledger=root/"ledger.jsonl";rows=lines(ledger)
-        keys={identity(c) for c in all_cases}
-        if any(identity(r) not in keys for r in rows):raise ValueError("ledger contains wrong split or condition")
-        have={identity(r) for r in rows if r["reason"]!="infrastructure_error"}
-        todo=[c for c in targets if identity(c) not in have]
-        if args.max_cases:todo=todo[:args.max_cases]
-        if not args.summarize_only:
-            jobs=Queue()
-            for c in todo:jobs.put(c)
-            from threading import Event
-            cancel=Event()
-            def slot_loop(slot):
-                while not cancel.is_set():
-                    try:c=jobs.get_nowait()
-                    except Empty:return
-                    try:r=work_case(root,c,slot,args.bundles)
-                    except BaseException:
-                        cancel.set()
-                        raise
-                    print(slot,key_slug(c),r["reason"],r["elapsed_s"],flush=True)
-            try:
-                with ThreadPoolExecutor(max_workers=len(args.slots)) as pool:
-                    results=[pool.submit(slot_loop,s) for s in args.slots]
-                    for job in results:job.result()
-            finally:
-                export(root,lines(ledger),cfg,args.split,all_cases)
-        else:export(root,rows,cfg,args.split,all_cases)
-
-
-if __name__=="__main__":
-    main()

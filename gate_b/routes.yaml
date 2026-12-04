@@ -1,0 +1,22 @@
+methods:
+  B1: {fixed_action: 0}
+  B2: {fixed_action: 5, steering_trace: true}
+  B3: {}
+  B4: {}
+  B5: {}
+  M1: {}
+  M2: {}
+  M1-no-residual: {}
+  M2-no-mask: {use_mask: false}
+  M2-no-steer: {observe_steering: false}
+
+smoke:
+  angle: -30
+  layout: parallel
+  seed: 4832991
+  limit_s: 135.0
+  conditions:
+    nominal: [1.0, 50, 0]
+    friction: [0.30, 50, 0]
+    steer: [1.0, 25, 0]
+    extreme: [0.30, 25, 80]

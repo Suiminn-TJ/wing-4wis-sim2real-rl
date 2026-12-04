@@ -15,6 +15,7 @@ from uuid import uuid4
 
 from gate_b.evaluation import append_attempt
 from gate_b.real_contract import reset_audit
+from gate_b.route_runner import method_options, run as run_route
 from gate_b.tournament_eval.bundle import sha, locate, verify
 from gate_b.tournament_eval.deployment import TournamentActor, abi_negatives
 from gate_b.tournament_eval.run import dump, event, finalize, key_slug, sealed
@@ -53,31 +54,20 @@ def simulate(run,case,slot,manifest,root):
     with ExitStack() as stack:
         actor=stack.enter_context(TournamentActor(manifest,method,case["train_seed"]))
         dump(run/"deployment.json",dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor)))
-        env=make_env(slot,case["route_angle"],run_root=run,training=False,
-                     observe_steering=method!="M2-no-steer",fixed_action=5 if method=="B2" else None,
-                     steering_trace=method=="B2",limit_s=135.)
-        stack.callback(env.close)
+        env=stack.enter_context(make_env(slot,case["route_angle"],run_root=run,training=False,
+                                         limit_s=135.,**method_options(method)))
         obs,_=env.reset(seed=case["seed"],options={"layout":case["layout"]})
         dump(run/"initial.json",reset_audit(env.packet))
+
+        def check(public):
+            if (root/"resource-stop").exists():
+                raise RuntimeError("runtime resource gate")
+            if method=="M2-no-steer" and (public[:8].any() or any(public[i:i+4].any() for i in (52,68,84))):
+                raise RuntimeError("steering leaked to reduced deployment")
+
         with (run/"decisions.jsonl").open("x") as log:
-            while True:
-                if (root/"resource-stop").exists():raise RuntimeError("runtime resource gate")
-                if obs["critic"].any():raise RuntimeError("deployment received privileged critic")
-                public=obs["actor"];masks=env.action_masks()
-                if method=="M2-no-steer" and (public[:8].any() or any(public[i:i+4].any() for i in (52,68,84))):
-                    raise RuntimeError("steering leaked to reduced deployment")
-                a=actor.act(public,masks)
-                if not masks[a]:raise RuntimeError("actor requested a shielded action")
-                event(log,dict(op="request",sim_t=env.packet["public"]["t"],public=public.tolist(),masks=masks.tolist(),requested=a,executing=a))
-                obs,rew,done,trunc,info=env.step(a)
-                if trunc or info["executed_action"]!=a:raise RuntimeError("hard time or mask contract mismatch")
-                event(log,dict(op="transition",sim_t=env.packet["public"]["t"],requested=a,executing=a,reward=rew,
-                               tau=info["tau_s"],reason=info["reason"],phase=env.packet["public"]["phase"],
-                               waypoint=env.packet["public"]["lookahead"][:2],active_s=info["physics"]["option_active_s"],
-                               option_end=info["physics"]["option_end"]))
-                if done:
-                    dump(run/"terminal.json",dict(elapsed_s=info["elapsed_s"],reason=info["reason"],physics=info["physics"]))
-                    return
+            info = run_route(env, actor.act, obs, log, check=check, timing=True)
+        dump(run/"terminal.json",dict(elapsed_s=info["elapsed_s"],reason=info["reason"],physics=info["physics"]))
 
 
 def execute(key,root,slot):

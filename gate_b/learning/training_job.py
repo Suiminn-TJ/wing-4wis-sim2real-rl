@@ -1,7 +1,5 @@
-"""Admission, preassigned scenarios, checkpoints, and PPO updates for the tournament."""
+"""Award imitation and PPO updates only to eligible source episode rows."""
 import hashlib
-from pathlib import Path
-import subprocess
 
 import numpy as np
 import torch
@@ -10,56 +8,7 @@ from stable_baselines3.common.logger import configure
 from .episode_store import atomic_json, read, sha, synced_replace
 from .export import export_actor
 from .imitation import EPISODE_SAMPLE_CAP, STAGES, episode_indices, example_weights, fit_bc, mission_stages
-from .smdp_ppo import TimedBuffer, TimedMaskablePPO
-
-ROOT=Path(__file__).resolve().parents[2]
-PROTOCOL=ROOT/"evidence/tournament/protocol.json"
-RELEASE=ROOT/"evidence/tournament/upstream-5d324254/release.json"
-BASELINE="9f5ca4e"
-MIX=(1.,.75,.5,.25,0.)
-
-
-def verified_release(seed):
-    for path in (RELEASE,PROTOCOL):
-        committed=subprocess.check_output(["git","show",f"{BASELINE}:{path.relative_to(ROOT)}"],cwd=ROOT)
-        if hashlib.sha256(committed).hexdigest()!=sha(path):
-            raise RuntimeError("training release or registered protocol differs from the signed local baseline")
-    admission=read(RELEASE)
-    if not (admission["formal_training_released"] and admission["physical_pass"] and admission["p0_pass"]
-            and admission["checks"] and all(admission["checks"].values())):
-        raise RuntimeError("formal physical and P0 release required")
-    for f,expected in admission["sha256"].items():
-        if sha(ROOT/f)!=expected:
-            raise RuntimeError(f"signed release evidence changed: {f}")
-    build=read(ROOT/"evidence/tournament/upstream-5d324254/final-build.json")
-    for f,expected in {**build["binary_sha256"],**build["source_sha256"]}.items():
-        if sha(ROOT/f)!=expected:
-            raise RuntimeError(f"signed simulator input changed: {f}")
-    protocol=read(PROTOCOL)
-    if protocol["training_route"]!=-30 or seed not in protocol["training"]["seeds"]:
-        raise ValueError("unregistered training seed or route")
-    return protocol
-
-
-def verified_expert(manifest):
-    """Accept the published 12-episode calibration of the three-step teacher."""
-    from gate_b.tournament import Stages
-    from gate_b.planning import load_expert
-
-    manifest=Path(manifest).resolve(strict=True)
-    model=read(manifest)
-    if model.get("probe") or model.get("fixture") or model.get("method")!="B4":
-        raise ValueError("only a formally calibrated three-step B4 may teach production learning")
-    models=manifest.parent.parent
-    if manifest.parent.name!="b4" or manifest.name!="model.json" or not Stages.fitted(
-            models,models.parent/"calibration","b4",None):
-        raise ValueError("B4 must match the signed fit and all twelve physical episode hashes")
-    report=read(models/"fit.json")
-    if report["model_sha256"].get("b4")!=sha(manifest):
-        raise ValueError("three-step B4 is absent from the fit receipt")
-    load_expert(manifest)
-    return sha(models/"fit.json")
-
+from .smdp_ppo import TimedBuffer
 
 def wave_progress(episode_id,total):
     """Fraction of KL/prefix strength left at the start of a registered three-slot wave."""
@@ -71,88 +20,11 @@ def wave_progress(episode_id,total):
     return (last_wave-episode_id//3)/last_wave
 
 
-def assignments(seed,method,protocol):
-    config=protocol["training"]
-    if method=="b5":
-        phases=[("bc",config["demonstrations"],1.)]+[
-            (f"dagger-{i}",config["dagger_episodes_per_round"],mix) for i,mix in enumerate(MIX[1:],1)]
-        if config["dagger_rounds"]!=len(phases)-1:
-            raise ValueError("DAgger round schedule changed")
-    else:
-        phases=[("ppo",config["m2_episodes"],0.)]
-    excluded=set(config["seeds"]+config["selection_seeds"]+[r["seed"] for r in config["held_out"]]+[202])
-    specs=[]
-    for stage,count,mix in phases:
-        for pos in range(count):
-            i=len(specs)
-            entropy=[seed,1 if method=="b5" else 2,i]
-            if "training_scene_namespace" in protocol:entropy.insert(0,protocol["training_scene_namespace"])
-            rng=np.random.default_rng(np.random.SeedSequence(entropy))
-            scene=int(rng.integers(1,2**31-1))
-            while scene in excluded:
-                scene=int(rng.integers(1,2**31-1))
-            excluded.add(scene)
-            specs.append(dict(id=i,slot=i%3,angle=-30,train_seed=seed,stage=stage,scene_seed=scene,
-                              layout="parallel" if i%2==0 else "diagonal",mix=mix,
-                              prefix=round(6*wave_progress(pos,count)) if method=="m2" else 0,
-                              policy_seed=int(rng.integers(1,2**31-1))))
-    return specs
-
-
 def state_sha(module):
     h=hashlib.sha256()
     for name,t in sorted(module.state_dict().items()):
         h.update(name.encode()+b"\0"+t.detach().cpu().contiguous().numpy().tobytes())
     return h.hexdigest()
-
-
-def warm_artifact(job):
-    path=Path(job["warm"])
-    meta=read(path/"training.json")
-    reg=read(path/"registration.json")
-    expected="primary" if job["variant"]=="no-warmstart" else job["variant"]
-    if job.get("focus_root"):
-        from .focus_protocol import bound, safe_output
-        focus=Path(job["focus_root"])
-        protocol,_=bound(focus)
-        safe_output(focus,path)
-        if reg.get("focus_root")!=str(focus) or reg["protocol_sha256"]!=sha(focus/"focus-protocol.json"):
-            raise ValueError("B5 warm-start does not belong to this focused batch")
-    else:
-        protocol=read(PROTOCOL) if job["source"]=="gazebo" else None
-    matching=("seed","angle","calibration_sha256","release_sha256","protocol_sha256","expert_loader","source")
-    if (any(reg[k]!=job[k] for k in matching) or reg["method"]!="b5" or reg["variant"]!=expected
-            or reg.get("calibration_fit_sha256")!=job.get("calibration_fit_sha256")
-            or meta["episodes"]!=list(range(reg["quota"]))
-            or (job["source"]=="gazebo" and reg["quota"]!=len(assignments(job["seed"],"b5",protocol)))
-            or meta["registration_sha256"]!=sha(path/"registration.json")
-            or meta["ledger_sha256"]!=sha(path/"episodes.jsonl")
-            or meta["artifacts"]["dagger"]["zip_sha256"]!=sha(path/"dagger.zip")
-            or job["warm_zip_sha256"]!=meta["artifacts"]["dagger"]["zip_sha256"]):
-        raise ValueError("unmatched/incomplete B5 teacher or modified warm-start artifact")
-    loaded=TimedMaskablePPO.load(str(path/"dagger.zip"),device="cpu")
-    if state_sha(loaded.policy.actor)!=meta["artifacts"]["dagger"]["actor_sha256"]:
-        raise ValueError("loaded B5 actor differs from its published tensor digest")
-    return loaded
-
-
-def new_model(env,job):
-    model=TimedMaskablePPO(env=env,start_horizon=6 if job["method"]=="m2" else 0,
-        anchor_beta=.1 if job["method"]=="m2" else 0.,n_steps=64,batch_size=64,n_epochs=4,
-        gamma=.99,gae_lambda=.95,device=job["device"],seed=job["seed"])
-    initial=state_sha(model.policy.actor)
-    if job["method"]=="m2":
-        teacher=warm_artifact(job).policy.actor
-        if job["variant"]!="no-warmstart":
-            model.policy.actor.load_state_dict(teacher.state_dict())
-        model.policy.anchor.load_state_dict(teacher.state_dict())
-        model.policy.anchor_ready.fill_(True)
-        if state_sha(model.policy.anchor)!=state_sha(teacher):
-            raise AssertionError("KL teacher differs from matched B5 seed")
-        if job["variant"]=="no-warmstart" and state_sha(model.policy.actor)!=initial:
-            raise AssertionError("no-warmstart online actor was changed by warm loading")
-    return model,dict(random_actor_sha256=initial,online_actor_sha256=state_sha(model.policy.actor),
-                      kl_anchor_sha256=state_sha(model.policy.anchor) if job["method"]=="m2" else None)
 
 
 def bc_dataset(out, records, seed):
@@ -248,12 +120,6 @@ def ppo_fit(model,out,records,finished,total,seed,*,progress=None):
     return dict(decisions=n,optimizer_rows=eligible,excluded_prefix=n-eligible,
                terminal_zero_bootstraps=len(records),progress=model._current_progress_remaining,
                anchor_beta=model.anchor_beta*model._current_progress_remaining)
-
-
-def checkpoint(model,out,index):
-    path=out/"checkpoints"/f"after-{index:05d}.zip"
-    synced_replace(path,lambda f:model.save(f))
-    return dict(path=str(path.relative_to(out)),sha256=sha(path),actor_sha256=state_sha(model.policy.actor))
 
 
 def publish(model,out,name,rng_seed):

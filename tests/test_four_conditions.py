@@ -12,11 +12,11 @@ from uuid import uuid4
 import numpy as np
 import pytest
 
-# Shared development scene used in the archived dual-engine P1 test. Freeze the
-# seed across conditions and engines to separate dose effects from scene variance.
-SEED = 4832991
-CASES = {"nominal": (1., 50, 0), "friction": (.30, 50, 0),
-         "steer": (1., 25, 0), "extreme": (.30, 25, 80)}
+from gate_b.route_runner import method_options, route_config, run as run_route
+
+SMOKE = route_config()["smoke"]
+SEED = SMOKE["seed"]
+CASES = SMOKE["conditions"]
 FLOOR_M = .050
 
 
@@ -179,10 +179,10 @@ def run_four_condition(method, engine, condition, monkeypatch):
     area.mkdir(parents=True, exist_ok=False)
     slot = 2 if condition in ("nominal", "friction") else 3
     registration = dict(engine=engine, condition=condition, seed=SEED, method=method,
-                        angle=-30, layout="parallel", mu=mu, steer_rpm=rpm, delay_ms=delay,
+                        angle=SMOKE["angle"], layout=SMOKE["layout"], mu=mu, steer_rpm=rpm, delay_ms=delay,
                         route_guard="archive_public", braking_monitor=False, independent_exam=True,
                         p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030,
-                        timeout_s=135., clearance_floor_m=FLOOR_M)
+                        timeout_s=SMOKE["limit_s"], clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
     if method == "M1":
         manifest, model = selected_m1(repo)
@@ -207,7 +207,8 @@ def run_four_condition(method, engine, condition, monkeypatch):
     if engine=="gazebo":
         monkeypatch.setenv("WING_EXAM_CONFIG",str(geometry_file))
     tape = None
-    options = dict(training=False, fixed_action=5 if method == "B2" else None, limit_s=135.)
+    options = dict(training=False, limit_s=SMOKE["limit_s"], **method_options(method))
+    options.pop("steering_trace", None)  # Both engines already log all native wheels for this examination.
     try:
         if engine == "gazebo":
             from wing_mj.fast_gazebo import make_env
@@ -218,15 +219,13 @@ def run_four_condition(method, engine, condition, monkeypatch):
             from wing_mj.env import make_env
             env = make_env(archive=area, mu=mu, steer_rpm=rpm, delay_ms=delay, **options)
         with env, ExitStack() as stack:
-            from gate_b.tournament_eval.run import event
-
             actor = None
             if method == "M1":
                 from gate_b.tournament_eval.deployment import TournamentActor, abi_negatives
                 actor = stack.enter_context(TournamentActor(manifest,method,registration["train_seed"]))
                 deployment = dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor))
                 (area/"deployment.json").write_text(json.dumps(deployment,indent=2,allow_nan=False))
-            obs, _ = env.reset(seed=SEED, options={"layout":"parallel", "independent_exam":True})
+            obs, _ = env.reset(seed=SEED, options={"layout":SMOKE["layout"], "independent_exam":True})
             initial = dict(time=env.packet["public"]["t"],generation=env.packet["generation"],seed=SEED)
             (area/"initial.json").write_text(json.dumps(initial,indent=2))
             if engine == "mujoco":
@@ -235,23 +234,12 @@ def run_four_condition(method, engine, condition, monkeypatch):
             with (area / "decisions.csv").open("x", newline="") as out:
                 writer = csv.writer(out)
                 writer.writerow(["phase", "time_s", "action", "tau_s", "native_min_m", "reason"])
-                while not env.done:
-                    assert not obs["critic"].any()
-                    public, mask = obs["actor"], env.action_masks()
-                    if actor is None:
-                        action = 5 if mask[5] else 6
-                    else:
-                        action = actor.act(public, mask)
-                    assert mask[action]
-                    event(decisions,dict(op="request",sim_t=env.packet["public"]["t"],public=public.tolist(),
-                                         masks=mask.tolist(),requested=action,executing=action))
-                    obs, reward, _, truncated, info = env.step(action)
-                    assert not truncated and info["executed_action"] == action
-                    event(decisions,dict(op="transition",sim_t=env.packet["public"]["t"],requested=action,
-                                         executing=info["executed_action"],tau=info["tau_s"],reward=reward,
-                                         reason=info["reason"],phase=env.packet["public"]["phase"]))
-                    writer.writerow([env.packet["public"]["phase"], info["elapsed_s"], action,
-                                     info["tau_s"], info["physics"]["min_clearance_m"], info["reason"]])
+                def record(public, action, info):
+                    writer.writerow([public["phase"], info["elapsed_s"], action, info["tau_s"],
+                                     info["physics"]["min_clearance_m"], info["reason"]])
+
+                policy = actor.act if actor is not None else lambda _obs, mask: 5 if mask[5] else 6
+                info = run_route(env, policy, obs, decisions, step=record)
             terminal = dict(info, true_p5_mm=env.packet["score"]["true_p5_mm"])
             (area / "terminal.json").write_text(json.dumps(terminal))
         if engine == "gazebo":
