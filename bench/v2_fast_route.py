@@ -40,11 +40,12 @@ def evaluate(args):
               locate(args.bundles or OUT/"fast-bundles",method,fit))
         cases.append((method,path,fit))
     groups=[]
-    for engine,fields in (("mujoco",("nominal","friction","steer","extreme")),
-                          ("gazebo",("nominal","friction")),("gazebo",("steer","extreme"))):
+    for engine,fields,slot in (("mujoco",("nominal","friction","steer","extreme"),None),
+                               ("gazebo",("nominal","friction"),args.gazebo_slots[0]),
+                               ("gazebo",("steer","extreme"),args.gazebo_slots[1])):
         if args.engine and engine not in args.engine:
             continue
-        group=[(m,engine,field,path,fit,args.output/m,profile,None) for m,path,fit in cases
+        group=[(m,engine,field,path,fit,args.output/m,profile,slot) for m,path,fit in cases
                for field in fields if not args.condition or field in args.condition]
         if group:
             groups.append(group)
@@ -98,8 +99,11 @@ if __name__=="__main__":
     cli.add_argument("--fit",type=int,default=386761)
     cli.add_argument("--condition",choices=("nominal","friction","steer","extreme"),nargs="+")
     cli.add_argument("--engine",choices=("mujoco","gazebo"),nargs="+")
+    cli.add_argument("--gazebo-slots",type=int,choices=range(5),nargs=2,default=(2,3))
     cli.add_argument("--fast-bundles",type=Path,help="run the full comparison using this fitted M1 release")
     options=cli.parse_args()
+    if len(set(options.gazebo_slots))!=2:
+        cli.error("Gazebo slots must be distinct")
     if options.fast_bundles:
         compare(options)
     elif options.method and options.profile:

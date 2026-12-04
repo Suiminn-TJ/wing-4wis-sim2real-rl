@@ -387,6 +387,18 @@ class Plant:
         capture = endpoint_captured if self.braking_monitor or self.fast_envelope else capture_geometry
         return capture(distance, error, self.leg == 0, tag)
 
+    def fast_compatibility(self, public):
+        if self.fast_envelope is None or self.exiting:
+            return None
+        motion = self.fast_envelope.proposal(self.leg,self.xy,public,5)
+        if motion is None:
+            return None
+        vx,vy,wz,static = motion
+        check = self.map.sweep(self.row.t,self.map_pose,(0,0),.30*wz,dx=.30*vx,dy=.30*vy)
+        if check["authorized"] or static and self.fast_envelope.allows_extended(check):
+            return [False,True,False,False,False,True,False]
+        return None
+
     def packet(self,outcome,at_p1,minimum):
         pub=self.public()
         remaining,h=route_terms(self.row.pose[:2],self.row.pose[5],self.points,self.leg,TAG_YAW,self.patrol_heading)
@@ -395,7 +407,7 @@ class Plant:
                    p1_reached=at_p1,outcome=outcome)
         if outcome is not None:
             score["true_p5_mm"]=1000*math.dist(self.row.pose[:2],self.points[-1])
-        return dict(public=pub,pivot_options=options,generation=self.generation(self.row.generation),critic=[*self.private_dr,self.clearance],
+        return dict(public=pub,pivot_options=options,fast_compatible=self.fast_compatibility(pub),generation=self.generation(self.row.generation),critic=[*self.private_dr,self.clearance],
                     score=score,
                     metrics={**self.safety.summary(),"raw_allocation_rejections":self.rejected_allocations,
                              "last_raw_rejection":self.last_rejected_allocation,"mode_switches":self.modes,"extra_stops":self.extra_stops,"min_clearance_m":self.min_clr,

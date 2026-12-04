@@ -25,3 +25,16 @@ def test_extension_needs_fresh_witness_and_cannot_override_a_hazard():
         assert not FastEnvelope.allows_extended({**evidence,key:1})
     assert not FastEnvelope.allows_extended({**evidence,"hull_known":0})
     assert not FastEnvelope.allows_extended({**evidence,"reason":"stale_cloud"})
+
+
+def test_option_mask_keeps_legal_fallback_when_no_fast_option_is_legal(monkeypatch):
+    from gate_b.env import GateBEnv
+
+    env=object.__new__(GateBEnv)
+    env.fixed_action=None
+    env.packet={"public":{},"fast_compatible":[False,True,False,False,False,True,False]}
+    mask=np.array([False,True,False,False,False,True,True])
+    monkeypatch.setattr("gate_b.env.action_mask",lambda *a,**k: mask.copy())
+    assert np.flatnonzero(env.physical_mask()).tolist()==[1,5]
+    mask[1]=mask[5]=False
+    assert np.flatnonzero(env.physical_mask()).tolist()==[6]

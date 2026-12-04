@@ -124,7 +124,7 @@ class FastEnvelope:
         end=min(len(self.xy)-1,int(np.searchsorted(self.s,self.s[i]+speed*LATENCY_S+speed*speed/(2*BRAKE))))
         static=float(self.clearance[i:end+1].min()) if end>=i else 0.
         supported=static-corridor_error>=.095
-        yaw_rate=0. if action==1 else max(-.10,min(.10,1.6*public["heading_rad"]))
+        yaw_rate=max(-.10,min(.10,1.6*public["heading_rad"]))
         return x*speed/dist,y*speed/dist,yaw_rate,supported
 
     def detour(self, motion, pose, sweep):

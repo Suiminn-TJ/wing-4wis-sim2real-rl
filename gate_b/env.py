@@ -87,7 +87,15 @@ class GateBEnv(gym.Env):
         return self._obs(),{"seed":env_seed,"sim_start_s":now}
 
     def physical_mask(self):
-        return action_mask(self.packet["public"],self.packet.get("pivot_options"),fixed_action=self.fixed_action)
+        mask = action_mask(self.packet["public"],self.packet.get("pivot_options"),fixed_action=self.fixed_action)
+        compatible = self.packet.get("fast_compatible")
+        if compatible is not None:
+            # Preserve a legal way out whenever the certified fast option is
+            # unavailable, including fixed-mode controllers used as controls.
+            trimmed = mask & np.asarray(compatible,dtype=bool)
+            if trimmed.any():
+                return trimmed
+        return mask
 
     def action_masks(self):
         if self.packet is None:
