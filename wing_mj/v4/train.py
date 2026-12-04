@@ -17,7 +17,7 @@ from torch.nn import functional as F
 
 from gate_b.learning.policy import DeployActor
 from wing_mj.v3.learn import masked_log_probs, select, update
-from .control import MODES, expert
+from .control import MODES, expert, legal_action
 from .observation import WIDTH
 from .planar import PlanarWing
 from .route import FAMILIES, FIT_SEEDS, FLOOR, LEVELS, source_domain, source_fixture
@@ -55,18 +55,13 @@ class Learner(nn.Module):
         return self.critic(torch.cat((public, privileged), -1)).squeeze(-1)
 
 
-def mask_for(features):
-    """Fail closed on a missing public frame. Motion gets a common swept envelope."""
-    return np.array([features[8] > .5] * (ACTIONS - 1) + [True])
-
-
 def _world(family, seed, difficulty, native):
     fixture = source_fixture(family, seed, difficulty)
     domain = source_domain(seed, difficulty)
     if native:
         from .native import NativeWing
 
-        return NativeWing(fixture, domain, seed)
+        return NativeWing(fixture, domain, seed, adaptive=True)
     return nullcontext(PlanarWing(fixture, domain, seed))
 
 
@@ -74,7 +69,8 @@ def _specs(count, seed, phase, level):
     rng = np.random.default_rng(np.random.SeedSequence([seed, phase, level]))
     scenes = [int(seed) * 10**10 + phase * 10**6 + level * 10**5 + i + 100_000_000
               for i in rng.choice(80_000, size=count, replace=False)]
-    return [(FAMILIES[i % len(FAMILIES)], case, level) for i, case in enumerate(scenes)]
+    families = FAMILIES + ("W4", "W5") if phase < 100 or phase in (150, 151) else FAMILIES
+    return [(families[i % len(families)], case, level) for i, case in enumerate(scenes)]
 
 
 def _teacher_episode(spec):
@@ -82,10 +78,11 @@ def _teacher_episode(spec):
         rows, score = [], 0.
         while env.outcome == "live":
             x = env.observe()
-            a = expert(env.fixture, env.current, env.leg)
+            mask = env.action_mask()
+            a = legal_action(mask, expert(env.fixture, env.current, env.leg))
             value, _, _ = env.step(a)
             score += value
-            rows.append((x, mask_for(x), a))
+            rows.append((x, mask, a))
         return env.outcome, env.minimum, score, rows
 
 
@@ -135,7 +132,7 @@ def _rollout(model, rng, specs, *, native=False, greedy=False):
             while env.outcome == "live":
                 features = env.observe()
                 xx = torch.from_numpy(features[None])
-                mm = torch.from_numpy(mask_for(features)[None])
+                mm = torch.from_numpy(env.action_mask()[None])
                 cc = torch.from_numpy(env.critic()[None])
                 with torch.no_grad():
                     if greedy:

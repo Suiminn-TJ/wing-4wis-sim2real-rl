@@ -34,7 +34,8 @@ def verification(v2, v2_extra, v3, v4, lock, sdk=None):
     protected = subprocess.check_output(
         ["git", "diff", "--name-only", v2_head, "HEAD", "--", ".", ":(exclude)wing_mj/v4/**",
          ":(exclude)tests/test_v4*.py", ":(exclude)artifacts/v4-wing-multimode/**",
-         ":(exclude)docs/v4_wing_multimode_report.md"], text=True)
+         ":(exclude)docs/v4_wing_multimode_report.md", ":(exclude)docs/v4_final_benchmark.md",
+         ":(exclude)artifacts/v4-final-benchmark/**", ":(exclude)artifacts/v4-final-figures/**"], text=True)
     if protected.strip():
         raise ValueError(f"V2-relevant code changed after the full run: {protected}")
     frozen = json.loads(lock.read_text(encoding="utf-8"))

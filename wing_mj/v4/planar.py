@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from wing_mj.v3.route import Public, body, telemetry_row, wrap
-from .control import CAPTURE_POS, CAPTURE_YAW, MODES, integrate, safe_twist, twist
+from .control import CAPTURE_POS, CAPTURE_YAW, MODES, action_mask, integrate, legal_action, safe_twist, twist
 from .observation import advance_leg, observation, reference_error, reward
 from .route import POSITION_TOLERANCE
 
@@ -52,6 +52,9 @@ class PlanarWing:
         self.leg = advance_leg(self.fixture, self.current.pose, self.leg)
         return observation(self.fixture, self.current, self.leg, self.history)
 
+    def action_mask(self):
+        return action_mask(self.fixture, self.current, self.leg)
+
     def critic(self):
         return np.array([self.domain[0] / 2, self.domain[1] / 75, self.domain[2] / 500, self.gap], dtype=np.float32)
 
@@ -59,6 +62,7 @@ class PlanarWing:
         fixture, old = self.fixture, self.current
         start = self.elapsed
         station = fixture.project(self.pose, self.truth_leg)
+        action = legal_action(self.action_mask(), action)
         selected = MODES[action] or self.mode
         switches = int(selected != self.mode)
         steering_time = 0 if not switches else .21 + (12.5 / self.domain[1]) + self.delay * DT
@@ -67,7 +71,7 @@ class PlanarWing:
         for tick in range(handover_ticks + 10):
             leg = self.leg
             requested = np.zeros(3)
-            if tick >= handover_ticks:
+            if tick >= handover_ticks and self.action_mask()[action]:
                 self.mode = selected
                 requested = safe_twist(fixture, self.current, twist(fixture, self.current, leg, action),
                                        self.domain[2] / 1000)
@@ -97,8 +101,11 @@ class PlanarWing:
                 self.outcome = "success"
             elif self.elapsed > 90 or self.elapsed - self.last_progress_s > 12:
                 self.outcome = "timeout"
+            stalled = (not captured and stopped and tick >= handover_ticks
+                       and self.elapsed - self.last_progress_s > .75)
             value += reward(gap=self.gap, distance=distance, yaw=yaw, progress=next_station - station,
-                            duration=DT, outcome=self.outcome, switches=int(switches and tick == handover_ticks))
+                            duration=DT, outcome=self.outcome, switches=int(switches and tick == handover_ticks),
+                            stalled=stalled)
             station = next_station
             if self.outcome != "live" or self.leg != leg:
                 break

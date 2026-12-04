@@ -33,6 +33,46 @@ def integrate(pose, command, duration):
     return np.r_[pose[:2] + body(delta, -pose[2]), wrap(pose[2] + angle)]
 
 
+def action_mask(fixture, public, leg):
+    """Authorize options from the current public leg before inference and dispatch."""
+    hold = np.array([False, False, False, False, True])
+    if not public.valid or not np.isfinite(np.r_[public.pose, public.twist, public.angles, public.rpm]).all():
+        return hold
+
+    goal = fixture.knots[leg + 1]
+    position = math.dist(public.pose[:2], goal[:2])
+    yaw_error = abs(wrap(goal[2] - public.pose[2]))
+    terminal = leg == len(fixture.deltas) - 1
+    if terminal and position <= CAPTURE_POS and yaw_error <= CAPTURE_YAW:
+        return hold
+
+    if fixture.travel[leg] == 0:
+        spin_radius = .040 if public.mode == MODES[SPIN] else .026
+        spin = position <= spin_radius and yaw_error > CAPTURE_YAW
+        # A confirmed recentering spin stays selected until it reaches the
+        # heading gate or moves outside the wider exit band.
+        return np.array([False, False, not (spin and public.mode == MODES[SPIN]), spin, True])
+
+    heading = fixture.tangent[leg]
+    decoupling = abs(wrap(goal[2] - heading))
+    lateral = abs(body(public.pose[:2] - goal[:2], heading)[1])
+    entry_limit = .036 if public.mode == MODES[CRUISE] else .024
+    trim = terminal and position < .060 and yaw_error > CAPTURE_YAW
+    cruise = decoupling <= math.pi / 4 and lateral <= entry_limit and yaw_error <= math.radians(12) and not trim
+    crab = yaw_error <= math.radians(5) and not trim
+    return np.array([cruise, crab, True, False, True])
+
+
+def legal_action(mask, proposed):
+    if mask[proposed]:
+        return proposed
+    if mask[OMNI]:
+        return OMNI
+    if mask[SPIN]:
+        return SPIN
+    return HOLD
+
+
 def twist(fixture, public, leg, action):
     pose = public.pose
     goal = fixture.knots[leg + 1]

@@ -83,11 +83,11 @@ def observation(fixture, public, leg, history):
     return np.clip(actor, -1., 1.).astype(np.float32)
 
 
-def reward(*, gap, distance, yaw, progress, duration, switches, outcome):
+def reward(*, gap, distance, yaw, progress, duration, switches, outcome, stalled=False):
     risk = min(1., max(0., (.080 - gap) / (.080 - FLOOR)))
     # Time is lower priority than a material error (50 mm or 3 degrees).
     fidelity = 2.4 * (distance / .050) ** 2 + 2.4 * (yaw / YAW_TOLERANCE) ** 2
-    reward_rate = -.20 - min(fidelity, 240.) - 38. * risk ** 2
+    reward_rate = -.20 - min(fidelity, 240.) - 38. * risk ** 2 - 2.4 * stalled
     terminal = {"success": 45., "timeout": -45., "dock_miss": -65., "protection": -350.,
                 "collision": -500., "off_wing": -500., "handover_fault": -350.}
     return 5. * progress + duration * reward_rate - .045 * switches + terminal.get(outcome, 0.)

@@ -36,8 +36,8 @@ def _onnx(path):
     opts.intra_op_num_threads = opts.inter_op_num_threads = 1
     session = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
 
-    def select(plant, features):
-        legal = np.array([[features[8] > .5] * 4 + [True]], dtype=bool)
+    def select(plant, features, *, legal=None):
+        legal = (plant.action_mask() if legal is None else legal)[None]
         return int(session.run(["action"], {"public": features[None], "masks": legal})[0][0])
 
     return select
@@ -94,7 +94,8 @@ def group(job):
                     continue
                 policy, planner = _controller(method, model, cache)
                 trace = seed == REPRESENTATIVE_SEED and condition in ("nominal", "extreme")
-                with NativeWing(fixture, domain, seed, trace=trace, shuffle=planner is not None) as plant:
+                with NativeWing(fixture, domain, seed, trace=trace, shuffle=planner is not None,
+                                adaptive=method == "V4-RL") as plant:
                     while plant.outcome == "live":
                         actor = plant.observe()
                         plant.step(policy(plant, actor), planner=planner)

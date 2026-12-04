@@ -15,7 +15,7 @@ from gate_h16.units import HIGH_GEAR, ModeArbiterUnits
 from wing_mj.physics import ChassisPhysics, RPM
 from wing_mj.v3.native import FlatSensors
 from wing_mj.v3.route import Public, body, telemetry_row, wrap
-from .control import CAPTURE_POS, CAPTURE_YAW, CONTROL_PERIOD, MODES, safe_twist, twist
+from .control import CAPTURE_POS, CAPTURE_YAW, CONTROL_PERIOD, MODES, action_mask, legal_action, safe_twist, twist
 from .observation import advance_leg, decoupling, observation, reference_error, reward
 from .route import FLOOR, POSITION_TOLERANCE, YAW_TOLERANCE
 
@@ -56,15 +56,19 @@ class WingExam:
 
 
 class NativeWing:
-    def __init__(self, fixture, domain, seed, *, trace=False, shuffle=False):
+    def __init__(self, fixture, domain, seed, *, trace=False, shuffle=False, adaptive=False,
+                 telemetry=None, initial_mode=1):
         self.fixture, self.domain, self.seed = fixture, domain, seed
         self.rng = np.random.default_rng(seed)
         self.history = deque(maxlen=6)
         self.trace = [] if trace else None
         self.shuffle = shuffle
+        self.adaptive = adaptive
+        self.telemetry = telemetry
+        self.interlock_blocks = 0
         self.events = []
         self.leg = self.truth_leg = 0
-        self.mode = 1
+        self.mode = initial_mode
         self.outcome = "live"
         self.distance_sq = self.yaw_sq = self.travel = 0.
         self.reversals = self.direction = self.dwell = self.truth_dwell = 0
@@ -85,6 +89,8 @@ class NativeWing:
             self.exam = WingExam(fixture, self.physics)
             self.physics.exam = self.exam
             self.last_pose = self.truth()
+            if self.telemetry is not None:
+                self.telemetry.steering.update(0., self.sim.socket.angle_ref, row.angles)
             self.public = deque([self._public(row)] * (self.delay + 1), maxlen=self.delay + 1)
             initial = encode_body_velocity(self.units, self.mode, (0, 0), 0., 0., 0., HIGH_GEAR)
             self.commands = deque([initial] * self.delay)
@@ -133,6 +139,9 @@ class NativeWing:
         self.leg = advance_leg(self.fixture, self.current.pose, self.leg)
         return observation(self.fixture, self.current, self.leg, self.history)
 
+    def action_mask(self):
+        return action_mask(self.fixture, self.current, self.leg)
+
     def critic(self):
         return np.array([self.domain[0] / 2, self.domain[1] / 75, self.domain[2] / 500,
                          self.exam.native.clearance], dtype=np.float32)
@@ -165,6 +174,9 @@ class NativeWing:
         self.yaw_sq += duration * yaw ** 2
         if station > self.high_water + .012:
             self.high_water, self.last_progress_s = station, self.elapsed
+        if self.telemetry is not None:
+            self.telemetry.sample(self.elapsed, duration, actual, self.mode, self.truth_leg, station, lateral, yaw,
+                                  self.exam.native.window_minimum, float(decoupling(f.sample(station))), stage)
         if self.trace is not None:
             self.trace.append((self.elapsed, *actual, self.mode, chosen, self.truth_leg, station,
                                lateral, yaw, self.exam.native.window_minimum, stage))
@@ -193,6 +205,8 @@ class NativeWing:
             raise ValueError("illegal action or ended V4 episode")
         old, started, events = self.current, self.elapsed, len(self.events)
         station = self.fixture.project(self.last_pose, self.truth_leg)
+        if self.adaptive:
+            action = legal_action(self.action_mask(), action)
         selected = MODES[action] or self.mode
         active = 0
         total_reward = 0.
@@ -209,9 +223,17 @@ class NativeWing:
             command = encode_body_velocity(self.units, selected, (0, 0), *map(float, guarded), HIGH_GEAR)
             self.commands.append(command)
             applied = self.commands.popleft()
+            if self.adaptive:
+                legal = self.action_mask()
+                active_axes = any(applied[axis] for axis in ("forward", "left", "turn"))
+                stale_motion = not legal[MODES.index(applied["mode"])] and (active_axes or applied["mode"] != self.mode)
+                if not legal[action] or stale_motion:
+                    self.interlock_blocks += 1
+                    applied = encode_body_velocity(self.units, self.mode, (0, 0), 0., 0., 0., HIGH_GEAR)
             ready = self.sim.control.phase == "drive" and self.sim.control.selection == (applied["mode"], None)
             previous = self.elapsed
             before = self.mode
+            measured = self.sim.socket.frame.angles if self.telemetry is not None else None
             try:
                 if self.exiting:
                     self.sim.tick(mode=self.mode, exiting=True)
@@ -229,17 +251,24 @@ class NativeWing:
             if self.sim.control.phase == "drive" and self.sim.control.selection is not None:
                 self.mode = self.sim.control.selection[0]
             if row is not None:
+                if self.telemetry is not None:
+                    self.telemetry.wheels(self.elapsed, self.sim.socket.angle_ref, row.angles,
+                                          self.sim.forwarded_velocity, measured)
                 self.public.append(self._public(row))
                 self.leg = advance_leg(self.fixture, self.current.pose, self.leg)
             next_station, distance, yaw = self._track(row, self.elapsed - previous, self.sim.control.phase, action)
             if self.mode != before:
                 self._event(before, decision)
+            motion = self.current.twist
+            stalled = (self.adaptive and not self.exiting and not self.dwell
+                       and self.sim.control.phase == "drive" and self.elapsed - self.last_progress_s > .75
+                       and math.hypot(*motion[:2]) < .018 and abs(motion[2]) < .035)
             total_reward += reward(gap=self.exam.native.window_minimum, distance=distance, yaw=yaw,
                                    progress=next_station - station, duration=self.elapsed - previous,
-                                   switches=int(self.mode != before), outcome=self.outcome)
+                                   switches=int(self.mode != before), outcome=self.outcome, stalled=stalled)
             station = next_station
             active += int(ready and self.mode == selected)
-            if self.outcome != "live" or (not self.exiting and (self.leg != leg or active >= MACRO_TICKS)):
+            if self.outcome != "live" or (not self.exiting and (self.leg != leg or active >= MACRO_TICKS or (self.adaptive and not self.action_mask()[action]))):
                 break
         duration = self.elapsed - started
         self.history.append(telemetry_row(old, self.current, duration))
@@ -254,6 +283,7 @@ class NativeWing:
                     examiner_steps=self.exam.steps, max_corner_step_m=self.exam.native.peak,
                     cte_rms_m=math.sqrt(self.distance_sq / max(.001, self.elapsed)),
                     yaw_rms_deg=math.degrees(math.sqrt(self.yaw_sq / max(.001, self.elapsed))),
+                    interlock_blocks=self.interlock_blocks,
                     travelled_m=self.travel, reversals=self.reversals, switches=len(self.events),
                     ordinary_switches=sum(e["ordinary"] for e in self.events),
                     terminal_position_m=math.dist(self.last_pose[:2], goal[:2]),
