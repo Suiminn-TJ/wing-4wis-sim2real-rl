@@ -6,7 +6,7 @@ from multiprocessing import get_context
 from pathlib import Path
 
 from gate_b.route_runner import route_config
-from gate_b.tournament_eval.bundle import locate
+from gate_b.tournament_eval.bundle import locate, sha
 from wing_mj.protocol import OUT
 
 
@@ -17,12 +17,27 @@ def measure(jobs):
     results=[]
     for task in jobs:
         method,engine,condition,model,fit,run,profile,slot,seed=task
-        with MonkeyPatch.context() as patch:
-            patch.setenv("WING_SMOKE_ROOT",str(run))
-            release=(model,fit) if model is not None else None
-            receipt=run_four_condition(method,engine,condition,patch,release=release,
-                                       allow_failures=True,slot_override=slot,seed=seed,inference_timing=True,**profile)
-        result=json.loads(receipt.read_bytes())
+        base=run/"B2" if method=="B2" else run
+        existing=list((base/engine/condition).glob("*/result.json"))
+        if existing:
+            receipt,=existing
+            result=json.loads(receipt.read_bytes())
+            key=(seed,engine,condition,method,profile["fast_envelope"])
+            saved=tuple(result[k] for k in ("seed","engine","condition","method","fast_envelope"))
+            soft=profile["fast_envelope"] and profile.get("soft_switch",True)
+            repo=Path(__file__).resolve().parents[1]
+            sources=result.get("source_sha256",{})
+            if (saved!=key or soft!=result["soft_switch"] or not sources or
+                    any(sha(repo/name)!=digest for name,digest in sources.items()) or
+                    result.get("manifest_sha256")!=sha(model) or not result.get("wheel_feedback")):
+                raise ValueError(f"existing physical receipt differs from its assignment: {receipt}")
+        else:
+            with MonkeyPatch.context() as patch:
+                patch.setenv("WING_SMOKE_ROOT",str(run))
+                release=(model,fit) if model is not None else None
+                receipt=run_four_condition(method,engine,condition,patch,release=release,
+                                           allow_failures=True,slot_override=slot,seed=seed,inference_timing=True,**profile)
+            result=json.loads(receipt.read_bytes())
         results.append(dict(receipt=str(receipt),**result))
         print(engine,condition,method,result["reason"],result["elapsed_s"],flush=True)
     return results
@@ -78,7 +93,7 @@ def closure(args):
                            ("M1-old-hard","M1",original,"fast_hard_switch"),
                            ("M1-old-soft","M1",original,"fast"),
                            ("M1-no-residual","M1-no-residual",bundle,"fast"))])
-    args.output.mkdir(parents=True,exist_ok=False)
+    args.output.mkdir(parents=True,exist_ok=args.resume)
     engines=args.engine or ("gazebo","mujoco")
     groups=[[(method,engine,condition,path,train,args.output/str(seed)/tag,profiles[profile],slot,seed)
              for tag,method,path,train,profile,seeds in inputs for seed in seeds]
@@ -136,11 +151,14 @@ if __name__=="__main__":
     cli.add_argument("--engine",choices=("mujoco","gazebo"),nargs="+")
     cli.add_argument("--gazebo-slots",type=int,choices=range(5),nargs=2,default=(2,3))
     cli.add_argument("--parallel-conditions",action="store_true",help="use four independent Gazebo domains")
+    cli.add_argument("--resume",action="store_true",help="reuse verified completed receipts in a closure cohort")
     cli.add_argument("--closure",action="store_true",help="evaluate the matched fast roster and the anchor-seed M1 ablations")
     cli.add_argument("--fast-bundles",type=Path,help="run the full comparison using this fitted M1 release")
     options=cli.parse_args()
     if len(set(options.gazebo_slots))!=2:
         cli.error("Gazebo slots must be distinct")
+    if options.resume and not options.closure:
+        cli.error("--resume requires --closure")
     if options.closure:
         if not options.bundles or len(set(options.seed))!=len(options.seed):
             cli.error("closure requires fitted M1 --bundles and unique seeds")
