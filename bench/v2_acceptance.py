@@ -15,7 +15,7 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def report(run, training=None):
+def report(run, training=None, speed=None):
     receipt = read(run/"regression.json")
     revision = receipt["head"]
     recorded = read(run/"sources.json")
@@ -92,7 +92,10 @@ def report(run, training=None):
                f"端到端 {training['end_to_end_speedup']:.4f}×。"
                f"双引擎迁移{'通过' if training['verified_transfer'] else '未通过'} |"
                if training else "该回执未附训练对照 |"),
-             "| 路线速度 | 原 M1 的逐工况全尝试 IQM 见下表 | 阶段四未启动。M1 耗时倍率、冻结与快速包络的物理下界均待实测或计算 |"]
+             "| 路线速度 | M1 冻结控制的逐场配对 | "
+             +(f"失败封顶 IQM {speed['before_capped_iqm_s']:.3f} s → {speed['after_capped_iqm_s']:.3f} s，"
+               f"{speed['capped_iqm_speedup']:.5f}×，快速配置有效完赛 {speed['fast_success']}/8 |"
+               if speed else "该回执未附快速包络对照 |")]
     for p in pairs:
         pair = read(p)
         for k,label in (("archive_common_window","归档"),("replay","本批")):
@@ -153,13 +156,14 @@ def report(run, training=None):
     return {"regression":"passed" if official else "failed",
             "loc":"passed" if official and loc_passed else "pending",
             "training":("passed" if training["passed"] else "failed") if training else "pending",
-            "speed":"pending"}
+            "speed":("passed" if speed["passed"] else "failed") if speed else "pending"}
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("run",type=Path,nargs="?")
     cli.add_argument("--training",type=Path,help="verified stage-three metrics JSON")
+    cli.add_argument("--speed",type=Path,help="verified stage-four paired metrics JSON")
     args = cli.parse_args()
     base = Path(os.environ.get("V2_RUN_ROOT",Path.home()/"wing_mujoco_runs/v2-fast-minimal-verified"))
     run = args.run
@@ -170,7 +174,7 @@ def main():
         run = attempts[-1]
     if not (run/"regression.json").is_file():
         cli.exit(2,f"所选批次缺少完整回执 {run}\n")
-    gates = report(run, read(args.training) if args.training else None)
+    gates = report(run, read(args.training) if args.training else None, read(args.speed) if args.speed else None)
     (run/"gates.json").write_text(json.dumps(gates,indent=2)+"\n")
     if any(v!="passed" for v in gates.values()):
         cli.exit(1,"四阶段总验收尚未通过。\n")
