@@ -153,3 +153,5 @@ Representative choices and confirmed modes are separate fields. A protection-tri
 ## Verification
 
 V2 regression 82/82, V3 tests 8/8, released SDK SHA-256 40/40. The full V2 run verified source commit `aeea3bd84c181a6195a0b55330337d696ed3b8e4`. The evidence directory includes the test receipt digests.
+
+The packaged artifact commit `51b60d2641a6d4a10731ac0caeb4d9490d8d17bf` independently passed V2 82/82, V3 8/8, the original route gate, and all 40 released SDK hashes. The files in `artifacts/v3-generalization` preserve the frozen archive tree.

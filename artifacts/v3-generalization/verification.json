@@ -7,5 +7,14 @@
   "v2_receipt_sha256": "6aebbf4a1c6e8f583931c365216277c3f3f64403dec879a61c0df99462b100fb",
   "v2_extra_sha256": "1f671ab1dfed92828aa1ba9126aea5834445f9fa129f7d1b2bc9fee7a2fe6a97",
   "v3_test_sha256": "59c764c588950c80a4ce668628144dc0663a5a0a10cb9e5b442c8e3997b67ff0",
-  "head": "aeea3bd84c181a6195a0b55330337d696ed3b8e4"
+  "head": "aeea3bd84c181a6195a0b55330337d696ed3b8e4",
+  "sealed_artifact_commit": "51b60d2641a6d4a10731ac0caeb4d9490d8d17bf",
+  "sealed_run": {
+    "v2_passed": 82,
+    "v3_passed": 8,
+    "sdk_files": 40,
+    "formal_sha256": "d2919474f300410322cb891ec6ba60e3a61fea869bfa84f3f9fb527752b91645",
+    "extra_sha256": "e915975d454f93f45cb58128c3f0c37455427452e39cf38b500392d084d18a3c",
+    "v3_sha256": "5017c8412cc2e0db8b0037a4a6d1f081f22580aec5b8d1ef9f7c5e7592ebe08e"
+  }
 }
