@@ -1,0 +1,289 @@
+"""Aggregate verified native receipts, paired uncertainty and trajectory evidence."""
+
+import argparse
+from collections import Counter
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+from shutil import copyfile
+
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+from matplotlib.collections import LineCollection
+from matplotlib.lines import Line2D
+from matplotlib.patches import Polygon
+import numpy as np
+
+from .evaluate import METHODS, REPRESENTATIVE_SEED
+from .native import TIME_CAP
+from .route import CONDITIONS, FAMILIES, FIT_SEEDS, FLOOR, HOLDOUT_SEEDS, heldout_fixture
+
+RESAMPLES = 10_000
+BOOTSTRAP_SEED = 42550013
+METRICS = ("finish", "cap_s", "min_clearance_m", "cte_rms_m", "yaw_rms_deg", "reversals", "travelled_m",
+           "ordinary_switches", "mode_1_fraction", "mode_2_fraction", "mode_5_fraction", "mode_3_fraction")
+COLORS = {1: "#192847", 2: "#0f8b83", 3: "#bd7428", 5: "#8550a1"}
+POSE_GUIDE = "#8391a6"
+
+
+def iqm(values):
+    ranked = np.sort(values, axis=-1)
+    n = ranked.shape[-1]
+    bounds = np.arange(n)
+    weights = np.maximum(0., np.minimum(bounds + 1., n * .75) - np.maximum(bounds, n * .25))
+    return np.sum(ranked * weights, axis=-1) / np.sum(weights)
+
+
+def estimate(metric, values):
+    flattened = values.reshape(*values.shape[:-3], -1)
+    if metric == "cap_s":
+        return iqm(flattened)
+    if metric == "min_clearance_m":
+        return np.min(flattened, axis=-1)
+    return np.mean(flattened, axis=-1)
+
+
+def paired_bootstrap(values, *, resamples=RESAMPLES):
+    """One paired case-seed draw per stratum and one global draw of fit seeds."""
+    method0 = values[METHODS[0]]
+    shape = method0[METRICS[0]].shape
+    strata, cases, fits = shape
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    case_draw = rng.integers(cases, size=(resamples, strata, cases, 1))
+    fit_draw = rng.integers(fits, size=(resamples, 1, 1, fits))
+    stratum = np.arange(strata)[None, :, None, None]
+    pairs, absolute = [], []
+    for metric in METRICS:
+        points, replicates = {}, {}
+        for method in METHODS:
+            sample = values[method][metric]
+            points[method] = estimate(metric, sample)
+            replicates[method] = estimate(metric, sample[stratum, case_draw, fit_draw])
+            low, high = np.quantile(replicates[method], [.025, .975])
+            absolute.append((method, metric, points[method], low, high, resamples))
+        for method in METHODS[:-1]:
+            delta = replicates["V4-RL"] - replicates[method]
+            low, high = np.quantile(delta, [.025, .975])
+            pairs.append((method, metric, points["V4-RL"] - points[method], low, high, resamples))
+    return absolute, pairs
+
+
+def read_matrix(folder):
+    dimensions = [(family, condition) for family in FAMILIES for condition in CONDITIONS]
+    rows = []
+    values = {m: {k: np.empty((len(dimensions), len(HOLDOUT_SEEDS), len(FIT_SEEDS))) for k in METRICS}
+              for m in METHODS}
+    for i, (family, condition) in enumerate(dimensions):
+        for j, seed in enumerate(HOLDOUT_SEEDS):
+            fixture = heldout_fixture(family, seed)
+            for method in METHODS:
+                for k, fit in enumerate(FIT_SEEDS if method == "V4-RL" else [0]):
+                    path = folder / f"{family}-{seed}-{condition}-{method}-{fit}.json"
+                    row = json.loads(path.read_text(encoding="utf-8"))
+                    if (row["family"], row["condition"], row["seed"], row["method"], row["fit_seed"],
+                            row["source_fingerprint"]) != (family, condition, seed, method, fit, fixture.fingerprint):
+                        raise ValueError(f"incorrect paired identity in {path}")
+                    if (not math.isclose(row["elapsed_s"] * 1000, row["examiner_steps"], abs_tol=1e-7)
+                            or row["elapsed_s"] <= 0 or row["switches"] != len(row["switch_events"])):
+                        raise ValueError(f"invalid 1 ms or switch ledger at {path}")
+                    if not math.isclose(sum(row[f"mode_{mode}_fraction"] for mode in (1, 2, 3, 5)), 1.):
+                        raise ValueError(f"incomplete confirmed mode accounting at {path}")
+                    row["finish"] = int(row["outcome"] == "success")
+                    row["cap_s"] = row["elapsed_s"] if row["finish"] else TIME_CAP
+                    if row["finish"] and (row["terminal_position_m"] > .050 or row["terminal_heading_deg"] > 3.):
+                        raise ValueError(f"incorrect terminal pose in {path}")
+                    for metric in METRICS:
+                        value = row[metric]
+                        if not math.isfinite(value):
+                            raise ValueError(f"nonfinite {metric} in {path}")
+                        slot = values[method][metric]
+                        slot[i, j, k if fit else slice(None)] = value
+                    rows.append(row)
+    return rows, values
+
+
+def _save_csv(path, columns, rows):
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(columns)
+        writer.writerows(rows)
+
+
+def _trace_path(folder, family, method, fit, condition):
+    return folder / f"{family}-{REPRESENTATIVE_SEED}-{condition}-{method}-{fit}.csv"
+
+
+def _paint(axis, fixture, trace, row, *, annotate):
+    axis.add_collection(LineCollection(fixture.deck, colors="#bd353b", linewidths=1.15, zorder=2))
+    for obstacle in fixture.obstacles:
+        axis.add_patch(Polygon(obstacle, color="#565b61", alpha=.85, zorder=2))
+    samples = fixture.sample(np.linspace(0, fixture.station[-1], 22))
+    axis.plot(samples[:, 0], samples[:, 1], ":", c=POSE_GUIDE, lw=1.1, zorder=1)
+    axis.quiver(samples[:, 0], samples[:, 1], .104 * np.cos(samples[:, 2]), .104 * np.sin(samples[:, 2]),
+                color=POSE_GUIDE, angles="xy", scale_units="xy", scale=1, width=.0027, zorder=3)
+    xy = np.column_stack((trace["x_m"], trace["y_m"]))
+    mode = trace["confirmed_mode"].astype(int)
+    lines = np.stack((xy[:-1], xy[1:]), axis=1)
+    axis.add_collection(LineCollection(lines, colors=[COLORS[i] for i in mode[1:]], linewidths=2.4, zorder=4))
+    axis.scatter(*xy[0], marker="o", edgecolor="white", c="#081d38", s=38, zorder=6)
+    axis.scatter(*fixture.knots[-1, :2], marker="x", c="#c34626", s=44, zorder=6)
+    for number, event in enumerate(row["switch_events"], 1):
+        x, y = event["x_m"], event["y_m"]
+        axis.scatter(x, y, marker="D", s=24, c=COLORS[event["to_mode"]], edgecolors="white", zorder=7)
+        if annotate:
+            axis.annotate(str(number), (x, y), xytext=(4, 5 if number % 2 else -10), textcoords="offset points",
+                          fontsize=6, color="#232326", zorder=8)
+    axis.set_aspect("equal")
+    axis.autoscale()
+    axis.margins(.08)
+    axis.grid(color="#e4e9ef", linewidth=.5)
+    axis.set_xlabel("x (m)")
+    axis.set_ylabel("y (m)")
+    axis.spines[["top", "right"]].set_visible(False)
+    axis.set_title(f"{row['method']}   ·   {row['outcome']}   ·   {row['elapsed_s']:.2f} s\n"
+                   f"{row['reversals']} reversals   ·   {row['min_clearance_m'] * 1000:.1f} mm minimum", fontsize=9)
+
+
+def figures(raw, destination, rows):
+    index = {(r["family"], r["condition"], r["method"], r["fit_seed"]): r
+             for r in rows if r["seed"] == REPRESENTATIVE_SEED}
+    handles = [Line2D([0], [0], color=COLORS[i], lw=2, label=f"Mode {i}" if i != 3 else "Mode 3 / spin")
+               for i in (1, 2, 3, 5)]
+    handles += [Line2D([0], [0], color="#bd353b", lw=1.2, label="Wing edge"),
+                Line2D([0], [0], color=POSE_GUIDE, ls=":", label="SE(2) reference"),
+                Line2D([0], [0], color="#435263", ls="", marker="D", ms=4, label="Confirmed switch")]
+    for family in FAMILIES:
+        scene = heldout_fixture(family, REPRESENTATIVE_SEED)
+        learned = index[family, "nominal", "V4-RL", FIT_SEEDS[0]]
+        plans = [("V4-RL", FIT_SEEDS[0], learned)]
+        if family in ("W4", "W5"):
+            plans.insert(0, ("Mode-1-Shuffle", 0, index[family, "nominal", "Mode-1-Shuffle", 0]))
+        for panels in ([plans[-1:]] if len(plans) == 1 else [plans[-1:], plans]):
+            fig, axes = plt.subplots(1, len(panels), figsize=(7.5 * len(panels), 4.8), squeeze=False)
+            for axis, (method, fit, row) in zip(axes[0], panels, strict=True):
+                trace = np.genfromtxt(_trace_path(raw, family, method, fit, "nominal"), delimiter=",", names=True,
+                                      dtype=None, encoding="utf-8")
+                _paint(axis, scene, trace, row, annotate=True)
+            fig.suptitle(f"{family}   |   nominal holdout {REPRESENTATIVE_SEED}", fontsize=13, x=.055, ha="left")
+            fig.legend(handles=handles, loc="lower center", frameon=False, ncols=4, fontsize=8)
+            fig.tight_layout(rect=(0., .12, 1., .90))
+            fig.savefig(destination / f"{family}{'-comparison' if len(panels) == 2 else ''}.png", dpi=300)
+            plt.close(fig)
+
+
+def write_report(raw, training, destination, report, verification):
+    rows, values = read_matrix(raw)
+    receipt = json.loads(verification.read_text(encoding="utf-8"))
+    if receipt["v2_passed"] != 82 or receipt["v3_passed"] != 8 or receipt["sdk_verified"] != 40 or receipt["v4_passed"] < 1:
+        raise ValueError("project regressions or SDK archive verification are incomplete")
+    destination.mkdir(parents=True, exist_ok=True)
+    absolute, paired = paired_bootstrap(values)
+    columns = ("method", "metric", "estimate", "ci95_low", "ci95_high", "replicates")
+    _save_csv(destination / "metrics-ci.csv", columns, absolute)
+    _save_csv(destination / "paired-deltas.csv", columns, paired)
+    data_keys = tuple(k for k in rows[0] if k != "switch_events")
+    _save_csv(destination / "episodes.csv", data_keys, ([row[k] for k in data_keys] for row in rows))
+    events = [(row, event) for row in rows for event in row["switch_events"]]
+    key = ("family", "condition", "seed", "method", "fit_seed", "source_fingerprint")
+    event_key = ("t_s", "x_m", "y_m", "decision_s", "decision_leg", "decision_station_m", "leg",
+                 "action", "requested", "decision_decoupling_deg", "decision_wing_clearance_m", "wing_clearance_m",
+                 "channel_width_m", "decoupling_deg", "from_mode", "to_mode", "ordinary")
+    for family in FAMILIES:
+        _save_csv(destination / f"{family}-switches.csv", key + event_key,
+                  ([row[k] for k in key] + [event[k] for k in event_key] for row, event in events if row["family"] == family))
+    for seed in FIT_SEEDS:
+        model = training / str(seed) / "actor.onnx"
+        meta = training / str(seed) / "training.json"
+        expected = json.loads(meta.read_text(encoding="utf-8"))["onnx"]["sha256"]
+        if expected != hashlib.sha256(model.read_bytes()).hexdigest() or any(
+                row["model_sha256"] != expected for row in rows if row["fit_seed"] == seed):
+            raise ValueError(f"evaluated model and ONNX parity receipt differ for {seed}")
+        copyfile(model, destination / f"actor-{seed}.onnx")
+        copyfile(meta, destination / f"training-{seed}.json")
+    copyfile(verification, destination / "verification.json")
+    figures(raw, destination, rows)
+    for case in sorted(raw.glob(f"*-{REPRESENTATIVE_SEED}-*.csv")):
+        if "-nominal-" in case.name and ("-Mode-1-Shuffle-" in case.name or f"-V4-RL-{FIT_SEEDS[0]}" in case.name):
+            copyfile(case, destination / case.name)
+    _save_csv(destination / "sha256.csv", ("path", "sha256"),
+              ((p.name, hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(destination.iterdir())
+               if p.is_file() and p.name != "sha256.csv"))
+    reports(rows, absolute, paired, destination, report, receipt)
+
+
+def reports(rows, absolute, paired, destination, report, receipt):
+    by_method = {method: [r for r in rows if r["method"] == method] for method in METHODS}
+    safety = all(r["min_clearance_m"] >= FLOOR and not r["collisions"] and not r["off_wing"] for r in rows)
+    allocation = sum(r["ordinary_switches"] for r in by_method["V4-RL"])
+    lookup = {(m, metric): (point, lo, hi) for m, metric, point, lo, hi, _ in absolute}
+    root = Path("..") / destination.relative_to(report.parent.parent)
+    link = lambda name: (root / name).as_posix()
+
+    def interval(method, metric, factor=1.):
+        p, lo, hi = lookup[method, metric]
+        return f"{p * factor:.2f} [{lo * factor:.2f}, {hi * factor:.2f}]"
+
+    lines = ["# V4 机翼全路径位姿约束与自主换模评测", "",
+             f"原生 MuJoCo 共完成 {len(rows)} 次配对尝试。安全门槛{'通过' if safety else '未通过'}。"
+             f"V4-RL 常规行驶段确认换模 {allocation} 次。V2 {receipt['v2_passed']}/82、V3 {receipt['v3_passed']}/8、"
+             f"V4 {receipt['v4_passed']} 项通过，发布版 SDK {receipt['sdk_verified']}/40。", "",
+             "## 完赛、净空与位姿", "",
+             "每格列出点估计及 95% CI。全程误差按原生运行时长积分。原地旋转段使用独立的角度里程并持续测量平移漂移。"
+             "末端测量要求静止且在 50 mm 和 3° 内连续保持至少 0.52 s。未完赛尝试均计入分母，耗时以 135 s 封顶。", "",
+             "| 方法 | 完赛次数 | 完赛率 % | 封顶 IQM s | 最小净空 mm | 横向 RMS mm | 航向 RMS ° | 碰撞 / 落翼 / 监护触停 |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for method, group in by_method.items():
+        metrics = (interval(method, "finish", 100), interval(method, "cap_s"), interval(method, "min_clearance_m", 1000),
+                   interval(method, "cte_rms_m", 1000), interval(method, "yaw_rms_deg"))
+        issues = " / ".join(str(sum(r[k] for r in group)) for k in ("collisions", "off_wing", "protection"))
+        lines.append(f"| {method} | {sum(r['finish'] for r in group)}/{len(group)} | {' | '.join(metrics)} | {issues} |")
+    lines += ["", "## 揉库次数、里程与确认模态", "",
+              "| 方法 | 前后换向 | 里程 m | 常规段换模 | Mode 1 % | Mode 2 % | Mode 5 % | 原地旋转 % |",
+              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for method in METHODS:
+        metrics = [interval(method, k, 1. if i < 3 else 100.) for i, k in enumerate(METRICS[5:])]
+        lines.append(f"| {method} | {' | '.join(metrics)} |")
+    lines += ["", "确认次数按模式仲裁器进入 `drive` 的反馈计数。常规段计数包含首 0.30 m 后与末段前的换模。"
+              "模态占比按已确认模态归属的 1 ms 步计算，每次尝试等权。前后换向按 Mode 1 的有效车体纵向速度过符号统计。", "",
+              "## 工况证据", ""]
+    for family in FAMILIES:
+        lines += [f"- {family} [轨迹]({link(f'{family}.png')}) · [逐次确认换模日志]({link(f'{family}-switches.csv')})"]
+    lines += [f"- [W4 正常转向揉库与 V4-RL 并排]({link('W4-comparison.png')})",
+              f"- [W5 正常转向揉库与 V4-RL 并排]({link('W5-comparison.png')})", "",
+              "日志同时给出发起请求与确认换模的时间和地点，并记录当时的净空及解耦角。这些是状态与决策回执，"
+              "单次日志不足以识别反事实因果关系。图例中的原地旋转对应发布控制器 Mode 3。", "",
+              "## 协议与复现", "",
+              "- 留出几何为 W1–W5 × 6 种子。每个几何运行标称、μ=0.30、25 RPM 和 μ=0.30 / 25 RPM / 80 ms 四条件。"
+              "每个 RL 拟合种子与同一个场景、条件和基线配对。",
+              "- 分层配对 bootstrap 在工况×扰动内重采样场景种子，同一复本内对所有场景使用同一个拟合种子重采样。"
+              " 计算 10,000 次，耗时采用中央 50% 的分数截尾均值。最小净空用原始尝试最小值，CI 同样对最小值重采样。",
+              "- Mode-1-Shuffle 在曲率上限内规划前进与倒车弧，换向与绕路均计入。发布版 Mode 1 的控制输入可零前进自转。"
+              "按本实验的正常转向定义，锁定 Mode 1 的基线采用 0.46 m 最小规划半径。",
+              "- MuJoCo 使用原生 3D 轮地接触和发布版控制桥。翼缘与柱体由独立监护器检查带俯仰与横滚投影的车身包络。"
+              "公开位姿取自带噪声、量化与传输延迟的 10 Hz 仿真标记，以及轮速和陀螺。",
+              "- 三个种子独立执行成功专家轨迹 SFT、冻结 Actor 的 Critic 预热、KL 线性退火 PPO 和原生对齐。"
+              "部署只接收公开观测与失效闭锁掩码。逐行对拍数与概率误差在各训练回执中。", "",
+              f"[逐次尝试]({link('episodes.csv')}) · [绝对估计与 CI]({link('metrics-ci.csv')}) · "
+              f"[V4-RL 与各基线配对差]({link('paired-deltas.csv')}) · [回归回执]({link('verification.json')}) · "
+              f"[证据散列]({link('sha256.csv')})", ""]
+    for seed in FIT_SEEDS:
+        lines.append(f"- 种子 {seed} [ONNX]({link(f'actor-{seed}.onnx')}) · [训练回执]({link(f'training-{seed}.json')})")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("raw", type=Path)
+    parser.add_argument("training", type=Path)
+    parser.add_argument("verification", type=Path)
+    parser.add_argument("--artifacts", type=Path, default=Path("artifacts/v4-wing-multimode"))
+    parser.add_argument("--report", type=Path, default=Path("docs/v4_wing_multimode_report.md"))
+    args = parser.parse_args()
+    write_report(args.raw, args.training, args.artifacts, args.report, args.verification)
+
+
+if __name__ == "__main__":
+    main()

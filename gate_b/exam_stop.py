@@ -81,7 +81,14 @@ def motion_audit(poses, surface):
 class NativeExam(ctypes.Structure):
     _fields_ = [("post", ctypes.c_double*3), ("edge",ctypes.c_void_p),
                 ("n",ctypes.c_int), ("corners",ctypes.c_double*8),
-                ("clearance",ctypes.c_double),("peak",ctypes.c_double),("stop",ctypes.c_int)]
+                ("clearance",ctypes.c_double),("peak",ctypes.c_double),("stop",ctypes.c_int),
+                ("boundary_pad",ctypes.c_double),("window_minimum",ctypes.c_double)]
+
+    def __init__(self, *args, boundary_pad=.05 / (2. ** .5)):
+        super().__init__(*args)
+        if not 0. < boundary_pad <= .05:
+            raise ValueError("invalid boundary sampling error bound")
+        self.boundary_pad = boundary_pad
 
 
 class MuJoCoExam:

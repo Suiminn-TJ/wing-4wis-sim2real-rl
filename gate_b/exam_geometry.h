@@ -14,16 +14,15 @@ static inline double wing_exam_signed_box(double dx, double dy, double c, double
 /* center must begin on valid support. Edges use the registered scorer's raster
    points, expanded by their half-diagonal. Every transition is re-audited
    against WingSurface's original triangle support by the independent scorer. */
-static inline double wing_exam_clearance(const double pose[6], double post_x,
+static inline double wing_exam_clearance_with_pad(const double pose[6], double post_x,
         double post_y, double post_r, const double *boundary_xy, int n,
-        double corners_xy[8]) {
+        double corners_xy[8], double pad) {
     const double sr=sin(pose[3]), cr=cos(pose[3]), sp=sin(pose[4]), cp=cos(pose[4]);
     const double c=cos(pose[5]), s=sin(pose[5]);
     const double ox=sp*cr*.0425, oy=-sr*.0425;
     const double x=pose[0]+c*ox-s*oy, y=pose[1]+s*ox+c*oy;
     const double hx=fabs(cp)*.25+fabs(sp*sr)*.20+fabs(sp*cr)*.096;
     const double hy=fabs(cr)*.20+fabs(sr)*.096;
-    const double pad=.05/sqrt(2.);
     double best=wing_exam_signed_box(post_x-x,post_y-y,c,s,hx,hy)-post_r;
     for (int i=0;i<4;i++) {
         const double u=(i&1)?hx:-hx, v=(i&2)?hy:-hy;
@@ -38,6 +37,13 @@ static inline double wing_exam_clearance(const double pose[6], double post_x,
         best=fmin(best,wing_exam_signed_box(dx,dy,c,s,hx,hy)-pad);
     }
     return best;
+}
+
+static inline double wing_exam_clearance(const double pose[6], double post_x,
+        double post_y, double post_r, const double *boundary_xy, int n,
+        double corners_xy[8]) {
+    return wing_exam_clearance_with_pad(pose,post_x,post_y,post_r,boundary_xy,n,
+                                       corners_xy,.05/sqrt(2.));
 }
 
 static inline double wing_exam_corner_delta(const double prev[8], const double cur[8]) {

@@ -10,11 +10,13 @@ typedef struct {
   int n;
   double corners[8], clearance, peak;
   int stop;
+  double boundary_pad, window_minimum;
 } Exam;
 
 void wing_mj_exam_arm(Exam *exam, const double *pose) {
-  exam->clearance = wing_exam_clearance(pose, exam->post[0], exam->post[1],
-    exam->post[2], exam->edge, exam->n, exam->corners);
+  exam->clearance = wing_exam_clearance_with_pad(pose, exam->post[0], exam->post[1],
+    exam->post[2], exam->edge, exam->n, exam->corners, exam->boundary_pad);
+  exam->window_minimum = exam->clearance;
   exam->peak = 0.;
   exam->stop = !isfinite(exam->clearance) || exam->clearance <= WING_EXAM_FLOOR_M + WING_EXAM_CORNER_STEP_M;
 }
@@ -25,6 +27,7 @@ int advance(mjModel *m, mjData *d, const int *id, const double *target,
              uint8_t *hits, double *samples, int tow_probe, double *tire, Exam *exam) {
   const double dt=m->opt.timestep;
   hits[0]=hits[1]=0;
+  if (exam) exam->window_minimum = exam->clearance;
   for (int k=0; k<20; k++) {
     // ODE SetParam(vel,fmax) is a bounded velocity constraint. MuJoCo DOF
     // friction rows implement the same box on torque. Set their desired
@@ -175,8 +178,9 @@ int advance(mjModel *m, mjData *d, const int *id, const double *target,
     p[5]=atan2(2*(w*z+x*y),1-2*(y*y+z*z));
     if (exam) {
       double corners[8];
-      exam->clearance = wing_exam_clearance(p, exam->post[0], exam->post[1],
-        exam->post[2], exam->edge, exam->n, corners);
+      exam->clearance = wing_exam_clearance_with_pad(p, exam->post[0], exam->post[1],
+        exam->post[2], exam->edge, exam->n, corners, exam->boundary_pad);
+      exam->window_minimum = fmin(exam->window_minimum, exam->clearance);
       double movement = wing_exam_corner_delta(exam->corners, corners);
       memcpy(exam->corners, corners, sizeof(corners));
       exam->peak = fmax(exam->peak, movement);
