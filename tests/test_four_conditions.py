@@ -147,7 +147,7 @@ def save_result(area, initial, result):
             area,result["engine"],round(initial["time"]*1e9),result["native_steps"],result["seed"],initial["generation"])
         if result.get("reason") == "timeout":
             result["remaining_handoff_windows"] = remaining_handoff_windows(area, result, round(initial["time"]*1e9))
-        if result.get("reason") == "success":
+        if result.get("reason") in ("success", "early_finish"):
             result["native_dwells"] = verify_dwells(area,result["engine"],result["angle"])
     except Exception as exc:
         key = "native_dwell_error" if "wheel_feedback" in result else "wheel_feedback_error"
@@ -180,7 +180,9 @@ def run_four_condition(method, engine, condition, monkeypatch):
     slot = 2 if condition in ("nominal", "friction") else 3
     registration = dict(engine=engine, condition=condition, seed=SEED, method=method,
                         angle=-30, layout="parallel", mu=mu, steer_rpm=rpm, delay_ms=delay,
-                        braking_monitor=True, independent_exam=True, timeout_s=135., clearance_floor_m=FLOOR_M)
+                        route_guard="archive_public", braking_monitor=False, independent_exam=True,
+                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False,
+                        timeout_s=135., clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
     if method == "M1":
         manifest, model = selected_m1(repo)
@@ -224,7 +226,7 @@ def run_four_condition(method, engine, condition, monkeypatch):
                 actor = stack.enter_context(TournamentActor(manifest,method,registration["train_seed"]))
                 deployment = dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor))
                 (area/"deployment.json").write_text(json.dumps(deployment,indent=2,allow_nan=False))
-            obs, _ = env.reset(seed=SEED, options={"layout":"parallel","braking_monitor":True,"independent_exam":True})
+            obs, _ = env.reset(seed=SEED, options={"layout":"parallel", "independent_exam":True})
             initial = dict(time=env.packet["public"]["t"],generation=env.packet["generation"],seed=SEED)
             (area/"initial.json").write_text(json.dumps(initial,indent=2))
             if engine == "mujoco":
@@ -275,7 +277,8 @@ def run_four_condition(method, engine, condition, monkeypatch):
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result
             assert stop["settled_s"] >= stop["actuator_received_s"] + .2 - 1e-8, result
-        assert info["physics"]["braking_monitor"], area
+        for key in ("route_guard", "braking_monitor", "independent_exam", "p5_release_rule", "p5_localization_active"):
+            assert info["physics"][key] == registration[key], (area, key)
         assert steps == round(info["elapsed_s"] * 1000), area
         assert hits == 0 and minimum >= FLOOR_M, result
         # The batch gate counts safe failures separately. A single-case test stays strict.

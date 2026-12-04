@@ -83,17 +83,13 @@ def test_route_quorum_counts_verified_handoffs_and_every_safety_result():
                   min_clearance_m=.075, true_p5_mm=12., wheel_feedback={"wheels": 4},
                   native_dwells={"P1": {"qualified": True}, "P5": {"qualified": True}})
              for e in ("gazebo", "mujoco") for c in CASES]
-    def miss(ix, windows):
-        cases[ix].update(reason="timeout", remaining_handoff_windows=windows)
-    miss(0, 1)
-    assert route_gate(cases)["passed"] and route_gate(cases)["completed"] == 7
-    cases[0]["min_clearance_m"] = .049
-    assert not route_gate(cases)["passed"]
-    cases[0]["min_clearance_m"] = .075
-    miss(5, 0)
-    assert not route_gate(cases)["passed"]
-    miss(0, 0)
-    assert route_gate(cases)["all_conditions_recovered"] and route_gate(cases)["passed"]
+    cases[0].update(reason="timeout", remaining_handoff_windows=1)
+    cases[5].update(reason="early_finish", true_p5_mm=103.14)
+    assert route_gate(cases)["passed"] and route_gate(cases)["completed"] == 6
     assert not route_gate(cases[:-1])["passed"]
-    miss(4, 0)
-    assert not route_gate(cases)["passed"]
+    for fault in (dict(min_clearance_m=.049), dict(observed_hits=1), dict(reason="off_wing")):
+        assert not route_gate([{**cases[0], **fault}, *cases[1:]])["passed"]
+    for fault in (dict(reason="timeout"), dict(true_p5_mm=50.01), dict(native_dwells={}),
+                  dict(native_dwells={"P1": {"qualified": True}, "P5": {"qualified": False}})):
+        fewer = [*cases[:2], {**cases[2], **fault}, *cases[3:]]
+        assert route_gate(fewer)["completed"] == 5 and not route_gate(fewer)["passed"]

@@ -126,3 +126,14 @@ PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native20
 | E5 反例，已修复 | ROS IMU 发布头与该条消息对应的原生连杆采集时刻可相差 1 ms。用发布头选择控制时刻的新鲜反馈会改变闭环。 | 将十个实测 IMU 分量及对应发布头与原生消息逐份配对。存在错配、重复、漏包时，黄金台架拒绝为该回合签发同步回执。`tests/test_golden_sensor_clock.py` 包含回调乱序、时标矛盾和漏包三个反例。两次独立冷启动另由 `tests/test_golden_regression.py::test_identical_actions_483_ticks` 验证。 |
 
 `gate_b/motion_guard.py::obstacle_preview` 仅在 50 mm 原检查已授权且可见、请求的 0.30 s 终点距途经点不超过 28 mm、70 mm 近程再检查也已授权且可见时，才向绕障器传回近程证据。以上任一项失败或正在最终进场时，继续使用 1.50 s 的前视。下发前仍分别审查实测动量和请求。登记种子 4832991 的 MuJoCo 极端场由 135 s 超时变为 131.52 s 完赛，其 P5 窗口的 501 份姿态最大真距 6.328 mm，26 份四轮回执峰值 0.000527 RPM。独立留出 4833012 的同工况仍超时。[成对原生归因和反例](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/mu-causal-9f055d5/REPORT.md)
+
+## A4 补充证据：传感可观测性反例/边界
+
+同一公开交权规则下，以下两段实测均有连续 500 ms 的四轮低速回执。表中公开距离来自车载里程计，真距来自独立 MuJoCo 考官，峰值取驻留窗内全部 26 组四轮编码器读数。
+
+| 场景种子 / 工况 | 公开 P5 距离（mm） | 同拍 P5 真距（mm） | 驻留轮速峰值（RPM） |
+|---|---:|---:|---:|
+| 4832991 / 极端 | 7.000010 | 96.711736 | 0.000258241 |
+| 4833012 / 低摩 | 7.976695 | 150.420990 | 0.000192658 |
+
+因此公开距离 ≤8 mm 且轮速连续合格仍不能推出真距 ≤50 mm。该结论只针对由现有里程计和轮速推断绝对位置，不能单凭真距超限判定交权状态机有缺陷。直达路线使用公开数据请求 H16 退出，独立考官将真距超限的交权记为提前结束。未达标试次保留在完赛率分母中。[逐场时间戳、公开姿态、真值与四轮读数](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/mu-causal-9f055d5/hybrid-drop/p5-8mm-real-counterexamples.json)
