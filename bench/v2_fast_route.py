@@ -39,10 +39,15 @@ def evaluate(args):
         path=(locate(OUT.parent/"milestone3-final/bundles",method,fit) if static else
               locate(args.bundles or OUT/"fast-bundles",method,fit))
         cases.append((method,path,fit))
+    if args.parallel_conditions:
+        partitions=[(engine,(field,),slot) for slot,field in enumerate(config["smoke"]["conditions"])
+                    for engine in ("mujoco","gazebo")]
+    else:
+        partitions=(("mujoco",("nominal","friction","steer","extreme"),None),
+                    ("gazebo",("nominal","friction"),args.gazebo_slots[0]),
+                    ("gazebo",("steer","extreme"),args.gazebo_slots[1]))
     groups=[]
-    for engine,fields,slot in (("mujoco",("nominal","friction","steer","extreme"),None),
-                               ("gazebo",("nominal","friction"),args.gazebo_slots[0]),
-                               ("gazebo",("steer","extreme"),args.gazebo_slots[1])):
+    for engine,fields,slot in partitions:
         if args.engine and engine not in args.engine:
             continue
         group=[(m,engine,field,path,fit,args.output/m,profile,slot) for m,path,fit in cases
@@ -100,6 +105,7 @@ if __name__=="__main__":
     cli.add_argument("--condition",choices=("nominal","friction","steer","extreme"),nargs="+")
     cli.add_argument("--engine",choices=("mujoco","gazebo"),nargs="+")
     cli.add_argument("--gazebo-slots",type=int,choices=range(5),nargs=2,default=(2,3))
+    cli.add_argument("--parallel-conditions",action="store_true",help="use four independent Gazebo domains")
     cli.add_argument("--fast-bundles",type=Path,help="run the full comparison using this fitted M1 release")
     options=cli.parse_args()
     if len(set(options.gazebo_slots))!=2:
