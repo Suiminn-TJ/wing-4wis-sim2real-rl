@@ -53,10 +53,11 @@ DIMENSIONS = {
     "净空": ("min_clearance_m", "at_least_50", "at_least_70", "protection"),
     "横向": ("cte_rms_m", "cte_p95_m", "cte_max_m"),
     "位姿": ("yaw_rms_deg", "yaw_p95_deg", "terminal_median", "terminal_p95", "terminal_heading_deg"),
-    "效率": ("capped_s", "reversals", "travelled_m"),
+    "效率": ("capped_s",),
     "执行质量": ("ineffective_switches", "raw_steering_jump_deg", "steering_excess_s"),
     "实时性": ("decision_p50_ms", "decision_p95_ms"),
 }
+FIXED_MODES = {"Mode-1-Only": 1, "Mode-1-Shuffle": 1, "Mode-2-Only": 2, "B2": 5}
 PRIMARY = ("finish", "min_clearance_m", "cte_rms_m", "yaw_rms_deg", "capped_s",
            "steering_excess_s", "decision_p95_ms")
 SLUGS = ("fig1_radar_pareto", "fig2_forest_ci", "fig3_task_condition_heatmap",
@@ -90,10 +91,17 @@ def measured(raw, ppo_raw):
             expected = (family, domain, seed, method, fit, fixture.fingerprint, 1)
             if tuple(r[k] for k in ("family", "condition", "seed", "method", "fit_seed", "fixture", "schema")) != expected:
                 raise ValueError(f"unregistered benchmark case {key}")
+            if family != "D" and method == RL and r.get("terminal_corridor_alignment") is not True:
+                raise ValueError(f"missing terminal corridor supervisor receipt: {key}")
             if (not math.isclose(r["elapsed_s"] * 1e3, r["examiner_steps"], abs_tol=1e-7)
                     or r["examiner_steps"] <= 0 or r["max_corner_step_m"] > .003
                     or len(r["switch_events"]) != r["switches"]):
                 raise ValueError(f"broken native sample ledger {key}")
+            fixed_mode = FIXED_MODES.get(method)
+            if fixed_mode and (r["switches"] or not math.isclose(r[f"mode_{fixed_mode}_fraction"], 1.)):
+                raise ValueError(f"fixed-mode run left its assigned mode: {key}")
+            if method == "Mode-1-Direct" and any(e["after"] not in (1, 2) for e in r["switch_events"]):
+                raise ValueError(f"Mode-1-Direct used an unassigned mode: {key}")
             finish = r["outcome"] == "success"
             yaw_ok = r["terminal_heading_deg"] <= 3. + 1e-6
             if finish and (r["terminal_position_m"] > .050 + 1e-7 or not yaw_ok):
@@ -207,7 +215,7 @@ def examples(rows):
     return {family: pick(family) for family in ("W4", "W5")}
 
 
-def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verification, shown):
+def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verification, shown, training):
     pos = {(r["scope"], r["method"], r["metric"]): r for r in absolute}
     modes = list(DIMENSIONS)
     rel = lambda p: "../" + p.as_posix()
@@ -216,7 +224,8 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
     for method in METHODS:
         lines.append("| " + method + " | " + " | ".join(f"{v:.0f}" for v in metrics[method]) + " |")
     lines += ["", "W1–W5 的各指标按优劣方向在 8 策略内归一化到 0–100，再在维度内等权平均。并列指标给相同分。"
-              "有效换模次数用于解释策略行为，实时性评分只采用同平台策略决策延迟。表内分数用于导航，推断采用下文的原始效应量。", "",
+              "效率以封顶耗时计分，揉库次数和里程另列。有效换模次数用于解释策略行为，"
+              "实时性评分采用同平台策略决策延迟。显著性推断使用下文的原始效应量。", "",
               "## 验收结论", ""]
     wrows = [r for r in rows if r["family"] != "D"]
     learned = [r for r in wrows if r["method"] == RL]
@@ -229,6 +238,9 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
               f"常规行驶段有效换模 {sum(r['effective_switches'] for r in learned)} 次。"
               + "，".join(f"{f} {sum(r['finish'] for r in learned if r['family'] == f)}/"
                          f"{sum(r['family'] == f for r in learned)}" for f in ("W4", "W5")) + "。", "",
+              "旧版 W4 为 24/72、W5 为 58/72。复现时，旧策略在 W4 横移剩余约 4–5 cm 时选择 Mode 1，"
+              "随后纵向指令反复过零。新版按当前公开路段掩码，并在延迟队列出队时拦截失效的运动；"
+              "训练增加非终局停滞代价，并提高 W4、W5 采样频次。[前版证据](v4_wing_multimode_report.md)", "",
               "| 维度代表指标 | V4-RL (PPO) | 显著领先 | 区间跨零或触零 | 显著落后 |",
               "| --- | ---: | --- | --- | --- |"]
     for dim, metric in zip(modes, PRIMARY, strict=True):
@@ -245,6 +257,19 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
                 worse.append(e["method"])
         display = lambda group: "、".join(group) if group else "—"
         lines.append(f"| {dim} · {name} | {row['point']:.3g} {unit} | {display(better)} | {display(zero)} | {display(worse)} |")
+    w3 = [r for r in learned if r["family"] == "W3"]
+    w3_failures = Counter(r["condition"] for r in w3 if not r["finish"])
+    lines += [
+        "",
+        f"W3 窄走廊居中修复后完赛 {sum(r['finish'] for r in w3)}/{len(w3)}，居中修复前为 59/72。"
+        "原场景 94106（标称，拟合种子 41002）的终段解耦角为 0°，"
+        "车辆距目标约 0.82 m 时带横向偏差进入窄通道，前视安全包络持续否决正常转向的前进指令。"
+        "执行侧在符合几何条件的直行窄终段先用 Mode 5 横向居中并对准航向，再放行纵向运动。"
+        "69 mm 前视包络和 50 mm 独立物理门槛沿用原值，三个 PPO 模型沿用已导出的权重。",
+    ]
+    if w3_failures:
+        lines += ["", "W3 未完赛分布为 " +
+                  "、".join(f"{c} {w3_failures[c]} 次" for c in CONDITIONS if w3_failures[c]) + "。"]
     lines += ["", "区间跨零表示这批配对样本未识别出差异。各项均为探索性 95% 配对区间。", "",
               "## 原机翼任务 D", "",
               "| 策略 | 完赛 | 封顶 IQM (s) | 最低物理净空 (mm) |", "| --- | ---: | ---: | ---: |"]
@@ -268,11 +293,27 @@ def write_doc(path, absolute, effects, metrics, rows, pictures, assets, verifica
         "- 同一场景、种子和扰动内配对，基线与三个独立拟合种子共享场景。10,000 次 bootstrap 在工况×物理扰动内重采样场景种子，并共享拟合种子抽样。差值使用 PPO 减基线。",
         "- 封顶 IQM 对未完赛按 135 s 计值。成功 IQM 的分母为各方法完赛样本。终点误差包含未完赛的真实停止点。横向与航向 P95 先按单次记录的时间加权计算，再按配对试验汇总。",
         "- 确认的 5↔3 往返在同一路段 1.8 s 内发生、净航向变化小于 5° 且路线推进量小于 70 mm 时，计作无效换模。舵角跳变使用冻结 SDK 同拍原始分配结果，超差时长使用原始关节坐标中实测值与下发参考之差。",
-        "- 延迟在相同 WSL 主机的原生评测进程内测量。决定时间包括特征组装及决策，揉库规划及跟踪计算归入调用它的动作周期。ONNX 列只记录实际 ONNX 调用。",
-        "- 固定 Mode 1 的对照沿用 0.46 m 最小正常转向半径。固定策略的无可用运动选项由零速保持，所有方法共享相同扫掠安全约束。",
+        "- 延迟在同一 WSL 主机的并行原生评测进程内测量，先计算单次试验的 P50/P95，再求跨试验均值。"
+        "决策时间包括特征组装、决策和本周期调用的揉库规划与跟踪。ONNX 列只统计实际推理调用。",
+        "- W1–W5 的正常转向命令采用 0.46 m 最小规划半径。D 保留原生动作接口。固定策略遇到无可用运动选项时零速保持。",
+        "- 图 6 的解耦折线在原地旋转路段留空，因为该路段没有平移切线。背景色对应 V4-RL 的实际确认模态。",
+        "",
+        "使用同一 MuJoCo 环境复现训练与评测。D 路线的独立核验复用仓库的 V2 测试依赖。",
+        "",
+        "~~~bash",
+        'python -m wing_mj.v4.train "$TRAIN" --demo-episodes-per-level 55 --wave-episodes 25 --alignment-episodes 15',
+        'python -m wing_mj.v4.final_eval "$TRAIN" "$BASE" --methods Mode-1-Only Mode-1-Shuffle Mode-2-Only B2 Mode-1-Direct B3 B4',
+        'python -m wing_mj.v4.final_eval "$TRAIN" "$PPO" --methods "V4-RL (PPO)"',
+        'python -m wing_mj.v4.final_report "$BASE" "$TRAIN" "$VERIFICATION" --ppo-raw "$PPO"',
+        "~~~",
         "",
         f"V2 {verification['v2_passed']}/82、V3 {verification['v3_passed']}/8、V4 {verification['v4_passed']} 项通过，"
         f"发布版 SDK SHA-256 {verification['sdk_verified']}/40。",
+        "",
+        "| 训练种子 | Torch–ONNX 动作一致 | 最大概率绝对误差 |",
+        "| ---: | ---: | ---: |",
+        *(f"| {r['seed']} | {r['onnx']['same_actions']}/{r['onnx']['rows']} | "
+          f"{r['onnx']['max_probability_error']:.3g} |" for r in training),
         "",
         " · ".join(f"[{label}]({rel(assets / name)})" for label, name in [
             ("逐次实测", "episodes.csv"), ("场景×工况", "cohorts.csv"), ("指标区间", "estimates.csv"),
@@ -332,11 +373,16 @@ def publish(args):
                     telemetry_period_ms=20, floor_m=FLOOR, capped_s=TIME_CAP,
                     bootstrap_replicates=N_BOOT, bootstrap_seed=BOOT_SEED,
                     locked_reward=dict(stall_cost_per_s=2.4, stall_grace_s=.75),
+                    terminal_corridor_alignment=dict(applies_to="deployed PPO on W1–W5",
+                                                     surveyed_centerline_limit_m=.100,
+                                                     max_reference_alignment_deg=5.,
+                                                     forward_preview_m=.069),
                     rollout_budgets=dict(demos_per_level=55, ppo_waves=8,
                                          ppo_runs_per_wave=25, native_runs_per_wave=15))
     (args.assets / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
     make_figures(args.assets, args.figures, absolute, effects, rows, score, by_cohort, chosen)
-    write_doc(args.report, absolute, effects, score, rows, args.figures, args.assets, verification, chosen)
+    write_doc(args.report, absolute, effects, score, rows, args.figures, args.assets,
+              verification, chosen, training_receipts)
     paths = sorted(p for root in (args.assets, args.figures) for p in root.iterdir() if p.name != "sha256.csv")
     save_csv(args.assets / "sha256.csv", [{"path": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                                           for p in paths])

@@ -86,16 +86,18 @@ def group(job):
                 model_id = hashlib.sha256(model.read_bytes()).hexdigest() if fit_seed else None
                 identity = dict(family=family, seed=seed, condition=condition, method=method, fit_seed=fit_seed,
                                 source_fingerprint=fixture.fingerprint, model_sha256=model_id)
+                if method == "V4-RL":
+                    identity["terminal_corridor_alignment"] = True
                 if file.exists():
                     previous = json.loads(file.read_text(encoding="utf-8"))
-                    if any(previous[k] != v for k, v in identity.items()):
+                    if any(previous.get(k) != v for k, v in identity.items()):
                         raise RuntimeError(f"evaluation identity changed at {file}")
                     receipts.append(previous)
                     continue
                 policy, planner = _controller(method, model, cache)
                 trace = seed == REPRESENTATIVE_SEED and condition in ("nominal", "extreme")
                 with NativeWing(fixture, domain, seed, trace=trace, shuffle=planner is not None,
-                                adaptive=method == "V4-RL") as plant:
+                                adaptive=method == "V4-RL", align_terminal=method == "V4-RL") as plant:
                     while plant.outcome == "live":
                         actor = plant.observe()
                         plant.step(policy(plant, actor), planner=planner)

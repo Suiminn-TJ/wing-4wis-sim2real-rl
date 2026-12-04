@@ -125,6 +125,20 @@ def run_d(fixture, domain, seed, method, model, meter, directory):
         def claim_in_mode(session, surface, start, steering, _mode, sensors, **kwargs):
             return claim(session, surface, start, steering, initial_mode, sensors, **kwargs)
 
+        if initial_mode != 5:
+            # Gate B warms sensors and waits for its first delayed command in a
+            # neutral Mode 5. Hold this strategy's claimed mode during that
+            # interval while preserving both FIFOs and the original examiner.
+            driver = env.driver
+            tick = driver.sim.tick
+
+            def tick_with_initial_mode(*args, **kwargs):
+                if not args and kwargs == {"mode": 5} and not driver.command_link.received:
+                    return tick(mode=initial_mode)
+                return tick(*args, **kwargs)
+
+            driver.sim.tick = tick_with_initial_mode
+
         with patch.object(original_plant, "reset_and_claim", claim_in_mode):
             obs, _ = env.reset(seed=seed, options=dict(layout="parallel", fast_envelope=True,
                                                       soft_switch=False, independent_exam=True))

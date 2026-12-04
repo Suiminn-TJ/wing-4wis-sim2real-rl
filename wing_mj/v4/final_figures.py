@@ -71,18 +71,19 @@ def overview(directory, absolute, scores):
                     if not any((time <= t) & (gap >= g) & ((time < t) | (gap > g)))]
     frontier = sorted(nondominated, key=lambda i: time[i])
     b.plot(time[frontier], gap[frontier], c="#65778c", ls="--", lw=1., zorder=1, label="Time–clearance front")
-    offsets = ((6, 6), (4, -13), (6, 7), (-5, 11), (-47, 6), (8, -13), (8, 10), (8, -11))
-    # B3/B4 can have almost identical point estimates. Alternate label placement.
+    offsets = ((6, 6), (4, -13), (6, 7), (-5, 12), (-47, 6), (9, -17), (35, 10), (39, -4))
     for i, method in enumerate(METHODS):
         b.scatter(time[i], gap[i], s=32 + 1.42 * radius[i], c=PALETTE[method], edgecolors="white", zorder=3, lw=1.)
+        leader = (dict(arrowstyle="-", color=PALETTE[method], lw=.55, shrinkB=3.)
+                  if method in ("B4", RL) else None)
         b.annotate(SHORT[method], (time[i], gap[i]), xytext=offsets[i], textcoords="offset points",
-                   fontsize=7.4, color=PALETTE[method])
+                   fontsize=7.4, color=PALETTE[method], arrowprops=leader)
     b.axhline(50, color="#ac3030", lw=.9, alpha=.78)
     b.set(title="", xlabel="Capped IQM time (s)", ylabel="Minimum native clearance (mm)", ylim=(48, max(gap) + 6.5),
           xlim=(max(0, min(time) - 13), max(time) + 18))
     b.grid(axis="y", zorder=0)
     b.legend(loc="lower right", fontsize=7.1)
-    b.text(.96, .91, "Marker area: path + pose score", transform=b.transAxes, color="#526578",
+    b.text(.96, .91, "Marker area encodes path and pose score", transform=b.transAxes, color="#526578",
            fontsize=7.6, ha="right")
     panel(b, "b", "Time–clearance Pareto comparison")
     footer.legend(handles=[Line2D([], [], color=PALETTE[m], lw=1.9, label=SHORT[m]) for m in METHODS],
@@ -112,11 +113,10 @@ def forest(directory, effects):
                     mfc=PALETTE[m] if significant else "white", zorder=3)
         ax.set_yticks(y, [SHORT[m] for m in METHODS[:-1]], fontsize=8)
         ax.set_ylim(len(y)-.35, -.65)
-        ax.set_xlabel(f"V4-PPO minus baseline ({unit})")
+        direction = "Positive" if higher else "Negative"
+        ax.set_xlabel(f"V4-PPO minus baseline ({unit})\n{direction} favors PPO")
         ax.grid(axis="y", lw=.45)
         panel(ax, chr(97+i), title)
-        ax.text(.99, .035, "Better for PPO " + ("→" if higher else "←"), transform=ax.transAxes,
-                fontsize=7, color="#4b6077", ha="right", va="bottom")
     fig.legend(handles=[Line2D([], [], marker="o", linestyle="", c=INK, label="95% CI excludes zero"),
                         Line2D([], [], marker="o", mfc="white", linestyle="", c=INK, label="95% CI includes zero")],
                loc="outside lower center", ncols=2, fontsize=8)
@@ -149,7 +149,7 @@ def heatmap(directory, cohorts):
     colorbar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap),
                             ax=axes[:, -1], shrink=.98, pad=.025, label="Finish rate (%)")
     colorbar.solids.set_rasterized(False)
-    fig.supxlabel("Cell annotations: finish rate and capped IQM time. Fric. = low friction; Comb. = combined.", fontsize=8.7)
+    fig.supxlabel("Each cell shows finish rate and capped IQM time. Fric. = low friction. Comb. = combined.", fontsize=8.7)
     save(fig, directory, SLUGS[2])
 
 
@@ -283,6 +283,7 @@ def hero(directory, assets, chosen):
             ax = fig.add_subplot(g[j, i])
             route_panel(ax, r, data, heldout_fixture(family, r["seed"]), chr(97+2*j+i))
     left, right = plotted["W4", 0], plotted["W4", 1]
+    translating = heldout_fixture("W4", chosen["W4"][0]["seed"]).travel > 0
     t = right["time_s"]
     cuts = np.r_[0, np.flatnonzero(np.diff(right["confirmed_mode"]))+1, len(t)]
     start = None
@@ -297,9 +298,11 @@ def hero(directory, assets, chosen):
         for lo, hi in zip(cuts[:-1], cuts[1:]):
             ax.axvspan(0. if lo == 0 else t[lo-1], t[hi-1],
                        color=MODE_COLORS.get(right["confirmed_mode"][lo], "#a0a8ad"), alpha=.12, lw=0)
-        ax.plot(left["time_s"], np.abs(left[column])*factor, color=PALETTE["Mode-1-Shuffle"], lw=.99,
+        lookup = lambda data: (np.where(translating[data["leg"]], data[column], np.nan)
+                               if i == 0 else data[column])
+        ax.plot(left["time_s"], np.abs(lookup(left))*factor, color=PALETTE["Mode-1-Shuffle"], lw=.99,
                 label=SHORT["Mode-1-Shuffle"])
-        ax.plot(t, np.abs(right[column])*factor, color=PPO, lw=1.28, label=SHORT[RL])
+        ax.plot(t, np.abs(lookup(right))*factor, color=PPO, lw=1.28, label=SHORT[RL])
         ax.set_ylabel(label)
         ax.grid(axis="y", lw=.50)
         if i == 2:

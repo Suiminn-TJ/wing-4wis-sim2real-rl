@@ -33,7 +33,18 @@ def integrate(pose, command, duration):
     return np.r_[pose[:2] + body(delta, -pose[2]), wrap(pose[2] + angle)]
 
 
-def action_mask(fixture, public, leg):
+def terminal_corridor(fixture):
+    """Return surveyed centerline clearance for a tight, straight terminal run."""
+    if not fixture.travel[-1]:
+        return None
+    start, end = fixture.knots[-2:]
+    if max(abs(wrap(p[2] - fixture.tangent[-1])) for p in (start, end)) > math.radians(5):
+        return None
+    margin = min(fixture.clearance(p) for p in np.linspace(start, end, 9))
+    return margin if margin < .100 else None
+
+
+def action_mask(fixture, public, leg, *, corridor_margin=None):
     """Authorize options from the current public leg before inference and dispatch."""
     hold = np.array([False, False, False, False, True])
     if not public.valid or not np.isfinite(np.r_[public.pose, public.twist, public.angles, public.rpm]).all():
@@ -45,6 +56,8 @@ def action_mask(fixture, public, leg):
     terminal = leg == len(fixture.deltas) - 1
     if terminal and position <= CAPTURE_POS and yaw_error <= CAPTURE_YAW:
         return hold
+    if terminal and corridor_margin is not None:
+        return np.array([False, False, True, False, False])
 
     if fixture.travel[leg] == 0:
         spin_radius = .040 if public.mode == MODES[SPIN] else .026
@@ -73,7 +86,7 @@ def legal_action(mask, proposed):
     return HOLD
 
 
-def twist(fixture, public, leg, action):
+def twist(fixture, public, leg, action, *, corridor_margin=None):
     pose = public.pose
     goal = fixture.knots[leg + 1]
     terminal = leg == len(fixture.deltas) - 1
@@ -83,6 +96,13 @@ def twist(fixture, public, leg, action):
     yaw = float(wrap(goal[2] - pose[2]))
     if action == HOLD or (terminal and distance <= capture and abs(yaw) <= CAPTURE_YAW):
         return np.zeros(3)
+    if terminal and action == OMNI and corridor_margin is not None:
+        heading = fixture.tangent[leg]
+        along, lateral = body(gap, heading)
+        alignment = np.clip(.4 * (corridor_margin - ENVELOPE_GAP), .004, .010)
+        forward = np.clip(1.65 * along, -.33, .33) if abs(lateral) <= alignment and abs(yaw) <= .015 else 0.
+        planar = np.array([forward, np.clip(2.15 * lateral, -.070, .070)])
+        return np.r_[body(planar, wrap(pose[2] - heading)), np.clip(1.6 * yaw, -.16, .16)]
     if fixture.travel[leg] == 0:
         if action == CRUISE:
             return np.zeros(3)

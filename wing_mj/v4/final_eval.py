@@ -94,7 +94,7 @@ def _wing(fixture, domain, seed, method, model, cache, telemetry):
         policy, planner = _controller("V4-RL" if adaptive else method, model, cache)
     initial = {"Mode-2-Only": 2, "B2": 5}.get(method, 1)
     with NativeWing(fixture, domain, seed, shuffle=planner is not None, adaptive=adaptive,
-                    telemetry=telemetry, initial_mode=initial) as plant:
+                    telemetry=telemetry, initial_mode=initial, align_terminal=adaptive) as plant:
         while plant.outcome == "live":
             began = perf_counter_ns()
             frame = plant.observe()
@@ -138,9 +138,11 @@ def group(job):
                 identity = dict(family=family, seed=seed, condition=condition, method=method, fit_seed=fit,
                                 fixture=fixture.fingerprint, schema=1,
                                 model_sha256=hashlib.sha256(model.read_bytes()).hexdigest() if fit else None)
+                if family != "D" and method == RL:
+                    identity["terminal_corridor_alignment"] = True
                 if file.exists():
                     row = json.loads(file.read_text())
-                    if any(row[k] != v for k, v in identity.items()):
+                    if any(row.get(k) != v for k, v in identity.items()):
                         raise RuntimeError(f"frozen final case changed: {file}")
                 else:
                     meter = RunTelemetry()

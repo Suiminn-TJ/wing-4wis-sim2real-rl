@@ -15,7 +15,10 @@ from gate_h16.units import HIGH_GEAR, ModeArbiterUnits
 from wing_mj.physics import ChassisPhysics, RPM
 from wing_mj.v3.native import FlatSensors
 from wing_mj.v3.route import Public, body, telemetry_row, wrap
-from .control import CAPTURE_POS, CAPTURE_YAW, CONTROL_PERIOD, MODES, action_mask, legal_action, safe_twist, twist
+from .control import (
+    CAPTURE_POS, CAPTURE_YAW, CONTROL_PERIOD, MODES, action_mask, legal_action, safe_twist,
+    terminal_corridor, twist,
+)
 from .observation import advance_leg, decoupling, observation, reference_error, reward
 from .route import FLOOR, POSITION_TOLERANCE, YAW_TOLERANCE
 
@@ -57,13 +60,14 @@ class WingExam:
 
 class NativeWing:
     def __init__(self, fixture, domain, seed, *, trace=False, shuffle=False, adaptive=False,
-                 telemetry=None, initial_mode=1):
+                 telemetry=None, initial_mode=1, align_terminal=False):
         self.fixture, self.domain, self.seed = fixture, domain, seed
         self.rng = np.random.default_rng(seed)
         self.history = deque(maxlen=6)
         self.trace = [] if trace else None
         self.shuffle = shuffle
         self.adaptive = adaptive
+        self.corridor_margin = terminal_corridor(fixture) if adaptive and align_terminal else None
         self.telemetry = telemetry
         self.interlock_blocks = 0
         self.events = []
@@ -140,7 +144,7 @@ class NativeWing:
         return observation(self.fixture, self.current, self.leg, self.history)
 
     def action_mask(self):
-        return action_mask(self.fixture, self.current, self.leg)
+        return action_mask(self.fixture, self.current, self.leg, corridor_margin=self.corridor_margin)
 
     def critic(self):
         return np.array([self.domain[0] / 2, self.domain[1] / 75, self.domain[2] / 500,
@@ -217,8 +221,8 @@ class NativeWing:
         for _ in range(HANDOVER_TICKS):
             public = self.current
             leg = self.leg
-            requested = (twist(self.fixture, public, leg, action) if planner is None
-                         else planner(self.fixture, public, leg))
+            requested = (twist(self.fixture, public, leg, action, corridor_margin=self.corridor_margin)
+                         if planner is None else planner(self.fixture, public, leg))
             guarded = safe_twist(self.fixture, public, requested, self.domain[2] / 1000)
             command = encode_body_velocity(self.units, selected, (0, 0), *map(float, guarded), HIGH_GEAR)
             self.commands.append(command)
