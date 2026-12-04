@@ -23,7 +23,7 @@ PRIORS = np.ones(len(FEATURES))
 
 @lru_cache(maxsize=1)
 def tuning():
-    cfg=yaml.safe_load((ROOT/"vendor/chassis_sdk/config/chassis.rk3588.yaml").read_text())
+    cfg=yaml.safe_load((ROOT/"vendor/chassis_sdk/config/chassis.rk3588.yaml").read_text(encoding="utf-8"))
     return (cfg["stream"]["steering_rate_rpm"]*math.tau/60, cfg["stream"]["drive_deceleration_rpmps"],
             cfg["wheels"]["FL"]["x_m"],cfg["wheels"]["FL"]["y_m"])
 

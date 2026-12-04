@@ -172,6 +172,12 @@ class Plant:
         self.command_link.reset(self.epoch)
         self.observation_link.reset(self.epoch)
         self.braking_monitor = options.get("braking_monitor", False)
+        self.fast_envelope = None
+        if options.get("fast_envelope"):
+            from .fast_envelope import FastEnvelope
+            if not options.get("independent_exam"):
+                raise ValueError("the fast envelope requires the native examiner")
+            self.fast_envelope = FastEnvelope(self.angle)
         self.braking_holds = {}
         self.safety_stop = None
         self.option_serial=0
@@ -398,6 +404,7 @@ class Plant:
                              "public_caution_ticks":dict(self.caution_ticks),
                              "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
                              "route_guard":"v2_predictive" if self.braking_monitor else "archive_public",
+                             "fast_envelope":self.fast_envelope is not None,
                              "independent_exam":self.independent_exam,
                              "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
                              "p1_public_capture_m":MODE1_TRANSLATION_DEADBAND_M if self.braking_monitor else CAPTURE_M,
@@ -487,6 +494,11 @@ class Plant:
             p=self.public(sectors=False)
             p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
             cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor)
+            fast = self.fast_envelope.proposal(self.leg,self.xy,p,action) if self.fast_envelope else None
+            if fast is not None:
+                # A1 and A5 share the same continuous wheel geometry in the
+                # fast profile. H16 still owns every real interlock and exit.
+                cmd=encode_body_velocity(self.units,5,(0,0),*fast[:3],cmd["gear"])
             public_hold=False
             guard=None
             if action!=6 and not self.exiting and self.dwell is None:
@@ -506,9 +518,13 @@ class Plant:
                     check=self.map.sweep(self.row.t,self.map_pose,cmd["pivot"],angle,
                                          dx=vx*horizon,dy=vy*horizon, **guard_limits)
                     ingress = self.leg==0 and in_entry_corridor(self.xy,entry(self.angle),self.points[0])
-                    cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
+                    if fast is not None and fast[3] and self.fast_envelope.allows_extended(check):
+                        guard = "clear"
+                    else:
+                        cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
                     bypass_cert = None
-                    if p["phase"] == 1 and (action == 5 or (action == 1 and self.braking_monitor)):
+                    fast_hazard = fast is not None and (check["obstacle_cells"] or check["drop_cells"])
+                    if p["phase"] == 1 and (action == 5 or (action == 1 and self.braking_monitor) or fast_hazard):
                         avoidance = check
                         if self.braking_monitor:
                             # Far lookahead selects an alternate or reduces speed.
@@ -517,11 +533,11 @@ class Plant:
                             avoidance = obstacle_preview(
                                 self.map.sweep, self.row.t, self.map_pose, cmd["pivot"], (vx,vy,wz),
                                 p["lookahead"][:2], horizon, check, transit=self.leg<len(self.points)-1)
-                        preferred = {"min_obstacle_m": .070} if self.braking_monitor else {}
+                        preferred = {"min_obstacle_m": .070} if self.braking_monitor or fast_hazard else {}
                         alternate=self.obstacle_bypass.select(self.row.t,self.leg,self.map_pose,p["lookahead"][:2],
                             (vx,vy,wz),avoidance,lambda dx,dy,angle: self.map.sweep(
                                 self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy, **preferred),
-                            transit=self.leg<len(self.points)-1, avoid_drop=self.braking_monitor)
+                            transit=self.leg<len(self.points)-1, avoid_drop=self.braking_monitor or bool(fast_hazard))
                         if alternate is not None:
                             dx,dy,bypass_cert=alternate
                             cmd=encode_body_velocity(self.units, cmd["mode"], (0,0), dx, dy, 0., cmd["gear"])
@@ -547,6 +563,14 @@ class Plant:
                                        turn=cmd["turn"] if cmd["mode"] == 2 else cmd["turn"]*ratio)
                             if guard == "clear":
                                 guard = "caution_preview" if ratio else "preview_hold"
+                    if fast_hazard and guard in ("obstacle", "below_surface") and self.leg < 4:
+                        detour=self.fast_envelope.detour((vx,vy),self.xy,lambda dx,dy,angle:
+                            self.map.sweep(self.row.t,self.map_pose,(0,0),angle,dx=dx,dy=dy,min_obstacle_m=.050))
+                        if detour is not None:
+                            dx,dy,bypass_cert=detour
+                            cmd=encode_body_velocity(self.units,5,(0,0),dx,dy,0.,cmd["gear"])
+                            guard="obstacle_bypass"
+                            self.bypass_ticks+=1
                     if self.public_guard_trace is not None:
                         actual_request = requested_motion(cmd, self.units)
                         self.public_guard_trace.writerow((self.row.t, self.leg, action, guard, check["reason"],

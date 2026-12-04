@@ -1,0 +1,108 @@
+"""Compare signed policies on the preregistered four-route physical cohort."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import json
+from multiprocessing import get_context
+from pathlib import Path
+
+from gate_b.route_runner import route_config
+from gate_b.tournament_eval.bundle import locate
+from wing_mj.protocol import OUT
+
+
+def measure(jobs):
+    from pytest import MonkeyPatch
+    from tests.test_four_conditions import run_four_condition
+
+    results=[]
+    for task in jobs:
+        method,engine,condition,model,fit,run,profile,slot=task
+        with MonkeyPatch.context() as patch:
+            patch.setenv("WING_SMOKE_ROOT",str(run))
+            release=(model,fit) if model is not None else None
+            receipt=run_four_condition(method,engine,condition,patch,release=release,
+                                       allow_failures=True,slot_override=slot,**profile)
+        result=json.loads(receipt.read_bytes())
+        results.append(dict(receipt=str(receipt),**result))
+        print(engine,condition,method,result["reason"],result["elapsed_s"],flush=True)
+    return results
+
+
+def evaluate(args):
+    config=route_config()
+    profile=config["profiles"][args.profile]
+    args.output.mkdir(parents=True,exist_ok=False)
+    cases=[]
+    for method in args.method:
+        static = method in {"B2","B3","B4"}
+        fit=None if static else args.fit
+        path=(locate(OUT.parent/"milestone3-final/bundles",method,fit) if static else
+              locate(args.bundles or OUT/"fast-bundles",method,fit))
+        cases.append((method,path,fit))
+    groups=[]
+    for engine,fields in (("mujoco",("nominal","friction","steer","extreme")),
+                          ("gazebo",("nominal","friction")),("gazebo",("steer","extreme"))):
+        if args.engine and engine not in args.engine:
+            continue
+        group=[(m,engine,field,path,fit,args.output/m,profile,None) for m,path,fit in cases
+               for field in fields if not args.condition or field in args.condition]
+        if group:
+            groups.append(group)
+    with ProcessPoolExecutor(len(groups),mp_context=get_context("spawn")) as pool:
+        results=[case for group in pool.map(measure,groups) for case in group]
+    (args.output/"cohort.json").write_text(json.dumps(results,indent=2,allow_nan=False)+"\n")
+
+
+def compare(args):
+    cfg=route_config()
+    fit=args.fit
+    target=locate(args.fast_bundles,"M1",fit)
+    inputs=[("fast-fitted","M1",target,fit,cfg["profiles"]["fast"])]
+    for method in ("M1","B2","B3","B4","B5"):
+        static=method in ("B2","B3","B4")
+        bundles=OUT.parent/"milestone3-final/bundles" if static else OUT/"fast-bundles"
+        seed=None if static else fit
+        inputs.append(("frozen-"+method,method,locate(bundles,method,seed),seed,cfg["profiles"]["frozen"]))
+    args.output.mkdir(parents=True,exist_ok=False)
+    groups=[]
+    for slot,condition in enumerate(cfg["smoke"]["conditions"]):
+        for engine in ("gazebo","mujoco"):
+            groups.append([(m,engine,condition,path,fit_seed,args.output/label,profile,slot)
+                           for label,m,path,fit_seed,profile in inputs])
+    rows=[]
+    with ProcessPoolExecutor(len(groups),mp_context=get_context("spawn")) as pool:
+        for work in as_completed([pool.submit(measure,group) for group in groups]):
+            rows.extend(work.result())
+    refs={(r["engine"],r["condition"]):r for r in rows if r["method"]=="M1" and not r["fast_envelope"]}
+    fast=[r for r in rows if r["fast_envelope"]]
+    ratios=[]
+    for case in fast:
+        base=refs[case["engine"],case["condition"]]
+        elapsed=case["elapsed_s"] if case["reason"]=="success" else case["timeout_s"]
+        baseline=base["elapsed_s"] if base["reason"]=="success" else base["timeout_s"]
+        ratios.append(dict(engine=case["engine"],condition=case["condition"],speedup=baseline/elapsed,
+                           paired_finishes=case["reason"]==base["reason"]=="success"))
+    result=dict(rows=rows,paired=ratios,complete=len(rows)==len(inputs)*8,
+                safe_fast=all(r["observed_hits"]==0 and r["min_clearance_m"]>=.05 and
+                              r["reason"] not in ("off_wing","collision","exam_interrupted") for r in fast),
+                qualified_fast=sum(r["reason"]=="success" for r in fast))
+    (args.output/"comparison.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--profile",choices=("frozen","fast"))
+    cli.add_argument("--method",choices=("B2","B3","B4","B5","M1","M2"),nargs="+")
+    cli.add_argument("--output",type=Path,required=True)
+    cli.add_argument("--bundles",type=Path)
+    cli.add_argument("--fit",type=int,default=386761)
+    cli.add_argument("--condition",choices=("nominal","friction","steer","extreme"),nargs="+")
+    cli.add_argument("--engine",choices=("mujoco","gazebo"),nargs="+")
+    cli.add_argument("--fast-bundles",type=Path,help="run the full comparison using this fitted M1 release")
+    options=cli.parse_args()
+    if options.fast_bundles:
+        compare(options)
+    elif options.method and options.profile:
+        evaluate(options)
+    else:
+        cli.error("supply --fast-bundles or both --profile and --method")

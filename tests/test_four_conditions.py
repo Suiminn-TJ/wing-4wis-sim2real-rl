@@ -169,7 +169,7 @@ def test_b2_four_condition_full_route(engine, condition, monkeypatch):
     run_four_condition("B2",engine,condition,monkeypatch)
 
 
-def run_four_condition(method, engine, condition, monkeypatch, *, release=None, allow_failures=False):
+def run_four_condition(method, engine, condition, monkeypatch, *, release=None, allow_failures=False, fast_envelope=False, slot_override=None):
     mu, rpm, delay = CASES[condition]
     output = Path(os.environ.get("WING_SMOKE_ROOT",
                   Path.home() / "wing_mujoco_runs/v2-fast-minimal-verified/smoke"))
@@ -177,11 +177,12 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
         output = output/"B2"
     area = output / engine / condition / uuid4().hex
     area.mkdir(parents=True, exist_ok=False)
-    slot = 2 if condition in ("nominal", "friction") else 3
+    slot = slot_override if slot_override is not None else (2 if condition in ("nominal", "friction") else 3)
     registration = dict(engine=engine, condition=condition, seed=SEED, method=method,
+                        slot=slot if engine=="gazebo" else None,
                         angle=SMOKE["angle"], layout=SMOKE["layout"], mu=mu, steer_rpm=rpm, delay_ms=delay,
                         route_guard="archive_public", braking_monitor=False, independent_exam=True,
-                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030,
+                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030, fast_envelope=fast_envelope,
                         timeout_s=SMOKE["limit_s"], clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
     if release is not None:
@@ -197,7 +198,7 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
         manifest = None
     registration["source_sha256"] = {
         name: hashlib.sha256((repo/name).read_bytes()).hexdigest() for name in
-        ("gate_b/plant.py", "gate_b/gate_trace.py", "gate_b/motion_guard.py", "gate_b/exam_stop.py", "gate_b/exam_geometry.h", "gate_b/scan.py",
+        ("gate_b/plant.py", "gate_b/fast_envelope.py", "gate_b/routes.yaml", "gate_b/gate_trace.py", "gate_b/motion_guard.py", "gate_b/exam_stop.py", "gate_b/exam_geometry.h", "gate_b/scan.py",
          "gate_b/onboard_pose.py", "gate_h16/session.py", "gate_b/native_score.py", "gate_scene/score.py",
          "wing_mj/env.py", "wing_mj/physics_step.c", "tests/test_four_conditions.py")}
     (area / "case.json").write_text(json.dumps(registration, indent=2))
@@ -233,7 +234,8 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
                 actor = stack.enter_context(TournamentActor(manifest,method,registration["train_seed"]))
                 deployment = dict(identity=actor.identity,ready=actor.ready,rejected=abi_negatives(actor))
                 (area/"deployment.json").write_text(json.dumps(deployment,indent=2,allow_nan=False))
-            obs, _ = env.reset(seed=SEED, options={"layout":SMOKE["layout"], "independent_exam":True})
+            obs, _ = env.reset(seed=SEED, options={"layout":SMOKE["layout"], "independent_exam":True,
+                                                     "fast_envelope":fast_envelope})
             initial = dict(time=env.packet["public"]["t"],generation=env.packet["generation"],seed=SEED)
             (area/"initial.json").write_text(json.dumps(initial,indent=2))
             if engine == "mujoco":
@@ -276,7 +278,7 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result
             assert stop["settled_s"] >= stop["actuator_received_s"] + .2 - 1e-8, result
-        for key in ("route_guard", "braking_monitor", "independent_exam", "p5_release_rule", "p5_localization_active", "p1_public_capture_m"):
+        for key in ("route_guard", "braking_monitor", "independent_exam", "p5_release_rule", "p5_localization_active", "p1_public_capture_m", "fast_envelope"):
             assert info["physics"][key] == registration[key], (area, key)
         assert steps == round(info["elapsed_s"] * 1000), area
         assert hits == 0 and minimum >= FLOOR_M, result

@@ -20,3 +20,7 @@ smoke:
     friction: [0.30, 50, 0]
     steer: [1.0, 25, 0]
     extreme: [0.30, 25, 80]
+
+profiles:
+  frozen: {fast_envelope: false}
+  fast: {fast_envelope: true}
