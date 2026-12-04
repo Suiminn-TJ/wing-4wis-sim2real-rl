@@ -186,6 +186,9 @@ def write_report(raw, training, destination, report, verification):
     _save_csv(destination / "paired-deltas.csv", columns, paired)
     data_keys = tuple(k for k in rows[0] if k != "switch_events")
     _save_csv(destination / "episodes.csv", data_keys, ([row[k] for k in data_keys] for row in rows))
+    _save_csv(destination / "cohorts.csv", ("family", "condition", "method", "attempted", "finished", "min_clearance_m",
+                                          "ordinary_switches", "timeout", "collision", "off_wing", "protection"),
+              _cohorts(rows))
     events = [(row, event) for row in rows for event in row["switch_events"]]
     key = ("family", "condition", "seed", "method", "fit_seed", "source_fingerprint")
     event_key = ("t_s", "x_m", "y_m", "decision_s", "decision_leg", "decision_station_m", "leg",
@@ -214,11 +217,23 @@ def write_report(raw, training, destination, report, verification):
     reports(rows, absolute, paired, destination, report, receipt)
 
 
+def _cohorts(rows):
+    for family in FAMILIES:
+        for condition in CONDITIONS:
+            for method in METHODS:
+                group = [r for r in rows if (r["family"], r["condition"], r["method"]) == (family, condition, method)]
+                reasons = Counter(r["outcome"] for r in group)
+                yield (family, condition, method, len(group), reasons["success"], min(r["min_clearance_m"] for r in group),
+                       sum(r["ordinary_switches"] for r in group), reasons["timeout"], sum(r["collisions"] for r in group),
+                       sum(r["off_wing"] for r in group), sum(r["protection"] for r in group))
+
+
 def reports(rows, absolute, paired, destination, report, receipt):
     by_method = {method: [r for r in rows if r["method"] == method] for method in METHODS}
     safety = all(r["min_clearance_m"] >= FLOOR and not r["collisions"] and not r["off_wing"] for r in rows)
     allocation = sum(r["ordinary_switches"] for r in by_method["V4-RL"])
     lookup = {(m, metric): (point, lo, hi) for m, metric, point, lo, hi, _ in absolute}
+    shuffle = {metric: (p, lo, hi) for m, metric, p, lo, hi, _ in paired if m == "Mode-1-Shuffle"}
     root = Path("..") / destination.relative_to(report.parent.parent)
     link = lambda name: (root / name).as_posix()
 
@@ -246,6 +261,10 @@ def reports(rows, absolute, paired, destination, report, receipt):
     for method in METHODS:
         metrics = [interval(method, k, 1. if i < 3 else 100.) for i, k in enumerate(METRICS[5:])]
         lines.append(f"| {method} | {' | '.join(metrics)} |")
+    reverse, travel = (shuffle[k] for k in ("reversals", "travelled_m"))
+    lines += ["", f"V4-RL 相对 Mode-1-Shuffle 的前后换向差为 {reverse[0]:+.2f} "
+              f"[{reverse[1]:+.2f}, {reverse[2]:+.2f}] 次，累计里程差为 {travel[0]:+.2f} "
+              f"[{travel[1]:+.2f}, {travel[2]:+.2f}] m。统计覆盖全部尝试，完赛情况见上表。"]
     lines += ["", "确认次数按模式仲裁器进入 `drive` 的反馈计数。常规段计数包含首 0.30 m 后与末段前的换模。"
               "模态占比按已确认模态归属的 1 ms 步计算，每次尝试等权。前后换向按 Mode 1 的有效车体纵向速度过符号统计。", "",
               "## 工况证据", ""]
@@ -265,8 +284,10 @@ def reports(rows, absolute, paired, destination, report, receipt):
               "- MuJoCo 使用原生 3D 轮地接触和发布版控制桥。翼缘与柱体由独立监护器检查带俯仰与横滚投影的车身包络。"
               "公开位姿取自带噪声、量化与传输延迟的 10 Hz 仿真标记，以及轮速和陀螺。",
               "- 三个种子独立执行成功专家轨迹 SFT、冻结 Actor 的 Critic 预热、KL 线性退火 PPO 和原生对齐。"
-              "部署只接收公开观测与失效闭锁掩码。逐行对拍数与概率误差在各训练回执中。", "",
-              f"[逐次尝试]({link('episodes.csv')}) · [绝对估计与 CI]({link('metrics-ci.csv')}) · "
+              "部署只接收公开观测与失效闭锁掩码。逐行对拍数与概率误差在各训练回执中。",
+              "- 奖励对碰撞、落翼和监护触停施加 350–500 终止惩罚，50–80 mm 内按二次曲线惩罚安全余量。"
+              "横向误差 50 mm 或航向误差 3° 对应每秒 2.4 单位损失，时间成本为每秒 0.20，确认换模每次 0.045。", "",
+              f"[逐次尝试]({link('episodes.csv')}) · [分工况结果]({link('cohorts.csv')}) · [绝对估计与 CI]({link('metrics-ci.csv')}) · "
               f"[V4-RL 与各基线配对差]({link('paired-deltas.csv')}) · [回归回执]({link('verification.json')}) · "
               f"[证据散列]({link('sha256.csv')})", ""]
     for seed in FIT_SEEDS:

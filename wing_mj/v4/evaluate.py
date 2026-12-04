@@ -92,7 +92,7 @@ def group(job):
                     continue
                 policy, planner = _controller(method, model, cache)
                 trace = seed == REPRESENTATIVE_SEED and condition in ("nominal", "extreme")
-                with NativeWing(fixture, domain, seed, trace=trace) as plant:
+                with NativeWing(fixture, domain, seed, trace=trace, shuffle=planner is not None) as plant:
                     while plant.outcome == "live":
                         actor = plant.observe()
                         plant.step(policy(plant, actor), planner=planner)

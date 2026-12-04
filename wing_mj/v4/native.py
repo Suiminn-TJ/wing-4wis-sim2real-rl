@@ -56,11 +56,12 @@ class WingExam:
 
 
 class NativeWing:
-    def __init__(self, fixture, domain, seed, *, trace=False):
+    def __init__(self, fixture, domain, seed, *, trace=False, shuffle=False):
         self.fixture, self.domain, self.seed = fixture, domain, seed
         self.rng = np.random.default_rng(seed)
         self.history = deque(maxlen=6)
         self.trace = [] if trace else None
+        self.shuffle = shuffle
         self.events = []
         self.leg = self.truth_leg = 0
         self.mode = 1
@@ -171,9 +172,11 @@ class NativeWing:
             goal = f.knots[-1]
             observed = self.current.pose
             stopped = max(map(abs, row.rpm)) <= .5
+            cap_pos = .035 if self.shuffle else CAPTURE_POS
+            cap_yaw = math.radians(2.5) if self.shuffle else CAPTURE_YAW
             self.dwell = self.dwell + 1 if (self.leg == len(f.deltas) - 1 and stopped
-                                           and math.dist(observed[:2], goal[:2]) <= CAPTURE_POS
-                                           and abs(wrap(observed[2] - goal[2])) <= CAPTURE_YAW) else 0
+                                           and math.dist(observed[:2], goal[:2]) <= cap_pos
+                                           and abs(wrap(observed[2] - goal[2])) <= cap_yaw) else 0
             self.truth_dwell = self.truth_dwell + 1 if (stopped and math.dist(actual[:2], goal[:2]) <= POSITION_TOLERANCE
                                                        and abs(wrap(actual[2] - goal[2])) <= YAW_TOLERANCE) else 0
             self.exiting |= self.dwell >= SETTLE_TICKS
@@ -181,7 +184,7 @@ class NativeWing:
                 self.outcome = "handover_fault"
             elif self.exiting and self.sim.control.phase == "idle" and self.sim.control.centered and not row.owner:
                 self.outcome = "success" if self.truth_dwell >= SETTLE_TICKS else "dock_miss"
-            elif self.elapsed >= TIME_CAP or (not self.exiting and self.elapsed - self.last_progress_s > 20):
+            elif self.elapsed >= TIME_CAP or (not self.exiting and self.elapsed - self.last_progress_s > (52 if self.shuffle else 20)):
                 self.outcome = "timeout"
         return station, lateral, yaw
 

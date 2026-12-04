@@ -32,7 +32,7 @@ def _clearances(poses, points):
     return np.min(local_x ** 2 + local_y ** 2, axis=1)
 
 
-def shuffle_path(fixture, start, goal, *, expansion_limit=18000):
+def shuffle_path(fixture, start, goal, *, expansion_limit=18000, margin=PLAN_MARGIN):
     """Hybrid A* with reverse arcs, bounded curvature and an inflated swept box."""
     controls = np.array([(direction, direction * curvature) for direction in (1, -1) for curvature in STEER])
     controls = controls[:, [0, 0, 1]]
@@ -65,7 +65,7 @@ def shuffle_path(fixture, start, goal, *, expansion_limit=18000):
         near_delta = fixture.boundary - pose[:2]
         near = fixture.boundary[np.sum(near_delta ** 2, axis=1) < .67 ** 2]
         if len(near):
-            clearance_ok = (_clearances(possible.reshape(-1, 3), near) >= (PLAN_MARGIN + .005) ** 2).reshape(-1, 4).all(1)
+            clearance_ok = (_clearances(possible.reshape(-1, 3), near) >= (margin + .005) ** 2).reshape(-1, 4).all(1)
         else:
             clearance_ok = np.ones(len(controls), dtype=bool)
         ends = possible[:, -1]
@@ -94,11 +94,15 @@ class Mode1Shuffle:
         self.plan = None
         self.index = 0
         self.replans = 0
+        self.start = None
+        self.last_pose = None
+        self.stationary = 0
 
     def __call__(self, fixture, public, leg):
         pose, goal = public.pose, fixture.knots[leg + 1]
         if leg != self.leg:
             self.leg, self.index, self.replans = leg, 0, 0
+            self.stationary, self.last_pose = 0, pose.copy()
             align = abs(wrap(fixture.tangent[leg] - goal[2]))
             self.plan = (None if fixture.travel[leg] and min(align, abs(math.pi - align)) < .10
                          else self._plan(fixture, pose, goal, leg))
@@ -106,50 +110,52 @@ class Mode1Shuffle:
             return twist(fixture, public, leg, CRUISE)
         if not self.plan:
             return np.zeros(3)
-        p, direction, curve = self.plan[self.index]
-        # Do not roll through the cusp between forward and reverse arcs.
-        following = self.index + 1 < len(self.plan)
-        cusp = following and self.plan[self.index + 1][1] != direction
-        towards = body(p[:2] - pose[:2], p[2])
-        if cusp:
-            advance = towards[0] * direction < .026 and abs(public.twist[0]) < .050
-        else:
-            advance = towards[0] * direction < .040
-        if advance and following:
-            self.index += 1
+
+        if math.dist(pose[:2], self.last_pose[:2]) > .010:
+            self.stationary, self.last_pose = 0, pose.copy()
+        self.stationary += 1
+        if math.dist(pose[:2], goal[:2]) < .034 and abs(wrap(pose[2] - goal[2])) < math.radians(2.5):
+            return np.zeros(3)
+
+        while True:
             p, direction, curve = self.plan[self.index]
+            start = self.start if self.index == 0 else self.plan[self.index - 1][0]
+            x, y = body(pose[:2] - start[:2], start[2])
+            signed_arc = math.atan2(curve * x, 1. - curve * y) / curve if curve else x
+            progress = direction * signed_arc
+            remaining = ARC - progress
             following = self.index + 1 < len(self.plan)
             cusp = following and self.plan[self.index + 1][1] != direction
-        approaching = math.dist(pose[:2], p[:2])
-        if not following and approaching < .022:
-            if (math.dist(pose[:2], goal[:2]) < .023 and abs(wrap(pose[2] - goal[2])) < math.radians(1.9)):
+            reached = remaining < .010
+            if not (following and reached and (not cusp or abs(public.twist[0]) < .030)):
+                break
+            self.index += 1
+            self.stationary = 0
+
+        if (not following and reached or self.stationary > 75) and self.replans < 3:
+            self.replans += 1
+            self.stationary = 0
+            margin = min(PLAN_MARGIN, max(.068, fixture.clearance(pose) - .002))
+            alternative = shuffle_path(fixture, pose, goal, expansion_limit=8500, margin=margin)
+            if alternative:
+                self.plan, self.start, self.index = alternative, pose.copy(), 0
                 return np.zeros(3)
-            if self.replans < 2:
-                self.plan = shuffle_path(fixture, pose, goal, expansion_limit=7000)
-                self.index, self.replans = 0, self.replans + 1
-                return np.zeros(3)
-        if cusp or not following:
-            speed = min(.21, max(.055, 1.8 * approaching))
-            if cusp and body(p[:2] - pose[:2], p[2])[0] * direction < .018:
-                return np.zeros(3)
-        else:
-            speed = .24
-        along = p
-        if following and not cusp:
-            along = self.plan[self.index + 1][0]
-        goal_body = body(along[:2] - pose[:2], pose[2])
-        heading_error = wrap(p[2] - pose[2])
-        if direction * goal_body[0] > .025:
-            curvature = 2 * direction * goal_body[1] / max(.065 ** 2, float(goal_body @ goal_body))
-            omega = speed * (curvature + .95 * heading_error)
-        else:
-            omega = speed * direction * curve
-        omega = np.clip(omega, -min(.30, speed / TURN_RADIUS), min(.30, speed / TURN_RADIUS))
-        return np.array([direction * speed, 0., omega])
+
+        stop = cusp or not following
+        if stop and reached:
+            return np.zeros(3)
+        speed = min(.112, max(.030, remaining * 2.2)) if stop else .112
+        target = integrate(start, np.array([direction, 0., direction * curve]), np.clip(progress, 0., ARC))
+        lateral = body(target[:2] - pose[:2], target[2])[1]
+        heading = wrap(target[2] - pose[2])
+        omega = direction * speed * curve + 2.0 * heading + 3.2 * direction * lateral
+        limit = min(.30, speed / TURN_RADIUS)
+        return np.array([direction * speed, 0., np.clip(omega, -limit, limit)])
 
     def _plan(self, fixture, pose, goal, leg):
         nominal = fixture.knots[leg]
-        reusable = math.dist(pose[:2], nominal[:2]) < .045 and abs(wrap(pose[2] - nominal[2])) < .045
+        reusable = math.dist(pose[:2], nominal[:2]) < .038 and abs(wrap(pose[2] - nominal[2])) < .027
+        self.start = nominal if reusable else pose.copy()
         if reusable and leg in self.cache:
             return self.cache[leg]
         path = shuffle_path(fixture, nominal if reusable else pose, goal)
