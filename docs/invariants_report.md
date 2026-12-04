@@ -29,7 +29,7 @@
 | A1 已证明 | 每个完成 reset 的非终止状态至少有一个合法动作。非终止时若前六项均不可行则开 A6；A6 存在本身不保证前进。 | `gate_b/actions.py::progress_mask` 及 `tests/v2_terminal.py::test_mask_totality_and_terminal_exclusion`。归档 176 场 58,651 个实际决策请求也未见空掩码或执行禁用项。 |
 | A2 反例，已修复 | 旧环境在终止后仍返回非空动作掩码；固定模式禁用策略掩码时，回退也可能选中物理禁用项。 | `test_fixed_no_mask_and_terminal_reset`。修复 `gate_b/env.py`。终止态返回全假；非终止回退只在物理许可集中选取；reset 开始新代次。 |
 | A3 反例 | P1 公开驻留通过不能无条件推出真距 ≤30 mm。旧 B4 标称 1617404133 公开距 28.746 mm 时继续驻留，原生窗最大 30.676 mm。 | `test_p1_public_hold_does_not_stop_in_outer_capture_band`。候选公开捕获半径收为 23 mm；若同步估计误差 ≤7 mm，则三角不等式推出真距 ≤30 mm。7 mm 是证明的前提，尚不能从这个单场推断整个运行域满足此前提。 |
-| A4 反例 | P5 的标签不可见。公开里程计进入 8 mm 捕获区并停稳，独立物理评分仍可能超过 50 mm。 | `test_p5_public_capture_is_not_a_truth_certificate` 重放真实场次；已核验一处终态真距在 105 至 108 mm。独立 MuJoCo 207 的相同初始偏置下，仅用里程计时真距 53.390 mm，启用公开锚图后成功交权、真距 6.355 mm；Gazebo 208 的对应消融为 54.894 mm 与 26.392 mm。多候选竞争时保持弃权；独立 Gazebo 无偏置样例在 30 s 窗内超时。6 场归档缺少延迟轮速尾段，重跑另列新轨迹，不能回填旧证据。 |
+| A4 反例，传感可观测性反例/边界 | P5 的标签不可见。公开里程计进入 8 mm 捕获区并停稳，独立物理评分仍可能超过 50 mm。 | `test_p5_public_capture_is_not_a_truth_certificate` 重放真实场次；已核验一处终态真距在 105 至 108 mm。历史定位实验中，独立 MuJoCo 207 的相同初始偏置下，仅用里程计时真距 53.390 mm，启用公开锚图后成功交权、真距 6.355 mm；Gazebo 208 的对应消融为 54.894 mm 与 26.392 mm。多候选竞争时保持弃权；独立 Gazebo 无偏置样例在 30 s 窗内超时。6 场归档缺少延迟轮速尾段，重跑另列新轨迹，不能回填旧证据。 |
 | A5 反例，已修复 | 公开 P1 距离 28.746 mm、航向误差零、标签新鲜，旧候选规划模型仍把新控制器的持续进场预测成驻留。 | `test_candidate_planner_matches_outer_p1_capture_boundary`。Plant 和规划器共用 `onboard_pose.py` 的捕获条件，在 23–30 mm 外环继续进场。签名的旧 actor 用其原始源码重放。 |
 | A6 反例 | 给定已知 P1 失格、P5 驻留几何合格及最终提前报到标志，原评分记录不足以唯一恢复 80 ms 延迟尾段的 P5 轮速判定。 | `test_delayed_native_rpm_tail_cannot_be_inferred_from_release_flag` 校验六个原生文件的 SHA-256 与字段。将未记录峰值分别取 0 和 0.501 RPM，SMT 在相同已知评分布尔量下得到两个 SAT 见证。新采候选运行保留原生 20 ms 转速及 1 ms 几何；原六场均列为「历史归档不可判定（非 V2 缺陷）」。 |
 | A7 已证明 | 对冻结交权门槛，如果每 20 ms 的 H16 反馈在同一代次严格延迟 d 拍、无缺拍，且交权须连续 26 拍四轮 ≤0.5 RPM，则交权前 26 个原生控制时刻中最早的 26−d 个也满足轮速红线（0 ≤ d ≤ 25）。六个原案 d=4，逐案覆盖 22 拍。 | 设交权时刻为第 k 拍。公开判据使用的原生拍集合为 [k−25−d,k−d]，与待验证窗 [k−25,k] 的交集为 [k−25,k−d]。冻结行程、交权和观测的时间轴由 `tests/v2_historical_rpm.py::delayed_prefix` 核验；`test_delayed_prefix_rejects_wrong_clock_identity_and_handover` 覆盖身份、传输和交权错误。下文逐案列出余下四拍。 |
@@ -78,7 +78,7 @@ git show 2909484:gate_b/plant.py | sed -n '109,111p;511,514p;605,607p'
 PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 .venv/bin/python -B "$HOME/wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/interlock-plant.gCot8LDv/compare.py"
 ```
 
-## 低摩擦工况的短段预刹证书
+## 低摩擦工况的短段预刹证书（历史预测监护配置）
 
 独立候选 `2589607` 在 70 mm 优选路径全部不通时，验证 0.30 s 的直接通路和最长 1 s 的新请求。两段均需可观测、通过 50 mm 净空要求、没有障碍、落差和遮挡。指令同时限制到平移 10 mm/s、偏航 0.025 rad/s 和原指令幅值的 25%，随后使用实测动量单独检查能否停稳。13 项定向用例可在对应提交运行 `python -m pytest -q tests/v2_public_creep.py`。
 
@@ -118,7 +118,7 @@ PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native20
 | M1-no-residual | 386761 | 125.461、125.481、125.501、125.521 |
 | M2 | 386761 | 100.361、100.381、100.401、100.421 |
 
-## 途经点的近程和远程扫掠
+## 可选预测监护配置的途经点扫掠与共用传感时钟
 
 | 编号 | 结论与前提 | 反例、修复与复现 |
 |---|---|---|
@@ -137,3 +137,10 @@ PYTHONPATH="$PWD" .venv/bin/python -B "$base/golden/fresh-time.OiagJAOM/native20
 | 4833012 / 低摩 | 7.976695 | 150.420990 | 0.000192658 |
 
 因此公开距离 ≤8 mm 且轮速连续合格仍不能推出真距 ≤50 mm。该结论只针对由现有里程计和轮速推断绝对位置，不能单凭真距超限判定交权状态机有缺陷。直达路线使用公开数据请求 H16 退出，独立考官将真距超限的交权记为提前结束。未达标试次保留在完赛率分母中。[逐场时间戳、公开姿态、真值与四轮读数](../../wing_mujoco_runs/v2-fast-minimal-verified/diagnostics/mu-causal-9f055d5/hybrid-drop/p5-8mm-real-counterexamples.json)
+
+
+### 直达路线的安全判定
+
+直达配置使用归档的公开近程避障规则。平移请求先按 0.30 s 行程检查，障碍判定使用已扣 24 mm 测量余量、栅格和路径离散余量后的 9.2 mm 阈值。该数值属于传感格网，无法单独证明实体净空。另一个可选预测监护会对实测动量和请求附加 50 mm 制动扫掠，对旁路寻找 70 mm 余量。日志记录实际启用的规则。
+
+八场均启用独立 1 ms 原生考官，逐毫秒检查柱体和翼缘。53 mm 触停线含 3 mm 单步角点位移预算，考官介入即判试次失败。验收对所有试次复算实体净空 ≥50 mm、零碰撞和零落翼，另列 ≥70 mm 的场数。策略无法读取原生几何。两种控制配置的完赛率分别记录。
