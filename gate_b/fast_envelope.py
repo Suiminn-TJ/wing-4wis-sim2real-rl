@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from gate_scene.geometry import WingSurface, obstacle, route
+from gate_scene.geometry import WHEELS, WingSurface, obstacle, route
 from .onboard_pose import DOCK_RADIUS_M, MODE1_TRANSLATION_DEADBAND_M, RUN_IN_M, terminal_run_in
 
 ACQUIRE_M = .24
@@ -74,10 +74,36 @@ class FastEnvelope:
     def __init__(self, angle):
         self.xy,self.s,self.speed,self.clearance,self.gates=track(angle)
         self.cursor=0
+        self.sample_time=None
+        self.friction=FRICTION_FLOOR
+        self.minimum_friction=FRICTION_FLOOR
+        dx,dy=np.gradient(self.xy,self.s,axis=0).T
+        self.curve=np.abs(np.gradient(np.unwrap(np.arctan2(dy,dx)),self.s))
+
+    def update_traction(self, public):
+        # The gyroscope and encoders can detect a rolling/yaw mismatch during
+        # an excited turn. Without excitation retain the surveyed floor.
+        t=public["t"]
+        if self.sample_time==t:
+            return
+        self.sample_time=t
+        lateral=math.hypot(*public["twist"][:2])
+        wheels=.0535*math.tau/60
+        yaw_rate=sum(wheels*rpm*(x*math.sin(steer)-y*math.cos(steer))
+                     for rpm,steer,(x,y) in zip(public["rpm"],public["angles"],WHEELS,strict=True))
+        yaw_rate/=sum(x*x+y*y for x,y in WHEELS)
+        estimate=FRICTION_FLOOR
+        if lateral>=.08 and abs(yaw_rate)>=.12:
+            mismatch=max(0.,abs(yaw_rate-public["twist"][2])-.04)
+            estimate*=max(.6,1.-mismatch/(abs(yaw_rate)+.04))
+        alpha=.18 if estimate<self.friction else .025
+        self.friction+=alpha*(estimate-self.friction)
+        self.minimum_friction=min(self.friction,self.minimum_friction)
 
     def proposal(self, leg, pose, public, action):
         if action not in (1,5):
             return None
+        self.update_traction(public)
         if leg==0:
             f,l,yaw,visible,_=public["p1"]
             distance=math.hypot(f,l)
@@ -119,7 +145,9 @@ class FastEnvelope:
         # Slow at delayed poses before the nominal braking envelope.
         preview=min(high,max(i+1,int(np.searchsorted(self.s,self.s[i]+LATENCY_S*measured))))
         limit=max(.045,float(min(self.speed[i+1:preview+1],default=self.speed[i])))
-        speed=min(limit,max(.045,dist*3.2))
+        curve=float(self.curve[i:preview+1].max())
+        lateral_limit=math.sqrt(.60*self.friction*9.81/max(curve,1.e-6))
+        speed=min(limit,lateral_limit,max(.045,dist*3.2))
         corridor_error=float(np.linalg.norm(self.xy[i]-pose[:2]))
         end=min(len(self.xy)-1,int(np.searchsorted(self.s,self.s[i]+speed*LATENCY_S+speed*speed/(2*BRAKE))))
         static=float(self.clearance[i:end+1].min()) if end>=i else 0.

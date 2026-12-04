@@ -38,3 +38,22 @@ def test_option_mask_keeps_legal_fallback_when_no_fast_option_is_legal(monkeypat
     assert np.flatnonzero(env.physical_mask()).tolist()==[1,5]
     mask[1]=mask[5]=False
     assert np.flatnonzero(env.physical_mask()).tolist()==[6]
+
+
+def test_unexcited_traction_uses_floor_and_yaw_mismatch_only_reduces_it():
+    from gate_b.fast_envelope import FRICTION_FLOOR
+    from gate_scene.geometry import WHEELS
+
+    env=FastEnvelope(-30)
+    data=dict(t=0.,twist=(.2,0.,0.))
+    # A wheel solution for 0.4 rad/s yaw, paired with zero gyro rotation.
+    velocities=[(.4*-y+.2,.4*x) for x,y in WHEELS]
+    data.update(rpm=[np.hypot(*v)/(.0535*2*np.pi/60) for v in velocities],
+                angles=[np.arctan2(v[1],v[0]) for v in velocities])
+    env.update_traction(data)
+    assert .6*FRICTION_FLOOR <= env.friction < FRICTION_FLOOR
+    after=env.friction
+    env.update_traction(data)
+    assert env.friction==after
+    env.update_traction({**data,"t":.02,"twist":(.015,0.,0.)})
+    assert after < env.friction <= FRICTION_FLOOR

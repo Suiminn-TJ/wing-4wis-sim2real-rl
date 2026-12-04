@@ -269,7 +269,8 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
                       ordinary_guard_holds=info["physics"]["public_guard_holds"],
                       caution_ticks=info["physics"]["public_caution_ticks"],
                       braking_holds=info["physics"]["braking_holds"],
-                      safety_stop=info["physics"]["safety_stop"])
+                      safety_stop=info["physics"]["safety_stop"],
+                      fast_effective_friction_min=info["physics"]["fast_effective_friction_min"])
         result["h16"] = {key: info["physics"][key] for key in ("h16_centered", "h16_phase", "owner_present")}
         save_result(area,initial,result)
         if info["reason"] in ("success", "early_finish"):

@@ -417,6 +417,7 @@ class Plant:
                              "obstacle_bypass_ticks":self.bypass_ticks,"public_guard_holds":self.public_guard_holds,"public_guard_reasons":dict(self.public_guard_reasons),"physics_steps":self.physics_steps,"four_wheel_steps":self.full_steps,
                              "route_guard":"v2_predictive" if self.braking_monitor else "archive_public",
                              "fast_envelope":self.fast_envelope is not None,
+                             "fast_effective_friction_min":self.fast_envelope.minimum_friction if self.fast_envelope else None,
                              "independent_exam":self.independent_exam,
                              "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
                              "p1_public_capture_m":MODE1_TRANSLATION_DEADBAND_M if self.braking_monitor or self.fast_envelope else CAPTURE_M,
@@ -504,8 +505,9 @@ class Plant:
         while self.row.t+1e-8<deadline:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public(sectors=False)
-            p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
-            cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor or self.fast_envelope is not None)
+            motion_action=5 if self.fast_envelope and action==1 else action
+            p["following_line"] = self.following_dock_line and motion_action == 5 and self.leg == 4
+            cmd=primitives(motion_action,p,pivot,self.units,p1_reserve=self.braking_monitor or self.fast_envelope is not None)
             fast = self.fast_envelope.proposal(self.leg,self.xy,p,action) if self.fast_envelope else None
             if fast is not None:
                 # A1 and A5 share the same continuous wheel geometry in the
@@ -536,7 +538,7 @@ class Plant:
                         cmd, guard = guarded_command(action,cmd,(vx,vy,wz),check,ingress)
                     bypass_cert = None
                     fast_hazard = fast is not None and (check["obstacle_cells"] or check["drop_cells"])
-                    if p["phase"] == 1 and (action == 5 or (action == 1 and self.braking_monitor) or fast_hazard):
+                    if p["phase"] == 1 and (motion_action == 5 or (action == 1 and self.braking_monitor) or fast_hazard):
                         avoidance = check
                         if self.braking_monitor:
                             # Far lookahead selects an alternate or reduces speed.
@@ -647,7 +649,7 @@ class Plant:
                     cmd = dict(mode=p["mode"], pivot=p["pivot"], forward=0., left=0., turn=0., safety_stop=True)
                     guard = self.safety_stop["reason"]
             self.following_dock_line = bool(
-                self.leg == 4 and action == 5 and cmd["forward"] and not (cmd["left"] or cmd["turn"])
+                self.leg == 4 and motion_action == 5 and cmd["forward"] and not (cmd["left"] or cmd["turn"])
                 and terminal_run_in(*p["lookahead"][:2], p["heading_rad"], p["following_line"]))
             actual=self.row.angles
             phase0=self.sim.control.phase
