@@ -101,6 +101,7 @@ def test_p1_public_hold_does_not_stop_in_outer_capture_band():
     from gate_b.plant import Plant
     plant = object.__new__(Plant)
     plant.leg = 0
+    plant.fast_envelope = None
     plant.braking_monitor = True
     assert not plant.endpoint_reached(distance, yaw, valid)
     plant.braking_monitor = False

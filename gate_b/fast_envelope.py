@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from gate_scene.geometry import WingSurface, obstacle, route
-from .onboard_pose import terminal_run_in
+from .onboard_pose import DOCK_RADIUS_M, MODE1_TRANSLATION_DEADBAND_M, RUN_IN_M, terminal_run_in
 
 ACQUIRE_M = .24
 MAX_SPEED = .62
@@ -81,8 +81,8 @@ class FastEnvelope:
         if leg==0:
             f,l,yaw,visible,_=public["p1"]
             distance=math.hypot(f,l)
-            if visible and distance>.030 and f>0 and abs(l)<.10 and abs(yaw)<.07:
-                speed=min(.22,math.sqrt(2*BRAKE*(distance-.03)),2.3*distance)
+            if visible and distance>MODE1_TRANSLATION_DEADBAND_M and f>0 and abs(l)<.10 and abs(yaw)<.07:
+                speed=min(.22,math.sqrt(2*BRAKE*(distance-MODE1_TRANSLATION_DEADBAND_M)),2.3*distance)
                 return f*speed/distance,l*speed/distance,1.6*yaw,True
             return None
         f,l=public["lookahead"][:2]
@@ -94,8 +94,9 @@ class FastEnvelope:
             straight=terminal_run_in(f,l,err,public.get("following_line",False))
             if straight:
                 return max(-.18,min(.18,2.6*f)),0.,0.,False
-            vx=max(-.14,min(.14,2.2*f)) if distance>.015 else 0.
-            vy=max(-.07,min(.07,2.2*l)) if distance>.006 else 0.
+            reserve=min(RUN_IN_M,math.sqrt(max(0.,DOCK_RADIUS_M**2-l*l)))
+            vx=max(-.14,min(.14,2.2*(f-math.copysign(reserve,f))))
+            vy=max(-.07,min(.07,2.2*l))
             return vx,vy,max(-.16,min(.16,2.1*err)),False
         if abs(public["heading_rad"])>math.radians(4):
             return None

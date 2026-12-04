@@ -384,7 +384,7 @@ class Plant:
         return packet
 
     def endpoint_reached(self, distance, error, tag):
-        capture = endpoint_captured if self.braking_monitor else capture_geometry
+        capture = endpoint_captured if self.braking_monitor or self.fast_envelope else capture_geometry
         return capture(distance, error, self.leg == 0, tag)
 
     def packet(self,outcome,at_p1,minimum):
@@ -407,7 +407,7 @@ class Plant:
                              "fast_envelope":self.fast_envelope is not None,
                              "independent_exam":self.independent_exam,
                              "p5_release_rule":"public_capture_and_wheels", "p5_localization_active":False,
-                             "p1_public_capture_m":MODE1_TRANSLATION_DEADBAND_M if self.braking_monitor else CAPTURE_M,
+                             "p1_public_capture_m":MODE1_TRANSLATION_DEADBAND_M if self.braking_monitor or self.fast_envelope else CAPTURE_M,
                              "braking_monitor":self.braking_monitor, "braking_holds":dict(self.braking_holds),
                              "safety_stop":self.safety_stop,
                              "cloud_frames":self.sensors.cloud_frames-self.cloud_start,"finite_xyz":self.sensors.valid_points,
@@ -493,7 +493,7 @@ class Plant:
             if time.monotonic()>watchdog:raise TimeoutError("macro wall watchdog")
             p=self.public(sectors=False)
             p["following_line"] = self.following_dock_line and action == 5 and self.leg == 4
-            cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor)
+            cmd=primitives(action,p,pivot,self.units,p1_reserve=self.braking_monitor or self.fast_envelope is not None)
             fast = self.fast_envelope.proposal(self.leg,self.xy,p,action) if self.fast_envelope else None
             if fast is not None:
                 # A1 and A5 share the same continuous wheel geometry in the

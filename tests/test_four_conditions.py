@@ -182,7 +182,7 @@ def run_four_condition(method, engine, condition, monkeypatch, *, release=None, 
                         slot=slot if engine=="gazebo" else None,
                         angle=SMOKE["angle"], layout=SMOKE["layout"], mu=mu, steer_rpm=rpm, delay_ms=delay,
                         route_guard="archive_public", braking_monitor=False, independent_exam=True,
-                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.030, fast_envelope=fast_envelope,
+                        p5_release_rule="public_capture_and_wheels", p5_localization_active=False, p1_public_capture_m=.023 if fast_envelope else .030, fast_envelope=fast_envelope,
                         timeout_s=SMOKE["limit_s"], clearance_floor_m=FLOOR_M)
     repo = Path(__file__).resolve().parents[1]
     if release is not None:
