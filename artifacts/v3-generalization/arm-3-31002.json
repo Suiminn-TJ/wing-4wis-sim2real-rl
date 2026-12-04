@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "7b9c494f578740edbbcfefd6d0264ec681f224b3718cd12558203d9752da9f83",
+  "onnx_sha256": "fbcdce45551e8bd40d0f291dd8daf38313703bdd338a33365443a72ea577811c",
+  "parity": {
+    "inputs": [
+      "public",
+      "masks"
+    ],
+    "rows": 96,
+    "max_abs_probability_error": 7.048583938740194e-12,
+    "identical_actions": 96,
+    "illegal_nonzero_probabilities": 0,
+    "graph_initializers": [
+      "actor.history.0.weight",
+      "actor.history.0.bias",
+      "actor.policy.0.weight",
+      "actor.policy.0.bias",
+      "actor.policy.2.weight",
+      "actor.policy.2.bias",
+      "actor.policy.4.weight",
+      "actor.policy.4.bias"
+    ]
+  }
+}

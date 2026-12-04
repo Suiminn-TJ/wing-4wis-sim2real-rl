@@ -101,7 +101,7 @@ def curves(root):
 
 def _write_csv(path, rows):
     with path.open("w", encoding="utf-8", newline="") as raw:
-        writer = csv.DictWriter(raw, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(raw, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

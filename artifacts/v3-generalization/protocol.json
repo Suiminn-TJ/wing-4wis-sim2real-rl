@@ -1,0 +1,8144 @@
+{
+  "fit_seeds": [
+    31001,
+    31002,
+    31003
+  ],
+  "heldout_seeds": [
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006
+  ],
+  "target_fingerprints": {
+    "A-91001": "bbec39488e437bebc3c012df7ebd6df09d6e66b5fbd2e0bb0782273128d25d9b",
+    "A-91002": "a6e771c8c5411c91715efde421feb33a273c0296db2744c09cef5767f9259403",
+    "A-91003": "0cbd2e16ad82327f9f5510dbec8cecab4cc83cb47d9809ef83a2899d4d128519",
+    "A-91004": "d2316e353b1de3bb2ebc265fa833e179200fc41ffaf362f1f8a542441c2e3707",
+    "A-91005": "45980bd4679a7d12232dfc7e6f6645c0fedbdf447af35e61381f09e52b7ce6de",
+    "A-91006": "1db20d9f3a7f95e6fb572fcdc2815760f2e5b747ae494a764476c17ffb2e7296",
+    "B-91001": "291dcaec7e433ef2d2dd77d76451a0080d9095a291a864fd3808d6334563a60e",
+    "B-91002": "725a94f5661efd9bdd7efb7721435432d016f7ce65ce64d643ca168bc5ff0145",
+    "B-91003": "28bdf386b59dddb83a2ec728a6f68458385b885b2936b1fc16f4e01773d285e4",
+    "B-91004": "bbc7392f70f704ee2066055778db1d15e4036c97983ce0ef2dc15408834fc447",
+    "B-91005": "61633e41cc0608bb2ec1e4bf3501fa4639c831c2d7f231a8428d436b98f5ba2a",
+    "B-91006": "bb941f8ff5eed2bc1ce3886ee4b8f6813bc767026b310434622e4ab68738b6c7",
+    "C-91001": "de2b86e7d57c2a61552fd38270230a8273c05b87a338894deea204d48c89dd16",
+    "C-91002": "927c2d9f3206786c1e8e3bf186b33675d1d4a91084bd43ea32f154e218b8391c",
+    "C-91003": "3ed9b30b2ce9348b6b2265e0414c3bd62b60bc87fa1d4aecd46927d2b2e4a708",
+    "C-91004": "35cd44f5029a8d2cad7a7ec483927ea40a6a23a9fca5bec9c53b8e61deac41eb",
+    "C-91005": "1471df17a2b35b5c47bc64a2dd9e3538fad1c39b9d14eafe25693434328b8d7c",
+    "C-91006": "5001fe5cab54a6398214a5b3123bfcd9ca152349778e6a061be8ef4a4bf6267b"
+  },
+  "wing_fingerprint": "a7b8ddbefd7e17427ba4b09a965d31b79717a0f4daef04298f0940ad35a3d5bd",
+  "conditions": {
+    "nominal": [
+      1.0,
+      50.0,
+      0
+    ],
+    "friction": [
+      0.3,
+      50.0,
+      0
+    ],
+    "steer": [
+      1.0,
+      25.0,
+      0
+    ],
+    "extreme": [
+      0.3,
+      25.0,
+      80
+    ]
+  },
+  "cases": [
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-1",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": 31003
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31001
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31002
+    },
+    {
+      "method": "Arm-3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": 31003
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B2",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B3",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "A",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "B",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "C",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "nominal",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "friction",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "steer",
+      "scenario": 91006,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91001,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91002,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91003,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91004,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91005,
+      "fit": null
+    },
+    {
+      "method": "B4",
+      "topology": "D",
+      "condition": "extreme",
+      "scenario": 91006,
+      "fit": null
+    }
+  ],
+  "planar_per_arm": 2500000,
+  "native_per_arm": 20000,
+  "expert_charge": 250000,
+  "critic_warmup_charge": 125000,
+  "source": {
+    "wing_mj/v3/__init__.py": "524d180653906c0e92b65a1757cce968e1586c2dbcf20a8400e696da179e043b",
+    "wing_mj/v3/evaluate.py": "7ea2b32b4d5c06bdf063cb6df7295a89a04baea3a6b2457b3464fbeb24bb3834",
+    "wing_mj/v3/learn.py": "d9129accd8b2e3885e9e106b6fdd99646397cb6d5d05df74eeb0288701f3cec1",
+    "wing_mj/v3/native.py": "12e33c99d73be63279a1f97eb4b9afc80e488dd865436975a258ab63c3206500",
+    "wing_mj/v3/report.py": "d31252b9c3b205b972fd8212147432ffbbcd7cc7c9c9e3d8e9212346ffca4d67",
+    "wing_mj/v3/route.py": "35ecf7af597bfdf4370bdbd5a2ab760d42d1c2d1ae4eb32e065e9105e73c873f",
+    "wing_mj/v3/train.py": "41bf80ebbbe74e891cea2393329f958eab12a83db14e572a03eb2e34ea86fe64",
+    "wing_mj/v3/vector.py": "bef99f56cc27ae245399bea5978a509875334348f771bd713adb34a045900a1e",
+    "wing_mj/v3/vector.cc": "e1a49d50936be8353b9b246b58d9399d1f8c566e3c8914ef503e86ca709845e7",
+    "bench/v3_generalization.py": "b42177b165be275fcca294bfc940be50cfde6eaf2b0de8f618580a84c786a5dc"
+  },
+  "source_id": "4b764f72ecdd01fdb26479ed0b7275c423d4ada712fa9763470debb466cda1df",
+  "batch": 256,
+  "workers": 6,
+  "wall_time_limit_s": 28800
+}

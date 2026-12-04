@@ -172,7 +172,7 @@ def main():
 
 def report(run, workers, end=None):
     timing = latency_suite(run, workers, end)
-    target = ROOT / "evidence/v3-generalization"
+    target = ROOT / "artifacts/v3-generalization"
     result = render(run, target, ROOT / "docs/v3_generalization_sft_report.md", timing)
     print(f"V3 paired safety gate: {result['safety_gate']}", flush=True)
     return 0 if result["safety_gate"] else 3

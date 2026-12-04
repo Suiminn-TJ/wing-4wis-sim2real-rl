@@ -1,0 +1,11 @@
+{
+  "v2_passed": 82,
+  "v2_formal": 75,
+  "v2_extra": 7,
+  "v3_passed": 8,
+  "sdk_files": 40,
+  "v2_receipt_sha256": "6aebbf4a1c6e8f583931c365216277c3f3f64403dec879a61c0df99462b100fb",
+  "v2_extra_sha256": "1f671ab1dfed92828aa1ba9126aea5834445f9fa129f7d1b2bc9fee7a2fe6a97",
+  "v3_test_sha256": "59c764c588950c80a4ce668628144dc0663a5a0a10cb9e5b442c8e3997b67ff0",
+  "head": "aeea3bd84c181a6195a0b55330337d696ed3b8e4"
+}
