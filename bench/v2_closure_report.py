@@ -93,7 +93,7 @@ def inference(rows):
     return f"{len(ns)} | {p50:.3f} | {p95:.3f}"
 
 
-HEADER="完赛 | 封顶 IQM (s) | 成功 IQM (s) | 最低净空 (mm) | P5 中位 / 最大 (mm) | 安全场次"
+HEADER="完赛 | 封顶 IQM (s) | 成功 IQM (s) | 最低净空 (mm) | P5 中位 / 最大 (mm) | 安全且未触停"
 
 
 def table(lines, groups, headings):

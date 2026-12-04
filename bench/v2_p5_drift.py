@@ -25,12 +25,12 @@ def native(area, engine):
         with np.load(area/"native.npz",allow_pickle=False) as tape:
             t,poses=tape["stamps"],tape["poses"][:,-1]
             start=t[0]-20_000_000
-            return np.r_[start,t],np.vstack((tape["start_pose"],poses))
+            return np.r_[start,t],np.vstack((tape["start_pose"],poses)),np.vstack((np.full(4,np.nan),tape["rpm"]))
     path,=area.rglob("controls.jsonl.gz")
     with gzip.open(path,"rt") as stream:
         rows=[json.loads(line) for line in stream]
     return (np.array([round(r["end_s"]*1e9) for r in rows]),
-            np.array([r["true_pose"] for r in rows]))
+            np.array([r["true_pose"] for r in rows]),np.array([r["measured_rpm"] for r in rows]))
 
 
 def at(stamps, truth, times):
@@ -45,7 +45,7 @@ def audit(area):
     path,=area.rglob("gate-conditions.csv")
     with path.open() as stream:
         rows=list(csv.DictReader(stream))
-    stamps,truth=native(area,result["engine"])
+    stamps,truth,wheel_tape=native(area,result["engine"])
     # P1 and early rounds can include camera innovations or the reset prior.
     # Use the final fresh-tag watermark, then retain through actual handover.
     fresh=max(i for i,r in enumerate(rows) if r["tag_fresh"]=="True")
@@ -58,7 +58,11 @@ def audit(area):
     nav=columns(rows,("nav_x","nav_y","nav_yaw"))
     # Navigation.estimate integrates the current encoder sample at midpoint yaw.
     angles=columns(rows,[f"angle_{wheel}" for wheel in ("fl","fr","rl","rr")])[1:]
-    rpm=columns(rows,[f"rpm_{wheel}" for wheel in ("fl","fr","rl","rr")])[1:]
+    rpm=columns(rows,[f"rpm_{wheel}" for wheel in ("fl","fr","rl","rr")])
+    wire_error=float(np.max(abs(rpm-at(stamps,wheel_tape,times))))
+    if not np.isfinite(wire_error):
+        raise ValueError("missing native wheel readings after the last tag")
+    rpm=rpm[1:]
     distance=np.diff(times)*.0535*(2*np.pi/60)
     wheel=np.column_stack(((rpm*np.cos(angles)).mean(1),(rpm*np.sin(angles)).mean(1)))*distance[:,None]
     heading=np.unwrap(nav[:,2])
@@ -77,10 +81,13 @@ def audit(area):
                        wheel_contact=(projected-actual).sum(0),transport=positions[-1,:2]-final[:2])
     error=nav[-1,:2]-final[:2]
     np.testing.assert_allclose(sum(contributions.values()),error,atol=1e-10)
+    goal=route(result["angle"])[-1]
+    np.testing.assert_allclose(1000*np.linalg.norm(final[:2]-goal),result["true_p5_mm"],atol=.001)
     report=dict(engine=result["engine"],condition=result["condition"],seed=result["seed"],
                 pose_source_s=[float(times[0]),float(times[-1])],last_capture_s=float(sim[-1]),
-                frames=len(rows),true_p5_mm=result["true_p5_mm"],
-                public_p5_mm=1000*np.linalg.norm(nav[-1,:2]-route(result["angle"])[-1]),
+                frames=len(rows),true_p5_mm=result["true_p5_mm"],max_aligned_wheel_error_rpm=wire_error,
+                measured_delay_ms=(np.unique(np.rint((sim-times)*1e9))/1e6).tolist(),
+                public_p5_mm=1000*np.linalg.norm(nav[-1,:2]-goal),
                 nav_minus_native_mm=(1000*error).tolist(),
                 heading_terminal_deg=float(np.degrees(np.arctan2(np.sin(heading[-1]-actual_yaw[-1]),
                                                                  np.cos(heading[-1]-actual_yaw[-1])))),
