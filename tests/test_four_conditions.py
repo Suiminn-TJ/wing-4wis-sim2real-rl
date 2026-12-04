@@ -1,4 +1,4 @@
-"""Fresh full-route M1 and B2 smoke tests, with public pre-braking and native evidence."""
+"""Fresh full-route M1 and B2 smoke tests, with the registered public route guard and native evidence."""
 import csv
 from contextlib import ExitStack
 import hashlib
@@ -272,7 +272,10 @@ def run_four_condition(method, engine, condition, monkeypatch):
                       caution_ticks=info["physics"]["public_caution_ticks"],
                       braking_holds=info["physics"]["braking_holds"],
                       safety_stop=info["physics"]["safety_stop"])
+        result["h16"] = {key: info["physics"][key] for key in ("h16_centered", "h16_phase", "owner_present")}
         save_result(area,initial,result)
+        if info["reason"] in ("success", "early_finish"):
+            assert result["h16"] == {"h16_centered": True, "h16_phase": "idle", "owner_present": False}, result
         if info["reason"] == "safety_stop":
             stop = result["safety_stop"]
             assert stop["actuator_received_s"] >= stop["request_s"], result
